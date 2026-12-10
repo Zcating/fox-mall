@@ -6,7 +6,7 @@ status: accepted
 
 Mercur 的买家前台 `apps/storefront` 现在跑在 Next.js 16.4.5 的 RSC + server actions 之上；我们决定把它迁到 TanStack Start（SSR + server functions 直连 Medusa Store API），动机是 TanStack Router/Query 的端到端类型安全与生态，而不是 SSR 本身。落地方式是**在 fork 内新增一个 TanStack Start 应用、Next 版原样保留**的并存灰度替换；UI 层保持 `@medusajs/ui` 不动，locale 仍走现有 `[locale]` URL 段，缓存 tag 失效改为 server fn + Query `staleTime` 的近似方案。
 
-落点：只改本 fork（`Zcating/mercur`），**不推上游 `mercurjs/mercur`**；部署维持自托管 Node/Docker。可行性报告见同机 `fox-project/Mercur-storefront-迁移TanStack可行性报告.md`（实施尚未开始，报告结论为「可行，但性质是重写数据流 + 逐页对照回归」）。
+落点：只改本 fork（`Zcating/mercur`），**不推上游 `mercurjs/mercur`**；部署维持自托管 Node/Docker。可行性调研已完成，报告维护在业主侧、不随本仓库入库；报告结论为「可行，但性质是重写数据流 + 逐页对照回归」。实施尚未开始。
 
 ## Considered Options
 
@@ -23,4 +23,4 @@ Mercur 的买家前台 `apps/storefront` 现在跑在 Next.js 16.4.5 的 RSC + s
 - **RSC 语义损失**：流式渲染、组件级缓存、服务端数据依赖都没有对应物，感知性能会退；缓解办法是关键页用 server fn 直出、其余页走 Query。
 - **「零回归」当前没有自动化护栏**：storefront 内 0 单测、`turbo.json` 无 `test` 任务，只有打 live stack 的 Playwright e2e。因此开做前必须先冻结旧版 24 个 page + 7 个 layout 的行为基线，否则「零回归」只是主观判断。
 - **fork 分叉成本由本仓库承担**：上游升级时 `apps/storefront`（约 1.8 万行 ts/tsx）的冲突面要自己解；新应用与旧应用目录隔离以减少交叉冲突。
-- **可复用的同机资产**：同栈样板是 `zcat-blog-cms/apps/frontend`（server function + Query + SSR 集成 + 鉴权 middleware）；lint 守卫可仿 `zcat-blog-cms/tools/oxlint/start-plugin.mjs` 改成「Medusa SDK 只能在 server 侧调用」。
+- **有现成资产可复用**：已有同栈的 TanStack Start 样板应用（server function + Query + SSR 集成 + 鉴权 middleware）可直接参照；也有现成的 `createServerFn` lint 守卫先例，可改造成「Medusa SDK 只能在 server 侧调用」的规则。
