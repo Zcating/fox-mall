@@ -12,7 +12,7 @@ describe("splitFirstParty", () => {
         undefined,
       ]),
     ).toEqual({
-      first_party: ["@medusajs/medusa/payment", "@fox-mall/core", "@fox-mall/stripe-connector-plugin"],
+      first_party: ["@fox-mall/core", "@fox-mall/stripe-connector-plugin", "@medusajs/medusa/payment"],
       custom_count: 2,
     })
   })
