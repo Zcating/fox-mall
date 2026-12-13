@@ -38,15 +38,12 @@ export function Sneaky() {
 $ node scripts/check-route-thinness.mjs
 exit=1
 check-route-thinness: FAIL
+  - src/routes/index.tsx: 23 lines, routes cap at 20
   - src/routes/index.tsx: import "@/features/catalog/lib/queries" is not allowed in a route file
-  - src/routes/index.tsx: contains JSX; pages belong in features/<name>/pages
+  - src/routes/index.tsx: renders <div>; only <Outlet /> shells may contain JSX in a route file
 ```
 
-还原后：`check-route-thinness: OK (5 route files)`（当时代码树为 5 个 route；`$locale` 原型后为 7 个）。
-
-> 注：上表第一条文案来自旧版脚本，现行脚本输出为
-> `renders <div>; only <Outlet /> shells may contain JSX in a route file`，
-> 且新增了「深引 feature 子路径」与「缺身份测试」两类。
+还原后：`check-route-thinness: OK (7 route files)`（`$locale` 原型后共 7 个 route 文件）。
 
 ## 2. `check-feature-boundary.mjs`
 
@@ -82,7 +79,7 @@ check-feature-boundary: FAIL
   - feature dependency cycle: a -> b -> a
 ```
 
-还原/正常树：`check-feature-boundary: OK (2 features, 345 source files)`。
+还原/正常树：`check-feature-boundary: OK (3 features, 348 source files)`。
 
 ## 3. route 身份测试
 
