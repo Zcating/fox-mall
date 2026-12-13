@@ -1,5 +1,5 @@
 import { Input } from "@medusajs/ui"
-import { useExtendableGrid } from "@mercurjs/dashboard-shared"
+import { useExtendableGrid } from "@fox-mall/dashboard-shared"
 import { ColumnDef } from "@tanstack/react-table"
 import { useCallback, useMemo, useState } from "react"
 import { useWatch } from "react-hook-form"

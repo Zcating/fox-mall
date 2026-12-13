@@ -1,13 +1,13 @@
 import { ArrowPath, TriangleRightMini } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
-import { OrderGroupDTO } from "@mercurjs/types"
+import { OrderGroupDTO } from "@fox-mall/types"
 import { Container, Heading, IconButton, clx } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { _DataTable } from "../../../../../components/table/data-table"
 import {

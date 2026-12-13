@@ -2,7 +2,7 @@ import {
   SectionNoAccess,
   isForbidden,
   usePermissions,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { RouteFocusModal } from "../../../components/modals"
 import { usePricePreferences } from "../../../hooks/api/price-preferences"
 import { useStore } from "../../../hooks/api/store"

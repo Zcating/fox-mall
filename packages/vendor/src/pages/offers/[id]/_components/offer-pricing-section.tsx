@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next"
 
 import { ActionMenu } from "../../../../components/common/action-menu"
 import { NoRecords } from "../../../../components/common/empty-table-content"
-import { DisplayExtensionZone, useCan } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, useCan } from "@fox-mall/dashboard-shared"
 
 import { useRegions } from "../../../../hooks/api/regions"
 import { getLocaleAmount } from "../../../../lib/money-amount-helpers"

@@ -6,7 +6,7 @@ import {
   UseQueryOptions,
 } from "@tanstack/react-query"
 import { client } from "../../lib/client"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 
 const ADMIN_CONVERSATIONS_KEY = "admin_conversations" as const
 const ADMIN_CONVERSATION_KEY = "admin_conversation" as const

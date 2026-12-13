@@ -5,7 +5,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react"
-import type { Permission } from "@mercurjs/dashboard-sdk"
+import type { Permission } from "@fox-mall/dashboard-sdk"
 import { usePermissionGate } from "./use-permission-gate"
 
 type ActionElementProps = {

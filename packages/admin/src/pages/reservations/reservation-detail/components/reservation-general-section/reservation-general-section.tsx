@@ -4,7 +4,7 @@ import {
   DisplayExtensionZone,
   DisplayField,
   usePermissions,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { PencilSquare } from "@medusajs/icons"

@@ -1,7 +1,7 @@
 import { Heading, Input } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 
-import { FormExtensionZone, usePermissionGate } from "@mercurjs/dashboard-shared";
+import { FormExtensionZone, usePermissionGate } from "@fox-mall/dashboard-shared";
 
 import { ConditionalTooltip } from "../../../../../components/common/conditional-tooltip";
 import { Combobox } from "../../../../../components/inputs/combobox";

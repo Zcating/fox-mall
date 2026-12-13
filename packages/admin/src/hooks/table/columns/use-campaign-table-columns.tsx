@@ -2,7 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import { AdminCampaign } from "@medusajs/types"
 import { StatusBadge } from "@medusajs/ui"
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { DateCell } from "../../../components/table/table-cells/common/date-cell"

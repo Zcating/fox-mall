@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button, Heading, Input, toast } from "@medusajs/ui"
-import { Form, KeyboundForm, RouteDrawer, useRouteModal } from "@mercurjs/dashboard-shared"
+import { Form, KeyboundForm, RouteDrawer, useRouteModal } from "@fox-mall/dashboard-shared"
 import { useForm } from "react-hook-form"
 import * as zod from "zod"
 

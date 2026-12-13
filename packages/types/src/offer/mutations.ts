@@ -3,7 +3,7 @@
  * `packages/core/src/workflows/offer/{steps,workflows}` and the HTTP
  * validators / route handlers that drive them. Mirrors the shape Medusa's
  * own product/pricing workflows use so external consumers (block packages,
- * the typed `@mercurjs/client`) can target the same DTOs.
+ * the typed `@fox-mall/client`) can target the same DTOs.
  */
 
 /**

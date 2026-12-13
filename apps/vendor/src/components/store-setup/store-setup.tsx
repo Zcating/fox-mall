@@ -8,7 +8,7 @@ import {
 } from "@medusajs/icons";
 import { Collapsible as RadixCollapsible } from "radix-ui";
 
-import { SellerDTO } from "@mercurjs/types";
+import { SellerDTO } from "@fox-mall/types";
 
 type ProfileStep = {
   key: string;

@@ -20,7 +20,7 @@ process.on("SIGTERM", () => process.exit(0));
 
 async function main() {
   const program = new Command()
-    .name("@mercurjs/cli")
+    .name("@fox-mall/cli")
     .description("Add blocks from registries to your project")
     .version(
       packageJson.version || "0.0.0",

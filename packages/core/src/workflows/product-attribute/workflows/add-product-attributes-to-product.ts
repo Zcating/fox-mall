@@ -24,7 +24,7 @@ import {
   MercurModules,
   ProductAttributeBatchAdd,
   ProductAttributeDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   createProductAttributesStep,

@@ -5,7 +5,7 @@ import {
   OrderEditWorkflowEvents,
   OrderWorkflowEvents,
 } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 /**
  * Links newly-added order line items back to their originating offer.

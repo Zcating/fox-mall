@@ -1,6 +1,6 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
-import { ProductChangeStatus } from "@mercurjs/types"
+import { ProductChangeStatus } from "@fox-mall/types"
 
 import {
   adminHeaders,

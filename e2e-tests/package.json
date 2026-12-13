@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/e2e-tests",
+  "name": "@fox-mall/e2e-tests",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -13,8 +13,8 @@
     "@medusajs/draft-order": "2.23.2",
     "@medusajs/framework": "2.23.2",
     "@medusajs/medusa": "2.23.2",
-    "@mercurjs/core": "*",
-    "@mercurjs/types": "*",
+    "@fox-mall/core": "*",
+    "@fox-mall/types": "*",
     "jsonwebtoken": "^9.0.3",
     "scrypt-kdf": "^2.0.1"
   },

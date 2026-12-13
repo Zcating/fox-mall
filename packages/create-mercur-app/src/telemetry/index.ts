@@ -111,7 +111,7 @@ const readVersions = async (cwd: string) => {
   const find = (name: string) => deps(rootPkg)[name] ?? deps(apiPkg)[name];
 
   return {
-    mercur_version: find("@mercurjs/core") ?? find("@mercurjs/cli"),
+    mercur_version: find("@fox-mall/core") ?? find("@fox-mall/cli"),
     medusa_version: find("@medusajs/framework"),
   };
 };

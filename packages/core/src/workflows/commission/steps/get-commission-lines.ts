@@ -3,7 +3,7 @@ import {
   CommissionCalculationContext,
   CreateCommissionLineDTO,
   MercurModules,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import CommissionModuleService from "../../../modules/commission/service"
 

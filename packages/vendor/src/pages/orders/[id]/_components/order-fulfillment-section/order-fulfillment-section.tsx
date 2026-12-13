@@ -20,7 +20,7 @@ import {
   isOrderAwaitingAction,
   PermissionAction,
   useCan,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { Skeleton } from "@components/common/skeleton"
 import { Thumbnail } from "@components/common/thumbnail"
 import {

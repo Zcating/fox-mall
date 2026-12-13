@@ -5,7 +5,7 @@
 // vendor's `useRefundReasons` hook, and the vendor's optional
 // `payment_id` search-param (admin uses `paymentId`).
 import { useMemo } from "react"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"

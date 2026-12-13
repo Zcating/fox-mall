@@ -4,7 +4,7 @@ import type {
   NavGroupConfig,
   NavItemOverride,
   ZonePreference,
-} from "@mercurjs/dashboard-sdk"
+} from "@fox-mall/dashboard-sdk"
 
 /** Field-by-field merge per zone entry, later layers winning. */
 export function mergeLayoutPreferences(layers: LayoutPreferences[]): LayoutPreferences {

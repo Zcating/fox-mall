@@ -18,7 +18,7 @@ import {
   CommissionCalculationContext,
   CommissionLineDTO,
   CreateCommissionLineDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   CommissionRate,

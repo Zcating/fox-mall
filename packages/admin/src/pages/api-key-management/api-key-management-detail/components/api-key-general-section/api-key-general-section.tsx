@@ -10,7 +10,7 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
 import {

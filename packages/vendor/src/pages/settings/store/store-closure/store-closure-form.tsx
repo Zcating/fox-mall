@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Form } from "@components/common/form";
 import { RouteDrawer, useRouteModal } from "@components/modals";
 import { KeyboundForm } from "@components/utilities/keybound-form";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 import { useUpdateSeller } from "@hooks/api";
 
 type StoreClosureFormProps = {

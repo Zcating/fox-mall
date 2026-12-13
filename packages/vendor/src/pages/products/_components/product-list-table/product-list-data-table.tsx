@@ -5,7 +5,7 @@ import {
   getListInitialData,
   mergeListFilters,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router-dom";

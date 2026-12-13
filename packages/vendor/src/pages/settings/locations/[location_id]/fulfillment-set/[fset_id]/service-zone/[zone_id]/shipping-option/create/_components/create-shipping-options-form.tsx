@@ -23,7 +23,7 @@ import {
   CreateShippingOptionSchema,
 } from "./schema"
 import { useFulfillmentProviderOptions } from "@hooks/api"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 
 enum Tab {
   DETAILS = "details",

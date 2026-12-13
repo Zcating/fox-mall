@@ -8,7 +8,7 @@ import {
   DisplayExtensionZone,
   mergeListFilters,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { ActionMenu } from "@components/common/action-menu";
 import { _DataTable } from "@components/table/data-table";
 import { useUpdateCollectionProducts } from "@hooks/api/collections";

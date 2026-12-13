@@ -1,6 +1,6 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
-import { PayoutAccountStatus } from "@mercurjs/types"
+import { PayoutAccountStatus } from "@fox-mall/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 
 jest.setTimeout(120000)

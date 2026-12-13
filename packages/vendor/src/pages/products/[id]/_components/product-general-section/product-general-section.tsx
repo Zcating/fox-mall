@@ -7,7 +7,7 @@ import {
   DisplayExtensionZone,
   DisplayField,
   RichText,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 import { ActionMenu } from "@components/common/action-menu";
 import { ProductChangeRequestIcon } from "@components/common/product-change-request-icon";

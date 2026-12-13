@@ -3,8 +3,8 @@ import { Container, Heading, StatusBadge } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
-import { LayoutComposer } from "@mercurjs/dashboard-shared";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
+import { LayoutComposer } from "@fox-mall/dashboard-shared";
 import { ActionMenu } from "../../../components/common/action-menu";
 import { SectionRow } from "../../../components/common/section";
 import { useCommissionRule } from "../../../hooks/api/commissions";

@@ -31,7 +31,7 @@ Fields:
 - `rationale`: two or three sentences.
 
 "Public API" for Mercur means: HTTP route request/response shapes under `/admin`, `/vendor`,
-`/store`; exported types of published `@mercurjs/*` packages; data models or migrations;
+`/store`; exported types of published `@fox-mall/*` packages; data models or migrations;
 workflow inputs/outputs and hooks; module service methods.
 
 {{issue}}

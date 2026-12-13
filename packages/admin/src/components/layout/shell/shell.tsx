@@ -14,7 +14,7 @@ import {
 
 import config from "virtual:mercur/config"
 
-import { TopbarActions, WidgetZone } from "@mercurjs/dashboard-shared"
+import { TopbarActions, WidgetZone } from "@fox-mall/dashboard-shared"
 import { KeybindProvider } from "../../../providers/keybind-provider"
 import { useGlobalShortcuts } from "../../../providers/keybind-provider/hooks"
 import { useSidebar } from "../../../providers/sidebar-provider"

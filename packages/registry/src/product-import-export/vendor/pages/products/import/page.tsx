@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, Heading } from "@medusajs/ui";
 
-import { RouteDrawer } from "@mercurjs/dashboard-shared";
+import { RouteDrawer } from "@fox-mall/dashboard-shared";
 import { UploadImport } from "./components/upload-import";
 import { ImportSummary } from "./components/import-summary";
 

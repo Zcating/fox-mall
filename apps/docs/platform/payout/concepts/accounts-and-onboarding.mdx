@@ -13,7 +13,7 @@ A payout account is the record a payout is sent to. It’s the `PayoutAccount` d
 You create one with `createPayoutAccountWorkflow`. The workflow checks the seller has no account yet, asks the module to create the account with the seller's profile, links it to the seller, and publishes the first onboarding link:
 
 ```ts
-import { createPayoutAccountWorkflow } from "@mercurjs/core/workflows"
+import { createPayoutAccountWorkflow } from "@fox-mall/core/workflows"
 
 const { result } = await createPayoutAccountWorkflow(container).run({
   input: {
@@ -46,7 +46,7 @@ Onboarding is the provider’s setup flow: identity checks, bank details, and an
 `createOnboardingWorkflow` takes an `account_id` and calls the provider’s `createOnboarding` with the account’s `external_id`, a `refresh_url`, and a `return_url`. By default both URLs come from the module’s `onboarding` options: `return_url` is `onboarding.returnUrl`, and `refresh_url` is `<onboarding.refreshBaseUrl>/payout/onboarding/refresh?token=<onboarding_token>`. Pass them in `data` to override:
 
 ```ts
-import { createOnboardingWorkflow } from "@mercurjs/core/workflows"
+import { createOnboardingWorkflow } from "@fox-mall/core/workflows"
 
 const { result } = await createOnboardingWorkflow(container).run({
   input: {

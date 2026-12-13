@@ -1,4 +1,4 @@
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ChatBubble, DocumentText, XCircle, XMark } from "@medusajs/icons"
 import { AdminOrderLineItem, HttpTypes } from "@medusajs/types"
 import { IconButton, Input, Text } from "@medusajs/ui"

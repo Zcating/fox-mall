@@ -6,7 +6,7 @@ import {
   ContainerRegistrationKeys,
   MedusaError,
 } from "@medusajs/framework/utils"
-import { HttpTypes, ProductChangeDTO } from "@mercurjs/types"
+import { HttpTypes, ProductChangeDTO } from "@fox-mall/types"
 
 import { enrichVariantAttributes } from "../../../../../utils"
 import { productEditUpdateVariantsWorkflow } from "../../../../../../workflows/product-edit/workflows/product-edit-update-variants"

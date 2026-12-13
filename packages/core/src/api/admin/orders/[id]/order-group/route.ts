@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { getOrderGroupDetailWorkflow } from "../../../../../workflows/order-group"
 

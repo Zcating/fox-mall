@@ -6,7 +6,7 @@ import {
   ContainerRegistrationKeys,
   MedusaError,
 } from "@medusajs/framework/utils"
-import { CreateOfferDTO } from "@mercurjs/types"
+import { CreateOfferDTO } from "@fox-mall/types"
 
 import { createOffersWorkflow } from "../../../../workflows/offer"
 import { validateSellerStockLocations } from "../../../vendor/stock-locations/helpers"

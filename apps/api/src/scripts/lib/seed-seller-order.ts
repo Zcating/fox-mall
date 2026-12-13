@@ -12,7 +12,7 @@ import {
 import {
   addSellerShippingMethodToCartWorkflow,
   completeCartWithSplitOrdersWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 /**
  * Create one completed order for a seller by driving the same store checkout

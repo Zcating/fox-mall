@@ -3,11 +3,11 @@ import { useLoaderData, useParams } from "react-router-dom";
 import { HttpTypes } from "@medusajs/types";
 import { useProductVariant } from "../../../hooks/api/products";
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   LayoutComposer,
   detailPageDefaultEntries,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { TwoColumnPageSkeleton } from "../../../components/common/skeleton";
 import { VariantAttributeSection } from "./components/variant-attribute-section";
 import { VariantGeneralSection } from "./components/variant-general-section";

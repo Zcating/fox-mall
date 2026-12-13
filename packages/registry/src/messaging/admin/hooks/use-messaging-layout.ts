@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react"
-import { useCollapsedSidebar } from "@mercurjs/dashboard-shared"
+import { useCollapsedSidebar } from "@fox-mall/dashboard-shared"
 
 /**
  * Override the shell's scroll behavior to give the messaging

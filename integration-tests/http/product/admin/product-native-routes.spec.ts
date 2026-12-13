@@ -2,7 +2,7 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 
-import { createProductsWorkflow } from "@mercurjs/core/workflows"
+import { createProductsWorkflow } from "@fox-mall/core/workflows"
 
 import {
   adminHeaders,

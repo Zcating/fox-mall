@@ -4,10 +4,10 @@ sidebarTitle: "Workflows"
 description: "The four review workflows, their inputs, steps, compensation, and errors."
 ---
 
-Core ships four review workflows in `packages/core/src/workflows/review/`. Import them from `@mercurjs/core/workflows` and run them with the Medusa container. None of them exposes a workflow hook, and none emits an event of its own: the events come from the module service, as listed in the [Events reference](/platform/review/reference/events).
+Core ships four review workflows in `packages/core/src/workflows/review/`. Import them from `@fox-mall/core/workflows` and run them with the Medusa container. None of them exposes a workflow hook, and none emits an event of its own: the events come from the module service, as listed in the [Events reference](/platform/review/reference/events).
 
 ```ts
-import { createReviewWorkflow } from "@mercurjs/core/workflows"
+import { createReviewWorkflow } from "@fox-mall/core/workflows"
 
 const { result: review } = await createReviewWorkflow(container).run({
   input: {
@@ -76,7 +76,7 @@ Its single step, `delete-review`, calls `softDeleteReviews` and leaves the revie
 
 ## Steps
 
-`@mercurjs/core/workflows` also exports each step, so you can compose them into your own workflows:
+`@fox-mall/core/workflows` also exports each step, so you can compose them into your own workflows:
 
 | Step | Id | Input |
 | --- | --- | --- |

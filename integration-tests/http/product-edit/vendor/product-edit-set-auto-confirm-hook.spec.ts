@@ -1,8 +1,8 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 import { StepResponse } from "@medusajs/framework/workflows-sdk"
-import { stageProductChangeWorkflow } from "@mercurjs/core/workflows"
-import { ProductChangeStatus } from "@mercurjs/types"
+import { stageProductChangeWorkflow } from "@fox-mall/core/workflows"
+import { ProductChangeStatus } from "@fox-mall/types"
 
 import {
   adminHeaders,

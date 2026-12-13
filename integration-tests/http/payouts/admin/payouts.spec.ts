@@ -7,14 +7,14 @@ import {
   createWorkflow,
   transform,
 } from "@medusajs/framework/workflows-sdk"
-import { MercurModules, PayoutStatus, PayoutStatusReason } from "@mercurjs/types"
+import { MercurModules, PayoutStatus, PayoutStatusReason } from "@fox-mall/types"
 import {
   createOrRefreshSellerPayoutAccountWorkflow,
   createPayoutsStep,
   processPayoutForWebhookWorkflow,
   processPayoutsStep,
   updatePayoutsStep,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 import { adminHeaders, createAdminUser } from "../../../helpers/create-admin-user"
 import { createSellerUser } from "../../../helpers/create-seller-user"

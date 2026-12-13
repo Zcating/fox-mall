@@ -1,12 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { ExtendableFormField } from "@mercurjs/dashboard-shared"
+import { ExtendableFormField } from "@fox-mall/dashboard-shared"
 import { Button, Heading, Input, toast } from "@medusajs/ui"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
 
 import { HttpTypes } from "@medusajs/types"
-import { AttributeType, MercurFeatureFlags, ProductDTO } from "@mercurjs/types"
+import { AttributeType, MercurFeatureFlags, ProductDTO } from "@fox-mall/types"
 
 import { Form } from "@components/common/form"
 import { AttributeValueInput } from "@components/inputs/attribute-value-input"

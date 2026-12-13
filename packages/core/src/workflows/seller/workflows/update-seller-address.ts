@@ -5,7 +5,7 @@ import {
   type Hook,
   type ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
-import { SellerAddressDTO, UpdateSellerAddressDTO } from "@mercurjs/types"
+import { SellerAddressDTO, UpdateSellerAddressDTO } from "@fox-mall/types"
 import { AdditionalData } from "@medusajs/framework/types"
 
 import { updateSellerAddressStep } from "../steps/update-seller-address"

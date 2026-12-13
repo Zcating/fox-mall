@@ -1,4 +1,4 @@
-import { useCan } from "@mercurjs/dashboard-shared";
+import { useCan } from "@fox-mall/dashboard-shared";
 import { useMemo } from "react";
 
 import { ArrowPath, Link as LinkIcon, Trash, User } from "@medusajs/icons";
@@ -19,7 +19,7 @@ import {
 } from "../../../../../hooks/api/sellers";
 import { useMemberTableQuery } from "../../../../../hooks/table/query";
 import { useDataTable } from "../../../../../hooks/use-data-table";
-import { MemberInviteDTO, SellerMemberDTO, SellerRole } from "@mercurjs/types";
+import { MemberInviteDTO, SellerMemberDTO, SellerRole } from "@fox-mall/types";
 
 const PAGE_SIZE = 20;
 

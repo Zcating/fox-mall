@@ -1,4 +1,4 @@
-const FIRST_PARTY_PREFIXES = ["@mercurjs/", "@medusajs/"]
+const FIRST_PARTY_PREFIXES = ["@fox-mall/", "@medusajs/"]
 
 export const isFirstPartyName = (name: string) =>
   FIRST_PARTY_PREFIXES.some((prefix) => name.startsWith(prefix))

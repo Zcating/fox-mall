@@ -19,7 +19,7 @@ import {
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
 import { MedusaError, Modules } from "@medusajs/framework/utils"
-import { CreateOfferDTO, MercurModules, OfferDTO } from "@mercurjs/types"
+import { CreateOfferDTO, MercurModules, OfferDTO } from "@fox-mall/types"
 
 import {
   addOfferPricesStep,

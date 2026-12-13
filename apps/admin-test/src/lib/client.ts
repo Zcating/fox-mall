@@ -1,5 +1,5 @@
-import { createClient, type InferClient } from "@mercurjs/client"
-import { getAuthHeaders } from "@mercurjs/admin"
+import { createClient, type InferClient } from "@fox-mall/client"
+import { getAuthHeaders } from "@fox-mall/admin"
 import type { Routes } from '@acme/api/_generated'
 
 declare const __BACKEND_URL__: string

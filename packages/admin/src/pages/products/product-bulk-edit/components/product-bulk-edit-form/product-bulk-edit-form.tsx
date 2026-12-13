@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { ProductDTO, HttpTypes } from "@mercurjs/types"
+import { ProductDTO, HttpTypes } from "@fox-mall/types"
 import { Button, toast } from "@medusajs/ui"
 import { useRef } from "react"
 import { DefaultValues, useForm } from "react-hook-form"

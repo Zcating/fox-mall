@@ -17,7 +17,7 @@ import {
   getListInitialData,
   mergeListFilters,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { ReactNode, useMemo, useState, Children } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Outlet, useLoaderData, useNavigate } from "react-router-dom";
@@ -35,8 +35,8 @@ import { useProductTableQuery } from "../../../../../hooks/table/query/use-produ
 import { useDataTable } from "../../../../../hooks/use-data-table";
 import { PRODUCT_IDS_KEY } from "../../../common/constants";
 import { productsLoader } from "../../loader";
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
-import { ProductDTO } from "@mercurjs/types";
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
+import { ProductDTO } from "@fox-mall/types";
 
 const PAGE_SIZE = 20;
 

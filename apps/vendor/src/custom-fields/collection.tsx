@@ -1,4 +1,4 @@
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk";
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk";
 import { Badge, Text } from "@medusajs/ui";
 
 type ProductRow = { handle?: string | null; status?: string | null };

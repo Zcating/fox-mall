@@ -1,5 +1,5 @@
 import { loadEnv } from '@medusajs/framework/utils'
-import { withMercur } from '@mercurjs/core'
+import { withMercur } from '@fox-mall/core'
 
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 
@@ -19,7 +19,7 @@ module.exports = withMercur({
     seller_registration: true,
   },
   plugins: [
-    { resolve: '@mercurjs/magento2-connector-plugin', options: {} },
+    { resolve: '@fox-mall/magento2-connector-plugin', options: {} },
   ],
   modules: [
     {
@@ -27,14 +27,14 @@ module.exports = withMercur({
       options: {
         providers: [
           {
-            resolve: '@mercurjs/magento2-connector-plugin/providers/payment-external',
+            resolve: '@fox-mall/magento2-connector-plugin/providers/payment-external',
             id: 'external',
           },
         ],
       },
     },
     {
-      resolve: '@mercurjs/core/modules/admin-ui',
+      resolve: '@fox-mall/core/modules/admin-ui',
       options: {
         appDir: '',
         path: '/dashboard',
@@ -42,7 +42,7 @@ module.exports = withMercur({
       }
     },
     {
-      resolve: '@mercurjs/core/modules/vendor-ui',
+      resolve: '@fox-mall/core/modules/vendor-ui',
       options: {
         appDir: '',
         path: '/seller',

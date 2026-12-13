@@ -8,7 +8,7 @@ import { useShippingProfiles } from "../../../../../hooks/api/shipping-profiles"
 import { useDataTable } from "../../../../../hooks/use-data-table"
 import { useShippingProfileTableColumns } from "./use-shipping-profile-table-columns"
 import { useShippingProfileTableFilters } from "./use-shipping-profile-table-filters"
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
 import { useShippingProfileTableQuery } from "./use-shipping-profile-table-query"
 
 const PAGE_SIZE = 20

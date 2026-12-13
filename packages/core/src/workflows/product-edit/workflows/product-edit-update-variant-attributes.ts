@@ -19,7 +19,7 @@ import {
   ProductChangeActionType,
   ProductChangeDTO,
   VariantAttributeBatchAdd,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   SCALAR_VALUE_TYPES,

@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
-import { DisplayExtensionZone, PermissionAction } from "@mercurjs/dashboard-shared";
+import { DisplayExtensionZone, PermissionAction } from "@fox-mall/dashboard-shared";
 
 import { ActionMenu } from "@components/common/action-menu";
 import { _DataTable } from "@components/table/data-table";

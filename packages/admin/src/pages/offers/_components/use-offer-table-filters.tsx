@@ -1,6 +1,6 @@
-import { usePermissions } from "@mercurjs/dashboard-shared"
+import { usePermissions } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
-import { ProductStatus } from "@mercurjs/types"
+import { ProductStatus } from "@fox-mall/types"
 
 import { Filter } from "../../../components/table/data-table"
 import { useSellers } from "../../../hooks/api/sellers"

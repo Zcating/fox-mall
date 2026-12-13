@@ -1,4 +1,4 @@
-import { usePermissions } from "@mercurjs/dashboard-shared";
+import { usePermissions } from "@fox-mall/dashboard-shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import i18n from "i18next";
 import { Button, Input, Select, Text, clx, toast } from "@medusajs/ui";
@@ -18,7 +18,7 @@ import {
   useSellerInvites,
   useSellerMembers,
 } from "../../../../hooks/api/sellers";
-import { SellerMemberDTO, SellerRole } from "@mercurjs/types";
+import { SellerMemberDTO, SellerRole } from "@fox-mall/types";
 
 const ROLE_OPTIONS = [
   {

@@ -12,14 +12,14 @@ import { createDataGridPriceColumns } from "../../../../components/data-grid/hel
 import {
   isPriceListGroupRow,
   type PriceListGridRow,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 export {
   isPriceListGroupRow,
   type PriceListGridGroupRow,
   type PriceListGridOfferRow,
   type PriceListGridRow,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 const columnHelper = createDataGridHelper<PriceListGridRow, any>()
 

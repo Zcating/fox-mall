@@ -1,6 +1,6 @@
 import { Button, Heading, Text, toast } from "@medusajs/ui"
 
-import { RouteDrawer, useRouteModal } from "@mercurjs/dashboard-shared"
+import { RouteDrawer, useRouteModal } from "@fox-mall/dashboard-shared"
 import { useExportProducts } from "../../../hooks/api/product-import-export"
 
 function ExportProductsContent() {

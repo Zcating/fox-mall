@@ -2,7 +2,7 @@ import { Divider, Heading, Input, RadioGroup, Select, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
 import type { HttpTypes } from "@medusajs/types"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 
 import { ConditionalTooltip } from "../../../../../components/common/conditional-tooltip"
 import { Form } from "../../../../../components/common/form"

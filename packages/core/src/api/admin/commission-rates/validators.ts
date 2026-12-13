@@ -7,7 +7,7 @@ import {
 } from "@medusajs/medusa/api/utils/validators"
 import { booleanString } from "@medusajs/medusa/api/utils/common-validators/common"
 import { AdditionalData } from "@medusajs/framework/types"
-import { CommissionRateType } from "@mercurjs/types"
+import { CommissionRateType } from "@fox-mall/types"
 
 export type AdminGetCommissionRateParamsType = z.infer<
   typeof AdminGetCommissionRateParams

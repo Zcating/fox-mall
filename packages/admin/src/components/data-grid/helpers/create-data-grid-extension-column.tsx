@@ -4,7 +4,7 @@ import { FieldPath, FieldValues } from "react-hook-form"
 import {
   type ExtensionGridColumnArgs,
   resolveFormFieldType,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import {
   DataGridBooleanCell,

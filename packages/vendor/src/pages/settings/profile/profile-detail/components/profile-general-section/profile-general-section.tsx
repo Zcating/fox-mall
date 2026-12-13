@@ -5,7 +5,7 @@ import {
   DisplayExtensionZone,
   DisplayField,
   useExtension,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "../../../../../../components/common/action-menu"
 import { useMe } from "../../../../../../hooks/api"
 import { languages } from "../../../../../../i18n/languages"

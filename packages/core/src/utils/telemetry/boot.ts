@@ -1,7 +1,7 @@
 import { container as globalContainer } from "@medusajs/framework"
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 import type TelemetryModuleService from "../../modules/telemetry/service"
 import {

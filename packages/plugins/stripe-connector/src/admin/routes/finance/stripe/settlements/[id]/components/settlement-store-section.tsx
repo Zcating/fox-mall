@@ -1,6 +1,6 @@
 import { BuildingStorefront } from "@medusajs/icons"
 import { Container, Heading, Text } from "@medusajs/ui"
-import { SidebarLink } from "@mercurjs/dashboard-shared"
+import { SidebarLink } from "@fox-mall/dashboard-shared"
 
 import type { SettlementDetail } from "../../../../../../lib/client"
 

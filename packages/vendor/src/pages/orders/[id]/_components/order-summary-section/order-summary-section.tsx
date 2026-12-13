@@ -41,9 +41,9 @@ import {
   useCan,
   usePermissions,
   WidgetZone,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "@components/common/action-menu"
-import { isOrderAwaitingAction } from "@mercurjs/dashboard-shared"
+import { isOrderAwaitingAction } from "@fox-mall/dashboard-shared"
 import {
   useOrderCommissionLines,
   useOrderPreview,

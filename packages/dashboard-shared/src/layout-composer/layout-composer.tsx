@@ -1,6 +1,6 @@
 import { Fragment, useContext, useMemo, type ReactNode } from "react"
 import { Outlet } from "react-router-dom"
-import type { Layouts, SectionNameFor, LayoutComponentProps } from "@mercurjs/dashboard-sdk"
+import type { Layouts, SectionNameFor, LayoutComponentProps } from "@fox-mall/dashboard-sdk"
 import { useExtension } from "../extensions/context"
 import { isPermitted } from "../permissions/permission-check"
 import { PermissionsContext } from "../permissions/permissions-context"

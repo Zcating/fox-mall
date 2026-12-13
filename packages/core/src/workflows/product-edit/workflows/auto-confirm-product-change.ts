@@ -6,7 +6,7 @@ import {
   WorkflowResponse,
   type ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
-import { MercurFeatureFlags } from "@mercurjs/types"
+import { MercurFeatureFlags } from "@fox-mall/types"
 
 import { confirmProductChangeWorkflow } from "./confirm-product-change"
 

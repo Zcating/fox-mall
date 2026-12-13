@@ -7,7 +7,7 @@ declare module "virtual:mercur/routes" {
 }
 
 declare module "virtual:mercur/config" {
-    import { BuiltMercurConfig } from '@mercurjs/dashboard-sdk'
+    import { BuiltMercurConfig } from '@fox-mall/dashboard-sdk'
     const config: BuiltMercurConfig
     export default config
 }
@@ -24,31 +24,31 @@ declare module "virtual:mercur/i18n" {
 }
 
 declare module "virtual:mercur/widgets" {
-    import { WidgetModule } from '@mercurjs/dashboard-shared'
+    import { WidgetModule } from '@fox-mall/dashboard-shared'
     const widgets: WidgetModule
     export default widgets
 }
 
 declare module "virtual:mercur/navigation" {
-    import { NavigationModule } from '@mercurjs/dashboard-shared'
+    import { NavigationModule } from '@fox-mall/dashboard-shared'
     const navigation: NavigationModule
     export default navigation
 }
 
 declare module "virtual:mercur/custom-fields" {
-    import { CustomFieldsModule } from '@mercurjs/dashboard-shared'
+    import { CustomFieldsModule } from '@fox-mall/dashboard-shared'
     const customFields: CustomFieldsModule
     export default customFields
 }
 
 declare module "virtual:mercur/layouts" {
-    import { LayoutModule } from '@mercurjs/dashboard-shared'
+    import { LayoutModule } from '@fox-mall/dashboard-shared'
     const layouts: LayoutModule
     export default layouts
 }
 
 declare module "virtual:mercur/preferences" {
-    import { PreferenceModule } from '@mercurjs/dashboard-shared'
+    import { PreferenceModule } from '@fox-mall/dashboard-shared'
     const preferences: PreferenceModule
     export default preferences
 }

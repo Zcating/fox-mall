@@ -56,7 +56,7 @@ The Store API filter shows a store only when both bounds allow it:
 The store comes back once `closed_to` passes, with no job or workflow involved. Set the fields as the closure starts, for example from a scheduled job, because a future `closed_to` hides the store right away even when `closed_from` is also in the future.
 
 ```ts
-import { updateSellersWorkflow } from "@mercurjs/core/workflows"
+import { updateSellersWorkflow } from "@fox-mall/core/workflows"
 
 await updateSellersWorkflow(container).run({
   input: {

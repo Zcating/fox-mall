@@ -44,7 +44,7 @@ export async function prepare(log: (msg: string) => void, force = false): Promis
   if (install.code !== 0) throw new Error(`bun install failed:\n${tail(install.stdout + install.stderr, 30)}`)
   log("build integration-test dependencies (turbo --concurrency=1)")
   const build = await exec(
-    asAgent(locked(["bunx", "turbo", "run", "build", "--concurrency=1", "--filter=@mercurjs/integration-tests^..."], 45 * 60)),
+    asAgent(locked(["bunx", "turbo", "run", "build", "--concurrency=1", "--filter=@fox-mall/integration-tests^..."], 45 * 60)),
     { cwd: worktree() },
   )
   if (build.code !== 0) throw new Error(`build failed:\n${tail(build.stdout + build.stderr, 40)}`)

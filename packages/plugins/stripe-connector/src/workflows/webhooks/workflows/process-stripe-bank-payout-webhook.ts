@@ -1,6 +1,6 @@
 import { WorkflowResponse, createWorkflow, transform, when } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 import Stripe from "stripe"
 
 import { StripeConnectorEvents } from "../../../types/common"

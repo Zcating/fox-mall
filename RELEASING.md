@@ -12,21 +12,21 @@ resolves to it.
 ## Published Packages
 
 - `create-mercur-app`
-- `@mercurjs/cli`
-- `@mercurjs/client`
-- `@mercurjs/types`
-- `@mercurjs/dashboard-sdk`
-- `@mercurjs/dashboard-shared`
-- `@mercurjs/core`
-- `@mercurjs/admin`
-- `@mercurjs/vendor`
-- `@mercurjs/stripe-connector-plugin`
+- `@fox-mall/cli`
+- `@fox-mall/client`
+- `@fox-mall/types`
+- `@fox-mall/dashboard-sdk`
+- `@fox-mall/dashboard-shared`
+- `@fox-mall/core`
+- `@fox-mall/admin`
+- `@fox-mall/vendor`
+- `@fox-mall/stripe-connector-plugin`
 
-`@mercurjs/registry` is private and not published.
+`@fox-mall/registry` is private and not published.
 
 ## Internal Dependencies
 
-Published packages depend on each other (e.g. `@mercurjs/admin` → `@mercurjs/client`).
+Published packages depend on each other (e.g. `@fox-mall/admin` → `@fox-mall/client`).
 These cross-dependencies **must be pinned to the exact release version** in each
 package's `package.json` — never `workspace:*`.
 
@@ -42,11 +42,11 @@ value. Only the dev-only, never-published workspaces (the repo-root
 `package.json` and `apps/*`) may keep `workspace:*`.
 
 `apps/storefront` is the one exception among the apps: it pins exact
-`@mercurjs/*` versions rather than `workspace:*`, so both its own `version` and
+`@fox-mall/*` versions rather than `workspace:*`, so both its own `version` and
 those specifiers **must** be bumped to the release version on every release too.
 If the specifiers lag behind (e.g. storefront stays on an older
-`@mercurjs/types`), the package manager pulls the stale published copy from npm
-and hoists it to the repo root, where `@mercurjs/core` resolves it and
+`@fox-mall/types`), the package manager pulls the stale published copy from npm
+and hoists it to the repo root, where `@fox-mall/core` resolves it and
 `medusa build` fails (see issue #1374).
 
 ## How to Release
@@ -80,7 +80,7 @@ tmp=$(mktemp -d) && cp -R templates/basic/. "$tmp" && cd "$tmp" && rm -rf node_m
 bun install 2>&1 | grep -E "warn|error"
 ```
 
-The output must be empty (a `No version matching` error for `@mercurjs/*` is
+The output must be empty (a `No version matching` error for `@fox-mall/*` is
 expected until the new version is published; temporarily point those
 specifiers at the previous release to complete the check). Fix any
 `incorrect peer dependency` warning at its source before releasing:
@@ -100,16 +100,16 @@ specifiers at the previous release to complete the check). Fix any
 "version": "2.X.Y"
 ```
 
-   Also bump every internal cross-dependency (`@mercurjs/*` and `create-mercur-app`)
+   Also bump every internal cross-dependency (`@fox-mall/*` and `create-mercur-app`)
    in `packages/*` and `packages/plugins/*` to the same `2.X.Y` (see [Internal Dependencies](#internal-dependencies)).
 
-2. Bump every `@mercurjs/*` dependency version inside the `templates/basic` template so newly scaffolded projects pin to the matching release:
+2. Bump every `@fox-mall/*` dependency version inside the `templates/basic` template so newly scaffolded projects pin to the matching release:
 
-   - `templates/basic/package.json` — `@mercurjs/dashboard-sdk`, `@mercurjs/dashboard-shared`, `@mercurjs/client`
-   - `templates/basic/packages/api/package.json` — `@mercurjs/core`, `@mercurjs/types`, `@mercurjs/cli`
-   - `templates/basic/apps/admin/package.json` — `@mercurjs/admin`
-   - `templates/basic/apps/vendor/package.json` — `@mercurjs/vendor`
-   - `apps/storefront/package.json` — its own `version`, plus `@mercurjs/client`, `@mercurjs/types`
+   - `templates/basic/package.json` — `@fox-mall/dashboard-sdk`, `@fox-mall/dashboard-shared`, `@fox-mall/client`
+   - `templates/basic/packages/api/package.json` — `@fox-mall/core`, `@fox-mall/types`, `@fox-mall/cli`
+   - `templates/basic/apps/admin/package.json` — `@fox-mall/admin`
+   - `templates/basic/apps/vendor/package.json` — `@fox-mall/vendor`
+   - `apps/storefront/package.json` — its own `version`, plus `@fox-mall/client`, `@fox-mall/types`
 
 3. Refresh the lockfile so workspace versions match `package.json`:
 
@@ -144,7 +144,7 @@ git push origin v2.X.Y
 
 Where `Z` is the next incremental number (0, 1, 2, ...).
 
-   Also bump every internal cross-dependency (`@mercurjs/*` and `create-mercur-app`)
+   Also bump every internal cross-dependency (`@fox-mall/*` and `create-mercur-app`)
    in `packages/*` and `packages/plugins/*` to the same `2.X.Y-canary.Z` (see [Internal Dependencies](#internal-dependencies)).
    Since every occurrence of the previous version must move together, a single
    replace covers steps 1 and 2:
@@ -154,13 +154,13 @@ grep -rl "2.X.Y-canary.P" --include=package.json packages apps templates \
   | xargs sed -i '' 's/2\.X\.Y-canary\.P/2.X.Y-canary.Z/g'
 ```
 
-2. Bump every `@mercurjs/*` dependency version inside the `templates/basic` template to the same `2.X.Y-canary.Z` value:
+2. Bump every `@fox-mall/*` dependency version inside the `templates/basic` template to the same `2.X.Y-canary.Z` value:
 
-   - `templates/basic/package.json` — `@mercurjs/dashboard-sdk`, `@mercurjs/dashboard-shared`, `@mercurjs/client`
-   - `templates/basic/packages/api/package.json` — `@mercurjs/core`, `@mercurjs/types`, `@mercurjs/cli`
-   - `templates/basic/apps/admin/package.json` — `@mercurjs/admin`
-   - `templates/basic/apps/vendor/package.json` — `@mercurjs/vendor`
-   - `apps/storefront/package.json` — its own `version`, plus `@mercurjs/client`, `@mercurjs/types`
+   - `templates/basic/package.json` — `@fox-mall/dashboard-sdk`, `@fox-mall/dashboard-shared`, `@fox-mall/client`
+   - `templates/basic/packages/api/package.json` — `@fox-mall/core`, `@fox-mall/types`, `@fox-mall/cli`
+   - `templates/basic/apps/admin/package.json` — `@fox-mall/admin`
+   - `templates/basic/apps/vendor/package.json` — `@fox-mall/vendor`
+   - `apps/storefront/package.json` — its own `version`, plus `@fox-mall/client`, `@fox-mall/types`
 
 3. Refresh the lockfile so workspace versions match `package.json`:
 
@@ -183,12 +183,12 @@ git push origin v2.X.Y-canary.Z
 5. The GitHub Action detects `canary` in the tag name and publishes with `--tag canary`.
 
 6. Verify the publish. The workflow reports success as soon as npm accepts each
-   tarball, but large packages (`@mercurjs/core`) can take 10–15 minutes of
+   tarball, but large packages (`@fox-mall/core`) can take 10–15 minutes of
    registry-side processing before the version resolves. Check every package:
 
 ```bash
 for p in core cli client types admin vendor dashboard-sdk dashboard-shared stripe-connector-plugin; do
-  echo "@mercurjs/$p: $(npm view @mercurjs/$p dist-tags.canary)"
+  echo "@fox-mall/$p: $(npm view @fox-mall/$p dist-tags.canary)"
 done
 echo "create-mercur-app: $(npm view create-mercur-app dist-tags.canary)"
 ```
@@ -208,16 +208,16 @@ shippable and is published so it can be tested before being promoted to
 
 Where `Z` is the next incremental number (0, 1, 2, ...).
 
-   Also bump every internal cross-dependency (`@mercurjs/*` and `create-mercur-app`)
+   Also bump every internal cross-dependency (`@fox-mall/*` and `create-mercur-app`)
    in `packages/*` and `packages/plugins/*` to the same `2.X.Y-rc.Z` (see [Internal Dependencies](#internal-dependencies)).
 
-2. Bump every `@mercurjs/*` dependency version inside the `templates/basic` template to the same `2.X.Y-rc.Z` value:
+2. Bump every `@fox-mall/*` dependency version inside the `templates/basic` template to the same `2.X.Y-rc.Z` value:
 
-   - `templates/basic/package.json` — `@mercurjs/dashboard-sdk`, `@mercurjs/dashboard-shared`, `@mercurjs/client`
-   - `templates/basic/packages/api/package.json` — `@mercurjs/core`, `@mercurjs/types`, `@mercurjs/cli`
-   - `templates/basic/apps/admin/package.json` — `@mercurjs/admin`
-   - `templates/basic/apps/vendor/package.json` — `@mercurjs/vendor`
-   - `apps/storefront/package.json` — its own `version`, plus `@mercurjs/client`, `@mercurjs/types`
+   - `templates/basic/package.json` — `@fox-mall/dashboard-sdk`, `@fox-mall/dashboard-shared`, `@fox-mall/client`
+   - `templates/basic/packages/api/package.json` — `@fox-mall/core`, `@fox-mall/types`, `@fox-mall/cli`
+   - `templates/basic/apps/admin/package.json` — `@fox-mall/admin`
+   - `templates/basic/apps/vendor/package.json` — `@fox-mall/vendor`
+   - `apps/storefront/package.json` — its own `version`, plus `@fox-mall/client`, `@fox-mall/types`
 
 3. Refresh the lockfile so workspace versions match `package.json`:
 
@@ -243,13 +243,13 @@ git push origin v2.X.Y-rc.Z
 
 ```bash
 # Stable (latest)
-npm install @mercurjs/cli
+npm install @fox-mall/cli
 
 # Release candidate
-npm install @mercurjs/cli@rc
+npm install @fox-mall/cli@rc
 
 # Canary
-npm install @mercurjs/cli@canary
+npm install @fox-mall/cli@canary
 ```
 
 ## Versioning Convention

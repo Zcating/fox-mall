@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { ProductChangeDTO, ProductChangeStatus } from "@mercurjs/types"
+import { ProductChangeDTO, ProductChangeStatus } from "@fox-mall/types"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest,

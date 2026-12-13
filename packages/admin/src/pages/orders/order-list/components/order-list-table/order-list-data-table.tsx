@@ -10,7 +10,7 @@ import {
   useExtendableTable,
   useLinkQuery,
   mergeListFilters,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 

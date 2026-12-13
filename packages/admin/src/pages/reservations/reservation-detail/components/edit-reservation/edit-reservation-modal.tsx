@@ -5,7 +5,7 @@ import {
   SectionNoAccess,
   useLinkQuery,
   usePermissions,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { RouteDrawer } from "../../../../../components/modals"
 import { useInventoryItem } from "../../../../../hooks/api/inventory"
 import { useReservationItem } from "../../../../../hooks/api/reservations"

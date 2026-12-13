@@ -8,7 +8,7 @@ import {
 } from "@tanstack/react-table"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { StackedDrawer } from "@components/modals/stacked-drawer"
 import { StackedFocusModal } from "@components/modals/stacked-focus-modal"
 import { _DataTable } from "@components/table/data-table"

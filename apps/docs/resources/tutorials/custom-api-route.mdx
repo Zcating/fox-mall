@@ -48,13 +48,13 @@ A `GET /vendor/sales-summary` endpoint returns the seller's order count. You cal
     Run codegen to scan your route files.
 
     ```bash Terminal
-    bunx @mercurjs/cli@latest codegen
+    bunx @fox-mall/cli@latest codegen
     ```
 
     Codegen rewrites the generated `Routes` type that your panel apps already import:
 
     ```typescript apps/vendor/src/lib/client.ts
-    import { createClient, vendorAuth, type InferClient } from "@mercurjs/client"
+    import { createClient, vendorAuth, type InferClient } from "@fox-mall/client"
     import type { Routes } from "@acme/api/_generated"
 
     declare const __BACKEND_URL__: string
@@ -69,7 +69,7 @@ A `GET /vendor/sales-summary` endpoint returns the seller's order count. You cal
     This file ships with the starter template, so you don't need to touch it. After codegen, `client.vendor.salesSummary` simply exists, typed.
 
     <Tip>
-      Run `bunx @mercurjs/cli@latest codegen --watch` during development so the route map regenerates as you edit route files.
+      Run `bunx @fox-mall/cli@latest codegen --watch` during development so the route map regenerates as you edit route files.
     </Tip>
   </Step>
   <Step title="Call it from a panel page">
@@ -79,8 +79,8 @@ A `GET /vendor/sales-summary` endpoint returns the seller's order count. You cal
     import { useQuery } from "@tanstack/react-query"
     import { Container, Heading, Text } from "@medusajs/ui"
     import { ChartBar } from "@medusajs/icons"
-    import type { RouteConfig } from "@mercurjs/dashboard-sdk"
-    import type { InferClientOutput } from "@mercurjs/client"
+    import type { RouteConfig } from "@fox-mall/dashboard-sdk"
+    import type { InferClientOutput } from "@fox-mall/client"
     import { client } from "../../lib/client"
 
     export const config: RouteConfig = {
@@ -136,7 +136,7 @@ Confirm each of the following:
     Use `$`-prefixed segments: a route at `src/api/vendor/things/[id]/route.ts` is called as `client.vendor.things.$id.query({ $id: "thing_123" })`. The `$id` key is threaded into the URL path, and everything else in the object becomes query params (GET) or the JSON body (POST).
   </Accordion>
   <Accordion title="How do I handle errors from the client?">
-    Failed requests throw `ClientError` from `@mercurjs/client`, carrying `status`, `statusText`, and the backend's `message`. Wrap calls in try/catch or let TanStack Query surface the error.
+    Failed requests throw `ClientError` from `@fox-mall/client`, carrying `status`, `statusText`, and the backend's `message`. Wrap calls in try/catch or let TanStack Query surface the error.
   </Accordion>
   <Accordion title="Where do request validation schemas go?">
     Follow Medusa conventions: a `validators.ts` next to the route with a Zod schema, wired through the route's middleware. Codegen reads validators too, so the client's input type reflects them.

@@ -1,5 +1,5 @@
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { CreatePayoutAccountDTO, IPayoutModuleService, MercurModules } from "@mercurjs/types"
+import { CreatePayoutAccountDTO, IPayoutModuleService, MercurModules } from "@fox-mall/types"
 
 export const createPayoutAccountStepId = "create-payout-account"
 

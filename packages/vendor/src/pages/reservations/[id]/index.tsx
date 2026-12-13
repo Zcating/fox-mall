@@ -3,13 +3,13 @@ import { useParams } from "react-router-dom"
 import { HttpTypes } from "@medusajs/types"
 import { UIMatch } from "react-router-dom"
 import { TwoColumnPageSkeleton } from "@components/common/skeleton"
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
 import {
   detailPageDefaultEntries,
   LayoutComposer,
   useCan,
   useLinkQuery,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useReservationItem } from "@hooks/api/reservations"
 import { useInventoryItem } from "@hooks/api"
 import { ReservationGeneralSection } from "./_components/reservation-general-section"

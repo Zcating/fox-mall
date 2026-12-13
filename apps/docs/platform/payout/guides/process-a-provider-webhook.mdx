@@ -32,7 +32,7 @@ Mercur ships the route, the subscriber, and the workflow. You point the provider
   <Step title="Let the subscriber run the workflow">
     The route emits `payout.webhook_received` with the body, raw body, and headers. It delays the event by 5000 ms and retries up to 3 times. The shipped `payout-webhook` subscriber then parses it and runs the workflow:
 
-    ```ts title="src/subscribers/payout-webhook.ts (in @mercurjs/core)"
+    ```ts title="src/subscribers/payout-webhook.ts (in @fox-mall/core)"
     const processedEvent = await payoutService.getWebhookActionAndData({
       data: input.data as Record<string, unknown>,
       rawData: input.rawData,
@@ -71,7 +71,7 @@ Mercur ships the route, the subscriber, and the workflow. You point the provider
 `processPayoutForWebhookWorkflow` takes a `PayoutWebhookResult`, so you can apply a provider event without a webhook, for example in a test or a backfill script:
 
 ```ts
-import { processPayoutForWebhookWorkflow } from "@mercurjs/core/workflows"
+import { processPayoutForWebhookWorkflow } from "@fox-mall/core/workflows"
 
 await processPayoutForWebhookWorkflow(container).run({
   input: {

@@ -8,7 +8,7 @@ import {
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
 import { Modules } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 import { createImagesStep } from "../steps/create-images"
 import { deleteImagesStep } from "../steps/delete-images"

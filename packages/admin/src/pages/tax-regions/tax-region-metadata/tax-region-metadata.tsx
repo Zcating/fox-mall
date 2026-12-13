@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next"
 import { useTaxRegion, useUpdateTaxRegion } from "@hooks/api"
 import { MetadataForm } from "@components/forms/metadata-form"
 import { RouteDrawer } from "@components/modals"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 
 export const TaxRegionMetadata = () => {
   const { t } = useTranslation()

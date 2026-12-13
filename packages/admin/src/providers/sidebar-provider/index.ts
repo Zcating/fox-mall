@@ -8,4 +8,4 @@ export {
   useSidebarMenuPlacement,
   type SidebarContextValue,
   type SidebarState,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"

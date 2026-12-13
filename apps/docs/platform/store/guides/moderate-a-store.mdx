@@ -14,7 +14,7 @@ Drive a store through its lifecycle from your own server code, for example to au
 
     ```ts title="src/api/admin/stores/[id]/vet/route.ts"
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-    import { approveSellerWorkflow } from "@mercurjs/core/workflows"
+    import { approveSellerWorkflow } from "@fox-mall/core/workflows"
 
     export async function POST(req: MedusaRequest, res: MedusaResponse) {
       await approveSellerWorkflow(req.scope).run({
@@ -32,7 +32,7 @@ Drive a store through its lifecycle from your own server code, for example to au
     import {
       suspendSellerWorkflow,
       unsuspendSellerWorkflow,
-    } from "@mercurjs/core/workflows"
+    } from "@fox-mall/core/workflows"
 
     await suspendSellerWorkflow(container).run({
       input: { seller_id: "sel_01JD8Q1234567", reason: "Chargeback review" },
@@ -47,7 +47,7 @@ Drive a store through its lifecycle from your own server code, for example to au
     `terminateSellerWorkflow` accepts a `pending_approval` or `suspended` store. Suspend an `open` store first.
 
     ```ts
-    import { terminateSellerWorkflow } from "@mercurjs/core/workflows"
+    import { terminateSellerWorkflow } from "@fox-mall/core/workflows"
 
     await terminateSellerWorkflow(container).run({
       input: { seller_id: "sel_01JD8Q1234567", reason: "Policy breach" },
@@ -68,7 +68,7 @@ Each workflow checks the starting status and fails with a `NOT_ALLOWED` error wh
 
 ```ts
 import { MedusaError } from "@medusajs/framework/utils"
-import { terminateSellerWorkflow } from "@mercurjs/core/workflows"
+import { terminateSellerWorkflow } from "@fox-mall/core/workflows"
 
 const { errors } = await terminateSellerWorkflow(container).run({
   input: { seller_id: "sel_01JD8Q1234567" },
@@ -89,7 +89,7 @@ The workflow also fails when the seller id doesn’t exist, because its lookup s
 Each lifecycle workflow exposes a hook that receives `seller_id` and `additional_data`. Register a handler to run your own step inside the transition.
 
 ```ts title="src/workflows/hooks/seller-approved.ts"
-import { approveSellerWorkflow } from "@mercurjs/core/workflows"
+import { approveSellerWorkflow } from "@fox-mall/core/workflows"
 
 approveSellerWorkflow.hooks.sellerApproved(
   async ({ seller_id }, { container }) => {

@@ -14,7 +14,7 @@ import { useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import * as zod from "zod"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 
 import { ConditionalTooltip } from "../../../../../components/common/conditional-tooltip"
 import { DataTable } from "../../../../../components/data-table"

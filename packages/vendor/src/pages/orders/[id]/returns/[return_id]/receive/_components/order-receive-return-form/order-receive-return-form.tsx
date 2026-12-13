@@ -3,7 +3,7 @@
 // old single-file vendor route called the hook at the route entry, which
 // is outside the provider, and crashed.
 import { zodResolver } from "@hookform/resolvers/zod"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import { ArrowRight } from "@medusajs/icons"
 import {

@@ -62,7 +62,7 @@ A store that is live has a storefront, a theme, integrations, a payment provider
 | Sellers, their offers, their panel | | ✔ |
 | One order per seller, commissions, payouts | | ✔ |
 
-The integration has two halves. A plugin on the Mercur API, [`@mercurjs/magento2-connector-plugin`](/resources/integrations/magento2/overview), adds outbound webhooks, an external payment provider and the admin routes the connector needs. A Composer package of Magento modules, [`mercurjs/magento2-connector`](https://github.com/mercurjs/magento2-connector), does the rest:
+The integration has two halves. A plugin on the Mercur API, [`@fox-mall/magento2-connector-plugin`](/resources/integrations/magento2/overview), adds outbound webhooks, an external payment provider and the admin routes the connector needs. A Composer package of Magento modules, [`mercurjs/magento2-connector`](https://github.com/mercurjs/magento2-connector), does the rest:
 
 - **Mercur → your store:** sellers, their offers with prices per website and stock, and published seller products imported as configurable products with images. Webhooks trigger a delta sync; cron is the floor.
 - **Your store → Mercur:** your attribute and category taxonomy, optionally your own products so sellers can offer on them, and every order with seller lines once it reaches a configured status.

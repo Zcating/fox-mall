@@ -5,7 +5,7 @@ import { DeepPartial, useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { HttpTypes } from "@medusajs/types";
-import { ProductDTO } from "@mercurjs/types";
+import { ProductDTO } from "@fox-mall/types";
 import { useRouteModal } from "../../../../../components/modals";
 import { TabbedForm } from "../../../../../components/tabbed-form/tabbed-form";
 import { useCreateProductVariant } from "../../../../../hooks/api/products";

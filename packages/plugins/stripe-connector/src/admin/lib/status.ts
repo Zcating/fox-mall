@@ -1,4 +1,4 @@
-import { getStylizedAmount } from "@mercurjs/dashboard-shared"
+import { getStylizedAmount } from "@fox-mall/dashboard-shared"
 import cronstrue from "cronstrue"
 
 export type BadgeColor = "green" | "red" | "orange" | "grey" | "blue" | "purple"

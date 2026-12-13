@@ -8,7 +8,7 @@ import {
   SectionNoAccess,
   useExtendableTable,
   mergeListFilters,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { _DataTable } from "../../../components/table/data-table"
 import { useDataTable } from "../../../hooks/use-data-table"

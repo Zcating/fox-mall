@@ -6,7 +6,7 @@ import {
   ContainerRegistrationKeys,
   MedusaError,
 } from "@medusajs/framework/utils"
-import { ProductChangeDTO, ProductChangeStatus } from "@mercurjs/types"
+import { ProductChangeDTO, ProductChangeStatus } from "@fox-mall/types"
 
 import { cancelProductChangeWorkflow } from "../../../../../workflows/product-edit/workflows/cancel-product-change"
 import { VendorCancelProductChangeType } from "../../validators"

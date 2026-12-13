@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { keepPreviousData } from "@tanstack/react-query";
 import { Container, Heading } from "@medusajs/ui";
-import type { RouteConfig } from "@mercurjs/dashboard-sdk";
+import type { RouteConfig } from "@fox-mall/dashboard-sdk";
 
 export const config: RouteConfig = {
   label: "Categories",
@@ -20,7 +20,7 @@ import {
   _DataTable,
   SingleColumnPage,
   useDataTable,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 const PAGE_SIZE = 10;
 

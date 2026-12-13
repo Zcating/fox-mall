@@ -1,7 +1,7 @@
 import { Buildings } from "@medusajs/icons"
 import { Container, Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 
 import { NoRecords } from "../../../../../../components/common/empty-table-content"
 

@@ -4,7 +4,7 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
-import { HttpTypes as VendorHttpTypes } from "@mercurjs/types"
+import { HttpTypes as VendorHttpTypes } from "@fox-mall/types"
 
 import { ensureSellerOwnsProducts, refetchSalesChannel } from "../../helpers"
 

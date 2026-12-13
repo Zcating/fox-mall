@@ -1,4 +1,4 @@
-import { ProductChangeActionDTO, ProductChangeActionType } from "@mercurjs/types"
+import { ProductChangeActionDTO, ProductChangeActionType } from "@fox-mall/types"
 
 export type ImageRef = { url: string }
 

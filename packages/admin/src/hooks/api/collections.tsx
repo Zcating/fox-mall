@@ -1,4 +1,4 @@
-import { ClientError, InferClientInput } from "@mercurjs/client";
+import { ClientError, InferClientInput } from "@fox-mall/client";
 import {
   QueryKey,
   UseMutationOptions,
@@ -13,7 +13,7 @@ import { productsQueryKeys } from "./products";
 import {
   AdminCollectionResponse,
   AdminDeletePaymentCollectionResponse,
-} from "@mercurjs/types";
+} from "@fox-mall/types";
 
 const COLLECTION_QUERY_KEY = "collections" as const;
 export const collectionsQueryKeys = queryKeysFactory(COLLECTION_QUERY_KEY);

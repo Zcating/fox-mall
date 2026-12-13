@@ -1,13 +1,13 @@
 import { ExecArgs } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { createProductsWorkflow } from "@mercurjs/core/workflows"
+import { createProductsWorkflow } from "@fox-mall/core/workflows"
 import {
   MercurModules,
   ProductChangeActionType,
   ProductChangeStatus,
   ProductStatus,
   SellerStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 /**
  * Fill the admin Products → Requests with work for the operator: a few

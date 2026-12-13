@@ -9,14 +9,14 @@ module.exports = {
           esModuleInterop: true,
           strict: false,
           baseUrl: ".",
-          paths: { "@mercurjs/types": ["../../types/src/index.ts"] },
+          paths: { "@fox-mall/types": ["../../types/src/index.ts"] },
         },
       },
     ],
   },
   testMatch: ["**/__tests__/**/*.spec.ts"],
   moduleNameMapper: {
-    "^@mercurjs/types$": "<rootDir>/../../types/src/index.ts",
-    "^@mercurjs/core/workflows/payout/utils/(.*)$": "<rootDir>/../../core/src/workflows/payout/utils/$1.ts",
+    "^@fox-mall/types$": "<rootDir>/../../types/src/index.ts",
+    "^@fox-mall/core/workflows/payout/utils/(.*)$": "<rootDir>/../../core/src/workflows/payout/utils/$1.ts",
   },
 }

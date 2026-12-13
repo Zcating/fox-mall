@@ -1,8 +1,8 @@
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import type { DetailWidgetProps } from "@medusajs/framework/types"
 import { Eye, EyeSlash, OpenRectArrowOut } from "@medusajs/icons"
 import { Badge, Container, Heading, StatusBadge, Text, toast } from "@medusajs/ui"
-import { ActionMenu, SectionRow } from "@mercurjs/dashboard-shared"
+import { ActionMenu, SectionRow } from "@fox-mall/dashboard-shared"
 
 import { useIgnoreStripeAccount, useStripeAccount } from "../hooks/api/stripe"
 import { isIgnored, type PayoutAccountRow } from "../lib/client"

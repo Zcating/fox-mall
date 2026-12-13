@@ -1,13 +1,13 @@
 import { useLoaderData, useParams } from "react-router-dom";
 
 import { HttpTypes } from "@medusajs/types";
-import { HttpTypes as MercurHttpTypes, SellerDTO } from "@mercurjs/types";
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { HttpTypes as MercurHttpTypes, SellerDTO } from "@fox-mall/types";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   LayoutComposer,
   detailPageDefaultEntries,
   useLinkQuery,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { TwoColumnPageSkeleton } from "../../../components/common/skeleton";
 import { useProduct } from "../../../hooks/api/products";
 import { ProductActiveEditSection } from "./components/product-active-edit-section";

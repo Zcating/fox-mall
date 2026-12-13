@@ -49,7 +49,7 @@ import {
   useExtension,
   usePermissions,
   type CoreNavItem,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 const navId = (to: string) => to.replace(/^\//, "");
 

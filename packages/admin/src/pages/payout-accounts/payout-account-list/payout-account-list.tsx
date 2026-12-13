@@ -3,7 +3,7 @@ import { Container, Heading, Text } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 
-import { WidgetZone } from "@mercurjs/dashboard-shared"
+import { WidgetZone } from "@fox-mall/dashboard-shared"
 
 import { SingleColumnPage } from "../../../components/layout/pages"
 import { _DataTable } from "../../../components/table/data-table"

@@ -1,5 +1,5 @@
 import { Button, Input, Text, toast } from "@medusajs/ui";
-import { MercurFeatureFlags } from "@mercurjs/types";
+import { MercurFeatureFlags } from "@fox-mall/types";
 import { useTranslation } from "react-i18next";
 import * as zod from "zod";
 
@@ -16,7 +16,7 @@ import {
   RichTextEditor,
   plainTextToHtml,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 type EditProductFormProps = {
   product: ExtendedAdminProduct;

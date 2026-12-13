@@ -15,7 +15,7 @@ import {
   RouteFocusModal,
   useRouteModal,
 } from "../../../../../components/modals"
-import { isForbidden, SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { isForbidden, SectionNoAccess } from "@fox-mall/dashboard-shared"
 import { _DataTable } from "../../../../../components/table/data-table"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useUpdateProductCategoryProducts } from "../../../../../hooks/api/categories"

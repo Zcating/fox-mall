@@ -4,7 +4,7 @@ import {
   Modules,
 } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 import { dismissLinks } from "../../common/utils"
 

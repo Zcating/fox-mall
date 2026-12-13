@@ -1,4 +1,4 @@
-import { isPermitted } from "@mercurjs/dashboard-shared"
+import { isPermitted } from "@fox-mall/dashboard-shared"
 
 import { getRoutePermission } from "./route-permissions"
 

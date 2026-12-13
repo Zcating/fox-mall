@@ -2,7 +2,7 @@ import { Button, Heading, Input, toast } from "@medusajs/ui";
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import i18n from "i18next";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";

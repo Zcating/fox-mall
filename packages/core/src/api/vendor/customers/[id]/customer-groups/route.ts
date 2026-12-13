@@ -4,7 +4,7 @@ import {
 } from "@medusajs/framework/http"
 import { linkCustomerGroupsToCustomerWorkflow } from "@medusajs/core-flows"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { validateSellerCustomerGroup } from "../../../customer-groups/helpers"
 import {

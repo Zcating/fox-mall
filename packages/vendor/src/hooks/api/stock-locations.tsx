@@ -2,7 +2,7 @@ import {
   ClientError,
   InferClientInput,
   InferClientOutput,
-} from "@mercurjs/client";
+} from "@fox-mall/client";
 import {
   UseMutationOptions,
   UseQueryOptions,
@@ -14,7 +14,7 @@ import { sdk } from "../../lib/client";
 import { queryClient } from "../../lib/query-client";
 import { queryKeysFactory } from "../../lib/query-key-factory";
 import { fulfillmentProvidersQueryKeys } from "./fulfillment-providers";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 
 const STOCK_LOCATIONS_QUERY_KEY = "stock_locations" as const;
 export const stockLocationsQueryKeys = queryKeysFactory(

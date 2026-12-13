@@ -96,7 +96,7 @@ function main() {
     "Bundled documentation for the Mercur marketplace framework. AI agents:",
     "read this index, then open the referenced file under `content/` for the",
     "full page before implementing anything. Paths are relative to this",
-    "package (`node_modules/@mercurjs/docs/`).",
+    "package (`node_modules/@fox-mall/docs/`).",
     "",
   ]
 
@@ -112,7 +112,7 @@ function main() {
   fs.writeFileSync(INDEX_FILE, lines.join("\n"))
 
   const total = files.length
-  console.log(`@mercurjs/docs: bundled ${total} pages → content/, wrote llms.txt`)
+  console.log(`@fox-mall/docs: bundled ${total} pages → content/, wrote llms.txt`)
 }
 
 main()

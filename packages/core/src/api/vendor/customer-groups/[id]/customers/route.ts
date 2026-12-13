@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { linkCustomersToCustomerGroupWorkflow } from "@medusajs/core-flows"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { validateSellerCustomer } from "../../../customers/helpers"
 import { refetchCustomerGroup, validateSellerCustomerGroup } from "../../helpers"

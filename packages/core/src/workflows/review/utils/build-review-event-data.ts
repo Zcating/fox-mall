@@ -1,4 +1,4 @@
-import { ReviewReference } from "@mercurjs/types"
+import { ReviewReference } from "@fox-mall/types"
 
 export const linkedReviewFields = ["id", "reference", "product.id", "seller.id"]
 

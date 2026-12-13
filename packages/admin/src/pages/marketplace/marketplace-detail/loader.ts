@@ -1,4 +1,4 @@
-import { InferClientOutput } from "@mercurjs/client"
+import { InferClientOutput } from "@fox-mall/client"
 import { retrieveActiveStore, storeQueryKeys } from "../../../hooks/api/store"
 import { queryClient } from "../../../lib/query-client"
 import { sdk } from "@/lib/client"

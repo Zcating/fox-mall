@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { MetadataForm } from "@components/forms/metadata-form/metadata-form"
 import { useProduct, useUpdateProduct } from "@hooks/api"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 import { PRODUCT_DETAIL_QUERY } from "../constants"
 
 export const ProductMetadata = () => {

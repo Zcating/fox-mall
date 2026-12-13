@@ -7,7 +7,7 @@ import {
   MedusaError,
 } from "@medusajs/framework/utils"
 import { AdditionalData } from "@medusajs/framework/types"
-import { HttpTypes, ProductChangeDTO } from "@mercurjs/types"
+import { HttpTypes, ProductChangeDTO } from "@fox-mall/types"
 
 import { productEditDeleteProductWorkflow } from "../../../../workflows/product-edit/workflows/product-edit-delete-product"
 import { productEditUpdateProductWorkflow } from "../../../../workflows/product-edit/workflows/product-edit-update-product"

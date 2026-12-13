@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { ProductAttributeBatchInput, ProductChangeDTO } from "@mercurjs/types"
+import { ProductAttributeBatchInput, ProductChangeDTO } from "@fox-mall/types"
 
 import { productEditUpdateAttributesWorkflow } from "../../../../../../workflows/product-edit/workflows/product-edit-update-attributes"
 

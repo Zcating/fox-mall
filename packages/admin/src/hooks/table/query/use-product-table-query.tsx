@@ -1,5 +1,5 @@
-import type { ProductStatus } from "@mercurjs/types";
-import { useLinkQuery } from "@mercurjs/dashboard-shared";
+import type { ProductStatus } from "@fox-mall/types";
+import { useLinkQuery } from "@fox-mall/dashboard-shared";
 import { useQueryParams } from "@hooks/use-query-params";
 
 type UseProductTableQueryProps = {

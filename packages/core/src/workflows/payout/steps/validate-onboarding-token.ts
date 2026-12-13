@@ -1,6 +1,6 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { IPayoutModuleService, MercurModules } from "@mercurjs/types"
+import { IPayoutModuleService, MercurModules } from "@fox-mall/types"
 
 export type ValidateOnboardingTokenStepInput = {
   account: { id: string; onboarding_token_issued_at: Date | string | null } | null | undefined

@@ -1,5 +1,5 @@
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { IPayoutModuleService, MercurModules, UpdatePayoutDTO } from "@mercurjs/types"
+import { IPayoutModuleService, MercurModules, UpdatePayoutDTO } from "@fox-mall/types"
 
 import { sentToProvider } from "../utils/sent-to-provider"
 

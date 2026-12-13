@@ -1,5 +1,5 @@
 import { defineLink } from "@medusajs/framework/utils"
-import PayoutModule from "@mercurjs/core/modules/payout"
+import PayoutModule from "@fox-mall/core/modules/payout"
 
 import StripeConnectorModule from "../modules/stripe-connector"
 

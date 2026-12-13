@@ -3,7 +3,7 @@ import { builtinModules } from "node:module";
 import { rm, writeFile } from "node:fs/promises";
 import path from "path";
 import fs from "fs";
-import { generatePluginEntryModule } from "@mercurjs/dashboard-sdk/vite";
+import { generatePluginEntryModule } from "@fox-mall/dashboard-sdk/vite";
 
 const VALID_FILE_EXTENSIONS = [".tsx", ".ts", ".jsx", ".js"];
 
@@ -56,8 +56,8 @@ function readExternalNames(root: string, extra: string[]): Set<string> {
     "@medusajs/admin-sdk",
     "@medusajs/ui",
     "@medusajs/icons",
-    "@mercurjs/client",
-    "@mercurjs/dashboard-shared",
+    "@fox-mall/client",
+    "@fox-mall/dashboard-shared",
     "@tanstack/react-query",
     ...extra,
   ]);

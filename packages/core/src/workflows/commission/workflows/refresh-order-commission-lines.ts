@@ -10,7 +10,7 @@ import {
 import {
   CommissionCalculationContext,
   CommissionLineDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   getCommissionLinesStep,

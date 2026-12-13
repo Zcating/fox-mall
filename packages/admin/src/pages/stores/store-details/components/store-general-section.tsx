@@ -2,9 +2,9 @@ import { Children, ReactNode } from "react";
 import { Badge, Container, Text } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 
-import { DisplayExtensionZone, DisplayField } from "@mercurjs/dashboard-shared";
+import { DisplayExtensionZone, DisplayField } from "@fox-mall/dashboard-shared";
 
-import { InferClientOutput } from "@mercurjs/client";
+import { InferClientOutput } from "@fox-mall/client";
 import { sdk } from "@lib/client";
 
 import { StoreDetailHeader } from "./store-detail-header";

@@ -10,7 +10,7 @@ Create a variant axis such as Size, then create a product that uses part of it a
 
 You need the following:
 
-- **A Mercur server**: an API app with `@mercurjs/core` registered through `withMercur()`
+- **A Mercur server**: an API app with `@fox-mall/core` registered through `withMercur()`
 - **The concept**: read [Variant axes and product options](/platform/attribute/concepts/variant-axes) to see how an axis maps to a Medusa `ProductOption`
 
 ## Build the axis and the product
@@ -21,8 +21,8 @@ You need the following:
 
     ```ts title="src/scripts/seed-size-axis.ts"
     import type { ExecArgs } from "@medusajs/framework/types"
-    import { AttributeType } from "@mercurjs/types"
-    import { createProductAttributesWorkflow } from "@mercurjs/core/workflows"
+    import { AttributeType } from "@fox-mall/types"
+    import { createProductAttributesWorkflow } from "@fox-mall/core/workflows"
 
     export default async function seedSizeAxis({ container }: ExecArgs) {
       const { result } = await createProductAttributesWorkflow(container).run({
@@ -49,7 +49,7 @@ You need the following:
     Mercur’s `createProductsWorkflow` takes `attributes` and `variants` together. It attaches the axis with the values you pick, then creates the variants against it.
 
     ```ts
-    import { createProductsWorkflow } from "@mercurjs/core/workflows"
+    import { createProductsWorkflow } from "@fox-mall/core/workflows"
 
     const { result } = await createProductsWorkflow(req.scope).run({
       input: {

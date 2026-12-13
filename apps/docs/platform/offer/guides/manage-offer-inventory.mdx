@@ -21,7 +21,7 @@ You need these records in place:
 
     ```ts title="src/api/admin/custom/offers/[id]/inventory/route.ts"
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-    import { batchOfferInventoryItemsWorkflow } from "@mercurjs/core/workflows"
+    import { batchOfferInventoryItemsWorkflow } from "@fox-mall/core/workflows"
 
     export async function POST(req: MedusaRequest, res: MedusaResponse) {
       const { result } = await batchOfferInventoryItemsWorkflow(req.scope).run({
@@ -74,7 +74,7 @@ The workflow checks the whole payload before it writes anything. Any broken rule
 The workflow exposes an `offerInventoryItemsBatched` hook. It receives the `offer_id`, the `result`, and any `additional_data` you passed.
 
 ```ts title="src/workflows/hooks/offer-inventory-batched.ts"
-import { batchOfferInventoryItemsWorkflow } from "@mercurjs/core/workflows"
+import { batchOfferInventoryItemsWorkflow } from "@fox-mall/core/workflows"
 
 batchOfferInventoryItemsWorkflow.hooks.offerInventoryItemsBatched(
   async ({ offer_id, result }, { container }) => {

@@ -1,6 +1,6 @@
 import { createWorkflow, transform, when } from "@medusajs/framework/workflows-sdk"
 import { useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { PayoutStatus, PayoutStatusReason, PayoutWebhookResult } from "@mercurjs/types"
+import { PayoutStatus, PayoutStatusReason, PayoutWebhookResult } from "@fox-mall/types"
 
 import { updatePayoutsStep } from "../steps"
 import { syncPayoutAccountWorkflow } from "./sync-payout-account"

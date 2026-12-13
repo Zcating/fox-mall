@@ -1,7 +1,7 @@
 import { PencilSquare } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import { Badge, Container, Heading } from "@medusajs/ui"
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"

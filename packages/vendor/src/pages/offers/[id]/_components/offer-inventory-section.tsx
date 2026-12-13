@@ -14,7 +14,7 @@ import {
   PermissionAction,
   useCan,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { OfferDetail, OfferInventoryItemLink } from "../../common/types"
 

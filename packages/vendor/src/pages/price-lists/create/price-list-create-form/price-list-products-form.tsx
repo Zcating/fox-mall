@@ -10,7 +10,7 @@ import { useMemo, useRef, useState } from "react"
 import { UseFormReturn, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { _DataTable } from "@components/table/data-table"
 import { useProducts } from "@hooks/api/products"
 import { useDataTable } from "@hooks/use-data-table"

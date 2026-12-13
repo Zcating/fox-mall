@@ -12,7 +12,7 @@
  * merging:
  *
  * @example
- * declare module "@mercurjs/dashboard-sdk" {
+ * declare module "@fox-mall/dashboard-sdk" {
  *   interface PermissionKeys {
  *     messaging: true
  *   }

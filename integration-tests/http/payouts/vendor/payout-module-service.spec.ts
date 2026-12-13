@@ -8,9 +8,9 @@ import {
   PayoutProviderErrorCode,
   PayoutStatus,
   PayoutStatusReason,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
-import { createPayoutAccountWorkflow } from "@mercurjs/core/workflows"
+import { createPayoutAccountWorkflow } from "@fox-mall/core/workflows"
 
 jest.setTimeout(120000)
 

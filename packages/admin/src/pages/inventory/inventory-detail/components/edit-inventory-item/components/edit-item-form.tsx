@@ -6,7 +6,7 @@ import { z } from "zod"
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { KeyboundForm } from "@components/utilities/keybound-form"
 import { Form } from "@components/common/form"
 import { RouteDrawer, useRouteModal } from "@components/modals"

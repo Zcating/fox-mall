@@ -1,4 +1,4 @@
-import type { SellerContext } from "@mercurjs/core/types/seller-context"
+import type { SellerContext } from "@fox-mall/core/types/seller-context"
 import { AuthenticatedMedusaRequest } from "@medusajs/framework/http"
 import { MedusaError } from "@medusajs/framework/utils"
 

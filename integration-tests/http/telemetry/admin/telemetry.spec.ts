@@ -1,7 +1,7 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
-import { MercurModules } from "@mercurjs/types"
-import { approveSellerWorkflow } from "@mercurjs/core/workflows"
+import { MercurModules } from "@fox-mall/types"
+import { approveSellerWorkflow } from "@fox-mall/core/workflows"
 import http from "node:http"
 
 import { createSellerUser } from "../../../helpers/create-seller-user"
@@ -93,7 +93,7 @@ medusaIntegrationTestRunner({
         expect(props.node_version).toBe(process.version)
         expect(typeof props.mercur_version).toBe("string")
         expect(Array.isArray(props.plugins)).toBe(true)
-        expect(props.plugins).toContain("@mercurjs/core")
+        expect(props.plugins).toContain("@fox-mall/core")
         expect(typeof props.custom_plugin_count).toBe("number")
 
         for (const key of ["sellers_total", "offers_total", "order_groups_total", "regions_total"]) {
@@ -111,10 +111,10 @@ medusaIntegrationTestRunner({
       it("never names custom plugins", () => {
         const started = captured.find((e) => e.event === "instance_started")!
         for (const name of started.properties.plugins as string[]) {
-          expect(name.startsWith("@mercurjs/") || name.startsWith("@medusajs/")).toBe(true)
+          expect(name.startsWith("@fox-mall/") || name.startsWith("@medusajs/")).toBe(true)
         }
         for (const name of started.properties.modules as string[]) {
-          expect(name.startsWith("@mercurjs/") || name.startsWith("@medusajs/")).toBe(true)
+          expect(name.startsWith("@fox-mall/") || name.startsWith("@medusajs/")).toBe(true)
         }
       })
 

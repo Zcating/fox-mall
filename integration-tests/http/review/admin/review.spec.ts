@@ -1,8 +1,8 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { ReviewWorkflowEvents } from "@mercurjs/core/workflows"
-import { MercurModules } from "@mercurjs/types"
+import { ReviewWorkflowEvents } from "@fox-mall/core/workflows"
+import { MercurModules } from "@fox-mall/types"
 
 import { adminHeaders, createAdminUser } from "../../../helpers/create-admin-user"
 import { createSellerUser } from "../../../helpers/create-seller-user"

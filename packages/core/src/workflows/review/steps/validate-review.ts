@@ -5,7 +5,7 @@ import {
 } from "@medusajs/framework/utils"
 import { createStep } from "@medusajs/framework/workflows-sdk"
 import { Query } from "@medusajs/framework"
-import { CreateReviewDTO } from "@mercurjs/types"
+import { CreateReviewDTO } from "@fox-mall/types"
 
 import orderReview from "../../../links/order-review"
 

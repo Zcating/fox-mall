@@ -5,12 +5,12 @@ import {
   UseQueryOptions,
   UseMutationOptions,
 } from "@tanstack/react-query";
-import { queryKeysFactory } from "@mercurjs/dashboard-shared";
+import { queryKeysFactory } from "@fox-mall/dashboard-shared";
 import { client } from "../../lib/client";
 import {
   ClientError,
   InferClientOutput,
-} from "@mercurjs/client";
+} from "@fox-mall/client";
 
 const REQUESTS_QUERY_KEY = "admin_requests" as const;
 export const requestsQueryKeys = queryKeysFactory(REQUESTS_QUERY_KEY);

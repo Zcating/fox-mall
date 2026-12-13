@@ -1,4 +1,4 @@
-import type { Permission } from "@mercurjs/dashboard-sdk"
+import type { Permission } from "@fox-mall/dashboard-sdk"
 import { isPermitted } from "../../../../permissions/permission-check"
 import { PermissionsContext } from "../../../../permissions/permissions-context"
 import { CommandBar, Table, clx } from "@medusajs/ui"

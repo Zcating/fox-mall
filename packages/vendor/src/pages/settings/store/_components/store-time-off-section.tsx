@@ -13,7 +13,7 @@ import { DataTable } from "@components/data-table/data-table";
 import { NoRecords } from "@components/common/empty-table-content";
 import { useDate } from "../../../../hooks/use-date";
 import { useUpdateSeller } from "@hooks/api";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 
 type TimeOffEntry = {
   id: string;

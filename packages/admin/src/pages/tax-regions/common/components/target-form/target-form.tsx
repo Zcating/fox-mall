@@ -1,6 +1,6 @@
 import type { HttpTypes } from "@medusajs/types"
 import { Button, Checkbox } from "@medusajs/ui"
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { keepPreviousData } from "@tanstack/react-query"
 import {
   OnChangeFn,

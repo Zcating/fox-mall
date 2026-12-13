@@ -2,7 +2,7 @@ import { toast, usePrompt } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
-import type { Permission } from "@mercurjs/dashboard-sdk"
+import type { Permission } from "@fox-mall/dashboard-sdk"
 
 import { useBulkDeleteOffers } from "../../../hooks/api/offers"
 

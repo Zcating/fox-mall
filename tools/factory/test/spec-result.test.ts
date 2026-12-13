@@ -50,7 +50,7 @@ describe("classifySpecRun", () => {
         numRuntimeErrorTestSuites: 1,
         numTotalTests: 0,
         numFailedTests: 0,
-        testResults: [{ status: "failed", failureMessage: "Cannot find module '@mercurjs/core'", assertionResults: [] }],
+        testResults: [{ status: "failed", failureMessage: "Cannot find module '@fox-mall/core'", assertionResults: [] }],
       },
       spec,
       1,

@@ -10,7 +10,7 @@ import {
   refreshCartItemsWorkflow,
   updateLineItemInCartWorkflow,
 } from "@medusajs/medusa/core-flows"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 import { addOfferToCartWorkflow } from "../workflows/add-offer-to-cart"
 import {
   CartShippingRows,

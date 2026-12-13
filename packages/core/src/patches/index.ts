@@ -18,10 +18,10 @@ import { isWithinRange } from "./version"
 // Shipping those corrections through a package manager is not an option:
 // `templates/basic` supports bun, yarn, pnpm and npm, whose patch mechanisms are
 // mutually incompatible, and none of them reach a marketplace that installed
-// `@mercurjs/core` into an existing Medusa app.
+// `@fox-mall/core` into an existing Medusa app.
 //
 // So the diffs live in `patches/` and are applied as a side effect of importing
-// `@mercurjs/core` (see `register.ts`). They travel with the package version and
+// `@fox-mall/core` (see `register.ts`). They travel with the package version and
 // arrive on a normal upgrade.
 //
 // Patches are applied in memory, never written to `node_modules`: a boot has no
@@ -94,7 +94,7 @@ function applyToCopy(
 
   registerOverrides(copy.dir, patched, resolveFile)
 
-  // Something required these modules before `@mercurjs/core` was loaded, so the
+  // Something required these modules before `@fox-mall/core` was loaded, so the
   // cache holds their unpatched source. A workflow module re-registers itself
   // under the same id, which is what makes the patch take effect on an
   // already-loaded package.
@@ -164,8 +164,8 @@ export function applyMercurPatches(options: ApplyPatchesOptions = {}): void {
 }
 
 // Keyed on the global symbol registry so that two installed copies of
-// `@mercurjs/core` — common under bun and pnpm — patch the process only once.
-const APPLIED = Symbol.for("@mercurjs/core/patches-applied")
+// `@fox-mall/core` — common under bun and pnpm — patch the process only once.
+const APPLIED = Symbol.for("@fox-mall/core/patches-applied")
 
 type GlobalWithPatchState = typeof globalThis & {
   [APPLIED]?: { disabled: string[] }
@@ -191,7 +191,7 @@ export function ensureMercurPatches(options: ApplyPatchesOptions = {}): void {
 }
 
 /**
- * Patches are applied when `@mercurjs/core` is imported, which is before
+ * Patches are applied when `@fox-mall/core` is imported, which is before
  * `withMercur()` can see its config. A patch listed only in the config was
  * therefore applied anyway; say so instead of letting the opt-out silently fail.
  */
@@ -205,7 +205,7 @@ export function assertPatchesDisabled(requested: string[] = []): void {
   throw new Error(
     `[mercur] projectConfig.mercur.disabledPatches lists ${missed
       .map((name) => `"${name}"`)
-      .join(", ")}, but patches are applied when @mercurjs/core is imported, ` +
+      .join(", ")}, but patches are applied when @fox-mall/core is imported, ` +
       `before the config is read. Set ${DISABLED_PATCHES_ENV}="${requested.join(
         ","
       )}" in the process environment instead.`

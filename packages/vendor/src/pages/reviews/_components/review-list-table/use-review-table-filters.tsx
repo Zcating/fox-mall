@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
 
-import { useCan } from "@mercurjs/dashboard-shared";
-import type { Filter } from "@mercurjs/dashboard-shared";
+import { useCan } from "@fox-mall/dashboard-shared";
+import type { Filter } from "@fox-mall/dashboard-shared";
 
 import { useCustomers } from "@hooks/api/customers";
 

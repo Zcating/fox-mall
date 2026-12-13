@@ -137,7 +137,7 @@ sidebar items. It lives in a single host-owned file, `src/_navigation.ts`. Block
 cannot contribute navigation overrides.
 
 ```ts apps/vendor/src/_navigation.ts
-import { defineNavigationConfig } from "@mercurjs/dashboard-sdk"
+import { defineNavigationConfig } from "@fox-mall/dashboard-sdk"
 
 export default defineNavigationConfig({
   items: [
@@ -174,7 +174,7 @@ sidebar ships `general`, `developer`, and `myAccount` in the admin panel and
 items are targeted as `settings/<segment>`.
 
 ```ts apps/admin/src/_navigation.ts
-import { defineNavigationConfig } from "@mercurjs/dashboard-sdk"
+import { defineNavigationConfig } from "@fox-mall/dashboard-sdk"
 
 export default defineNavigationConfig({
   groups: [
@@ -210,10 +210,10 @@ page with a `config.label` as shown above.
 ## Type a page's forms
 
 `createFormHelper<T>()` returns Medusa's Zod surface for describing field
-validation and value types. Import it from `@mercurjs/dashboard-shared`.
+validation and value types. Import it from `@fox-mall/dashboard-shared`.
 
 ```ts
-import { createFormHelper } from "@mercurjs/dashboard-shared"
+import { createFormHelper } from "@fox-mall/dashboard-shared"
 
 const form = createFormHelper<ProductWithMeta>()
 

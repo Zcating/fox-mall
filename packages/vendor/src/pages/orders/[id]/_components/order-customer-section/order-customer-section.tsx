@@ -1,6 +1,6 @@
 import { Container, Heading } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 import { CustomerInfo } from "@components/common/customer-info"
 import { HttpTypes } from "@medusajs/types"
 

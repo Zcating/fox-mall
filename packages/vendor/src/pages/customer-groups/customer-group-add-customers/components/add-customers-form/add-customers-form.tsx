@@ -11,7 +11,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import * as zod from "zod";
 
-import { isForbidden, SectionNoAccess } from "@mercurjs/dashboard-shared";
+import { isForbidden, SectionNoAccess } from "@fox-mall/dashboard-shared";
 
 import { RouteFocusModal, useRouteModal } from "@components/modals";
 import { _DataTable } from "@components/table/data-table";

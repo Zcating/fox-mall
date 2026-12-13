@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
 
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 
 import { ConditionalTooltip } from "../../../../../components/common/conditional-tooltip"
 import { Form } from "../../../../../components/common/form"

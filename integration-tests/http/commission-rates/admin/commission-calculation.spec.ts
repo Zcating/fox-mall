@@ -4,10 +4,10 @@ import {
   ContainerRegistrationKeys,
   Modules,
 } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 import { adminHeaders, createAdminUser } from "../../../helpers/create-admin-user"
 
-import { refreshOrderCommissionLinesWorkflow } from "@mercurjs/core/workflows"
+import { refreshOrderCommissionLinesWorkflow } from "@fox-mall/core/workflows"
 
 jest.setTimeout(60000)
 

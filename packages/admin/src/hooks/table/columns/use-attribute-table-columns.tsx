@@ -10,7 +10,7 @@ import {
   usePrompt,
 } from "@medusajs/ui"
 import { PencilSquare, Trash } from "@medusajs/icons"
-import { ProductAttributeDTO } from "@mercurjs/types"
+import { ProductAttributeDTO } from "@fox-mall/types"
 import { TextCell } from "../../../components/table/table-cells/common/text-cell"
 import { StatusCell } from "../../../components/table/table-cells/common/status-cell"
 import { getIsInternalProps } from "../../../pages/attributes/common/utils"

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { usePermissions } from "@mercurjs/dashboard-shared";
+import { usePermissions } from "@fox-mall/dashboard-shared";
 
 import { useProductCategories } from "../../../../hooks/api/categories";
 import { useProductTypes } from "../../../../hooks/api/product-types";

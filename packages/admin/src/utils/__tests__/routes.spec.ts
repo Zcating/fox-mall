@@ -1,5 +1,5 @@
 import { RouteObject } from "react-router-dom"
-import type { RouteHandle } from "@mercurjs/dashboard-sdk"
+import type { RouteHandle } from "@fox-mall/dashboard-sdk"
 import { describe, expect, test, vi } from "vitest"
 
 vi.mock("../../components/utilities/error-boundary", () => ({

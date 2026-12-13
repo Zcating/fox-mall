@@ -1,4 +1,4 @@
-import { Combobox } from "@mercurjs/dashboard-shared"
+import { Combobox } from "@fox-mall/dashboard-shared"
 import { keepPreviousData } from "@tanstack/react-query"
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react"
 

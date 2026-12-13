@@ -2,7 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Text } from "@medusajs/ui";
-import { DateCell } from "@mercurjs/dashboard-shared";
+import { DateCell } from "@fox-mall/dashboard-shared";
 
 import { StatusCell } from "@components/table/table-cells/common/status-cell";
 import type { ReviewDTO } from "@hooks/api/reviews";

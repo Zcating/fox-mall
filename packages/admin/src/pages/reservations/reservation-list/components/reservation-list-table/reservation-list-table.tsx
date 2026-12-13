@@ -1,5 +1,5 @@
 import { Button, Container, Heading, Text } from "@medusajs/ui"
-import { useExtendableTable, useLinkQuery, mergeListFilters } from "@mercurjs/dashboard-shared"
+import { useExtendableTable, useLinkQuery, mergeListFilters } from "@fox-mall/dashboard-shared"
 import type { ColumnDef } from "@tanstack/react-table"
 
 import { Children, ReactNode, useMemo } from "react"
@@ -13,7 +13,7 @@ import { useDataTable } from "@/hooks/use-data-table"
 import { ExtendedReservationItem } from "../../../../inventory/inventory-detail/components/reservations-table/use-reservation-list-table-columns"
 import { useReservationTableColumns } from "./use-reservation-table-columns"
 import { useReservationTableFilters } from "./use-reservation-table-filters"
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
 import { useReservationTableQuery } from "./use-reservation-table-query"
 
 const PAGE_SIZE = 20

@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { MetadataForm } from "@components/forms/metadata-form/metadata-form"
 import { useProductVariant, useUpdateProductVariant } from "@hooks/api"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 
 export const ProductVariantMetadata = () => {
   const { t } = useTranslation()

@@ -1,6 +1,6 @@
-import { buildPermission, type Permission } from "@mercurjs/dashboard-sdk"
+import { buildPermission, type Permission } from "@fox-mall/dashboard-sdk"
 
-declare module "@mercurjs/dashboard-sdk" {
+declare module "@fox-mall/dashboard-sdk" {
   interface PermissionKeys {
     messaging: true
   }

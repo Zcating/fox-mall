@@ -1,6 +1,6 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 
 import { resolveConnector, resolvePayoutModule } from "../../../utils/payout-module"
 import { SetCheckpointsStepInput } from "../../common/steps/set-checkpoints"

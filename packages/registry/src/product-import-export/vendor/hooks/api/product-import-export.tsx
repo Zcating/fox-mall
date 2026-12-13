@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { UseMutationOptions } from "@tanstack/react-query"
-import { queryKeysFactory } from "@mercurjs/dashboard-shared"
-import { ClientError } from "@mercurjs/client"
+import { queryKeysFactory } from "@fox-mall/dashboard-shared"
+import { ClientError } from "@fox-mall/client"
 import { client } from "../../lib/client"
 
 const PRODUCTS_QUERY_KEY = "vendor_products" as const

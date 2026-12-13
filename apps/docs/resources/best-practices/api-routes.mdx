@@ -246,7 +246,7 @@ export const POST = async (
   Never take a `seller_id` from the request body or query to decide ownership. That's caller-supplied. The only authoritative seller is `req.seller_context.seller_id`. To scope a vendor list route to the caller's data, add the `filterBySellerId()` middleware and every query is constrained automatically, with no per-handler `where`:
 
   ```ts src/api/vendor/offers/middlewares.ts
-  import { filterBySellerId } from "@mercurjs/core/..."
+  import { filterBySellerId } from "@fox-mall/core/..."
 
   {
     method: ["GET"],
@@ -281,7 +281,7 @@ export const adminBrandQueryConfig = {
 
 ## Response types
 
-Declare the response shapes next to the route (or in `@mercurjs/types` for shared ones) and use them as the `MedusaResponse` generic. The SDK reads these to type `.query()` and `.mutate()` returns:
+Declare the response shapes next to the route (or in `@fox-mall/types` for shared ones) and use them as the `MedusaResponse` generic. The SDK reads these to type `.query()` and `.mutate()` returns:
 
 ```ts src/api/admin/brands/types.ts
 import { PaginatedResponse } from "@medusajs/framework/types"

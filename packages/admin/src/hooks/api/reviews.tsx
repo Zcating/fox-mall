@@ -2,7 +2,7 @@ import {
   ClientError,
   InferClientInput,
   InferClientOutput,
-} from "@mercurjs/client"
+} from "@fox-mall/client"
 import {
   QueryKey,
   UseMutationOptions,
@@ -11,7 +11,7 @@ import {
   useQuery,
 } from "@tanstack/react-query"
 
-import { ReviewDTO } from "@mercurjs/types"
+import { ReviewDTO } from "@fox-mall/types"
 
 import { sdk } from "../../lib/client"
 import { queryClient } from "../../lib/query-client"

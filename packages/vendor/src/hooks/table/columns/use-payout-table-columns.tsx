@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { PayoutDTO } from "@mercurjs/types"
+import { PayoutDTO } from "@fox-mall/types"
 import { StatusBadge } from "@medusajs/ui"
 import {
   DateCell,

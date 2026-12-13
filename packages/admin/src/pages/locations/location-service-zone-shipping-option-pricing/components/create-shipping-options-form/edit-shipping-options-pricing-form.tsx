@@ -5,7 +5,7 @@ import * as zod from "zod"
 
 import type { HttpTypes } from "@medusajs/types"
 import { Button, toast } from "@medusajs/ui"
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 import { DataGrid } from "../../../../../components/data-grid"

@@ -1,6 +1,6 @@
 import { TFunction } from "i18next"
 import { z } from "zod"
-import { AttributeScope, AttributeType } from "@mercurjs/types"
+import { AttributeScope, AttributeType } from "@fox-mall/types"
 
 export const ATTRIBUTE_TYPE_OPTIONS = [
   AttributeType.SINGLE_SELECT,

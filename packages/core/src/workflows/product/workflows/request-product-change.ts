@@ -9,7 +9,7 @@ import {
   emitEventStep,
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
-import { ProductChangeActionType } from "@mercurjs/types"
+import { ProductChangeActionType } from "@fox-mall/types"
 import { AdditionalData } from "@medusajs/framework/types"
 
 import { ProductWorkflowEvents } from "../events"

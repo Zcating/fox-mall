@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import {
   useCan,
   useExtendableGrid,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { HttpTypes } from "@medusajs/types"
 import { Button, toast } from "@medusajs/ui"
 import { ColumnDef } from "@tanstack/react-table"

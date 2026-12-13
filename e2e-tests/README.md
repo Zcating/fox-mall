@@ -1,4 +1,4 @@
-# @mercurjs/e2e-tests
+# @fox-mall/e2e-tests
 
 ## What it does
 

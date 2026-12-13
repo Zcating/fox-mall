@@ -21,7 +21,7 @@ A vendor sidebar with Orders pinned to the top, Price Lists hidden, and Campaign
 Nav item ids are typed and generated per panel. Register them once with a single ambient reference in your app's `src`. The `create-mercur-app` scaffold already ships this file.
 
 ```typescript apps/vendor/src/extension-targets.d.ts
-/// <reference types="@mercurjs/vendor/extension-targets" />
+/// <reference types="@fox-mall/vendor/extension-targets" />
 ```
 
 With it present, `id` and `nested` autocomplete and an unknown id fails `tsc`.
@@ -33,7 +33,7 @@ With it present, `id` and `nested` autocomplete and an unknown id fails `tsc`.
     The file is host-owned and underscore-prefixed. Default-export a `defineNavigationConfig` with an `items` array of overrides.
 
     ```ts apps/vendor/src/_navigation.ts
-    import { defineNavigationConfig } from "@mercurjs/dashboard-sdk"
+    import { defineNavigationConfig } from "@fox-mall/dashboard-sdk"
 
     export default defineNavigationConfig({
       items: [
@@ -90,7 +90,7 @@ Declare groups by keyword in `groups`, then assign items to them with `group`. A
 The main sidebar ships without groups. Items you assign to a declared group move out of the default list and render below it, under the group's heading.
 
 ```ts apps/vendor/src/_navigation.ts
-import { defineNavigationConfig } from "@mercurjs/dashboard-sdk"
+import { defineNavigationConfig } from "@fox-mall/dashboard-sdk"
 
 export default defineNavigationConfig({
   groups: [
@@ -112,7 +112,7 @@ Only top-level items can be grouped. Nested children follow their parent.
 The settings sidebar already lists its items under groups. The admin panel ships `general`, `developer`, and `myAccount`. The vendor portal ships `general`. You can reshape these built-in groups, add your own, and move items between them. Settings items are targeted by their path without the leading slash, such as `settings/users`.
 
 ```ts apps/admin/src/_navigation.ts
-import { defineNavigationConfig } from "@mercurjs/dashboard-sdk"
+import { defineNavigationConfig } from "@fox-mall/dashboard-sdk"
 
 export default defineNavigationConfig({
   groups: [
@@ -143,7 +143,7 @@ An item's `group` only accepts a built-in group id or an id declared in the same
 A custom page picks its group in its own route config with the same keyword.
 
 ```tsx apps/admin/src/routes/settings/webhooks/page.tsx
-import type { RouteConfig } from "@mercurjs/dashboard-sdk"
+import type { RouteConfig } from "@fox-mall/dashboard-sdk"
 
 export const config: RouteConfig = {
   label: "Webhooks",
@@ -176,7 +176,7 @@ export const config: RouteConfig = {
     Any built-in item, top-level or nested, by its own id, such as `orders`, `products`, `categories`, `collections`, `campaigns`, or `customer-groups`. Let your editor autocomplete `id:` against `NavItemId`. The full set is generated into your panel's `extension-targets.d.ts`.
   </Accordion>
   <Accordion title="Does this work in the admin panel too?">
-    Yes. Drop `src/_navigation.ts` in the admin app and reference `@mercurjs/admin/extension-targets`. Each panel ships its own nav id set.
+    Yes. Drop `src/_navigation.ts` in the admin app and reference `@fox-mall/admin/extension-targets`. Each panel ships its own nav id set.
   </Accordion>
   <Accordion title="How do I add a brand-new sidebar item?">
     That's a [drop-in route](/rc/resources/tutorials/custom-panel-page) with a `config` export. `_navigation.ts` only reshapes built-in items, it doesn't create routes.

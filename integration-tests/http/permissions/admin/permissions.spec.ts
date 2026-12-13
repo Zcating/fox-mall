@@ -4,7 +4,7 @@ import {
   IPermissionResolver,
   PERMISSIONS_MODULE,
   PermissionMap,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { asValue } from "@medusajs/framework/awilix"
 import { ConfigModule } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"

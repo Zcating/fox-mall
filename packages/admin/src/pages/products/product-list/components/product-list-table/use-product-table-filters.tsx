@@ -1,7 +1,7 @@
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { createDataTableFilterHelper } from "@medusajs/ui"
-import { ProductDTO, ProductStatus } from "@mercurjs/types"
+import { ProductDTO, ProductStatus } from "@fox-mall/types"
 import { useDataTableDateFilters } from "../../../../../components/data-table/helpers/general/use-data-table-date-filters"
 import { useProductTypes } from "../../../../../hooks/api/product-types"
 import { useProductTags, useProductCategories, useCollections } from "../../../../../hooks/api"

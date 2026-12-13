@@ -15,7 +15,7 @@ import {
   ProductStatusHeader,
 } from "../../../components/table/table-cells/product/product-status-cell"
 import { PlaceholderCell } from "../../../components/table/table-cells/common/placeholder-cell"
-import { ProductStatus } from "@mercurjs/types"
+import { ProductStatus } from "@fox-mall/types"
 import { OfferProduct } from "../common/types"
 import { OfferActions } from "./offer-actions"
 

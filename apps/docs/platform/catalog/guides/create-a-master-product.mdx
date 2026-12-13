@@ -10,11 +10,11 @@ Run `createProductsWorkflow` to add a product to the shared catalog from a custo
 
 You need the following in place:
 
-- A Mercur server with `@mercurjs/core` installed
+- A Mercur server with `@fox-mall/core` installed
 - The ids of any [attributes](/platform/attribute/overview) and stores you want to reference
 
 <Warning>
-  Import `createProductsWorkflow` from `@mercurjs/core/workflows`, not `@medusajs/medusa/core-flows`. Medusa's workflow has the same name but skips attributes, the allowlist, and the audit record.
+  Import `createProductsWorkflow` from `@fox-mall/core/workflows`, not `@medusajs/medusa/core-flows`. Medusa's workflow has the same name but skips attributes, the allowlist, and the audit record.
 </Warning>
 
 ## Create the product
@@ -28,7 +28,7 @@ You need the following in place:
       AuthenticatedMedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { createProductsWorkflow } from "@mercurjs/core/workflows"
+    import { createProductsWorkflow } from "@fox-mall/core/workflows"
 
     export async function POST(
       req: AuthenticatedMedusaRequest,
@@ -104,7 +104,7 @@ The product appears in that store's product list as a proposed submission, and s
 The workflow runs a `validate` hook before it creates anything. Throw from the handler to stop the run.
 
 ```ts title="src/workflows/hooks/validate-products.ts"
-import { createProductsWorkflow } from "@mercurjs/core/workflows"
+import { createProductsWorkflow } from "@fox-mall/core/workflows"
 import { MedusaError } from "@medusajs/framework/utils"
 
 createProductsWorkflow.hooks.validate(async ({ products }) => {
@@ -125,7 +125,7 @@ The hook receives the raw `input` and its `products` array, so you can check any
 Pass `additional_data` to carry extra values through the run. Mercur forwards it to Medusa's product and variant workflows and to the `productsCreated` hook.
 
 ```ts title="src/workflows/hooks/products-created.ts"
-import { createProductsWorkflow } from "@mercurjs/core/workflows"
+import { createProductsWorkflow } from "@fox-mall/core/workflows"
 
 createProductsWorkflow.hooks.productsCreated(
   async ({ products, additional_data }, { container }) => {

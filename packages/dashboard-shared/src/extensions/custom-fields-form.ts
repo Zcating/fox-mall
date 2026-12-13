@@ -1,11 +1,11 @@
 import { z } from "zod"
-import type { CustomFormField } from "@mercurjs/dashboard-sdk"
+import type { CustomFormField } from "@fox-mall/dashboard-sdk"
 import type { ExtensionRegistry } from "./registry"
 
 /**
  * Zod-backed form surface (mirrors Medusa's `createFormHelper`, no `unstable_`).
- * Lives here rather than in `@mercurjs/dashboard-sdk` because the SDK is a
- * zod-free build-time package; re-exported from `@mercurjs/dashboard-sdk` for
+ * Lives here rather than in `@fox-mall/dashboard-sdk` because the SDK is a
+ * zod-free build-time package; re-exported from `@fox-mall/dashboard-sdk` for
  * authoring parity is a docs concern only.
  */
 export function createFormHelper<TData>() {

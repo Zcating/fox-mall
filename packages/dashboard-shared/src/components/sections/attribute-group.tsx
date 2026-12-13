@@ -1,6 +1,6 @@
 import { InformationCircleSolid, PencilSquare, Trash } from "@medusajs/icons";
 import { Badge, Text, Tooltip, usePrompt } from "@medusajs/ui";
-import { ProductAttributeDTO } from "@mercurjs/types";
+import { ProductAttributeDTO } from "@fox-mall/types";
 import { useTranslation } from "react-i18next";
 
 import { ActionMenu } from "../common/action-menu";

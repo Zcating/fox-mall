@@ -3,7 +3,7 @@ import {
   ContainerRegistrationKeys,
   MedusaError,
 } from "@medusajs/framework/utils"
-import { ProductStatus } from "@mercurjs/types"
+import { ProductStatus } from "@fox-mall/types"
 
 /**
  * Splits the virtual offer-pricing fields (`variants.calculated_price[.*]`,

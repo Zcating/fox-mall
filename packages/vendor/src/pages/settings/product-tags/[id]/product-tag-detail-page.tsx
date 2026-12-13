@@ -1,8 +1,8 @@
 import { useLoaderData, useParams } from "react-router-dom";
 
 import { SingleColumnPageSkeleton } from "@components/common/skeleton";
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
-import { LayoutComposer, PermissionGuard } from "@mercurjs/dashboard-shared";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
+import { LayoutComposer, PermissionGuard } from "@fox-mall/dashboard-shared";
 import { useProductTag } from "@hooks/api";
 
 import { ProductTagGeneralSection } from "./_components/product-tag-general-section";

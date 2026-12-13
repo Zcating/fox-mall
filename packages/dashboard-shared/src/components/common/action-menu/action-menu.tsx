@@ -1,7 +1,7 @@
 import { DropdownMenu, IconButton, clx } from "@medusajs/ui"
 
 import { EllipsisHorizontal } from "@medusajs/icons"
-import type { Permission } from "@mercurjs/dashboard-sdk"
+import type { Permission } from "@fox-mall/dashboard-sdk"
 import { PropsWithChildren, ReactNode, useContext, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"

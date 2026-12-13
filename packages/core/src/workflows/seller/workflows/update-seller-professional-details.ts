@@ -8,7 +8,7 @@ import {
 import {
   ProfessionalDetailsDTO,
   UpdateProfessionalDetailsDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { AdditionalData } from "@medusajs/framework/types"
 
 import { updateSellerProfessionalDetailsStep } from "../steps/update-seller-professional-details"

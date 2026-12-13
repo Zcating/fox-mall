@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useLoaderData, useParams } from "react-router-dom";
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   LayoutComposer,
   detailPageDefaultEntries,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useTaxRegion } from "../../../hooks/api/tax-regions";
 import { TaxRegionDetailSection } from "./components/tax-region-detail-section";
 import { TaxRegionProvinceSection } from "./components/tax-region-province-section";

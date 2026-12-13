@@ -1,12 +1,12 @@
 import { useLoaderData, useParams } from "react-router-dom";
 
 import { TwoColumnPageSkeleton } from "@components/common/skeleton";
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   LayoutComposer,
   PermissionGuard,
   useLinkQuery,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useCampaign } from "@hooks/api/campaigns";
 
 import { CampaignBudget } from "./_components/campaign-budget";

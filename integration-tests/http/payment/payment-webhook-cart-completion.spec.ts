@@ -5,7 +5,7 @@ import {
     MedusaContainer,
 } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
-import { MercurModules, SellerStatus } from "@mercurjs/types"
+import { MercurModules, SellerStatus } from "@fox-mall/types"
 import { createSellerUser } from "../../helpers/create-seller-user"
 import { createShippingProfile } from "../../helpers/create-shipping-profile"
 import { createCustomerUser } from "../../helpers/create-customer-user"
@@ -324,7 +324,7 @@ medusaIntegrationTestRunner({
                     ContainerRegistrationKeys.QUERY
                 )
                 const { processPaymentWorkflow } = await import(
-                    "@mercurjs/core/workflows/payment/workflows/process-payment"
+                    "@fox-mall/core/workflows/payment/workflows/process-payment"
                 )
 
                 await processPaymentWorkflow(appContainer).run({
@@ -358,7 +358,7 @@ medusaIntegrationTestRunner({
                     ContainerRegistrationKeys.QUERY
                 )
                 const { processPaymentWorkflow } = await import(
-                    "@mercurjs/core/workflows/payment/workflows/process-payment"
+                    "@fox-mall/core/workflows/payment/workflows/process-payment"
                 )
 
                 const completed = await api.post(
@@ -401,7 +401,7 @@ medusaIntegrationTestRunner({
                 )
                 const paymentModule = appContainer.resolve(Modules.PAYMENT)
                 const { processPaymentWorkflow } = await import(
-                    "@mercurjs/core/workflows/payment/workflows/process-payment"
+                    "@fox-mall/core/workflows/payment/workflows/process-payment"
                 )
 
                 await api.post(`/store/carts/${cart.id}/complete`, {}, storeHeaders)
@@ -442,7 +442,7 @@ medusaIntegrationTestRunner({
                 )
                 const cartModule = appContainer.resolve(Modules.CART)
                 const { processPaymentWorkflow } = await import(
-                    "@mercurjs/core/workflows/payment/workflows/process-payment"
+                    "@fox-mall/core/workflows/payment/workflows/process-payment"
                 )
 
                 const {

@@ -7,7 +7,7 @@ import {
   deleteCampaignsWorkflow,
   updateCampaignsWorkflow,
 } from "@medusajs/core-flows"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { refetchCampaign, validateSellerCampaign } from "../helpers"
 import { VendorUpdateCampaignType } from "../validators"

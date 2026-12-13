@@ -4,7 +4,7 @@ sidebarTitle: "Workflows"
 description: "Inputs, outputs, steps, and hooks of the rate, rule, and order-line commission workflows."
 ---
 
-The Commission module ships five workflows, exported from `@mercurjs/core/workflows`. They run against the Medusa container, and each step compensates on failure unless noted. None of them emits an event.
+The Commission module ships five workflows, exported from `@fox-mall/core/workflows`. They run against the Medusa container, and each step compensates on failure unless noted. None of them emits an event.
 
 ## createCommissionRatesWorkflow
 
@@ -100,7 +100,7 @@ The handler above adds data to every context before the provider sees it. Neithe
 
 ## Exported steps
 
-`@mercurjs/core/workflows` also exports each step, with its id, for use in your own workflows:
+`@fox-mall/core/workflows` also exports each step, with its id, for use in your own workflows:
 
 | Step | Id |
 | --- | --- |

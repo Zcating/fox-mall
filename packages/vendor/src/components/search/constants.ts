@@ -1,4 +1,4 @@
-import type { PermissionKey } from "@mercurjs/dashboard-sdk"
+import type { PermissionKey } from "@fox-mall/dashboard-sdk"
 
 export const SEARCH_AREAS = [
   "all",

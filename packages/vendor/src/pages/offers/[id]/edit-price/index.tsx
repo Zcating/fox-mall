@@ -14,7 +14,7 @@ import {
   useCan,
   useExtendableGrid,
   useExtension,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { z } from "zod"
 
 import { Thumbnail } from "../../../../components/common/thumbnail"

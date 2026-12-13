@@ -1,4 +1,4 @@
-import type { PermissionKey, PermissionRight } from "@mercurjs/dashboard-sdk"
+import type { PermissionKey, PermissionRight } from "@fox-mall/dashboard-sdk"
 import { usePermissions } from "./use-permissions"
 
 /**

@@ -9,7 +9,7 @@ import { Form } from "@components/common/form";
 import { CountrySelect } from "../../../../components/inputs/country-select";
 import { RouteDrawer, useRouteModal } from "@components/modals";
 import { KeyboundForm } from "@components/utilities/keybound-form";
-import { InferClientOutput } from "@mercurjs/client";
+import { InferClientOutput } from "@fox-mall/client";
 import { sdk } from "@lib/client";
 import { useUpdateSellerAddress } from "@hooks/api/sellers";
 

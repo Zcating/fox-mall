@@ -3,7 +3,7 @@ import { AdminCampaign } from "@medusajs/types"
 import { Button, Container, Heading, toast, usePrompt } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"
 import { createColumnHelper, type ColumnDef } from "@tanstack/react-table"
-import { useExtendableTable, useLinkQuery } from "@mercurjs/dashboard-shared"
+import { useExtendableTable, useLinkQuery } from "@fox-mall/dashboard-shared"
 import { Children, ReactNode, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
@@ -16,7 +16,7 @@ import {
 import { useCampaignTableColumns } from "../../../../hooks/table/columns/use-campaign-table-columns"
 import { useCampaignTableFilters } from "../../../../hooks/table/filters/use-campaign-table-filters"
 import { useCampaignTableQuery } from "../../../../hooks/table/query/use-campaign-table-query"
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
 import { useDataTable } from "../../../../hooks/use-data-table"
 
 const PAGE_SIZE = 20

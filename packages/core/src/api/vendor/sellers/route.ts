@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
-import { HttpTypes, SellerStatus } from "@mercurjs/types"
+import { HttpTypes, SellerStatus } from "@fox-mall/types"
 
 import { VendorCreateSellerAccountType } from "./validators"
 import { createSellerAccountWorkflow } from "../../../workflows/seller"

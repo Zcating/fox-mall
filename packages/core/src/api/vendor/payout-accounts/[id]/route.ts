@@ -5,7 +5,7 @@ import {
 import {
   ContainerRegistrationKeys,
 } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { validateSellerPayoutAccount } from "../helpers"
 

@@ -1,5 +1,5 @@
 import { XMarkMini } from "@medusajs/icons"
-import { FormExtensionZone, useCan } from "@mercurjs/dashboard-shared"
+import { FormExtensionZone, useCan } from "@fox-mall/dashboard-shared"
 import {
   Button,
   Heading,
@@ -13,7 +13,7 @@ import {
   Text,
   Textarea,
 } from "@medusajs/ui"
-import { AttributeType, ProductAttributeDTO } from "@mercurjs/types"
+import { AttributeType, ProductAttributeDTO } from "@fox-mall/types"
 import { useEffect } from "react"
 import {
   Controller,

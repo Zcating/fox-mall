@@ -7,8 +7,8 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { DataTable, usePermissions } from "@mercurjs/dashboard-shared"
-import { HttpTypes } from "@mercurjs/types"
+import { DataTable, usePermissions } from "@fox-mall/dashboard-shared"
+import { HttpTypes } from "@fox-mall/types"
 import { keepPreviousData } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"

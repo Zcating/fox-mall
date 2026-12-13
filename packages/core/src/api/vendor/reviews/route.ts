@@ -1,6 +1,6 @@
 import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { VendorReviewListResponse } from "@mercurjs/types"
+import { VendorReviewListResponse } from "@fox-mall/types"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest,

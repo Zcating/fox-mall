@@ -30,8 +30,8 @@ import {
   SectionNoAccess,
   isForbidden,
   useCan,
-} from "@mercurjs/dashboard-shared"
-import { OfferDTO, ProductStatus } from "@mercurjs/types"
+} from "@fox-mall/dashboard-shared"
+import { OfferDTO, ProductStatus } from "@fox-mall/types"
 
 import { ActionMenu } from "@components/common/action-menu"
 import { PlaceholderCell } from "@components/table/table-cells/common/placeholder-cell"

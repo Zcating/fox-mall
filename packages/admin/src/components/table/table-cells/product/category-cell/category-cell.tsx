@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { PlaceholderCell } from "../../common/placeholder-cell";
-import { ProductCategoryDTO } from "@mercurjs/types";
+import { ProductCategoryDTO } from "@fox-mall/types";
 
 type CategoryCellProps = {
   categories?: Pick<ProductCategoryDTO, "id" | "name">[] | null;

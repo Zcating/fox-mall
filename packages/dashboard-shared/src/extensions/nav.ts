@@ -1,5 +1,5 @@
 import { createElement, type ReactNode } from "react"
-import type { NavGroupConfig, NavItemOverride } from "@mercurjs/dashboard-sdk"
+import type { NavGroupConfig, NavItemOverride } from "@fox-mall/dashboard-sdk"
 
 export type CoreNavItem = {
   id: string

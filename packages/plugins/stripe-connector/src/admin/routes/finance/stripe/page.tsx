@@ -1,5 +1,5 @@
-import { SingleColumnPage, WidgetZone } from "@mercurjs/dashboard-shared"
-import { defineRouteConfig } from "@mercurjs/dashboard-sdk"
+import { SingleColumnPage, WidgetZone } from "@fox-mall/dashboard-shared"
+import { defineRouteConfig } from "@fox-mall/dashboard-sdk"
 
 import { StripeIcon } from "../../../components/stripe-icon"
 import { SettingsProviders } from "../../../providers/settings-providers"

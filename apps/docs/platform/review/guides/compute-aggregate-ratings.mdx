@@ -19,7 +19,7 @@ Pick the approach that matches what should count toward the number:
 
     ```ts title="src/api/store/sellers/[id]/rating/route.ts"
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-    import { MercurModules } from "@mercurjs/types"
+    import { MercurModules } from "@fox-mall/types"
 
     export async function GET(req: MedusaRequest, res: MedusaResponse) {
       const reviewService = req.scope.resolve(MercurModules.REVIEW)

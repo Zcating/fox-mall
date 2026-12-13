@@ -4,7 +4,7 @@ import {
 } from "@medusajs/framework/http"
 import { addOrRemoveCampaignPromotionsWorkflow } from "@medusajs/core-flows"
 import { LinkMethodRequest } from "@medusajs/framework/types"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { refetchCampaign, validateSellerCampaign } from "../../helpers"
 import { validateSellerPromotions } from "../../../promotions/helpers"

@@ -6,7 +6,7 @@ description: "Port an existing Mercur 1.x project to 2.x, the latest release."
 
 > A step-by-step guide to porting an existing Mercur 1.x project to 2.x, the latest release.
 
-Mercur 2.0 replaces the monolithic plugin architecture (`@mercurjs/b2c-core`) with a block-based model (`@mercurjs/core` plus registry blocks). This guide is about porting your existing 1.x code to a 2.x project. For setting up a fresh project instead, see [Installation](/learn/introduction), which already uses the latest names.
+Mercur 2.0 replaces the monolithic plugin architecture (`@fox-mall/b2c-core`) with a block-based model (`@fox-mall/core` plus registry blocks). This guide is about porting your existing 1.x code to a 2.x project. For setting up a fresh project instead, see [Installation](/learn/introduction), which already uses the latest names.
 
 ## Before you start
 
@@ -16,12 +16,12 @@ Here is what replaced what between 1.x and 2.x:
 
 | 1.x | 2.x |
 |-----|-----|
-| `@mercurjs/b2c-core` (monolithic) | `@mercurjs/core`, all core modules built in |
-| `@mercurjs/commission` (separate) | Built into core |
-| `@mercurjs/algolia`, reviews, requests | Registry blocks (`mercurjs add ...`) |
-| `@medusajs/admin-vite-plugin` | `@mercurjs/dashboard-sdk` (virtual modules) |
-| `@medusajs/js-sdk` (manual hooks) | `@mercurjs/client` (generated typed client) |
-| Custom admin and vendor pages | `@mercurjs/admin` and `@mercurjs/vendor`, complete panels out of the box |
+| `@fox-mall/b2c-core` (monolithic) | `@fox-mall/core`, all core modules built in |
+| `@fox-mall/commission` (separate) | Built into core |
+| `@fox-mall/algolia`, reviews, requests | Registry blocks (`mercurjs add ...`) |
+| `@medusajs/admin-vite-plugin` | `@fox-mall/dashboard-sdk` (virtual modules) |
+| `@medusajs/js-sdk` (manual hooks) | `@fox-mall/client` (generated typed client) |
+| Custom admin and vendor pages | `@fox-mall/admin` and `@fox-mall/vendor`, complete panels out of the box |
 | `apps/backend/` | `packages/api/` |
 | `src/routes/` (admin) | `src/pages/` (file-based routing) |
 | Yarn plus Turbo | bun (recommended) |
@@ -42,14 +42,14 @@ Replace 1.x packages with their 2.x equivalents:
 
 | 1.x package | 2.x equivalent |
 |-------------|----------------|
-| `@mercurjs/b2c-core` | `@mercurjs/core` |
-| `@mercurjs/commission` | Built into core |
-| `@mercurjs/algolia` | Block: `mercurjs add algolia` |
-| `@mercurjs/resend` | No 2.x equivalent, port manually |
-| `@mercurjs/payment-stripe-connect` | No 2.x equivalent, port manually |
-| `@mercurjs/stripe-tax-provider` | No 2.x equivalent, port manually |
-| `@medusajs/admin-vite-plugin` | `@mercurjs/dashboard-sdk` |
-| `@medusajs/js-sdk` | `@mercurjs/client` |
+| `@fox-mall/b2c-core` | `@fox-mall/core` |
+| `@fox-mall/commission` | Built into core |
+| `@fox-mall/algolia` | Block: `mercurjs add algolia` |
+| `@fox-mall/resend` | No 2.x equivalent, port manually |
+| `@fox-mall/payment-stripe-connect` | No 2.x equivalent, port manually |
+| `@fox-mall/stripe-tax-provider` | No 2.x equivalent, port manually |
+| `@medusajs/admin-vite-plugin` | `@fox-mall/dashboard-sdk` |
+| `@medusajs/js-sdk` | `@fox-mall/client` |
 
 Several features that were separate packages in 1.x are now installed as registry blocks. Install these instead of porting their 1.x package code:
 
@@ -67,11 +67,11 @@ The `seller`, `payout`, and `commission` modules are built into core, so there i
 
 ## Step 4: Port custom backend code
 
-Copy each kind of custom code into `packages/api/src/` and update imports from `@mercurjs/b2c-core` to `@mercurjs/core`.
+Copy each kind of custom code into `packages/api/src/` and update imports from `@fox-mall/b2c-core` to `@fox-mall/core`.
 
 - **Modules**: copy to `packages/api/src/modules/` and register them in `medusa-config.ts`.
 - **Workflows**: copy to `packages/api/src/workflows/<entity>/`. Do not create barrel `index.ts` files, as they conflict with block installation.
-- **API routes**: copy to `packages/api/src/api/`. Type both generics so codegen can read them, then run `bunx @mercurjs/cli@latest codegen`.
+- **API routes**: copy to `packages/api/src/api/`. Type both generics so codegen can read them, then run `bunx @fox-mall/cli@latest codegen`.
 
   ```typescript
   export const GET = async (
@@ -97,9 +97,9 @@ Only needed if you have custom pages that core admin and vendor do not cover. Up
 
 | Old import | New import |
 |-----------|------------|
-| `@medusajs/js-sdk` | `@mercurjs/client` |
-| `@custom-types/*` | `@mercurjs/types` |
-| `@hooks/*`, `@components/*`, `@lib/*` | Keep local, or `@mercurjs/dashboard-shared` if the symbol exists there |
+| `@medusajs/js-sdk` | `@fox-mall/client` |
+| `@custom-types/*` | `@fox-mall/types` |
+| `@hooks/*`, `@components/*`, `@lib/*` | Keep local, or `@fox-mall/dashboard-shared` if the symbol exists there |
 
 ## Step 6: Rename Order Set to Order Group
 
@@ -112,7 +112,7 @@ The 1.x `OrderSet` entity is renamed to `OrderGroup` in 2.x. This is a breaking 
 | API endpoints | `/admin/order-sets`, `/store/order-set` | `/admin/order-groups`, `/store/order-groups` |
 | Workflows | `getFormattedOrderSetListWorkflow` | `getOrderGroupsListWorkflow`, `getOrderGroupDetailWorkflow` |
 | Events | `OrderSetWorkflowEvents` | `OrderGroupWorkflowEvents` |
-| Types | `OrderSetDTO` | `OrderGroupDTO` (from `@mercurjs/types`) |
+| Types | `OrderSetDTO` | `OrderGroupDTO` (from `@fox-mall/types`) |
 
 Two fields were removed from the group:
 
@@ -123,7 +123,7 @@ Two fields are now computed at query time rather than stored: **`seller_count`**
 
 To migrate:
 
-1. Update imports: `OrderSetDTO` to `OrderGroupDTO` (from `@mercurjs/types`).
+1. Update imports: `OrderSetDTO` to `OrderGroupDTO` (from `@fox-mall/types`).
 2. Update API calls: `/order-sets` to `/order-groups`.
 3. Update workflow references: `getFormattedOrderSetListWorkflow` to `getOrderGroupsListWorkflow`.
 4. Update event listeners: `OrderSetWorkflowEvents` to `OrderGroupWorkflowEvents`.
@@ -133,30 +133,30 @@ See [Order Group](/platform/order-group/overview) for the full 2.x data model an
 
 ## Step 7: Upgrade to the latest release
 
-After 2.0, the Medusa plugin was renamed from `@mercurjs/core-plugin` to `@mercurjs/core`. The package contents are the same. If you started from a current 2.x install, you are already on the new name and can skip this step.
+After 2.0, the Medusa plugin was renamed from `@fox-mall/core-plugin` to `@fox-mall/core`. The package contents are the same. If you started from a current 2.x install, you are already on the new name and can skip this step.
 
 ### Swap the dependency
 
 ```bash
-bun remove @mercurjs/core-plugin
-bun add @mercurjs/core
+bun remove @fox-mall/core-plugin
+bun add @fox-mall/core
 ```
 
 ### Replace the name in config and source
 
-In `packages/api/medusa-config.ts` and anywhere under `packages/api/src/**`, replace every occurrence of `@mercurjs/core-plugin` with `@mercurjs/core`. A repo-wide find-and-replace is safe. This applies to `resolve` values and imports alike:
+In `packages/api/medusa-config.ts` and anywhere under `packages/api/src/**`, replace every occurrence of `@fox-mall/core-plugin` with `@fox-mall/core`. A repo-wide find-and-replace is safe. This applies to `resolve` values and imports alike:
 
 ```ts
 // before
-resolve: "@mercurjs/core-plugin/modules/seller"
-import { createSellerWorkflow } from "@mercurjs/core-plugin/workflows"
+resolve: "@fox-mall/core-plugin/modules/seller"
+import { createSellerWorkflow } from "@fox-mall/core-plugin/workflows"
 
 // after
-resolve: "@mercurjs/core/modules/seller"
-import { createSellerWorkflow } from "@mercurjs/core/workflows"
+resolve: "@fox-mall/core/modules/seller"
+import { createSellerWorkflow } from "@fox-mall/core/workflows"
 ```
 
-The same applies to `@mercurjs/core-plugin/modules/<module>`, `/workflows`, `/links`, and `/api`. Installed registry blocks live under `packages/api/src/`, so the same find-and-replace covers them.
+The same applies to `@fox-mall/core-plugin/modules/<module>`, `/workflows`, `/links`, and `/api`. Installed registry blocks live under `packages/api/src/`, so the same find-and-replace covers them.
 
 ### Reinstall, migrate, and rebuild
 
@@ -166,7 +166,7 @@ bun run medusa db:migrate
 bun run build
 ```
 
-The database migrations are non-destructive. If TypeScript still reports `@mercurjs/core-plugin`, you missed an import: re-run the find-and-replace.
+The database migrations are non-destructive. If TypeScript still reports `@fox-mall/core-plugin`, you missed an import: re-run the find-and-replace.
 
 ## Known limitations
 

@@ -1,10 +1,10 @@
-import { ClientError, InferClientInput, InferClientOutput } from "@mercurjs/client";
+import { ClientError, InferClientInput, InferClientOutput } from "@fox-mall/client";
 import {
   HttpTypes,
   ProductAttributeBatchInput,
   ProductChangeDTO,
   VariantAttributeBatchInput,
-} from "@mercurjs/types";
+} from "@fox-mall/types";
 import {
   QueryKey,
   useMutation,

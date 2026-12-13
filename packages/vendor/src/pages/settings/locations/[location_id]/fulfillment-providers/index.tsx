@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom"
 
-import { SectionNoAccess, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, useCan } from "@fox-mall/dashboard-shared"
 import { RouteFocusModal } from "@components/modals"
 import { useStockLocation } from "@hooks/api/stock-locations"
 import { LocationEditFulfillmentProvidersForm } from "./_components/edit-fulfillment-providers-form"

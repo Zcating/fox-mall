@@ -8,7 +8,7 @@ import {
   Modules,
   promiseAll,
 } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { validateSellerOrder } from "../orders/helpers"
 import { validateSellerStockLocations } from "../stock-locations/helpers"

@@ -1,4 +1,4 @@
-import { isForbidden, usePermissions } from "@mercurjs/dashboard-shared"
+import { isForbidden, usePermissions } from "@fox-mall/dashboard-shared"
 
 import { useRegions } from "../../../../hooks/api/regions"
 import { usePricePreferences } from "../../../../hooks/api/price-preferences"

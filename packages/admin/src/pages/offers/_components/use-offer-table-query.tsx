@@ -1,4 +1,4 @@
-import { useLinkQuery } from "@mercurjs/dashboard-shared"
+import { useLinkQuery } from "@fox-mall/dashboard-shared"
 
 import { useQueryParams } from "../../../hooks/use-query-params"
 

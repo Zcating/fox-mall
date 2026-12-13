@@ -23,8 +23,8 @@ Install reviews as a block and confirm it runs everywhere it appears.
     Search the registry and inspect what the block ships before you install it.
 
     ```bash Terminal
-    bunx @mercurjs/cli@latest search --query reviews
-    bunx @mercurjs/cli@latest view reviews
+    bunx @fox-mall/cli@latest search --query reviews
+    bunx @fox-mall/cli@latest view reviews
     ```
 
     `view` lists the block's files by target (API, admin, vendor) and its dependencies.
@@ -33,7 +33,7 @@ Install reviews as a block and confirm it runs everywhere it appears.
     Run `add` to copy the block into your project.
 
     ```bash Terminal
-    bunx @mercurjs/cli@latest add reviews
+    bunx @fox-mall/cli@latest add reviews
     ```
 
     The CLI copies the source into the directories mapped by your `blocks.json` aliases and prints the block's post-install instructions: module registration, middlewares, and migrations.
@@ -45,7 +45,7 @@ Install reviews as a block and confirm it runs everywhere it appears.
     cd packages/api
     bunx medusa db:generate reviews
     bunx medusa db:migrate
-    bunx @mercurjs/cli@latest codegen
+    bunx @fox-mall/cli@latest codegen
     ```
   </Step>
   <Step title="See it live">
@@ -60,7 +60,7 @@ Check that the install landed cleanly:
 - **Files:** the block's files exist in your repo under the alias-mapped paths.
 - **API:** migrations ran cleanly and the API boots.
 - **Panels and store:** the admin and vendor panels show their reviews pages, and the store review endpoints respond.
-- **No drift:** `bunx @mercurjs/cli@latest diff reviews` reports no drift from the registry.
+- **No drift:** `bunx @fox-mall/cli@latest diff reviews` reports no drift from the registry.
 
 ## FAQ
 
@@ -69,7 +69,7 @@ Check that the install landed cleanly:
     The CLI asks before overwriting existing files, or you can force it with `--overwrite`. If you have customized a page the block also ships, merge by hand. You are merging source, not resolving package versions.
   </Accordion>
   <Accordion title="How do I update a block later?">
-    `bunx @mercurjs/cli@latest diff reviews` shows what changed in the registry since you installed. Take updates with `add reviews --overwrite`, then re-apply any local edits afterwards.
+    `bunx @fox-mall/cli@latest diff reviews` shows what changed in the registry since you installed. Take updates with `add reviews --overwrite`, then re-apply any local edits afterwards.
   </Accordion>
 </AccordionGroup>
 

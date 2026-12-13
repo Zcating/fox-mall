@@ -5,7 +5,7 @@ import {
 } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { MercurModules, SellerStatus } from "@mercurjs/types"
+import { MercurModules, SellerStatus } from "@fox-mall/types"
 
 import {
     generatePublishableKey,

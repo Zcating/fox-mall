@@ -10,7 +10,7 @@ import {
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
 
-import { ProductAttributeDTO } from "@mercurjs/types"
+import { ProductAttributeDTO } from "@fox-mall/types"
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { SectionRow } from "../../../../../components/common/section/section-row"
 import { useDeleteProductAttribute } from "../../../../../hooks/api"

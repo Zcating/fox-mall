@@ -16,7 +16,7 @@ import {
   transitionSellerStatus,
   useSellers,
 } from "@hooks/api/sellers";
-import { SellerDTO, SellerStatus } from "@mercurjs/types";
+import { SellerDTO, SellerStatus } from "@fox-mall/types";
 
 type FormValues = {
   statuses: Record<string, SellerStatus>;

@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from "react"
 
 /**
  * Minimal structural stand-in for a Zod schema, so the SDK stays free of a zod
- * dependency. `createFormHelper` (in `@mercurjs/dashboard-shared`) produces real
+ * dependency. `createFormHelper` (in `@fox-mall/dashboard-shared`) produces real
  * zod schemas that satisfy this shape.
  */
 export type FieldValidation = {
@@ -17,7 +17,7 @@ export type FieldValidation = {
  * and extendable by hand. Shapes the typed form/display zones per model.
  *
  * @example
- * declare module "@mercurjs/dashboard-sdk" {
+ * declare module "@fox-mall/dashboard-sdk" {
  *   interface CustomFieldsRegistry {
  *     product: {
  *       formZones: "create" | "edit" | "organize" | "attributes"

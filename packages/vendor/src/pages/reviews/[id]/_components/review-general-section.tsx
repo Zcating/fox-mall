@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Button, Container, Heading, StatusBadge, Text } from "@medusajs/ui";
-import { PermissionAction } from "@mercurjs/dashboard-shared";
+import { PermissionAction } from "@fox-mall/dashboard-shared";
 
 import type { ReviewDTO } from "@hooks/api/reviews";
 

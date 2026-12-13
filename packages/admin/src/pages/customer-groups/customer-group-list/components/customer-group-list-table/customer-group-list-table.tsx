@@ -7,7 +7,7 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useExtendableTable, useLinkQuery, mergeListFilters } from "@mercurjs/dashboard-shared"
+import { useExtendableTable, useLinkQuery, mergeListFilters } from "@fox-mall/dashboard-shared"
 import { keepPreviousData } from "@tanstack/react-query"
 import { createColumnHelper, type ColumnDef } from "@tanstack/react-table"
 import { Children, ReactNode, useCallback, useMemo } from "react"
@@ -23,7 +23,7 @@ import {
 import { useCustomerGroupTableFilters } from "../../../../../hooks/table/filters/use-customer-group-table-filters"
 import { useCustomerGroupTableQuery } from "../../../../../hooks/table/query/use-customer-group-table-query"
 import { useDataTable } from "../../../../../hooks/use-data-table"
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
 import { useDate } from "../../../../../hooks/use-date"
 
 const PAGE_SIZE = 10

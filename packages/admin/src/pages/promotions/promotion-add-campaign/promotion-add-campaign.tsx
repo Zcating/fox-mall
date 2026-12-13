@@ -2,7 +2,7 @@ import { Heading } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 
-import { useLinkQuery } from "@mercurjs/dashboard-shared"
+import { useLinkQuery } from "@fox-mall/dashboard-shared"
 
 import { RouteDrawer } from "../../../components/modals"
 import { usePromotion } from "../../../hooks/api/promotions"

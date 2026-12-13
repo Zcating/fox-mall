@@ -26,7 +26,7 @@ Read [the store allowlist](/platform/catalog/concepts/product-seller-allowlist) 
       MedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { linkSellersToProductWorkflow } from "@mercurjs/core/workflows"
+    import { linkSellersToProductWorkflow } from "@fox-mall/core/workflows"
 
     type Body = { add?: string[]; remove?: string[] }
 
@@ -106,7 +106,7 @@ if (!allowed) {
 `linkSellersToProductCategoryWorkflow` writes the `category_seller` link with the same input shape.
 
 ```ts
-import { linkSellersToProductCategoryWorkflow } from "@mercurjs/core/workflows"
+import { linkSellersToProductCategoryWorkflow } from "@fox-mall/core/workflows"
 
 await linkSellersToProductCategoryWorkflow(container).run({
   input: { id: "pcat_01JD8Q1234567", add: ["sel_01JD8Q1234567"] },

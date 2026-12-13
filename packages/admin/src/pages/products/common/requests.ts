@@ -1,4 +1,4 @@
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 export const REQUEST_TYPES = [
   "new_product",

@@ -7,7 +7,7 @@ import {
   ApplicationMethodTypeValues,
   PromotionTypeValues,
 } from "@medusajs/types"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { getRuleAttributesMap, validateRuleType } from "../../utils"
 import { VendorGetPromotionRuleParamsType } from "../../validators"

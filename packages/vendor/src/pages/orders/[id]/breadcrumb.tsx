@@ -1,4 +1,4 @@
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 import { UIMatch } from "react-router-dom";
 
 import { useOrder } from "@hooks/api/orders";

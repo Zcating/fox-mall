@@ -1,5 +1,5 @@
 import { MedusaContainer } from "@medusajs/framework/types"
-import { IPayoutModuleService, MercurModules } from "@mercurjs/types"
+import { IPayoutModuleService, MercurModules } from "@fox-mall/types"
 
 import StripeConnectorModuleService from "../modules/stripe-connector/service"
 import { STRIPE_CONNECTOR_MODULE } from "../types/common"

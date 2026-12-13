@@ -17,7 +17,7 @@ List order groups from server code when you build an order history, a report, or
       MedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { getOrderGroupsListWorkflow } from "@mercurjs/core/workflows"
+    import { getOrderGroupsListWorkflow } from "@fox-mall/core/workflows"
 
     export async function GET(req: MedusaRequest, res: MedusaResponse) {
       const { result } = await getOrderGroupsListWorkflow(req.scope).run({
@@ -102,7 +102,7 @@ const [groups, count] = await sellerModuleService.listAndCountOrderGroups(
 )
 ```
 
-`MercurModules` comes from `@mercurjs/types`. The rows still include the computed `seller_count` and `total`.
+`MercurModules` comes from `@fox-mall/types`. The rows still include the computed `seller_count` and `total`.
 
 ## Next steps
 

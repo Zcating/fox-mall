@@ -1,6 +1,6 @@
 import { ShoppingBag } from "@medusajs/icons"
-import { SingleColumnPage, WidgetZone } from "@mercurjs/dashboard-shared"
-import { defineRouteConfig } from "@mercurjs/dashboard-sdk"
+import { SingleColumnPage, WidgetZone } from "@fox-mall/dashboard-shared"
+import { defineRouteConfig } from "@fox-mall/dashboard-sdk"
 import { Children, type ReactNode } from "react"
 
 import { SettingsProviders } from "../../../providers/settings-providers"

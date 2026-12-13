@@ -2,7 +2,7 @@ import { model } from '@medusajs/framework/utils'
 
 import { PayoutAccount } from './payout-account'
 import { PayoutReversal } from './payout-reversal'
-import { PayoutStatus } from '@mercurjs/types'
+import { PayoutStatus } from '@fox-mall/types'
 
 export const Payout = model
   .define('payout', {

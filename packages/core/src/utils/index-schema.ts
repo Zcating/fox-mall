@@ -1,5 +1,5 @@
 import { Modules } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 const listeners = (module: string, entity: string) =>
   `@Listeners(values: [${["created", "updated", "deleted", "restored"]

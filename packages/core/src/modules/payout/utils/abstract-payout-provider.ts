@@ -14,7 +14,7 @@ import {
   PayoutWebhookResult,
   RetrieveAccountInput,
   ReversePayoutInput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 export abstract class AbstractPayoutProvider<TConfig = Record<string, unknown>>
   implements IPayoutProvider

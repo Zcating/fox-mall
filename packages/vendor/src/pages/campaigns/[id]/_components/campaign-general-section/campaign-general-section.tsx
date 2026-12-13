@@ -10,7 +10,7 @@ import {
 } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
-import { DisplayExtensionZone, DisplayField } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, DisplayField } from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "@components/common/action-menu"
 import { useDeleteCampaign } from "@hooks/api/campaigns"
 import {

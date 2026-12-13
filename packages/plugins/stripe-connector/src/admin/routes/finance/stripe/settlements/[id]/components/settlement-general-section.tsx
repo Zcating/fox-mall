@@ -1,6 +1,6 @@
 import { ArrowPath } from "@medusajs/icons"
 import { Container, Heading, StatusBadge, toast, usePrompt } from "@medusajs/ui"
-import { ActionMenu, SectionRow, getStylizedAmount, useDate } from "@mercurjs/dashboard-shared"
+import { ActionMenu, SectionRow, getStylizedAmount, useDate } from "@fox-mall/dashboard-shared"
 
 import { useRetrySettlementPayout } from "../../../../../../hooks/api/stripe"
 import type { SettlementDetail } from "../../../../../../lib/client"

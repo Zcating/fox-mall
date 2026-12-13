@@ -1,4 +1,4 @@
-import { PayoutProviderError, PayoutProviderErrorCode } from "@mercurjs/types"
+import { PayoutProviderError, PayoutProviderErrorCode } from "@fox-mall/types"
 
 const DEFINITIVE_TYPES = ["StripeInvalidRequestError", "StripeCardError"]
 

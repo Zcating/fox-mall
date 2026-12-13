@@ -1,6 +1,6 @@
 import {
   ClientError,
-} from "@mercurjs/client"
+} from "@fox-mall/client"
 import { HttpTypes } from "@medusajs/types"
 import { useMutation, UseMutationOptions } from "@tanstack/react-query"
 import { sdk } from "../../lib/client"

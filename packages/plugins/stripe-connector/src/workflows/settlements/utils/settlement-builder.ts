@@ -1,6 +1,6 @@
 import { BigNumberInput } from "@medusajs/framework/types"
 import { MathBN } from "@medusajs/framework/utils"
-import { PayoutStatus, PayoutStatusReason } from "@mercurjs/types"
+import { PayoutStatus, PayoutStatusReason } from "@fox-mall/types"
 
 import { SettlementLineType, SettlementStatus } from "../../../types/common"
 

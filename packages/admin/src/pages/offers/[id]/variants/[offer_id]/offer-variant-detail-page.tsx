@@ -1,10 +1,10 @@
 import { useLoaderData, useParams } from "react-router-dom"
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
-import { LayoutComposer } from "@mercurjs/dashboard-shared"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
+import { LayoutComposer } from "@fox-mall/dashboard-shared"
 import { TwoColumnPageSkeleton } from "../../../../../components/common/skeleton"
 import { useOffer } from "../../../../../hooks/api/offers"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import { OFFER_VARIANT_DETAIL_FIELDS } from "../../../common/constants"
 import { OfferDetail } from "../../../common/types"
 import { OfferInventorySection } from "../../_components/offer-inventory-section"

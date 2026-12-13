@@ -1,6 +1,6 @@
 const CLIENTS = [
-  ["Admin", "@mercurjs/admin", "dashboard-sdk"],
-  ["Vendor", "@mercurjs/vendor", "dashboard-sdk"],
+  ["Admin", "@fox-mall/admin", "dashboard-sdk"],
+  ["Vendor", "@fox-mall/vendor", "dashboard-sdk"],
   ["Storefront", "Next.js or any", "framework"],
   ["Services", "ERP · PIM", "AI agents"],
 ]
@@ -14,7 +14,7 @@ const SURFACES = [
 const DOMAINS = [
   {
     label: "Marketplace",
-    sub: "@mercurjs/core",
+    sub: "@fox-mall/core",
     marker: "violet",
     tags: ["seller", "offer", "commission", "payout", "product-edit", "product-attribute", "review", "custom-fields"],
   },
@@ -57,7 +57,7 @@ export default {
   name: "architecture-layers",
   width: 1040,
   height: 1090,
-  alt: "Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @mercurjs/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @mercurjs/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers.",
+  alt: "Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers.",
   draw(f) {
     const cw = (W - 3 * 24) / 4
     const cx = (i) => X + i * (cw + 24) + cw / 2
@@ -77,9 +77,9 @@ export default {
     const bandTop = clientBottom + 40
     CLIENTS.forEach((_, i) => f.wire([[cx(i), clientBottom], [cx(i), bandTop]]))
     const band = f.panel({ x: X, y: bandTop, w: W, h: 64, name: "client" }, (p) => {
-      const w = p.label(24, 32, "@mercurjs/client", { tone: "hi", weight: 500 })
+      const w = p.label(24, 32, "@fox-mall/client", { tone: "hi", weight: 500 })
       p.label(24 + w + 24, 32, "typed by mercurjs codegen", { size: 15, tone: "lo" })
-      p.label(W - 24, 32, "@mercurjs/types", { size: 15, tone: "mid", anchor: "end" })
+      p.label(W - 24, 32, "@fox-mall/types", { size: 15, tone: "mid", anchor: "end" })
     })
 
     const backendTop = band.y + band.h + 44

@@ -1,5 +1,5 @@
 import type { LoaderFunctionArgs } from "react-router-dom"
-import { getLinkQuery } from "@mercurjs/dashboard-shared"
+import { getLinkQuery } from "@fox-mall/dashboard-shared"
 import { INVENTORY_DETAIL_FIELDS } from "./constants"
 import { inventoryItemsQueryKeys } from "@hooks/api"
 import { sdk } from "@lib/client"

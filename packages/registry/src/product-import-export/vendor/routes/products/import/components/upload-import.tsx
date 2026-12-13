@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Button, toast } from "@medusajs/ui";
 import { Trash } from "@medusajs/icons";
 
-import { FileUpload, FilePreview } from "@mercurjs/dashboard-shared";
-import type { FileType } from "@mercurjs/dashboard-shared";
+import { FileUpload, FilePreview } from "@fox-mall/dashboard-shared";
+import type { FileType } from "@fox-mall/dashboard-shared";
 import { useImportProducts } from "../../../../hooks/api/product-import-export";
 import { downloadImportTemplate } from "../helpers/import-template";
 

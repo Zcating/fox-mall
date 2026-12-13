@@ -21,7 +21,7 @@ const createProject = () => {
   fs.mkdirSync(path.join(root, "src"))
 
   const nodeModules = path.join(root, "node_modules")
-  for (const name of ["@mercurjs/dashboard-shared", "@tanstack/react-table", "@hookform/resolvers"]) {
+  for (const name of ["@fox-mall/dashboard-shared", "@tanstack/react-table", "@hookform/resolvers"]) {
     writePackage(path.join(nodeModules, name), { name, exports: { ".": { import: "./index.js" } } })
   }
 
@@ -29,7 +29,7 @@ const createProject = () => {
   writePackage(pluginRoot, {
     name: "stripe-like-plugin",
     peerDependencies: {
-      "@mercurjs/dashboard-shared": "*",
+      "@fox-mall/dashboard-shared": "*",
       "@tanstack/react-table": "*",
       "@hookform/resolvers": "*",
     },
@@ -39,7 +39,7 @@ const createProject = () => {
   writeFile(
     path.join(pluginRoot, ".medusa/server/src/admin/index.mjs"),
     [
-      `import { DataTable } from "@mercurjs/dashboard-shared";`,
+      `import { DataTable } from "@fox-mall/dashboard-shared";`,
       `import { createColumnHelper } from "@tanstack/react-table";`,
       `import { zodResolver } from "@hookform/resolvers/zod";`,
       `import { missing } from "not-installed";`,
@@ -78,7 +78,7 @@ test("bare imports of a prebuilt plugin entry in node_modules are pre-bundled", 
   const include = config.optimizeDeps.include ?? []
   expect(include).toEqual(
     expect.arrayContaining([
-      "@mercurjs/dashboard-shared",
+      "@fox-mall/dashboard-shared",
       "@tanstack/react-table",
       "@hookform/resolvers/zod",
       "stripe-like-plugin > cronstrue",

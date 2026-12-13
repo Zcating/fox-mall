@@ -1,5 +1,5 @@
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { IPayoutModuleService, MercurModules } from "@mercurjs/types"
+import { IPayoutModuleService, MercurModules } from "@fox-mall/types"
 
 export type SyncPayoutAccountStepInput = {
   id: string

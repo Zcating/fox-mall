@@ -1,4 +1,4 @@
-import { CommissionCalculationContext } from "@mercurjs/types"
+import { CommissionCalculationContext } from "@fox-mall/types"
 
 import { SystemCommissionProvider } from "../providers/system"
 

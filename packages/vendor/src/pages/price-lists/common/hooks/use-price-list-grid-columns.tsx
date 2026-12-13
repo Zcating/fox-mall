@@ -6,13 +6,13 @@ import { useTranslation } from "react-i18next"
 import {
   isPriceListGroupRow,
   type PriceListGridRow,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { Thumbnail } from "@components/common/thumbnail"
 import { createDataGridHelper, DataGrid } from "@components/data-grid"
 import { createDataGridPriceColumns } from "@components/data-grid/helpers/create-data-grid-price-columns"
 
-export type { PriceListGridRow } from "@mercurjs/dashboard-shared"
+export type { PriceListGridRow } from "@fox-mall/dashboard-shared"
 
 /**
  * The Prices grid is keyed by **offer**, not variant: the same product sold by

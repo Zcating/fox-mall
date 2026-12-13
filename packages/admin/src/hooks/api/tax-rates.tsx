@@ -1,4 +1,4 @@
-import type { ClientError, InferClientInput, InferClientOutput } from "@mercurjs/client"
+import type { ClientError, InferClientInput, InferClientOutput } from "@fox-mall/client"
 import type {
   QueryKey,
   UseMutationOptions,

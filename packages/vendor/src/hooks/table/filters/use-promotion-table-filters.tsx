@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { useMemo } from "react"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 
 import type { Filter } from "../../../components/table/data-table"
 import { useCampaigns } from "../../api/campaigns"

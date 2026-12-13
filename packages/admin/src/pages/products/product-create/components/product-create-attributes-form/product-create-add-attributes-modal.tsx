@@ -1,10 +1,10 @@
-import { ProductAttributeDTO } from "@mercurjs/types"
+import { ProductAttributeDTO } from "@fox-mall/types"
 import { Badge, Button, Checkbox } from "@medusajs/ui"
 import {
   isForbidden,
   SectionNoAccess,
   useCan,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { keepPreviousData } from "@tanstack/react-query"
 import {
   createColumnHelper,

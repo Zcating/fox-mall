@@ -3,7 +3,7 @@ import type { UseQueryOptions } from "@tanstack/react-query";
 
 import { sdk } from "../../lib/client";
 import { queryKeysFactory } from "../../lib/query-key-factory";
-import type { ClientError } from "@mercurjs/client";
+import type { ClientError } from "@fox-mall/client";
 
 const MEMBERS_QUERY_KEY = "members" as const;
 export const membersQueryKeys = queryKeysFactory(MEMBERS_QUERY_KEY);

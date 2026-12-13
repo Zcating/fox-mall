@@ -11,7 +11,7 @@ import {
   ProductChangeDTO,
   ProductChangeStatus,
   ProductStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { ProductChangeWorkflowEvents } from "../events"
 import {

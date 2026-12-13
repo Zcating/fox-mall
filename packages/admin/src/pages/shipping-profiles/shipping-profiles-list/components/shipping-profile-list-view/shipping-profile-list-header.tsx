@@ -1,7 +1,7 @@
 import { Children, ReactNode } from "react"
 import { Button, Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
 import { Link } from "react-router-dom"
 
 export const ShippingProfileListTitle = () => {

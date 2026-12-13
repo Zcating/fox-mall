@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { upsertProductAttributeValuesWorkflow } from "../../../../../workflows/product-attribute/workflows/upsert-product-attribute-values"
 import { AdminUpsertProductAttributeValuesType } from "../../validators"

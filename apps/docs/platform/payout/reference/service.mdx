@@ -11,7 +11,7 @@ description: "Resolve the Payout module service, and use its generated data meth
 The service is registered under `MercurModules.PAYOUT`, whose value is `"payout"`:
 
 ```ts
-import { IPayoutModuleService, MercurModules } from "@mercurjs/types"
+import { IPayoutModuleService, MercurModules } from "@fox-mall/types"
 
 const payoutService = container.resolve<IPayoutModuleService>(MercurModules.PAYOUT)
 
@@ -23,7 +23,7 @@ const [payouts, count] = await payoutService.listAndCountPayouts(
 
 ## Generated methods
 
-The service extends `MedusaService({ Onboarding, Payout, PayoutAccount, PayoutReversal })` and implements `IPayoutModuleService` from `@mercurjs/types`, so each model gets Medusa’s standard methods. Resolve it with that interface: `container.resolve<IPayoutModuleService>(MercurModules.PAYOUT)`.
+The service extends `MedusaService({ Onboarding, Payout, PayoutAccount, PayoutReversal })` and implements `IPayoutModuleService` from `@fox-mall/types`, so each model gets Medusa’s standard methods. Resolve it with that interface: `container.resolve<IPayoutModuleService>(MercurModules.PAYOUT)`.
 
 | Model | Methods |
 | --- | --- |

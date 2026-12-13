@@ -8,7 +8,7 @@ import {
   FormExtensionZone,
   useExtendableForm,
   usePermissionGate,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 import { ConditionalTooltip } from "../../../components/common/conditional-tooltip";
 import { Combobox } from "../../../components/inputs/combobox";

@@ -1,5 +1,5 @@
-import { useCan } from "@mercurjs/dashboard-shared"
-import type { PermissionKey, PermissionRight } from "@mercurjs/dashboard-sdk"
+import { useCan } from "@fox-mall/dashboard-shared"
+import type { PermissionKey, PermissionRight } from "@fox-mall/dashboard-sdk"
 import { useMemo } from "react"
 
 export const useActionBlocker = (

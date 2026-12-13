@@ -4,7 +4,7 @@ sidebarTitle: "Workflows"
 description: "Every catalog and product attachment workflow in the Product Attribute domain, with inputs, hooks, and events."
 ---
 
-The Product Attribute domain exports 11 workflows from `@mercurjs/core/workflows`: 7 that manage the catalog and 4 that attach attributes to products. Run each one with `workflow(container).run({ input })`. When a step fails, the steps that already ran undo their work through their compensation functions.
+The Product Attribute domain exports 11 workflows from `@fox-mall/core/workflows`: 7 that manage the catalog and 4 that attach attributes to products. Run each one with `workflow(container).run({ input })`. When a step fails, the steps that already ran undo their work through their compensation functions.
 
 ## Catalog workflows
 
@@ -106,7 +106,7 @@ Creates values without an `id` and updates values with one, for a single attribu
 
 ## Product attachment workflows
 
-These workflows attach attributes to products, write the `product_attribute_value_link` pivot, and attach or detach axis options on the product. Their input types are `ProductAttributeBatchAdd` and `ProductAttributeBatchUpdate` from `@mercurjs/types`.
+These workflows attach attributes to products, write the `product_attribute_value_link` pivot, and attach or detach axis options on the product. Their input types are `ProductAttributeBatchAdd` and `ProductAttributeBatchUpdate` from `@fox-mall/types`.
 
 ### createAndLinkProductAttributesToProductWorkflow
 

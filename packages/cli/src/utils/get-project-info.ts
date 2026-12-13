@@ -122,7 +122,7 @@ export async function getMedusaVersion(cwd: string): Promise<string | null> {
 export async function getMercurVersion(cwd: string): Promise<string | null> {
   const packageJson = getPackageInfo(cwd, false)
 
-  const rootVersion = packageJson?.dependencies?.['@mercurjs/cli']
+  const rootVersion = packageJson?.dependencies?.['@fox-mall/cli']
   if (rootVersion) {
     return rootVersion
   }
@@ -135,7 +135,7 @@ export async function getMercurVersion(cwd: string): Promise<string | null> {
 
   for (const file of packageJsonFiles) {
     const pkgJson = getPackageInfo(path.join(cwd, path.dirname(file)), false)
-    const version = pkgJson?.dependencies?.['@mercurjs/cli']
+    const version = pkgJson?.dependencies?.['@fox-mall/cli']
     if (version) {
       return version
     }

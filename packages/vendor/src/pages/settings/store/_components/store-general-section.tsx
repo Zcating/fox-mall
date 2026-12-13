@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import {
   DisplayExtensionZone,
   DisplayField,
-} from "@mercurjs/dashboard-shared";
-import { HttpTypes } from "@mercurjs/types";
+} from "@fox-mall/dashboard-shared";
+import { HttpTypes } from "@fox-mall/types";
 
 import { StoreDetailHeader } from "./store-detail-header";
 import { currencies } from "@/lib/data/currencies";

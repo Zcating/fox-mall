@@ -1,6 +1,6 @@
 import { HttpTypes } from "@medusajs/types";
 import { Container, Heading } from "@medusajs/ui";
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared";
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";

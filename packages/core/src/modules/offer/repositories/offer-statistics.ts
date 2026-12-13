@@ -1,7 +1,7 @@
 import { SqlEntityManager } from "@medusajs/framework/mikro-orm/postgresql"
 import { Context } from "@medusajs/framework/types"
 import { DALUtils } from "@medusajs/framework/utils"
-import { OfferStatisticsInput } from "@mercurjs/types"
+import { OfferStatisticsInput } from "@fox-mall/types"
 
 export type OfferCountRow = {
   offers: string | number

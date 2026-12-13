@@ -2,7 +2,7 @@
 // stack owns its own Medusa project and never references apps/. If the
 // integration-tests config drifts, update this copy to match.
 import { loadEnv } from '@medusajs/framework/utils'
-import { withMercur } from '@mercurjs/core'
+import { withMercur } from '@fox-mall/core'
 
 loadEnv(process.env.NODE_ENV || 'test', process.cwd())
 
@@ -23,11 +23,11 @@ module.exports = withMercur({
   },
   modules: [
     {
-      resolve: '@mercurjs/core/modules/admin-ui',
+      resolve: '@fox-mall/core/modules/admin-ui',
       options: { appDir: '', path: '/dashboard', disable: true },
     },
     {
-      resolve: '@mercurjs/core/modules/vendor-ui',
+      resolve: '@fox-mall/core/modules/vendor-ui',
       options: { appDir: '', path: '/seller', disable: true },
     },
   ],

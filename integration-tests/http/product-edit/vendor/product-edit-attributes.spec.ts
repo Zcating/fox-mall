@@ -5,7 +5,7 @@ import {
   MercurModules,
   ProductChangeActionType,
   ProductAttributeValueSnapshot,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createVendorProduct } from "../../../helpers/create-product"

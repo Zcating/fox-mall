@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { CreateOfferDTO } from "@mercurjs/types"
+import { CreateOfferDTO } from "@fox-mall/types"
 
 import { createOffersWorkflow } from "../../../../workflows/offer"
 import { validateSellerStockLocations } from "../../stock-locations/helpers"

@@ -16,7 +16,7 @@ import {
   PayoutWebhookResult,
   RetrieveAccountInput,
   ReversePayoutInput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 export const PayoutProviderRegistrationPrefix = "pop_"
 

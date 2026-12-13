@@ -4,7 +4,7 @@ sidebarTitle: "Workflows"
 description: "Inputs, hooks, and events of every product change workflow, from staging to audit records."
 ---
 
-This page lists the workflows that stage, resolve, apply, and record product changes. Import them from `@mercurjs/core/workflows` and run them with the Medusa container, for example `confirmProductChangeWorkflow(container).run({ input })`. Each section gives the workflow id, the input, the hooks, and the events.
+This page lists the workflows that stage, resolve, apply, and record product changes. Import them from `@fox-mall/core/workflows` and run them with the Medusa container, for example `confirmProductChangeWorkflow(container).run({ input })`. Each section gives the workflow id, the input, the hooks, and the events.
 
 ## Edit workflows
 
@@ -181,7 +181,7 @@ Hooks: `productChangeRequested` with `{ product_id, message, additional_data }`.
 
 ## Steps
 
-The module’s steps are exported from `@mercurjs/core/workflows` for your own workflows:
+The module’s steps are exported from `@fox-mall/core/workflows` for your own workflows:
 
 - **Create**: `createProductChangesStep`, `createProductChangeActionsStep`, `addProductChangeActionStep`
 - **Resolve**: `confirmProductChangesStep`, `declineProductChangeStep`, `cancelProductChangeStep`

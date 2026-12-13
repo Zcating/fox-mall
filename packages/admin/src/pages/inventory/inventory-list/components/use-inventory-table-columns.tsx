@@ -1,5 +1,5 @@
 import { InventoryTypes, ProductVariantDTO } from "@medusajs/types"
-import { OfferDTO, SellerDTO } from "@mercurjs/types"
+import { OfferDTO, SellerDTO } from "@fox-mall/types"
 
 import { Checkbox } from "@medusajs/ui"
 import { createColumnHelper } from "@tanstack/react-table"

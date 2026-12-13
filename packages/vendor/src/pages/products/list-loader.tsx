@@ -1,4 +1,4 @@
-import { getLinkQuery } from "@mercurjs/dashboard-shared";
+import { getLinkQuery } from "@fox-mall/dashboard-shared";
 
 import { sdk } from "@lib/client";
 import { DEFAULT_FIELDS } from "@hooks/table/query/use-product-table-query";

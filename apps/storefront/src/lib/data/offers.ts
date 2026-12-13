@@ -1,4 +1,4 @@
-import { OfferDTO } from '@mercurjs/types';
+import { OfferDTO } from '@fox-mall/types';
 import { cacheLife, cacheTag } from 'next/cache';
 
 import { sdk } from '../client';

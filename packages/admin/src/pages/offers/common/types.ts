@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { OfferDTO, SellerDTO } from "@mercurjs/types"
+import { OfferDTO, SellerDTO } from "@fox-mall/types"
 
 export type OfferProductVariant = HttpTypes.AdminProductVariant & {
   offers?: OfferDTO[] | null

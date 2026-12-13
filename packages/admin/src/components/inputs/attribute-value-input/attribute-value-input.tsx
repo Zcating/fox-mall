@@ -1,5 +1,5 @@
 import { DatePicker, Input, Select, Textarea } from "@medusajs/ui";
-import { AttributeType } from "@mercurjs/types";
+import { AttributeType } from "@fox-mall/types";
 import { useTranslation } from "react-i18next";
 import { Combobox } from "../combobox";
 

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { useLogout } from "../../hooks/api/auth";
-import { PermissionsContext } from "@mercurjs/dashboard-shared";
+import { PermissionsContext } from "@fox-mall/dashboard-shared";
 import { canReachRoute } from "../../lib/permissions/can-reach-route";
 import { queryClient } from "../../lib/query-client";
 import { KeybindContext } from "./keybind-context";

@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types";
-import { useLinkQuery } from "@mercurjs/dashboard-shared";
+import { useLinkQuery } from "@fox-mall/dashboard-shared";
 import { useQueryParams } from "../../use-query-params";
 
 type UseProductTableQueryProps = {

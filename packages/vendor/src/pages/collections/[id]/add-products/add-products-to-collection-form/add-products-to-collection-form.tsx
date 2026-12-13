@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { isForbidden, SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { isForbidden, SectionNoAccess } from "@fox-mall/dashboard-shared"
 import { HttpTypes } from "@medusajs/types"
 import { Button, Checkbox, Hint, Tooltip, toast } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"

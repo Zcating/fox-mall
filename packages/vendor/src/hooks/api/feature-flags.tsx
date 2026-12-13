@@ -1,4 +1,4 @@
-import { ClientError, InferClientOutput } from "@mercurjs/client";
+import { ClientError, InferClientOutput } from "@fox-mall/client";
 import { UseQueryOptions, useQuery } from "@tanstack/react-query";
 
 import { sdk } from "../../lib/client";

@@ -19,7 +19,7 @@ finds it at build time. There is no manifest to edit and no route to register.
     The file name is up to you.
 
     ```tsx apps/vendor/src/widgets/product-list-banner.tsx
-    import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+    import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
     import { Container, Text } from "@medusajs/ui"
 
     const ProductListBanner = () => {
@@ -102,9 +102,9 @@ the tab's panel. The placement decides whether the tab sits before or after the
 built-in ones.
 
 ```tsx apps/admin-test/src/widgets/store-loyalty-tab.tsx
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import { Container, Heading } from "@medusajs/ui"
-import type { SellerDTO } from "@mercurjs/types"
+import type { SellerDTO } from "@fox-mall/types"
 
 const StoreLoyaltyTab = ({ data }: { data?: SellerDTO }) => (
   <Container>
@@ -137,9 +137,9 @@ between the card header and the built-in rows, and `locations.list.item.after`
 renders after them. `data` is the stock location of that card.
 
 ```tsx apps/vendor/src/widgets/location-local-delivery-row.tsx
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import { StatusBadge, Text } from "@medusajs/ui"
-import type { HttpTypes } from "@mercurjs/types"
+import type { HttpTypes } from "@fox-mall/types"
 
 type StockLocation = HttpTypes.VendorStockLocationResponse["stock_location"]
 
@@ -193,7 +193,7 @@ main column, for example, gives you `product.detail.main.before` and
 
 ## Vendor zones
 
-Widgets in `@mercurjs/vendor` (`apps/vendor`) can target these surfaces. Each cell
+Widgets in `@fox-mall/vendor` (`apps/vendor`) can target these surfaces. Each cell
 expands to a `.before` and an `.after` zone.
 
 | Domain             | List | Detail main | Detail side | Other |
@@ -237,7 +237,7 @@ authentication and receive no `data`.
 
 ## Admin zones
 
-Widgets in `@mercurjs/admin` (`apps/admin-test`) can target these surfaces. Each
+Widgets in `@fox-mall/admin` (`apps/admin-test`) can target these surfaces. Each
 cell expands to a `.before` and an `.after` zone.
 
 | Domain                  | List | Detail main | Detail side | Other |

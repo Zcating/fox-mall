@@ -1,5 +1,5 @@
 import type { BigNumberInput, PaginatedResponse } from "@medusajs/types"
-import type { HttpTypes, PayoutStatus } from "@mercurjs/types"
+import type { HttpTypes, PayoutStatus } from "@fox-mall/types"
 
 import type {
   AdjustmentDTO,

@@ -2,7 +2,7 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { createOrderFulfillmentWorkflow } from "../../../../../workflows/order/workflows/create-order-fulfillment"
 import { validateSellerOrder } from "../../helpers"

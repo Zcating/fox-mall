@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { RouteFocusModal } from "@components/modals"
 import { useShippingOption } from "@hooks/api/shipping-options"
 import { EditShippingOptionsPricingForm } from "./_components/edit-shipping-options-pricing-form"

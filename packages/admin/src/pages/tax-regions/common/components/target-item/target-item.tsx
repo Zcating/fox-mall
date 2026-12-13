@@ -1,6 +1,6 @@
 import { XMarkMini } from "@medusajs/icons"
 import { IconButton, Text } from "@medusajs/ui"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { useProduct } from "../../../../../hooks/api"
 
 type TargetItemProps = {

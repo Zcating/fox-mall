@@ -1,7 +1,7 @@
 import { Avatar, Copy, Text } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 import { getFormattedAddress, isSameAddress } from "../../../lib/addresses";
 
 const ID = ({ data }: { data: HttpTypes.AdminOrder }) => {

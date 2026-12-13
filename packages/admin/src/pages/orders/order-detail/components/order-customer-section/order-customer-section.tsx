@@ -1,7 +1,7 @@
 import { ArrowPath, CurrencyDollar, Envelope, FlyingBox } from '@medusajs/icons';
 import { HttpTypes } from '@medusajs/types';
 import { Container, Heading } from '@medusajs/ui';
-import { DisplayExtensionZone } from '@mercurjs/dashboard-shared';
+import { DisplayExtensionZone } from '@fox-mall/dashboard-shared';
 import { useTranslation } from 'react-i18next';
 
 import { ActionMenu } from '../../../../../components/common/action-menu';

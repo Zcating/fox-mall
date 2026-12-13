@@ -11,7 +11,7 @@ import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { useNavigate, useParams } from "react-router-dom"
 
-import { useLinkQuery } from "@mercurjs/dashboard-shared"
+import { useLinkQuery } from "@fox-mall/dashboard-shared"
 
 import { RouteFocusModal } from "@components/modals"
 import { useCreateOrderEdit } from "@hooks/api/order-edits"

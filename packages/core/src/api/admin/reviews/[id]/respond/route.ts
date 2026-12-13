@@ -1,6 +1,6 @@
 import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { AdminReviewResponse } from "@mercurjs/types"
+import { AdminReviewResponse } from "@fox-mall/types"
 
 import { respondReviewWorkflow } from "../../../../../workflows/review/workflows"
 import { AdminRespondReviewType } from "../../validators"

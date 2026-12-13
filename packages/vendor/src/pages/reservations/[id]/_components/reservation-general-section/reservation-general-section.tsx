@@ -6,7 +6,7 @@ import {
   DisplayExtensionZone,
   DisplayField,
   usePermissions,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { PencilSquare } from "@medusajs/icons"
 import { SectionRow } from "@components/common/section"
 import { useInventoryItem } from "@hooks/api/inventory"

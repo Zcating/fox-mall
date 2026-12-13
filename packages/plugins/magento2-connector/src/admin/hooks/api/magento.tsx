@@ -1,4 +1,4 @@
-import { queryKeysFactory } from "@mercurjs/dashboard-shared"
+import { queryKeysFactory } from "@fox-mall/dashboard-shared"
 import {
   useMutation,
   useQuery,

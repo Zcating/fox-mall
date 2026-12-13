@@ -7,8 +7,8 @@ import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import * as z from "zod";
 
-import { MercurFeatureFlags } from "@mercurjs/types";
-import { WidgetZone } from "@mercurjs/dashboard-shared";
+import { MercurFeatureFlags } from "@fox-mall/types";
+import { WidgetZone } from "@fox-mall/dashboard-shared";
 import { Form } from "@components/common/form";
 import AvatarBox from "@components/common/logo-box/avatar-box";
 import { AuthLayout } from "@components/layout/auth-layout";

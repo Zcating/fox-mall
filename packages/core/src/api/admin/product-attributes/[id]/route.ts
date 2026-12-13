@@ -8,7 +8,7 @@ import {
 } from "@medusajs/framework/utils"
 
 import { AdditionalData } from "@medusajs/framework/types"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { deleteProductAttributesWorkflow } from "../../../../workflows/product-attribute/workflows/delete-product-attributes"
 import { updateProductAttributesWorkflow } from "../../../../workflows/product-attribute/workflows/update-product-attributes"

@@ -10,7 +10,7 @@ import {
   ProductChangeActionType,
   ProductChangeStatus,
   ProductStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { ProductChange } from "../models"
 

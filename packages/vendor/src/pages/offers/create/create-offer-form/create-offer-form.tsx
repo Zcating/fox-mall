@@ -4,7 +4,7 @@ import {
   useBuiltInFieldDefaults,
   useCan,
   useExtension,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { Button, toast } from "@medusajs/ui";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";

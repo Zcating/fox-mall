@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { useLinkQuery } from "@mercurjs/dashboard-shared"
+import { useLinkQuery } from "@fox-mall/dashboard-shared"
 import { UIMatch } from "react-router-dom"
 import { usePromotion } from "../../../hooks/api"
 import { PROMOTION_DETAIL_BASE_FIELDS } from "./loader"

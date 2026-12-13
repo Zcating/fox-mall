@@ -1,5 +1,5 @@
-import type { ClientError } from "@mercurjs/client"
-import { queryKeysFactory } from "@mercurjs/dashboard-shared"
+import type { ClientError } from "@fox-mall/client"
+import { queryKeysFactory } from "@fox-mall/dashboard-shared"
 import {
   UseMutationOptions,
   UseQueryOptions,

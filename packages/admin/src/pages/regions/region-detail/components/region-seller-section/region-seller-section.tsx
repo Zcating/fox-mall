@@ -9,7 +9,7 @@ import {
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { _DataTable } from "../../../../../components/table/data-table"
 import { useBatchRegionSellers } from "../../../../../hooks/api/regions"

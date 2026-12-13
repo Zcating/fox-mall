@@ -5,7 +5,7 @@ import {
   CreateCommissionLineDTO,
   ICommissionProvider,
   MercurModules,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 jest.setTimeout(60000)
 

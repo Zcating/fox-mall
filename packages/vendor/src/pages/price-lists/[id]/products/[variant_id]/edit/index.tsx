@@ -1,7 +1,7 @@
 // Route: /price-lists/:id/products/:variant_id/edit
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
-import { SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess } from "@fox-mall/dashboard-shared"
 import { RouteFocusModal } from "@components/modals"
 import { usePriceListEditGrid } from "./price-list-prices-edit-form/use-price-list-edit-grid"
 import { PriceListPricesEditForm } from "./price-list-prices-edit-form"

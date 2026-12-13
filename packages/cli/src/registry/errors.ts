@@ -250,7 +250,7 @@ export class ConfigMissingError extends RegistryError {
       code: RegistryErrorCode.NOT_CONFIGURED,
       context: { cwd },
       suggestion:
-        "Run '@mercurjs/cli init' to create an blocks.json file, or check that you're in the correct directory.",
+        "Run '@fox-mall/cli init' to create an blocks.json file, or check that you're in the correct directory.",
     });
     this.name = "ConfigMissingError";
   }
@@ -274,7 +274,7 @@ export class ConfigParseError extends RegistryError {
       cause: parseError,
       context: { cwd },
       suggestion:
-        "Check your blocks.json file for syntax errors or invalid configuration. Run '@mercurjs/cli init' to regenerate a valid configuration.",
+        "Check your blocks.json file for syntax errors or invalid configuration. Run '@fox-mall/cli init' to regenerate a valid configuration.",
     });
     this.name = "ConfigParseError";
   }

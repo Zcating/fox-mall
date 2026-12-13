@@ -15,7 +15,7 @@ Moderate reviews from your own code when the Admin API doesn’t fit, for exampl
       AuthenticatedMedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { updateReviewWorkflow } from "@mercurjs/core/workflows"
+    import { updateReviewWorkflow } from "@fox-mall/core/workflows"
 
     type Body = { status: "published" | "rejected" }
 
@@ -37,7 +37,7 @@ Moderate reviews from your own code when the Admin API doesn’t fit, for exampl
     Add a `DELETE` handler to the same file that runs `deleteReviewWorkflow` with the review id as its whole input:
 
     ```ts title="src/api/admin/review-moderation/[id]/route.ts"
-    import { deleteReviewWorkflow } from "@mercurjs/core/workflows"
+    import { deleteReviewWorkflow } from "@fox-mall/core/workflows"
 
     export async function DELETE(
       req: AuthenticatedMedusaRequest,
@@ -59,8 +59,8 @@ Run the moderation from a subscriber to publish reviews without an operator. The
 
 ```ts title="src/subscribers/auto-publish-reviews.ts"
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { MercurModules } from "@mercurjs/types"
-import { updateReviewWorkflow } from "@mercurjs/core/workflows"
+import { MercurModules } from "@fox-mall/types"
+import { updateReviewWorkflow } from "@fox-mall/core/workflows"
 
 export default async function autoPublish({
   event,

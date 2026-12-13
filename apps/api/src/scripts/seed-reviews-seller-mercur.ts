@@ -1,7 +1,7 @@
 import { ExecArgs } from "@medusajs/framework/types"
 import { Link } from "@medusajs/framework/modules-sdk"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 /**
  * Seed seller reviews for the demo seller behind member `seller@mercur.dev`.

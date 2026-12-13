@@ -108,7 +108,7 @@ Links define relationships between modules. See the [Links](https://docs.medusaj
 You can extend your project with pre-built blocks using the Mercur CLI:
 
 ```bash
-bunx @mercurjs/cli add block-name
+bunx @fox-mall/cli add block-name
 ```
 
 Configure your block sources in `blocks.json`:

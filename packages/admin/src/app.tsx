@@ -6,7 +6,7 @@ import layouts from "virtual:mercur/layouts";
 import preferences from "virtual:mercur/preferences";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { ExtensionProvider, resolveRouteOverrides } from "@mercurjs/dashboard-shared";
+import { ExtensionProvider, resolveRouteOverrides } from "@fox-mall/dashboard-shared";
 import { FeatureFlagProvider, ThemeProvider } from "./providers";
 import { I18nProvider, Toaster, TooltipProvider } from "@medusajs/ui";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";

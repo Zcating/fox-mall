@@ -5,13 +5,13 @@ description: Convert a Figma design into Mercur dashboard UI code (admin or vend
 
 # figma-ui — Figma design → Mercur dashboard code
 
-Turn a Figma design into React code for the **admin** (`packages/admin`) or **vendor** (`packages/vendor`) dashboard, using the shared design system (`@mercurjs/dashboard-shared` + `@medusajs/ui`). The goal is code that looks like the surrounding pages: same primitives, same section shells, same spacing, same tokens.
+Turn a Figma design into React code for the **admin** (`packages/admin`) or **vendor** (`packages/vendor`) dashboard, using the shared design system (`@fox-mall/dashboard-shared` + `@medusajs/ui`). The goal is code that looks like the surrounding pages: same primitives, same section shells, same spacing, same tokens.
 
 This skill is the **judgment layer**. It does not lint. The conventions that matter — which primitive to use, how sections and modals are built, which spacing/tokens are correct — live in the reference files below. Read the relevant one before writing code; do not guess from memory.
 
 ## References (read the one that fits the task)
 
-- **`references/components.md`** — the component inventory. Which `@mercurjs/dashboard-shared` / `@medusajs/ui` primitive maps to which Figma element, the page archetypes (list / detail / create / edit), and the compound sub-parts (`Form.Field`, `RouteDrawer.Body`, `DataTable`, `ActionMenu`, empty states). This replaces Code Connect — it is the source of truth for "what do I render".
+- **`references/components.md`** — the component inventory. Which `@fox-mall/dashboard-shared` / `@medusajs/ui` primitive maps to which Figma element, the page archetypes (list / detail / create / edit), and the compound sub-parts (`Form.Field`, `RouteDrawer.Body`, `DataTable`, `ActionMenu`, empty states). This replaces Code Connect — it is the source of truth for "what do I render".
 - **`references/spacing.md`** — the spacing scale and color/typography/effect tokens, and when to use each (`gap-y-3` page stack, `gap-y-4` drawer body, `gap-y-8` focus-modal body, `px-6 py-4` section rows, `p-16` tab body). Use this to translate Figma pixel values into the token scale instead of arbitrary values.
 - **`references/patterns.md`** — the recurring structural rules: section shell (`Container className="divide-y p-0"`), create = `RouteFocusModal` + `TabbedForm`, edit = `RouteDrawer`, forms go through `Form.Field`, destructive actions use a delete-action hook + `usePrompt`, compound-component export shape, i18n, `data-testid`. Read this before building any page. It also lists what NOT to do (raw `<input>`, raw `FocusModal`/`Drawer`, foreign UI/icon libraries, hardcoded colors).
 
@@ -59,12 +59,12 @@ Follow `references/patterns.md` for the structural rules that tie it together: s
 
 - The design's surface (admin vs vendor) or archetype is ambiguous.
 - The design needs data/an endpoint that doesn't exist yet (a hook in `src/hooks/api/<domain>.tsx` or a backend route) — confirm the data contract before inventing one.
-- The design calls for a component that has no equivalent in `references/components.md` — ask whether to compose one from Medusa UI primitives or add a shared primitive to `@mercurjs/dashboard-shared`, rather than reaching for an outside library.
+- The design calls for a component that has no equivalent in `references/components.md` — ask whether to compose one from Medusa UI primitives or add a shared primitive to `@fox-mall/dashboard-shared`, rather than reaching for an outside library.
 - The Figma tokens don't map cleanly onto Medusa UI tokens — surface the mismatch instead of hardcoding a color.
 
 ## What this skill does NOT do
 
-- It does not add new UI libraries or icon packs. Components come from `@medusajs/ui` / `@mercurjs/dashboard-shared`; icons from `@medusajs/icons` only.
+- It does not add new UI libraries or icon packs. Components come from `@medusajs/ui` / `@fox-mall/dashboard-shared`; icons from `@medusajs/icons` only.
 - It does not invent backend endpoints or data models — it consumes existing ones via the typed SDK.
 - It does not enforce rules mechanically (no linter); it relies on the references and `bun run lint` / `bun run build` as the gate.
 - It does not push code back into Figma; it is design-to-code only.

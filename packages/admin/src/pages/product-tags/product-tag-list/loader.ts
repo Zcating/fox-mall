@@ -3,7 +3,7 @@ import { LoaderFunctionArgs } from "react-router-dom"
 import { productTagsQueryKeys } from "../../../hooks/api"
 import { sdk } from "../../../lib/client"
 import { queryClient } from "../../../lib/query-client"
-import { InferClientInput } from "@mercurjs/client"
+import { InferClientInput } from "@fox-mall/client"
 
 const productTagListQuery = (query?: InferClientInput<typeof sdk.admin.productTags.query>) => ({
   queryKey: productTagsQueryKeys.list(query),

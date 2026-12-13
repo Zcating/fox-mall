@@ -4,7 +4,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { validateSellerReturn } from "../../helpers"
 import { validateSellerShippingOption } from "../../../shipping-options/helpers"

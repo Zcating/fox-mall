@@ -2,7 +2,7 @@ import { PencilSquare, Trash } from "@medusajs/icons"
 import { Button, Container, Heading, StatusBadge, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
-import { PermissionAction } from "@mercurjs/dashboard-shared"
+import { PermissionAction } from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "../../../../components/common/action-menu"
 import { AdminReview } from "../../../../hooks/api/reviews"

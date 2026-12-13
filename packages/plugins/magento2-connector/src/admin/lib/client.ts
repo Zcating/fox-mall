@@ -1,4 +1,4 @@
-import { adminAuth, createClient, type InferClient } from "@mercurjs/client"
+import { adminAuth, createClient, type InferClient } from "@fox-mall/client"
 import type { MedusaResponse } from "@medusajs/framework"
 
 

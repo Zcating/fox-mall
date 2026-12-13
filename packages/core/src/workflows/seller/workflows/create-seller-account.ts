@@ -16,7 +16,7 @@ import {
   UpdateSellerAddressDTO,
   UpdateProfessionalDetailsDTO,
   UpdatePaymentDetailsDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { AdditionalData } from "@medusajs/framework/types"
 
 import {

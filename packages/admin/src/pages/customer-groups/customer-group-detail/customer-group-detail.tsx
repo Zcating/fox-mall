@@ -1,10 +1,10 @@
 import { useLoaderData, useParams } from "react-router-dom"
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
 import {
   LayoutComposer,
   detailPageDefaultEntries,
   useLinkQuery,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { useCustomerGroup } from "../../../hooks/api/customer-groups"
 import { CustomerGroupCustomerSection } from "./components/customer-group-customer-section"

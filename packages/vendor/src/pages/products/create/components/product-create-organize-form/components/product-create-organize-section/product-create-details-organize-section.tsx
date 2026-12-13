@@ -1,5 +1,5 @@
 import { Heading } from "@medusajs/ui"
-import { ExtendableFormField, usePermissionGate } from "@mercurjs/dashboard-shared"
+import { ExtendableFormField, usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import { useTranslation } from "react-i18next"
 

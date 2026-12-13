@@ -4,7 +4,7 @@ import {
 } from "@medusajs/framework/utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { AttributeScope } from "@mercurjs/types"
+import { AttributeScope } from "@fox-mall/types"
 
 export type ValidateProductsRequiredAttributesStepInput = {
   product_ids: string[]

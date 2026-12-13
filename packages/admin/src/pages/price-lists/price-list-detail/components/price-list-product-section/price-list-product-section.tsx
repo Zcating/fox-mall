@@ -21,8 +21,8 @@ import {
   SectionNoAccess,
   useCan,
   PermissionAction,
-} from "@mercurjs/dashboard-shared"
-import { OfferDTO } from "@mercurjs/types"
+} from "@fox-mall/dashboard-shared"
+import { OfferDTO } from "@fox-mall/types"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { _DataTable } from "../../../../../components/table/data-table"

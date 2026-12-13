@@ -1,4 +1,4 @@
-import { ProductAttributeDTO } from "@mercurjs/types"
+import { ProductAttributeDTO } from "@fox-mall/types"
 import { createDataTableFilterHelper } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"

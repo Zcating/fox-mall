@@ -1,4 +1,4 @@
-import type { Permission } from "@mercurjs/dashboard-sdk"
+import type { Permission } from "@fox-mall/dashboard-sdk"
 
 /**
  * The permission that gates each navigable section, keyed by route path.

@@ -18,7 +18,7 @@ You need the following:
     List the rate’s current rules through the module service.
 
     ```ts
-    import { MercurModules } from "@mercurjs/types"
+    import { MercurModules } from "@fox-mall/types"
 
     const commission = container.resolve(MercurModules.COMMISSION)
 
@@ -38,7 +38,7 @@ You need the following:
       MedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { batchCommissionRulesWorkflow } from "@mercurjs/core/workflows"
+    import { batchCommissionRulesWorkflow } from "@fox-mall/core/workflows"
 
     export async function POST(req: MedusaRequest, res: MedusaResponse) {
       const { result } = await batchCommissionRulesWorkflow(req.scope).run({

@@ -1,9 +1,9 @@
-import type { Permission } from "@mercurjs/dashboard-sdk"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import type { Permission } from "@fox-mall/dashboard-sdk"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import {
   usePermittedCommands,
   type PermissionedCommand,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import {
   DataTable as UiDataTable,
   useDataTable,

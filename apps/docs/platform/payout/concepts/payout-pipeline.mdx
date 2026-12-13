@@ -4,9 +4,9 @@ sidebarTitle: "The payout pipeline"
 description: "What core ships for payouts, what decides when they run, and how the provider interface fits in."
 ---
 
-The payout pipeline is the path from a placed order to money in a seller’s account. `@mercurjs/core` ships the building blocks: the workflows that decide and send payouts, the webhook route and subscriber, and the provider interface. It doesn’t ship a scheduler. The Stripe connector plugin brings one, and without it you call the workflows yourself.
+The payout pipeline is the path from a placed order to money in a seller’s account. `@fox-mall/core` ships the building blocks: the workflows that decide and send payouts, the webhook route and subscriber, and the provider interface. It doesn’t ship a scheduler. The Stripe connector plugin brings one, and without it you call the workflows yourself.
 
-## What ships in `@mercurjs/core`
+## What ships in `@fox-mall/core`
 
 The core plugin gives you every piece that talks to the provider or writes payout records:
 
@@ -15,7 +15,7 @@ The core plugin gives you every piece that talks to the provider or writes payou
 - **Webhook route**: `POST /hooks/payout` keeps the raw body and emits `payout.webhook_received` with a 5000 ms delay and 3 attempts
 - **Webhook subscriber**: `payout-webhook` parses the event through the provider and runs `processPayoutForWebhookWorkflow`
 - **Admin and vendor routes**: payout accounts (`sync`, `refresh-link`, map an existing provider account) and payouts (list, detail, `POST /admin/payouts/:id/retry`)
-- **Providers**: the built-in `system` provider, plus `@mercurjs/stripe-connector-plugin` as a separate package
+- **Providers**: the built-in `system` provider, plus `@fox-mall/stripe-connector-plugin` as a separate package
 
 ## What decides when payouts run
 
@@ -45,7 +45,7 @@ A refund that lands before the payout is deducted from it, with its share of the
 Each order gets at most one payout, because `order_id` is unique on `payout`. Running the workflow again re-decides payouts that are `on_hold` or `failed` and leaves `paid`, `processing`, and `aborted` ones alone, so it’s safe to call on a timer or from several subscribers.
 
 ```ts
-import { createOrderPayoutsWorkflow } from "@mercurjs/core/workflows"
+import { createOrderPayoutsWorkflow } from "@fox-mall/core/workflows"
 
 const { result } = await createOrderPayoutsWorkflow(container).run({
   input: { order_ids: ["order_01JD8Q1234567"] },
@@ -71,7 +71,7 @@ Without the Stripe connector plugin, decide when an order is ready yourself. Thi
 
 ```ts title="src/subscribers/payout-on-fulfillment.ts"
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { createOrderPayoutsWorkflow } from "@mercurjs/core/workflows"
+import { createOrderPayoutsWorkflow } from "@fox-mall/core/workflows"
 
 export default async function payoutOnFulfillment({
   event,
@@ -91,7 +91,7 @@ A partially fulfilled order gets an `on_hold` payout that the next pass re-decid
 
 ## The provider interface
 
-Every external call goes through `IPayoutProvider` from `@mercurjs/types`. The module loads exactly one provider and throws `Payout module should be initialized with exactly one provider` otherwise.
+Every external call goes through `IPayoutProvider` from `@fox-mall/types`. The module loads exactly one provider and throws `Payout module should be initialized with exactly one provider` otherwise.
 
 | Method | Called by | Returns |
 | --- | --- | --- |

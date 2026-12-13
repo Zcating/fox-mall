@@ -1,6 +1,6 @@
 # Custom Pages
 
-A custom page lets you add new views to the vendor portal. Pages are automatically discovered using file-based routing powered by the `@mercurjs/dashboard-sdk` Vite plugin.
+A custom page lets you add new views to the vendor portal. Pages are automatically discovered using file-based routing powered by the `@fox-mall/dashboard-sdk` Vite plugin.
 
 > Learn more about the dashboard SDK in the [Mercur documentation](https://docs.mercurjs.com).
 
@@ -47,7 +47,7 @@ To add your page to the sidebar navigation, export a `config` object from the pa
 
 ```tsx
 import { Building } from "lucide-react"
-import type { RouteConfig } from "@mercurjs/dashboard-sdk"
+import type { RouteConfig } from "@fox-mall/dashboard-sdk"
 
 export const config: RouteConfig = {
   label: "Blog",

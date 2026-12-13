@@ -1,5 +1,5 @@
-import { ClientError } from "@mercurjs/client"
-import { HttpTypes } from "@mercurjs/types"
+import { ClientError } from "@fox-mall/client"
+import { HttpTypes } from "@fox-mall/types"
 import {
   QueryKey,
   UseMutationOptions,

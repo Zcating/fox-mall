@@ -1,12 +1,12 @@
 import { PencilSquare, Plus, Trash } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
-import { ProductDTO } from "@mercurjs/types"
+import { ProductDTO } from "@fox-mall/types"
 import { Checkbox, Container, Heading, toast, usePrompt } from "@medusajs/ui"
 import {
   DisplayExtensionZone,
   mergeListFilters,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { keepPreviousData } from "@tanstack/react-query"
 import { createColumnHelper, type ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"

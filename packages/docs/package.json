@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/docs",
+  "name": "@fox-mall/docs",
   "version": "2.5.0",
   "repository": {
     "type": "git",
@@ -13,7 +13,7 @@
     "documentation",
     "llms"
   ],
-  "description": "Bundled Mercur documentation for AI agents — read node_modules/@mercurjs/docs/llms.txt, then open the referenced content/*.mdx.",
+  "description": "Bundled Mercur documentation for AI agents — read node_modules/@fox-mall/docs/llms.txt, then open the referenced content/*.mdx.",
   "author": "Mercur",
   "license": "MIT",
   "files": [

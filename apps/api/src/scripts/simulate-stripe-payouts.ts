@@ -16,12 +16,12 @@ import {
   addSellerShippingMethodToCartWorkflow,
   completeCartWithSplitOrdersWorkflow,
   splitCapturedCartPaymentWorkflow,
-} from "@mercurjs/core/workflows"
-import { MercurModules } from "@mercurjs/types"
-import { getStripeClient } from "@mercurjs/stripe-connector-plugin/lib/stripe-client"
-import { AdjustmentType, JobTrigger, STRIPE_CONNECTOR_MODULE } from "@mercurjs/stripe-connector-plugin/types"
-import { runJob } from "@mercurjs/stripe-connector-plugin/utils/run-job"
-import { jobWorkflow } from "@mercurjs/stripe-connector-plugin/workflows/jobs"
+} from "@fox-mall/core/workflows"
+import { MercurModules } from "@fox-mall/types"
+import { getStripeClient } from "@fox-mall/stripe-connector-plugin/lib/stripe-client"
+import { AdjustmentType, JobTrigger, STRIPE_CONNECTOR_MODULE } from "@fox-mall/stripe-connector-plugin/types"
+import { runJob } from "@fox-mall/stripe-connector-plugin/utils/run-job"
+import { jobWorkflow } from "@fox-mall/stripe-connector-plugin/workflows/jobs"
 
 import { requireStripeTestKey } from "./utils/stripe-test-key"
 

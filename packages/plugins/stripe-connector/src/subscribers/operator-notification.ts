@@ -1,5 +1,5 @@
 import { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { PayoutModuleEvents } from "@mercurjs/types"
+import { PayoutModuleEvents } from "@fox-mall/types"
 
 import { StripeConnectorEvents } from "../types/common"
 import { resolveConnector } from "../utils/payout-module"

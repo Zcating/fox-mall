@@ -2,7 +2,7 @@ import {
   createWorkflow,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { UpsertPromotionCostDTO } from "@mercurjs/types"
+import { UpsertPromotionCostDTO } from "@fox-mall/types"
 
 import { upsertPromotionCostsStep } from "../steps"
 

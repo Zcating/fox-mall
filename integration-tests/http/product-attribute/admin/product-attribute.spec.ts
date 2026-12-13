@@ -10,7 +10,7 @@ import {
   deleteProductAttributesWorkflow,
   removeProductAttributesFromProductWorkflow,
   updateProductAttributesOnProductWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 import {
   adminHeaders,

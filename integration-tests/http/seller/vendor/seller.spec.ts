@@ -5,9 +5,9 @@ import {
   createAdminUser,
 } from "../../../helpers/create-admin-user"
 import { createSellerUser } from "../../../helpers/create-seller-user"
-import { SellerRole } from "@mercurjs/types"
+import { SellerRole } from "@fox-mall/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { createProductsWorkflow } from "@mercurjs/core/workflows"
+import { createProductsWorkflow } from "@fox-mall/core/workflows"
 
 jest.setTimeout(50000)
 

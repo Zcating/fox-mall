@@ -1,5 +1,5 @@
 import { SellerInfo } from '@/components/molecules/SellerInfo/SellerInfo';
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 import { Chat } from "../Chat/Chat"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@medusajs/ui"

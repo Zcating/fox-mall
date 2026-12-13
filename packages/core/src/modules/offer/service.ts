@@ -10,7 +10,7 @@ import {
   OfferDTO,
   OfferStatisticsInput,
   OfferStatisticsOutput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { Offer, OfferCondition } from "./models"
 import { OfferStatisticsRepository } from "./repositories"

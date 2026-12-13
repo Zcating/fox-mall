@@ -4,7 +4,7 @@ import { ProtectedRoute } from "./components/authentication/protected-route";
 import { MainLayout } from "./components/layout/main-layout";
 import { PublicLayout } from "./components/layout/public-layout";
 import { SettingsLayout } from "./components/layout/settings-layout";
-import { overrideLazyRoute, RoutePermissionGuard } from "@mercurjs/dashboard-shared";
+import { overrideLazyRoute, RoutePermissionGuard } from "@fox-mall/dashboard-shared";
 import {
   withLoaderPermission,
   withPermission,

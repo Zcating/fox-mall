@@ -1,7 +1,7 @@
 import { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { createCartCreditLinesWorkflow } from "@medusajs/medusa/core-flows"
-import { MercurModules, SellerStatus } from "@mercurjs/types"
+import { MercurModules, SellerStatus } from "@fox-mall/types"
 
 import { createVendorProduct } from "./create-product"
 import { createSellerUser } from "./create-seller-user"

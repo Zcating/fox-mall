@@ -1,4 +1,4 @@
-import type { OnboardingStepDefault } from "@mercurjs/dashboard-shared";
+import type { OnboardingStepDefault } from "@fox-mall/dashboard-shared";
 
 export const WIZARD_STEPS = [
   { id: "store", rank: 10, optional: false, required: true },

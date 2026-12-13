@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { PlaceholderCell } from "../../common/placeholder-cell";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 
 type CollectionCellProps = {
   collection?: HttpTypes.VendorCollectionResponse["collection"] | null;

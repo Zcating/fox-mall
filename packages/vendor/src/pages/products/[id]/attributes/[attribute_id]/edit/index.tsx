@@ -11,8 +11,8 @@ import {
   RouteDrawer,
   SectionNoAccess,
   useLinkQuery,
-} from "@mercurjs/dashboard-shared";
-import { MercurFeatureFlags } from "@mercurjs/types";
+} from "@fox-mall/dashboard-shared";
+import { MercurFeatureFlags } from "@fox-mall/types";
 
 import { useFeatureFlags } from "@hooks/api";
 import { useBatchProductAttributes, useProduct } from "@hooks/api/products";

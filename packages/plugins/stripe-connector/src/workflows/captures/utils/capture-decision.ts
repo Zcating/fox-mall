@@ -1,7 +1,7 @@
 import { BigNumberInput, FulfillmentStatus } from "@medusajs/framework/types"
 import { MathBN } from "@medusajs/framework/utils"
 
-import { fulfillmentReached } from "@mercurjs/core/workflows/payout/utils/fulfillment-status"
+import { fulfillmentReached } from "@fox-mall/core/workflows/payout/utils/fulfillment-status"
 
 export type CaptureOrderState = {
   id: string

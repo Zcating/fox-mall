@@ -1,4 +1,4 @@
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 
 /** A bank payout that did not go out: refused by Stripe, or held on a short balance. */
 export const isSettlementPayoutUnpaid = (settlement: { payout_status: PayoutStatus | null }) =>

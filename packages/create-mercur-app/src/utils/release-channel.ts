@@ -66,11 +66,11 @@ async function collectPackageJsonPaths(dir: string): Promise<string[]> {
 }
 
 function isMercurPackage(name: string): boolean {
-  return name.startsWith("@mercurjs/") || name === "mercurjs";
+  return name.startsWith("@fox-mall/") || name === "mercurjs";
 }
 
 // The templates are the production starting point, so they pin stable
-// `@mercurjs/*` versions. When the user runs a pre-release of this CLI
+// `@fox-mall/*` versions. When the user runs a pre-release of this CLI
 // (`create-mercur-app@canary`), those pins are repointed at the matching
 // dist-tag so the generated project matches the CLI that scaffolded it.
 // Returns the version everything was pinned to, or null if that channel has
@@ -131,13 +131,13 @@ export async function applyReleaseChannel({
   return pinnedVersion;
 }
 
-// Medusa versions and the patches `@mercurjs/core` applies to them move in
+// Medusa versions and the patches `@fox-mall/core` applies to them move in
 // lockstep, so the template has to come from the same commit as the packages
 // it pins. `main` runs ahead of the latest release and pins Medusa versions the
-// published `@mercurjs/core` does not support yet.
+// published `@fox-mall/core` does not support yet.
 export async function resolveTemplateRef(
   channel: ReleaseChannel
 ): Promise<string | null> {
-  const version = await resolveDistTag("@mercurjs/core", channel);
+  const version = await resolveDistTag("@fox-mall/core", channel);
   return version ? `v${version}` : null;
 }

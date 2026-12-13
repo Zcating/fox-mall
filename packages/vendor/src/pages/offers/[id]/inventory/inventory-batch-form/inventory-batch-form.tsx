@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpTypes } from "@medusajs/types"
 import { Button, toast, usePrompt } from "@medusajs/ui"
-import { useExtendableGrid } from "@mercurjs/dashboard-shared"
+import { useExtendableGrid } from "@fox-mall/dashboard-shared"
 import { ColumnDef } from "@tanstack/react-table"
 import { useCallback, useMemo, useRef, useState } from "react"
 import { DefaultValues, useForm } from "react-hook-form"

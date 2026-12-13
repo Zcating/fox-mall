@@ -1,6 +1,6 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { HttpTypes } from "@medusajs/types"
-import { useCan, useExtendableTable } from "@mercurjs/dashboard-shared"
+import { useCan, useExtendableTable } from "@fox-mall/dashboard-shared"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 

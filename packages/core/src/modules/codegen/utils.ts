@@ -4,7 +4,7 @@ import { dirname, join } from "path"
 
 export function resolveLocalCli(cwd: string): string | null {
     try {
-        return require.resolve("@mercurjs/cli", { paths: [cwd] })
+        return require.resolve("@fox-mall/cli", { paths: [cwd] })
     } catch {
         return null
     }
@@ -74,7 +74,7 @@ export function runCodegen(cwd: string = process.cwd(), timeout: number = 15000)
 
         const runner = detectPackageRunner(cwd)
         exec(
-            `${runner} @mercurjs/cli codegen`,
+            `${runner} @fox-mall/cli codegen`,
             { cwd },
             (error, _stdout, stderr) => {
                 if (error) {

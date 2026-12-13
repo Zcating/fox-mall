@@ -6,7 +6,7 @@ description: "How extensions from plugins and your project stack, how a page exp
 
 Every panel extension comes from an ordered list of **layers**:
 
-1. `@mercurjs/admin` or `@mercurjs/vendor` itself,
+1. `@fox-mall/admin` or `@fox-mall/vendor` itself,
 2. each plugin in `medusa-config` `plugins` order, from its built `.medusa/server/src/<admin|vendor>/index.mjs`,
 3. your Medusa project's `src/admin` or `src/vendor` folder (next to `medusa-config.ts`),
 4. the panel app's own `src` folder.
@@ -22,8 +22,8 @@ A detail or list page renders a `LayoutComposer`. It names the zone widgets targ
 and gives each section a stable entry id:
 
 ```tsx
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
-import { LayoutComposer, detailPageDefaultEntries } from "@mercurjs/dashboard-shared"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
+import { LayoutComposer, detailPageDefaultEntries } from "@fox-mall/dashboard-shared"
 
 <LayoutComposer
   widgetsZonePrefix="product.detail"
@@ -94,7 +94,7 @@ A layer's `_layouts.ts` holds per-zone preferences that apply to everyone. The s
 (`nav.main`, `nav.settings`) with `nav:<path>` entries, which replaces `_navigation.ts`.
 
 ```ts
-import { defineLayoutPreferences } from "@mercurjs/dashboard-sdk"
+import { defineLayoutPreferences } from "@fox-mall/dashboard-sdk"
 import { Tag } from "@medusajs/icons"
 
 export default defineLayoutPreferences({
@@ -147,7 +147,7 @@ A file under `layouts/` registers a layout other pages can pick. Augment `Layout
 `sections` prop is typed.
 
 ```tsx
-import { defineLayoutConfig } from "@mercurjs/dashboard-sdk"
+import { defineLayoutConfig } from "@fox-mall/dashboard-sdk"
 
 export default defineLayoutConfig({
   id: "erp:three-column",
@@ -163,7 +163,7 @@ export default defineLayoutConfig({
 ```
 
 ```ts
-declare module "@mercurjs/dashboard-sdk" {
+declare module "@fox-mall/dashboard-sdk" {
   interface LayoutSectionRegistry {
     "erp:three-column": "main" | "left" | "right"
   }

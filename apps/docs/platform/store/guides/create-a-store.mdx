@@ -10,7 +10,7 @@ Create a store from your own server code when you seed a marketplace, import sel
 
 You need the following in place:
 
-- A Mercur server with `@mercurjs/core` installed through `withMercur()`
+- A Mercur server with `@fox-mall/core` installed through `withMercur()`
 - A default region set on your Medusa store, since every new store links to it
 
 ## Create the store
@@ -21,7 +21,7 @@ You need the following in place:
 
     ```ts title="src/api/admin/import-sellers/route.ts"
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-    import { createSellersWorkflow } from "@mercurjs/core/workflows"
+    import { createSellersWorkflow } from "@fox-mall/core/workflows"
 
     export async function POST(req: MedusaRequest, res: MedusaResponse) {
       const { result: sellers } = await createSellersWorkflow(req.scope).run({
@@ -48,7 +48,7 @@ You need the following in place:
     New stores start in `pending_approval`. Run `approveSellerWorkflow` to open one, or pass `status: "open"` in the seller input when you import stores you’ve already vetted.
 
     ```ts
-    import { approveSellerWorkflow } from "@mercurjs/core/workflows"
+    import { approveSellerWorkflow } from "@fox-mall/core/workflows"
 
     await approveSellerWorkflow(req.scope).run({
       input: { seller_id: sellers[0].id },
@@ -67,7 +67,7 @@ You need the following in place:
 The workflow passes `additional_data` to its `sellersCreated` hook. Use the hook to save data that belongs to your extension, such as a referral code, without changing the workflow.
 
 ```ts title="src/workflows/hooks/sellers-created.ts"
-import { createSellersWorkflow } from "@mercurjs/core/workflows"
+import { createSellersWorkflow } from "@fox-mall/core/workflows"
 
 createSellersWorkflow.hooks.sellersCreated(
   async ({ sellers, additional_data }, { container }) => {
@@ -88,7 +88,7 @@ Pass `additional_data: { referral_code: "SPRING25" }` next to `sellers` in the w
 `createSellersWorkflow` invites the owner. When the person already signed in, for example in a custom registration route, run `createSellerAccountWorkflow` instead. It creates the store in `pending_approval` and adds the member as owner in one call.
 
 ```ts
-import { createSellerAccountWorkflow } from "@mercurjs/core/workflows"
+import { createSellerAccountWorkflow } from "@fox-mall/core/workflows"
 
 const { result: seller } = await createSellerAccountWorkflow(
   req.scope

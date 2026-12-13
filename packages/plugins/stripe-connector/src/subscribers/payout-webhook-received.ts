@@ -1,7 +1,7 @@
 import { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
 import { ProviderWebhookPayload } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { PayoutModuleEvents } from "@mercurjs/types"
+import { PayoutModuleEvents } from "@fox-mall/types"
 import Stripe from "stripe"
 
 import { resolveConnector } from "../utils/payout-module"

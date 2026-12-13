@@ -7,7 +7,7 @@ import {
   RuleOperator,
   RuleType,
 } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { validateSellerPromotion } from "../../helpers"
 import {

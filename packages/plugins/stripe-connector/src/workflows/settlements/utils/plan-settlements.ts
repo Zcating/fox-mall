@@ -1,4 +1,4 @@
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 
 import { SettlementLineType, SettlementStatus } from "../../../types/common"
 import { SettlementSourceLine, buildSettlement } from "./settlement-builder"

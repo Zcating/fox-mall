@@ -3,11 +3,11 @@ import { CheckCircleSolid, PencilSquare } from "@medusajs/icons";
 import { Avatar, Heading, StatusBadge, Tooltip } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 
-import { DisplayField } from "@mercurjs/dashboard-shared";
+import { DisplayField } from "@fox-mall/dashboard-shared";
 
 import { ActionMenu } from "@components/common/action-menu";
-import { HttpTypes } from "@mercurjs/types";
-import { SellerStatus } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
+import { SellerStatus } from "@fox-mall/types";
 import { TFunction } from "i18next";
 
 type StoreProps = {

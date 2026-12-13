@@ -6,7 +6,7 @@ import {
   ContainerRegistrationKeys,
 } from "@medusajs/framework/utils"
 import { AdditionalData } from "@medusajs/framework/types"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { deleteProductAttributeValuesWorkflow } from "../../../../../../workflows/product-attribute/workflows/delete-product-attribute-values"
 import { updateProductAttributeValuesWorkflow } from "../../../../../../workflows/product-attribute/workflows/update-product-attribute-values"

@@ -3,7 +3,7 @@ import { createHash } from "crypto";
 const PROJECT_ID_SALT = "mercur-telemetry-v1";
 
 /**
- * Same salt and encoding as `@mercurjs/core`, so a scaffolded project and the
+ * Same salt and encoding as `@fox-mall/core`, so a scaffolded project and the
  * server later built from it share one `project_id`.
  */
 export const hashProjectKey = (input: string): string =>

@@ -1,6 +1,6 @@
-import { adminAuth, createClient, type InferClient } from "@mercurjs/client"
+import { adminAuth, createClient, type InferClient } from "@fox-mall/client"
 import type { MedusaResponse } from "@medusajs/framework"
-import type { PayoutReversalDTO } from "@mercurjs/types"
+import type { PayoutReversalDTO } from "@fox-mall/types"
 import type {
   AdminAdjustmentListResponse,
   AdminAdjustmentResponse,

@@ -23,7 +23,7 @@ You need these records in place:
 
     ```ts title="src/api/admin/custom/offers/route.ts"
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-    import { createOffersWorkflow } from "@mercurjs/core/workflows"
+    import { createOffersWorkflow } from "@fox-mall/core/workflows"
 
     const stock = [{ location_id: "sloc_01JD8Q1234567", stocked_quantity: 50 }]
 
@@ -103,7 +103,7 @@ The offer accepts optional fields beyond the required ones. Add them to the same
 Pass `additional_data` to the run to hand extra values to the `offersCreated` hook. Use it to store data from your own module next to the offer.
 
 ```ts title="src/workflows/hooks/offers-created.ts"
-import { createOffersWorkflow } from "@mercurjs/core/workflows"
+import { createOffersWorkflow } from "@fox-mall/core/workflows"
 
 createOffersWorkflow.hooks.offersCreated(
   async ({ offers, additional_data }, { container }) => {

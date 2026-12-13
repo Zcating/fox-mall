@@ -1,6 +1,6 @@
 import { PencilSquare, Trash } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
-import { PromotionCostDTO } from "@mercurjs/types"
+import { PromotionCostDTO } from "@fox-mall/types"
 import {
   Badge,
   Container,
@@ -20,7 +20,7 @@ import {
   DisplayExtensionZone,
   DisplayField,
   useLinkQuery,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { useDeletePromotion, usePromotion } from "../../../../../hooks/api/promotions"

@@ -5,7 +5,7 @@ import {
   useShippingProfile,
   useUpdateShippingProfile,
 } from "@hooks/api"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 
 export const ShippingProfileMetadata = () => {
   const { t } = useTranslation()

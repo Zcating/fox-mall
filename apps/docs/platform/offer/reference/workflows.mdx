@@ -4,7 +4,7 @@ sidebarTitle: "Workflows"
 description: "Every offer and offer condition workflow, with its input, hooks, and events."
 ---
 
-The Offer module ships eight workflows: five for offers and their prices and stock, and three for offer conditions. Import them from `@mercurjs/core/workflows` and run them with the Medusa container.
+The Offer module ships eight workflows: five for offers and their prices and stock, and three for offer conditions. Import them from `@fox-mall/core/workflows` and run them with the Medusa container.
 
 | Workflow | Id | Emits |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Each entry in `offers` has these fields:
 The hook also fires when `updateOffersWorkflow` runs the upsert, so one handler covers both entry points:
 
 ```ts title="src/workflows/hooks/offer-prices-upserted.ts"
-import { upsertOfferPricesWorkflow } from "@mercurjs/core/workflows"
+import { upsertOfferPricesWorkflow } from "@fox-mall/core/workflows"
 
 upsertOfferPricesWorkflow.hooks.offerPricesUpserted(
   async ({ offers, updated_by }, { container }) => {

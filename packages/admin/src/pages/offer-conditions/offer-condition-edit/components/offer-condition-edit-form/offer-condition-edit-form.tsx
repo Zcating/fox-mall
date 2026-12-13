@@ -5,8 +5,8 @@ import {
   KeyboundForm,
   RouteDrawer,
   useRouteModal,
-} from "@mercurjs/dashboard-shared"
-import { HttpTypes } from "@mercurjs/types"
+} from "@fox-mall/dashboard-shared"
+import { HttpTypes } from "@fox-mall/types"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"

@@ -109,7 +109,7 @@ Mercur is modular. Each piece is a separate, independently deployable app that t
 
 ## What's in this repo
 
-This is the Mercur development monorepo: the `@mercurjs/core` plugin, the React + Vite admin and vendor dashboards, the `@mercurjs/cli`, the typed API client, the dashboard SDK, the Stripe Connect payout provider, and the cross-package integration suites. If you just want to build a marketplace, run `bun create mercur-app@latest` (see [Getting Started](#getting-started)) - clone this repo only when you want to contribute to Mercur itself.
+This is the Mercur development monorepo: the `@fox-mall/core` plugin, the React + Vite admin and vendor dashboards, the `@fox-mall/cli`, the typed API client, the dashboard SDK, the Stripe Connect payout provider, and the cross-package integration suites. If you just want to build a marketplace, run `bun create mercur-app@latest` (see [Getting Started](#getting-started)) - clone this repo only when you want to contribute to Mercur itself.
 
 ## Deployment
 

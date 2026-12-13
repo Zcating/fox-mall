@@ -1,5 +1,5 @@
-import type { Permission } from "@mercurjs/dashboard-sdk"
-import { isPermitted, PermissionsContext } from "@mercurjs/dashboard-shared"
+import type { Permission } from "@fox-mall/dashboard-sdk"
+import { isPermitted, PermissionsContext } from "@fox-mall/dashboard-shared"
 import { CommandBar, Table, clx } from "@medusajs/ui"
 import {
   ColumnDef,

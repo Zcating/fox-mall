@@ -47,7 +47,7 @@ import {
   useExtension,
   usePermissions,
   type CoreNavItem,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import {
   filterMenuItemsByPermissions,
   getMenuItemsByType,

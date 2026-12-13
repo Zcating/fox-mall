@@ -36,11 +36,11 @@ like. Navigation is a single host-owned file, not a folder crawl.
 
 ## Separate apps, no surface field
 
-Admin (`@mercurjs/admin`, port 7000) and vendor (`@mercurjs/vendor`, port 7001)
+Admin (`@fox-mall/admin`, port 7000) and vendor (`@fox-mall/vendor`, port 7001)
 are separate Vite apps. A file under a panel's `src/` targets that panel, so the
 folder you author in is the surface. There is no `surface` field to set. The
 helpers are the same in both. Import the config helpers from
-`@mercurjs/dashboard-sdk` and `createFormHelper` from `@mercurjs/dashboard-shared`.
+`@fox-mall/dashboard-sdk` and `createFormHelper` from `@fox-mall/dashboard-shared`.
 
 ## Typed targets
 
@@ -49,11 +49,11 @@ generated `extension-targets.d.ts`. Reference it once per host app so every
 extension file type-checks with no per-file import.
 
 ```typescript apps/vendor/src/extension-targets.d.ts
-/// <reference types="@mercurjs/vendor/extension-targets" />
+/// <reference types="@fox-mall/vendor/extension-targets" />
 ```
 
 ```typescript apps/admin-test/src/extension-targets.d.ts
-/// <reference types="@mercurjs/admin/extension-targets" />
+/// <reference types="@fox-mall/admin/extension-targets" />
 ```
 
 A wrong `zone`, `model`, or nav `id` fails `tsc` (`bun run lint`) rather than

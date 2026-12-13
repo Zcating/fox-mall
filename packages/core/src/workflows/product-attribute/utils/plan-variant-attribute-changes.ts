@@ -3,7 +3,7 @@ import {
   CreateProductAttributeValueDTO,
   ProductAttributeDTO,
   VariantAttributeBatchInput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { SCALAR_VALUE_TYPES } from "../steps"
 

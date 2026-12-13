@@ -1,6 +1,6 @@
 import { assertPatchesDisabled, disabledPatchesFromEnv } from "../index"
 
-const APPLIED = Symbol.for("@mercurjs/core/patches-applied")
+const APPLIED = Symbol.for("@fox-mall/core/patches-applied")
 const state = globalThis as typeof globalThis & {
   [APPLIED]?: { disabled: string[] }
 }

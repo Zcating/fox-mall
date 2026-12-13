@@ -3,7 +3,7 @@ import {
   PermissionDefinition,
   PermissionMap,
   PermissionRight,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 type PermissionRegistry = Map<string, PermissionDefinition>
 

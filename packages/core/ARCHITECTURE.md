@@ -1,8 +1,8 @@
-# Architecture -- @mercurjs/core
+# Architecture -- @fox-mall/core
 
 ## System Overview
 
-`@mercurjs/core` is the Medusa.js plugin that turns a standard Medusa
+`@fox-mall/core` is the Medusa.js plugin that turns a standard Medusa
 commerce server into a multi-vendor marketplace. It is published as a
 Medusa plugin (built with `medusa plugin:develop` / `tsc` into
 `.medusa/server`) and registered into a host Medusa application through
@@ -33,7 +33,7 @@ The plugin contributes:
 +-----------------------------------------------------------------+
 |                  Host Medusa Application                         |
 |  medusa-config.ts -> withMercur(config)                          |
-|    injects @mercurjs/core plugin + RBAC module + feature flags   |
+|    injects @fox-mall/core plugin + RBAC module + feature flags   |
 +-----------------------------------------------------------------+
         |  registers plugin .medusa/server
         v
@@ -94,7 +94,7 @@ It returns an `InputConfigWithArrayModules` produced by
   (`admin.disable: true`) so the Mercur admin dashboard can be served
   in its place.
 - Enabling the `rbac` feature flag unless explicitly overridden.
-- Idempotently appending Medusa's `rbac` module and the `@mercurjs/core`
+- Idempotently appending Medusa's `rbac` module and the `@fox-mall/core`
   plugin entry, so a host config can be wrapped multiple times without
   duplicates.
 
@@ -112,14 +112,14 @@ Each module is a self-contained Medusa module with `index.ts` calling
 | `vendor-product-attribute` | `VendorProductAttribute` | Vendor-scoped attribute extensions on products. |
 | `custom-fields` | (no models) | Loader-based schema for user-defined custom fields on core entities. |
 | `admin-ui` / `vendor-ui` | (no models) | Service wrappers around `DashboardBase` (src/utils/dashboard) for serving the embedded admin/vendor SPAs. |
-| `codegen` | (no models) | Dev-only `onApplicationStart` hook that runs `@mercurjs/cli codegen` using the host's detected package runner. |
+| `codegen` | (no models) | Dev-only `onApplicationStart` hook that runs `@fox-mall/cli codegen` using the host's detected package runner. |
 
 Conventions:
 
 - `service.ts` extends `MedusaService({ ...Models })` and adds custom
   methods with `@InjectManager` / `@InjectTransactionManager`.
 - Module identifier strings come from `MercurModules` in
-  `@mercurjs/types`.
+  `@fox-mall/types`.
 - Loaders attach side-effects at boot (feature flag registration,
   payout provider registration, custom field schema parsing).
 - Repositories (e.g. `OrderGroupRepository`) are used when a model
@@ -297,7 +297,7 @@ Module providers (notification/file/etc.) live here. The package's
 `package.json` `exports` map already wires
 `./providers/*` to `./.medusa/server/src/providers/*/index.js` so
 hosts can register concrete providers as
-`@mercurjs/core/providers/<name>`.
+`@fox-mall/core/providers/<name>`.
 
 ## Types Augmentation (`src/types/`)
 
@@ -309,8 +309,8 @@ middleware downstream of `ensureSellerMiddleware` can rely on
 ## Build & Publish
 
 - `bun run build` (in `packages/core`):
-  1. `bunx @mercurjs/cli codegen` -- regenerates the typed client
-     descriptors consumed by `@mercurjs/client`.
+  1. `bunx @fox-mall/cli codegen` -- regenerates the typed client
+     descriptors consumed by `@fox-mall/client`.
   2. `rm -rf .medusa && tsc --declaration --outDir .medusa/server`
      -- emits the runtime + `.d.ts` files Medusa loads from the
      published plugin.

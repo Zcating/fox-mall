@@ -7,7 +7,7 @@ import {
   updateCustomerGroupsWorkflow,
 } from "@medusajs/core-flows"
 import { MedusaError } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { refetchCustomerGroup, validateSellerCustomerGroup } from "../helpers"
 import { VendorUpdateCustomerGroupType } from "../validators"

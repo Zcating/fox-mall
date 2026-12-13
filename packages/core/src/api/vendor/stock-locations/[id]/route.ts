@@ -7,7 +7,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { MedusaError } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { refetchStockLocation, validateSellerStockLocation } from "../helpers"
 import { VendorUpdateStockLocationType } from "../validators"

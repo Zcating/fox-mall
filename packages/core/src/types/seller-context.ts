@@ -1,4 +1,4 @@
-import { SellerMemberDTO } from "@mercurjs/types"
+import { SellerMemberDTO } from "@fox-mall/types"
 
 export interface SellerContext {
   seller_id: string

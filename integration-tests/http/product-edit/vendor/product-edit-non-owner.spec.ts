@@ -8,12 +8,12 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import {
   createProductAttributesWorkflow,
   createProductsWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 import {
   AttributeType,
   ProductChangeStatus,
   ProductStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { waitForIndexedProducts } from "../../../helpers/wait-for-indexed-products"

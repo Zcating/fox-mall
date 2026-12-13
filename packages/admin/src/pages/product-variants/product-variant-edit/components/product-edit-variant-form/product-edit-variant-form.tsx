@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 
 import { HttpTypes } from "@medusajs/types";
-import { ProductDTO, AttributeType } from "@mercurjs/types";
+import { ProductDTO, AttributeType } from "@fox-mall/types";
 import { Form } from "../../../../../components/common/form";
 import { AttributeValueInput } from "../../../../../components/inputs/attribute-value-input";
 import { CountrySelect } from "../../../../../components/inputs/country-select";

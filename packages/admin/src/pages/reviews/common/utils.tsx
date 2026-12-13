@@ -1,6 +1,6 @@
 import { StarSolid } from "@medusajs/icons"
 import { clx } from "@medusajs/ui"
-import { ReviewStatus } from "@mercurjs/types"
+import { ReviewStatus } from "@fox-mall/types"
 
 export const getReviewStatusColor = (
   status: ReviewStatus

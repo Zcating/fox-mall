@@ -1,6 +1,6 @@
 // Route: /promotions/:id/edit
 import { Heading } from "@medusajs/ui"
-import { useLinkQuery } from "@mercurjs/dashboard-shared"
+import { useLinkQuery } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 import { RouteDrawer } from "@components/modals"

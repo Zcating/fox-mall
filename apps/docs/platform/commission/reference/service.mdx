@@ -11,7 +11,7 @@ The Commission module service reads and writes commission records without a work
 Resolve the service from the container with `MercurModules.COMMISSION`.
 
 ```ts
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 const commission = container.resolve(MercurModules.COMMISSION)
 
@@ -81,7 +81,7 @@ import type {
   CommissionCalculationContext,
   CreateCommissionLineDTO,
   ICommissionProvider,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 export default class TieredCommissionProvider
   implements ICommissionProvider
@@ -108,7 +108,7 @@ Export the class as a module provider so the commission module can register it.
 
 ```ts title="src/modules/tiered-commission/index.ts"
 import { ModuleProvider } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 import TieredCommissionProvider from "./service"
 
 export default ModuleProvider(MercurModules.COMMISSION, {

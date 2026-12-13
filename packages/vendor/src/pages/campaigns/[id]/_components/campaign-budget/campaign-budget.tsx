@@ -3,7 +3,7 @@ import { AdminCampaign } from "@medusajs/types"
 import { Container, Heading, Text } from "@medusajs/ui"
 import { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "@components/common/action-menu"
 
 type CampaignBudgetProps = {

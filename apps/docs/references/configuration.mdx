@@ -11,7 +11,7 @@ Mercur is configured through the standard Medusa config file.
 
 ```ts medusa-config.ts
 import { loadEnv } from "@medusajs/framework/utils"
-import { withMercur } from "@mercurjs/core"
+import { withMercur } from "@fox-mall/core"
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd())
 
@@ -47,7 +47,7 @@ The option surface is Medusa's `InputConfigWithArrayModules` extended with:
 
 | Behavior | Detail |
 | --- | --- |
-| Registers the core plugin | Appends `@mercurjs/core` to `plugins` unless already present |
+| Registers the core plugin | Appends `@fox-mall/core` to `plugins` unless already present |
 | Registers RBAC | Appends the `@medusajs/medusa/rbac` module and forces `featureFlags.rbac = true`, so vendor role scoping works out of the box |
 | Disables the Medusa admin | `admin.disable` defaults to `true`, since Mercur ships its own dashboards |
 | Adjusts core middlewares | Replaces the Medusa middlewares that Mercur overrides (e.g. collections with media) |
@@ -80,11 +80,11 @@ The admin and vendor dashboards are served by two UI modules:
 ```ts
 modules: [
   {
-    resolve: "@mercurjs/core/modules/admin-ui",
+    resolve: "@fox-mall/core/modules/admin-ui",
     options: { appDir: "./admin", path: "/dashboard" },
   },
   {
-    resolve: "@mercurjs/core/modules/vendor-ui",
+    resolve: "@fox-mall/core/modules/vendor-ui",
     options: { appDir: "./vendor", path: "/seller" },
   },
 ]
@@ -103,11 +103,11 @@ Register the Stripe connector plugin's payout provider on the payout module. A m
 
 ```ts
 {
-  resolve: "@mercurjs/core/modules/payout",
+  resolve: "@fox-mall/core/modules/payout",
   options: {
     providers: [
       {
-        resolve: "@mercurjs/stripe-connector-plugin/providers/payout-stripe-connect",
+        resolve: "@fox-mall/stripe-connector-plugin/providers/payout-stripe-connect",
         id: "stripe-connect",
         options: {
           apiKey: process.env.STRIPE_SECRET_KEY,

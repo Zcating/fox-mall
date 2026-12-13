@@ -1,5 +1,5 @@
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 
 import { SettlementStatus } from "../../../types/common"
 import { resolveConnector } from "../../../utils/payout-module"

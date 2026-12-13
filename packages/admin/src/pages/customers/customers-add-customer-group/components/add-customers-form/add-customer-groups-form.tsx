@@ -23,8 +23,8 @@ import { useCustomerGroupTableColumns } from "../../../../../hooks/table/columns
 import { useCustomerGroupTableFilters } from "../../../../../hooks/table/filters/use-customer-group-table-filters";
 import { useCustomerGroupTableQuery } from "../../../../../hooks/table/query/use-customer-group-table-query";
 import { useDataTable } from "../../../../../hooks/use-data-table";
-import { ClientError } from "@mercurjs/client";
-import { isForbidden, SectionNoAccess } from "@mercurjs/dashboard-shared";
+import { ClientError } from "@fox-mall/client";
+import { isForbidden, SectionNoAccess } from "@fox-mall/dashboard-shared";
 
 type AddCustomerGroupsFormProps = {
   customerId: string;

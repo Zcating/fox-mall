@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import { Button, toast } from "@medusajs/ui"
 import { ColumnDef } from "@tanstack/react-table"
 import { useCallback, useMemo, useRef } from "react"
@@ -11,7 +11,7 @@ import {
   SectionNoAccess,
   useCan,
   useExtendableGrid,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { Thumbnail } from "../../../../components/common/thumbnail"
 import {

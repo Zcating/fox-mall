@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "@medusajs/ui";
-import type { OnboardingStep } from "@mercurjs/dashboard-shared";
+import type { OnboardingStep } from "@fox-mall/dashboard-shared";
 
 import { useCreateSellerAccount, useLogout } from "@hooks/api";
 import { queryClient } from "@lib/query-client";

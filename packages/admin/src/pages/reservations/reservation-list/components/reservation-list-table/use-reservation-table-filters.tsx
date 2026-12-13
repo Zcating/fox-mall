@@ -1,4 +1,4 @@
-import { usePermissions } from "@mercurjs/dashboard-shared"
+import { usePermissions } from "@fox-mall/dashboard-shared"
 import { Filter } from "../../../../../components/table/data-table"
 import { useSellers } from "../../../../../hooks/api/sellers"
 import { useStockLocations } from "../../../../../hooks/api/stock-locations"

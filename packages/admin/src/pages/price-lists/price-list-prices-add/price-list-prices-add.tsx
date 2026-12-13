@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom"
 import { RouteFocusModal } from "../../../components/modals"
 import { TabbedForm } from "../../../components/tabbed-form/tabbed-form"
 import { usePriceList } from "../../../hooks/api"
-import { SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess } from "@fox-mall/dashboard-shared"
 import { usePriceListCurrencyData } from "../common/hooks/use-price-list-currency-data"
 import {
   PriceListPricesAddForm,

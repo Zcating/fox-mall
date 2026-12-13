@@ -4,7 +4,7 @@ sidebarTitle: "Events"
 description: "The payout webhook event, the events the payout workflows emit, and the data-model events of the Payout module."
 ---
 
-The Payout module’s events are named in `PayoutModuleEvents` from `@mercurjs/types`. `payout.webhook_received` carries provider webhooks to the shipped subscriber; the others come from the payout workflows. Medusa also emits a created, updated, or deleted event whenever a payout record changes. Subscribe to these for side effects such as seller notifications or operator alerts.
+The Payout module’s events are named in `PayoutModuleEvents` from `@fox-mall/types`. `payout.webhook_received` carries provider webhooks to the shipped subscriber; the others come from the payout workflows. Medusa also emits a created, updated, or deleted event whenever a payout record changes. Subscribe to these for side effects such as seller notifications or operator alerts.
 
 ## PayoutModuleEvents
 
@@ -48,7 +48,7 @@ import {
   MercurModules,
   PayoutAccountStatus,
   PayoutModuleEvents,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 export default async function payoutAccountUpdated({
   event,

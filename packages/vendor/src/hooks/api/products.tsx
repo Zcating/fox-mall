@@ -2,12 +2,12 @@ import {
   ClientError,
   InferClientInput,
   InferClientOutput,
-} from "@mercurjs/client";
+} from "@fox-mall/client";
 import {
   ProductAttributeBatchInput,
   ProductChangeDTO,
   VariantAttributeBatchInput,
-} from "@mercurjs/types";
+} from "@fox-mall/types";
 import {
   InfiniteData,
   QueryKey,

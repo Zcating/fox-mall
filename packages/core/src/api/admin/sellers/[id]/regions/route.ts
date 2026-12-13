@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { HttpTypes as MedusaHttpTypes } from "@medusajs/framework/types"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { linkSellerRegionsWorkflow } from "../../../../../workflows/seller"
 

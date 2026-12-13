@@ -1,7 +1,7 @@
 import { useMemo } from "react"
 
 import { createDataTableColumnHelper, DataTableColumnDef } from "@medusajs/ui"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 import { useTranslation } from "react-i18next"
 
 import { DataTableStatusCell } from "../../../components/data-table/components/data-table-status-cell/data-table-status-cell"

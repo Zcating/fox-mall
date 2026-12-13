@@ -5,7 +5,7 @@ import {
 } from "@medusajs/framework/types"
 import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 import { findOrphanSellerShippingMethods } from "../utils"
 
 type ValidateSellerCartShippingStepInput = {

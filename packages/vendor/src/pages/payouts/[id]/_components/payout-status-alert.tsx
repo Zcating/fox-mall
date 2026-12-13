@@ -1,5 +1,5 @@
 import { Alert } from "@medusajs/ui";
-import { PayoutDTO } from "@mercurjs/types";
+import { PayoutDTO } from "@fox-mall/types";
 import { useTranslation } from "react-i18next";
 
 import { getPayoutStatusReasonLabel } from "../../_components/payout-status";

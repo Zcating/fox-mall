@@ -6,8 +6,8 @@ import {
     deleteOffersWorkflow,
     updateOffersWorkflow,
     upsertOfferPricesWorkflow,
-} from "@mercurjs/core/workflows"
-import { OfferDTO, OfferPriceDTO } from "@mercurjs/types"
+} from "@fox-mall/core/workflows"
+import { OfferDTO, OfferPriceDTO } from "@fox-mall/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
 import { createVendorProduct } from "../../../helpers/create-product"

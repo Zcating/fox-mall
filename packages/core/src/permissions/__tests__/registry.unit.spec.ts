@@ -1,4 +1,4 @@
-import { PermissionDefinition } from "@mercurjs/types"
+import { PermissionDefinition } from "@fox-mall/types"
 
 import {
   getPermissionCatalog,

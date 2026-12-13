@@ -1,6 +1,6 @@
 # Custom Pages
 
-A custom page lets you add new views to the vendor portal. Pages are automatically discovered using file-based routing powered by the `@mercurjs/dashboard-sdk` Vite plugin.
+A custom page lets you add new views to the vendor portal. Pages are automatically discovered using file-based routing powered by the `@fox-mall/dashboard-sdk` Vite plugin.
 
 > Learn more about the dashboard SDK in the [Mercur documentation](https://docs.mercurjs.com).
 
@@ -47,7 +47,7 @@ To add your page to the sidebar navigation, export a `config` object from the pa
 
 ```tsx
 import { Tag } from "@medusajs/icons"
-import type { RouteConfig } from "@mercurjs/dashboard-sdk"
+import type { RouteConfig } from "@fox-mall/dashboard-sdk"
 
 export const config: RouteConfig = {
   label: "Blog",
@@ -138,21 +138,21 @@ Beyond adding whole new pages, you can augment the **built-in** vendor pages
 without forking them: inject widgets into documented zones, add validated custom
 fields to forms, extend detail sections and list tables, and reorder the
 sidebar. Each concern is a single file under a well-known folder, discovered by
-the same `@mercurjs/dashboard-sdk` build-time crawl used for routes.
+the same `@fox-mall/dashboard-sdk` build-time crawl used for routes.
 
 ## Typed targets are pre-wired
 
 `src/extension-targets.d.ts` ships in this app:
 
 ```ts
-/// <reference types="@mercurjs/vendor/extension-targets" />
+/// <reference types="@fox-mall/vendor/extension-targets" />
 ```
 
 This one line registers the built-in zone / model / navigation ids (generated
-and shipped by `@mercurjs/vendor`) for the **whole app**, so every extension file
+and shipped by `@fox-mall/vendor`) for the **whole app**, so every extension file
 gets typed targets with **no per-file import**. A typo in a `zone`, `model`, or
 nav `id` fails type-check. Keep this file; you don't need to import
-`@mercurjs/vendor/extension-targets` anywhere else.
+`@fox-mall/vendor/extension-targets` anywhere else.
 
 ## Widgets — `src/widgets/*.tsx`
 
@@ -160,7 +160,7 @@ Attach a component to a named zone; placement is the zone-id suffix
 (`before | after | replace`).
 
 ```tsx
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 
 export const config = defineWidgetConfig({
   zone: "product.list.before",
@@ -177,8 +177,8 @@ One model-scoped file owns form fields, detail-section displays, and list-table
 columns/filters/bulk actions.
 
 ```tsx
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
-import { createFormHelper } from "@mercurjs/dashboard-shared"
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
+import { createFormHelper } from "@fox-mall/dashboard-shared"
 
 const form = createFormHelper<{ metadata?: Record<string, unknown> }>()
 
@@ -207,7 +207,7 @@ Reorder, hide, relabel, or re-parent built-in sidebar items from a single
 host-owned file.
 
 ```ts
-import { defineNavigationConfig } from "@mercurjs/dashboard-sdk"
+import { defineNavigationConfig } from "@fox-mall/dashboard-sdk"
 
 export default defineNavigationConfig({
   items: [

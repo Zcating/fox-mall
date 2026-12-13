@@ -43,7 +43,7 @@ You need:
     ```ts title="src/api/admin/payout-setup/[id]/onboarding/route.ts"
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
     import { MedusaError } from "@medusajs/framework/utils"
-    import { createOnboardingWorkflow } from "@mercurjs/core/workflows"
+    import { createOnboardingWorkflow } from "@fox-mall/core/workflows"
     import { getPayoutAccountId } from "./helpers"
 
     export async function POST(req: MedusaRequest, res: MedusaResponse) {

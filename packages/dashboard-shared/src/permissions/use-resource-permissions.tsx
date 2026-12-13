@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import type { PermissionKey } from "@mercurjs/dashboard-sdk"
+import type { PermissionKey } from "@fox-mall/dashboard-sdk"
 import { usePermissions } from "./use-permissions"
 
 /**

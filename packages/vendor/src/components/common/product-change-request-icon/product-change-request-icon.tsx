@@ -1,7 +1,7 @@
 import { ExclamationCircle } from "@medusajs/icons";
 import { Tooltip } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
-import { ProductChangeRequestDTO } from "@mercurjs/types";
+import { ProductChangeRequestDTO } from "@fox-mall/types";
 
 type ProductChangeRequestIconProps = {
   changeRequest?: ProductChangeRequestDTO | null;

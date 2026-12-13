@@ -1,4 +1,4 @@
-import { ProductChangeActionDTO, ProductChangeActionType } from "@mercurjs/types"
+import { ProductChangeActionDTO, ProductChangeActionType } from "@fox-mall/types"
 import { describe, expect, test } from "vitest"
 
 import { buildProductChangeView } from "./product-change-diff"

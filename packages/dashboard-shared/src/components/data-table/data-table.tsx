@@ -1,4 +1,4 @@
-import type { Permission } from "@mercurjs/dashboard-sdk"
+import type { Permission } from "@fox-mall/dashboard-sdk"
 import { usePermissionGate } from "../../permissions/use-permission-gate"
 import {
   usePermittedCommands,

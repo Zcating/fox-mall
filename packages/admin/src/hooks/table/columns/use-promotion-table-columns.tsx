@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"

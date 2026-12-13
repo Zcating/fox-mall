@@ -3,7 +3,7 @@ import {
   vendorAuth,
   vendorSellerStore,
   vendorTokenStore,
-} from '@mercurjs/client'
+} from '@fox-mall/client'
 
 export const getAuthToken = () => vendorTokenStore.get()
 export const setAuthToken = (token: string) => vendorTokenStore.set(token)

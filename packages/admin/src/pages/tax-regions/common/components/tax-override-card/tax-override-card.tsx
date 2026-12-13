@@ -17,12 +17,12 @@ import { Collapsible as RadixCollapsible } from "radix-ui"
 import { ComponentPropsWithoutRef } from "react"
 import { useTranslation } from "react-i18next"
 
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 import {
   isForbidden,
   usePermissions,
-} from "@mercurjs/dashboard-shared"
-import type { PermissionKey } from "@mercurjs/dashboard-sdk"
+} from "@fox-mall/dashboard-shared"
+import type { PermissionKey } from "@fox-mall/dashboard-sdk"
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { useProductTypes } from "../../../../../hooks/api/product-types"
 import { useProducts } from "../../../../../hooks/api/products"

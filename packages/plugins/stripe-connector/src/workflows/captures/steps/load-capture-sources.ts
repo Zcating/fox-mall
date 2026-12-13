@@ -1,6 +1,6 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { ORDER_FULFILLMENT_FIELDS } from "@mercurjs/core/workflows/payout/utils/fulfillment-status"
+import { ORDER_FULFILLMENT_FIELDS } from "@fox-mall/core/workflows/payout/utils/fulfillment-status"
 
 import { resolveConnector } from "../../../utils/payout-module"
 import { CaptureDecisionOptions, CaptureSources } from "../utils/capture-rows"

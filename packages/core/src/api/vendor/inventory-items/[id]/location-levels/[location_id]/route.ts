@@ -10,7 +10,7 @@ import {
   deleteInventoryLevelsWorkflow,
   updateInventoryLevelsWorkflow,
 } from "@medusajs/core-flows"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { validateSellerStockLocations } from "../../../../stock-locations/helpers"
 import { refetchInventoryItem, validateSellerInventoryItem } from "../../../helpers"

@@ -4,7 +4,7 @@ import customFieldsLoader from "./loaders"
 
 export const CUSTOM_FIELDS_MODULE = "custom_fields"
 
-export { BaseField, EnumField, Field, CustomFieldsModuleOptions } from "@mercurjs/types"
+export { BaseField, EnumField, Field, CustomFieldsModuleOptions } from "@fox-mall/types"
 
 export type { CustomFieldsModuleService }
 

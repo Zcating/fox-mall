@@ -1,4 +1,4 @@
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 
 export const isClientError = (error: any): error is ClientError => {
   return error instanceof ClientError

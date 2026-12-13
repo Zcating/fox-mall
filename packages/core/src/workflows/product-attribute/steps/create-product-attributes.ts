@@ -1,5 +1,5 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { CreateProductAttributeDTO, MercurModules } from "@mercurjs/types"
+import { CreateProductAttributeDTO, MercurModules } from "@fox-mall/types"
 
 import type ProductAttributeModuleService from "../../../modules/product-attribute/service"
 

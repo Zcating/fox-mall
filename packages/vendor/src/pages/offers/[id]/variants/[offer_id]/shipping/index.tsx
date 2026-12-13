@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import { Button, Heading, Select, toast } from "@medusajs/ui"
 import { useForm } from "react-hook-form"

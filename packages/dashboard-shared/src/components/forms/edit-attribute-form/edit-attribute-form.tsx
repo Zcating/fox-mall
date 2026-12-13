@@ -3,7 +3,7 @@ import { Button, InlineTip, Input, Label } from "@medusajs/ui"
 import {
   AttributeType,
   ProductAttributeBatchInput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import * as zod from "zod"

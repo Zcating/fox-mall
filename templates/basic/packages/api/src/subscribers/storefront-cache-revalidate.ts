@@ -3,7 +3,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import {
   OfferWorkflowEvents,
   ProductWorkflowEvents,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 type EventPayload = {
   id?: string

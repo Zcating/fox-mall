@@ -6,12 +6,12 @@ description: "What runs in Magento and in Mercur, the three channels between the
 
 The connector keeps two systems in step without making either depend on the other at every request. Magento holds a local mirror of Mercur's sellers and offers and serves the storefront from it. Mercur stays the source of truth for marketplace data and tells Magento when it changes. They only talk in real time during checkout, when Magento needs seller shipping prices and an order per seller.
 
-<img className="block dark:hidden" src="/images/figures/magento2-architecture-light.svg" alt="Magento 2, running the nine Mercur modules, sits above Mercur, running @mercurjs/magento2-connector-plugin beside the marketplace modules. Between them are three channels: the Admin API with a secret key and the Store API with a publishable key, which Magento calls, and signed webhooks to POST /mercur/webhook, which Mercur sends." />
-<img className="hidden dark:block" src="/images/figures/magento2-architecture-dark.svg" alt="Magento 2, running the nine Mercur modules, sits above Mercur, running @mercurjs/magento2-connector-plugin beside the marketplace modules. Between them are three channels: the Admin API with a secret key and the Store API with a publishable key, which Magento calls, and signed webhooks to POST /mercur/webhook, which Mercur sends." />
+<img className="block dark:hidden" src="/images/figures/magento2-architecture-light.svg" alt="Magento 2, running the nine Mercur modules, sits above Mercur, running @fox-mall/magento2-connector-plugin beside the marketplace modules. Between them are three channels: the Admin API with a secret key and the Store API with a publishable key, which Magento calls, and signed webhooks to POST /mercur/webhook, which Mercur sends." />
+<img className="hidden dark:block" src="/images/figures/magento2-architecture-dark.svg" alt="Magento 2, running the nine Mercur modules, sits above Mercur, running @fox-mall/magento2-connector-plugin beside the marketplace modules. Between them are three channels: the Admin API with a secret key and the Store API with a publishable key, which Magento calls, and signed webhooks to POST /mercur/webhook, which Mercur sends." />
 
 ## The two halves
 
-### In Mercur: `@mercurjs/magento2-connector-plugin`
+### In Mercur: `@fox-mall/magento2-connector-plugin`
 
 A Medusa plugin you add to your Mercur API. It adds four things:
 

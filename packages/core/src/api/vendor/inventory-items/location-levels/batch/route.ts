@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { batchInventoryItemLevelsWorkflow } from "@medusajs/core-flows"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { validateSellerStockLocations } from "../../../stock-locations/helpers"
 import {

@@ -26,7 +26,7 @@ import { useMe, useCreateInvite, useInvites } from "@hooks/api";
 import { useUserInviteTableQuery } from "@hooks/table/query";
 import { useDataTable } from "@hooks/use-data-table";
 import { isFetchError } from "@lib/is-fetch-error";
-import { MemberInviteDTO, SellerRole } from "@mercurjs/types";
+import { MemberInviteDTO, SellerRole } from "@fox-mall/types";
 
 const ROLE_OPTIONS = [
   {

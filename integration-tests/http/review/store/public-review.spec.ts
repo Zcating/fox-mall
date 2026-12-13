@@ -5,8 +5,8 @@ import {
   MedusaContainer,
 } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
-import { ReviewWorkflowEvents } from "@mercurjs/core/workflows"
-import { MercurModules, ReviewDTO, ReviewReference } from "@mercurjs/types"
+import { ReviewWorkflowEvents } from "@fox-mall/core/workflows"
+import { MercurModules, ReviewDTO, ReviewReference } from "@fox-mall/types"
 
 import {
   adminHeaders,

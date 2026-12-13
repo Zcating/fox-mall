@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { AttributeScope, AttributeType } from "@mercurjs/types"
+import { AttributeScope, AttributeType } from "@fox-mall/types"
 import {
   createFindParams,
   createOperatorMap,

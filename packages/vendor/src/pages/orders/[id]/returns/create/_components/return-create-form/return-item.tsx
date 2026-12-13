@@ -1,5 +1,5 @@
 import { ChatBubble, DocumentText, XCircle, XMark } from "@medusajs/icons"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import {
   AdminOrderLineItem,

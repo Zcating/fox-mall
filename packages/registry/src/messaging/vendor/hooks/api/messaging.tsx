@@ -6,9 +6,9 @@ import {
   UseQueryOptions,
   UseMutationOptions,
 } from "@tanstack/react-query"
-import { queryKeysFactory } from "@mercurjs/dashboard-shared"
+import { queryKeysFactory } from "@fox-mall/dashboard-shared"
 import { client } from "../../lib/client"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 
 const CONVERSATIONS_QUERY_KEY = "vendor_conversations" as const
 export const conversationsQueryKeys = queryKeysFactory(CONVERSATIONS_QUERY_KEY)

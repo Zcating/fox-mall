@@ -1,6 +1,6 @@
 import { ExclamationCircle } from "@medusajs/icons";
 import { Container, Heading, Tooltip } from "@medusajs/ui";
-import { PayoutDTO, PayoutReversalDTO } from "@mercurjs/types";
+import { PayoutDTO, PayoutReversalDTO } from "@fox-mall/types";
 import { createColumnHelper } from "@tanstack/react-table";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";

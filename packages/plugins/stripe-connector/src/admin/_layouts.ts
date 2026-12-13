@@ -1,4 +1,4 @@
-import { defineLayoutPreferences } from "@mercurjs/dashboard-sdk"
+import { defineLayoutPreferences } from "@fox-mall/dashboard-sdk"
 
 export default defineLayoutPreferences({
   "nav.main": {

@@ -1,5 +1,5 @@
 import { ExtendedAdminProduct } from "@custom-types/products"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import { Button, toast } from "@medusajs/ui"
 import { HttpTypes } from "@medusajs/types"

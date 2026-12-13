@@ -1,6 +1,6 @@
 import { Children, ReactNode } from "react"
 import { Navigate } from "react-router-dom"
-import { WidgetZone } from "@mercurjs/dashboard-shared"
+import { WidgetZone } from "@fox-mall/dashboard-shared"
 
 import { SingleColumnPage } from "../../../components/layout/pages"
 import { SingleColumnPageSkeleton } from "../../../components/common/skeleton"

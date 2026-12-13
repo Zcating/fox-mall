@@ -7,7 +7,7 @@ import {
   currencies,
   useDocumentDirection,
   useRouteModal,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useForm } from "react-hook-form"
 import * as zod from "zod"
 

@@ -65,7 +65,7 @@ Canonical files: `modules/payment/src/services/payment-module.ts` and `payment-p
 - `query.graph` can't filter by a cross-module link relation in every case. Check the existing Mercur usage first.
 - A link alias that matches a relation name on the same module silently breaks resolution (e.g. `images` on ProductCategory).
 - `fields` params: unprefixed fields replace route defaults; prefix with `+`/`-` to merge.
-- Events: `emitEventStep({ eventName, data })` in the workflow, with names from `@mercurjs/types` constants.
+- Events: `emitEventStep({ eventName, data })` in the workflow, with names from `@fox-mall/types` constants.
 
 ## Overrides of Medusa routes
 

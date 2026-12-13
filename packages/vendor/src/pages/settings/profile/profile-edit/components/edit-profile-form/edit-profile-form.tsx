@@ -6,7 +6,7 @@ import {
   FormExtensionZone,
   useExtendableForm,
   useExtension,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { Form } from "../../../../../../components/common/form"
 import { RouteDrawer, useRouteModal } from "../../../../../../components/modals"

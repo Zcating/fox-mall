@@ -4,12 +4,12 @@ sidebarTitle: "Extend the Panels"
 description: "Add pages, widgets, navigation overrides, and form and table fields to the admin and vendor panels without forking."
 ---
 
-Both the admin panel and the vendor portal run on the same SDK, `@mercurjs/dashboard-sdk`. You customize them by dropping files under `src/`.
+Both the admin panel and the vendor portal run on the same SDK, `@fox-mall/dashboard-sdk`. You customize them by dropping files under `src/`.
 
 Customization is file-based and convention-driven. You add pages, widgets, and field extensions by placing files under `src/`, and you shape navigation through a single file. Nothing is registered by hand. The SDK crawls your `src/` at build time and wires everything in.
 
 <Info>
-  **Coming from Medusa?** The extension model is deliberately Medusa-shaped. The helpers you know, such as `defineWidgetConfig`, `defineRouteConfig`, `defineCustomFieldsConfig`, and `createFormHelper`, all exist here, re-exported from `@mercurjs/dashboard-sdk` (without Medusa's `unstable_` prefix). Two things differ. Mercur ships two panels (admin and vendor) from one framework, so a file only ever targets the panel it lives in (there is no `surface` field), and widget zones carry a `before | after` placement suffix on the zone id. Everything is additive by default: your contribution augments the built-in page instead of replacing it.
+  **Coming from Medusa?** The extension model is deliberately Medusa-shaped. The helpers you know, such as `defineWidgetConfig`, `defineRouteConfig`, `defineCustomFieldsConfig`, and `createFormHelper`, all exist here, re-exported from `@fox-mall/dashboard-sdk` (without Medusa's `unstable_` prefix). Two things differ. Mercur ships two panels (admin and vendor) from one framework, so a file only ever targets the panel it lives in (there is no `surface` field), and widget zones carry a `before | after` placement suffix on the zone id. Everything is additive by default: your contribution augments the built-in page instead of replacing it.
 </Info>
 
 ## The extension mechanisms
@@ -49,7 +49,7 @@ All configuration lives in the panel app's Vite config. There is no separate `me
     ```typescript vite.config.ts
     import { defineConfig } from 'vite'
     import react from '@vitejs/plugin-react'
-    import { mercurDashboardPlugin } from '@mercurjs/dashboard-sdk'
+    import { mercurDashboardPlugin } from '@fox-mall/dashboard-sdk'
 
     export default defineConfig({
       plugins: [
@@ -69,13 +69,13 @@ All configuration lives in the panel app's Vite config. There is no separate `me
     The plugin doesn't read `.env` itself. Load environment variables in `vite.config.ts` (for example with Vite's `loadEnv`) and pass them into the plugin options, as the starter template does with `backendUrl`.
   </Step>
   <Step title="Register typed extension targets (once per panel)">
-    Widgets, navigation, and custom fields target typed ids (zone ids, nav item ids, model field ids) that each panel package generates from its own built-in pages and ships as `@mercurjs/{admin,vendor}/extension-targets`. Register them once so the ids resolve in every extension file, with a single ambient reference in your app's `src`.
+    Widgets, navigation, and custom fields target typed ids (zone ids, nav item ids, model field ids) that each panel package generates from its own built-in pages and ships as `@fox-mall/{admin,vendor}/extension-targets`. Register them once so the ids resolve in every extension file, with a single ambient reference in your app's `src`.
 
     ```typescript apps/vendor/src/extension-targets.d.ts
-    /// <reference types="@mercurjs/vendor/extension-targets" />
+    /// <reference types="@fox-mall/vendor/extension-targets" />
     ```
 
-    For the admin app, reference `@mercurjs/admin/extension-targets` instead. With this file present, a typo in a zone, model, field, or nav id fails `tsc` instead of silently doing nothing at runtime. `create-mercur-app` ships this file already.
+    For the admin app, reference `@fox-mall/admin/extension-targets` instead. With this file present, a typo in a zone, model, field, or nav id fails `tsc` instead of silently doing nothing at runtime. `create-mercur-app` ships this file already.
   </Step>
   <Step title="Restart after config changes">
     Options are applied at build time through virtual modules. Adding or removing routes, widgets, and custom-field files hot-reloads automatically, but changes to the plugin options (in `vite.config.ts`) require a dev-server restart.
@@ -101,7 +101,7 @@ All configuration lives in the panel app's Vite config. There is no separate `me
 A widget injects a React component at a named zone on a built-in page. Drop a file under `src/widgets/`, export the component as the default and a `config` built with `defineWidgetConfig`.
 
 ```tsx src/widgets/product-list-banner.tsx
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import { Container, Text } from "@medusajs/ui"
 
 export const config = defineWidgetConfig({
@@ -137,7 +137,7 @@ The full set of valid zones is typed as `WidgetZoneId` and generated into each p
 Custom drop-in routes place their own sidebar item via `defineRouteConfig` (see [Add a page](#add-a-page)). To reshape the built-in sidebar items, author a single host-owned file, `src/_navigation.ts`.
 
 ```ts src/_navigation.ts
-import { defineNavigationConfig } from "@mercurjs/dashboard-sdk"
+import { defineNavigationConfig } from "@fox-mall/dashboard-sdk"
 
 export default defineNavigationConfig({
   items: [
@@ -162,8 +162,8 @@ Walk through it in [Customize navigation](/rc/resources/tutorials/customize-navi
 A custom field adds validated fields to a model's built-in create and edit forms, replaces, removes, or adds fields in its detail sections, and adds columns to its list table, all from one model-scoped file. Drop `src/custom-fields/<model>.tsx` and default-export a `defineCustomFieldsConfig`.
 
 ```tsx src/custom-fields/product.tsx
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
-import { createFormHelper } from "@mercurjs/dashboard-shared"
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
+import { createFormHelper } from "@fox-mall/dashboard-shared"
 import { Text } from "@medusajs/ui"
 
 const form = createFormHelper<{ metadata?: Record<string, unknown> }>()
@@ -222,7 +222,7 @@ For the full walkthrough (forms, sections, and list columns), see [Extend forms 
 
     ```tsx src/routes/reviews/page.tsx
     import { Star } from "@medusajs/icons"
-    import type { RouteConfig } from "@mercurjs/dashboard-sdk"
+    import type { RouteConfig } from "@fox-mall/dashboard-sdk"
 
     export const config: RouteConfig = {
       label: "Reviews",
@@ -280,7 +280,7 @@ A plugin that ships its own pages usually needs its own permission keys. Declare
 **1. Define the keys on the server.** Import the definitions file once (for example from your module's `index.ts`) so the keys join the catalog:
 
 ```typescript src/permissions.ts
-import { defineMercurPermissions } from "@mercurjs/core/permissions/registry"
+import { defineMercurPermissions } from "@fox-mall/core/permissions/registry"
 
 export const messagingPermissions = defineMercurPermissions([
   { key: "messaging", group: "messaging", surface: ["vendor"], rights: ["view", "edit", "manage"] },
@@ -292,7 +292,7 @@ Guard the plugin's API routes with the same key (`requirePermission("messaging",
 **2. Register the keys with the dashboard SDK.** `PermissionKey` is built from the `PermissionKeys` interface, so augment it:
 
 ```typescript src/permissions.d.ts
-declare module "@mercurjs/dashboard-sdk" {
+declare module "@fox-mall/dashboard-sdk" {
   interface PermissionKeys {
     messaging: true
   }
@@ -304,7 +304,7 @@ export {}
 The key now type-checks everywhere the SDK accepts a permission:
 
 ```tsx src/routes/messages/page.tsx
-import type { RouteConfig, RouteHandle } from "@mercurjs/dashboard-sdk"
+import type { RouteConfig, RouteHandle } from "@fox-mall/dashboard-sdk"
 
 export const config: RouteConfig = {
   label: "Messages",
@@ -377,7 +377,7 @@ mercurDashboardPlugin({
 
 <AccordionGroup>
   <Accordion title="Can I use Medusa's defineWidgetConfig and widget zones?">
-    Yes. `defineWidgetConfig` is re-exported from `@mercurjs/dashboard-sdk` and drives file-based widgets under `src/widgets/`. The difference from Medusa is the `before | after` placement suffix on the zone id and that each panel ships its own typed zone set. See [Add a widget](/rc/resources/tutorials/add-a-widget).
+    Yes. `defineWidgetConfig` is re-exported from `@fox-mall/dashboard-sdk` and drives file-based widgets under `src/widgets/`. The difference from Medusa is the `before | after` placement suffix on the zone id and that each panel ships its own typed zone set. See [Add a widget](/rc/resources/tutorials/add-a-widget).
   </Accordion>
   <Accordion title="How do I add a field to a built-in form or detail page?">
     Use `defineCustomFieldsConfig` in `src/custom-fields/<model>.tsx`. `forms[]` adds validated fields to create and edit forms, and `displays[]` adds, replaces, or removes fields in detail sections. See [Extend forms and tables](/rc/resources/tutorials/extend-forms-and-tables).
@@ -389,7 +389,7 @@ mercurDashboardPlugin({
     A sidebar item is only generated when the route file exports a `config` object with a `label`. Also check that the file is named exactly `page.tsx` (or `.ts`/`.jsx`/`.js`) under `src/routes/` and has a **default** export. Files without one are skipped entirely.
   </Accordion>
   <Accordion title="Why does my widget / custom field / nav override not type-check?">
-    Make sure the panel's typed targets are registered with a single `src/extension-targets.d.ts` containing `/// <reference types="@mercurjs/vendor/extension-targets" />` (or the admin equivalent). Without it, zone, model, and nav ids aren't known to TypeScript. `create-mercur-app` ships this file.
+    Make sure the panel's typed targets are registered with a single `src/extension-targets.d.ts` containing `/// <reference types="@fox-mall/vendor/extension-targets" />` (or the admin equivalent). Without it, zone, model, and nav ids aren't known to TypeScript. `create-mercur-app` ships this file.
   </Accordion>
   <Accordion title="Is there a mercur.config.ts file?">
     No. All panel configuration is passed inline to `mercurDashboardPlugin()` in `vite.config.ts`. If you've seen references to a separate config file, they're outdated.

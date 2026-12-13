@@ -53,7 +53,7 @@ Categories and collections link to Mercur's media module through `media_images` 
 Medusa lets a product belong to several categories. Mercur's `assignProductsToCategoryWorkflow` keeps one category per product: adding a product to a category replaces the categories it had.
 
 ```ts
-import { assignProductsToCategoryWorkflow } from "@mercurjs/core/workflows"
+import { assignProductsToCategoryWorkflow } from "@fox-mall/core/workflows"
 
 await assignProductsToCategoryWorkflow(container).run({
   input: { id: "pcat_01JD8Q1234567", add: ["prod_01JD8Q1234567"] },

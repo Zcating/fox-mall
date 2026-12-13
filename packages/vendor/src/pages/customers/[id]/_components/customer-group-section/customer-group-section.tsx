@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { DisplayExtensionZone, PermissionAction } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, PermissionAction } from "@fox-mall/dashboard-shared"
 import {
   Button,
   Checkbox,

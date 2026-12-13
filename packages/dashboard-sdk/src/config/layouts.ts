@@ -15,7 +15,7 @@ export type LayoutSection = {
  * registers its sections by augmenting this interface:
  *
  * @example
- * declare module "@mercurjs/dashboard-sdk" {
+ * declare module "@fox-mall/dashboard-sdk" {
  *   interface LayoutSectionRegistry {
  *     "erp:three-column": "main" | "left" | "right"
  *   }

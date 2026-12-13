@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import i18n from "i18next"
 import { useTranslation } from "react-i18next"
 import { toast } from "@medusajs/ui"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 import { useFeatureFlag } from "../providers/feature-flag-provider"
 import {
   useViewConfigurations as useViewConfigurationsBase,

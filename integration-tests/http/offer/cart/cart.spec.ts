@@ -16,7 +16,7 @@ import {
 } from "../../../helpers/create-admin-user"
 import { createVendorProduct } from "../../../helpers/create-product"
 import { approveSeller } from "../../../helpers/split-order-checkout"
-import { MercurModules, SellerStatus } from "@mercurjs/types"
+import { MercurModules, SellerStatus } from "@fox-mall/types"
 
 jest.setTimeout(120000)
 

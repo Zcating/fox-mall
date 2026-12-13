@@ -1,4 +1,4 @@
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 import i18n, { TFunction } from "i18next"
 import { PriceListDateStatus, PriceListStatus } from "./constants"
 

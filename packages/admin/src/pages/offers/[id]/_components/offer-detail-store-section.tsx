@@ -1,4 +1,4 @@
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 
 import { useSeller } from "../../../../hooks/api/sellers"
 import { OfferStoreSidebar } from "./offer-store-sidebar"

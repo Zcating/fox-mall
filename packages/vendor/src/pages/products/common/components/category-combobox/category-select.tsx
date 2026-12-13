@@ -2,7 +2,7 @@ import { Check, TrianglesMini } from "@medusajs/icons"
 import { AdminProductCategoryResponse } from "@medusajs/types"
 import { Text, clx } from "@medusajs/ui"
 import { Select } from "radix-ui"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import {
   CSSProperties,
   ComponentPropsWithoutRef,

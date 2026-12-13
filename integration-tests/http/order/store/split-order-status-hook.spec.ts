@@ -13,7 +13,7 @@ import { StepResponse } from "@medusajs/framework/workflows-sdk"
 import {
     completeCartWithSplitOrdersWorkflow,
     SetOrderStatusHookResult,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 import { createCustomerUser } from "../../../helpers/create-customer-user"
 import {
     adminHeaders,

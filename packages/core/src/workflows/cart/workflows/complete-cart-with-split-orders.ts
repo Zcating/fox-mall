@@ -36,7 +36,7 @@ import {
     validateCartItemsStep,
     validateCartPaymentsStep,
 } from "@medusajs/medusa/core-flows"
-import { CreateOrderGroupDTO, MercurModules, SellerDTO } from "@mercurjs/types"
+import { CreateOrderGroupDTO, MercurModules, SellerDTO } from "@fox-mall/types"
 import { createOrderGroupStep } from "../../order-group"
 import { OrderGroupWorkflowEvents } from "../../events"
 import {

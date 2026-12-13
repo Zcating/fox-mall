@@ -1,5 +1,5 @@
 import { model } from "@medusajs/framework/utils"
-import { AttributeScope, AttributeType } from "@mercurjs/types"
+import { AttributeScope, AttributeType } from "@fox-mall/types"
 
 import ProductAttributeValue from "./product-attribute-value"
 

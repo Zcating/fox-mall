@@ -1,6 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
-import { usePermissions } from "@mercurjs/dashboard-shared"
-import { OfferDTO } from "@mercurjs/types"
+import { usePermissions } from "@fox-mall/dashboard-shared"
+import { OfferDTO } from "@fox-mall/types"
 import { useEffect, useMemo } from "react"
 import { useWatch } from "react-hook-form"
 

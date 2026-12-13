@@ -4,7 +4,7 @@ import {
   WithAdditionalData,
 } from "@medusajs/medusa/api/utils/validators"
 import { AdditionalData } from "@medusajs/framework/types"
-import { SellerRole } from "@mercurjs/types"
+import { SellerRole } from "@fox-mall/types"
 import { z } from "zod"
 
 import { httpUrl } from "../../utils/http-url"

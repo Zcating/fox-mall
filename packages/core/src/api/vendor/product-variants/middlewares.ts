@@ -10,7 +10,7 @@ import {
   MedusaResponse,
   MiddlewareRoute,
 } from "@medusajs/framework/http"
-import { ProductStatus } from "@mercurjs/types"
+import { ProductStatus } from "@fox-mall/types"
 
 import {
   getProductIdsRestrictedFromSeller,

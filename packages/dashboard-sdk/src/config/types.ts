@@ -9,7 +9,7 @@ import type { LayoutEntryId } from "./layouts"
  * zone their own page renders. The helper unions read off the interface keys.
  *
  * @example
- * declare module "@mercurjs/dashboard-sdk" {
+ * declare module "@fox-mall/dashboard-sdk" {
  *   interface WidgetZoneRegistry {
  *     "erp.dashboard.before": true
  *   }

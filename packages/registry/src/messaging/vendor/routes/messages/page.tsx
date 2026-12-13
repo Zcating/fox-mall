@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import { Badge, Container, Heading, Text, clx } from "@medusajs/ui"
-import type { RouteConfig } from "@mercurjs/dashboard-sdk"
+import type { RouteConfig } from "@fox-mall/dashboard-sdk"
 
 import { useVendorConversations, ConversationDTO } from "../../hooks/api/messaging"
 import { useMessagingSSE } from "../../hooks/api/use-messaging-sse"

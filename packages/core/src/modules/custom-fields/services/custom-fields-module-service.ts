@@ -1,4 +1,4 @@
-import { CustomFieldsModuleOptions } from "@mercurjs/types";
+import { CustomFieldsModuleOptions } from "@fox-mall/types";
 import { FindConfig } from "@medusajs/framework/types";
 import {
     MedusaError,

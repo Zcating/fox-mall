@@ -10,7 +10,7 @@ import {
   CreateCommissionRuleDTO,
   UpdateCommissionRuleDTO,
   CommissionRuleDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { createCommissionRulesStep } from "../steps/create-commission-rules"
 import { updateCommissionRulesStep } from "../steps/update-commission-rules"

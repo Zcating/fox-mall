@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { HttpTypes, ProductChangeDTO } from "@mercurjs/types"
+import { HttpTypes, ProductChangeDTO } from "@fox-mall/types"
 
 import { productEditUpdateVariantsWorkflow } from "../../../../../workflows/product-edit/workflows/product-edit-update-variants"
 import { VendorAddProductVariantType } from "../../validators"

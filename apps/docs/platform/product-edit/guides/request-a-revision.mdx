@@ -10,7 +10,7 @@ Ask a seller to rework a product they’ve proposed, instead of publishing or re
 
 You need the following in place:
 
-- A Mercur server with `@mercurjs/core` installed through `withMercur()`
+- A Mercur server with `@fox-mall/core` installed through `withMercur()`
 - A product with status `proposed`. The workflow fails for any other status
 
 ## Request and notify
@@ -26,7 +26,7 @@ Run the workflow from an admin route, then notify the seller from a subscriber.
       AuthenticatedMedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { requestProductChangeWorkflow } from "@mercurjs/core/workflows"
+    import { requestProductChangeWorkflow } from "@fox-mall/core/workflows"
 
     export async function POST(
       req: AuthenticatedMedusaRequest<{ message: string }>,

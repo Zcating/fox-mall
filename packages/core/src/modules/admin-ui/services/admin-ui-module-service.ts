@@ -1,4 +1,4 @@
-import { DashboardModuleOptions } from "@mercurjs/types"
+import { DashboardModuleOptions } from "@fox-mall/types"
 import { DashboardBase } from "../../../utils/dashboard/dashboard-base"
 
 export default class AdminUIModuleService extends DashboardBase {

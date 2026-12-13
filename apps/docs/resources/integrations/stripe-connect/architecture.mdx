@@ -19,12 +19,12 @@ flowchart LR
 
 | Layer | Package | Owns |
 | --- | --- | --- |
-| Payment provider | `@mercurjs/stripe-connector-plugin/providers/payment-stripe` | The PaymentIntent for the whole cart on the platform account, with manual capture (or automatic with `capture: true`), and its refunds |
-| Payout provider | `@mercurjs/stripe-connector-plugin/providers/payout-stripe-connect` | Express accounts, onboarding and login links, a Transfer per payout, a Transfer reversal per refund, and Connect webhooks |
-| Payout module | `@mercurjs/core/modules/payout` | `payout_account`, its `onboarding` link, one `payout` per seller order and one `payout_reversal` per later refund, with their statuses |
+| Payment provider | `@fox-mall/stripe-connector-plugin/providers/payment-stripe` | The PaymentIntent for the whole cart on the platform account, with manual capture (or automatic with `capture: true`), and its refunds |
+| Payout provider | `@fox-mall/stripe-connector-plugin/providers/payout-stripe-connect` | Express accounts, onboarding and login links, a Transfer per payout, a Transfer reversal per refund, and Connect webhooks |
+| Payout module | `@fox-mall/core/modules/payout` | `payout_account`, its `onboarding` link, one `payout` per seller order and one `payout_reversal` per later refund, with their statuses |
 | Plugin module | `stripe_connector` | Captures, settlements and their lines, adjustments, job runs, checkpoints and the notification log |
-| Plugin jobs and subscribers | `@mercurjs/stripe-connector-plugin` | When to capture, pay out, reverse and settle |
-| Plugin screens | `@mercurjs/stripe-connector-plugin/admin`, `/vendor` | **Integrations → Stripe** and **Settings → Stripe** in the admin, widgets on the order and payout account pages, and the vendor **Stripe** page |
+| Plugin jobs and subscribers | `@fox-mall/stripe-connector-plugin` | When to capture, pay out, reverse and settle |
+| Plugin screens | `@fox-mall/stripe-connector-plugin/admin`, `/vendor` | **Integrations → Stripe** and **Settings → Stripe** in the admin, widgets on the order and payout account pages, and the vendor **Stripe** page |
 
 Core ships no schedule. Its workflows, `createOrderPayoutsWorkflow` and `createPayoutReversalsWorkflow`, decide and send whatever they're called with. The plugin's jobs and subscribers call them, and add the backlog, checkpoints and run records around them.
 

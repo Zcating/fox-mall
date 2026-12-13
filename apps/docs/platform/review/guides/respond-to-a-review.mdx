@@ -49,7 +49,7 @@ Check which reviews a store may answer before you build on this workflow:
       MedusaResponse,
     } from "@medusajs/framework/http"
     import { MedusaError } from "@medusajs/framework/utils"
-    import { respondReviewWorkflow } from "@mercurjs/core/workflows"
+    import { respondReviewWorkflow } from "@fox-mall/core/workflows"
     import { storeOwnsReview } from "./helpers"
 
     export async function POST(req: AuthenticatedMedusaRequest<{
@@ -97,7 +97,7 @@ await respondReviewWorkflow(container).run({
 })
 ```
 
-Import both workflows from `@mercurjs/core/workflows`. The built-in APIs cap `seller_note` at 300 characters, while the workflow itself doesn’t.
+Import both workflows from `@fox-mall/core/workflows`. The built-in APIs cap `seller_note` at 300 characters, while the workflow itself doesn’t.
 
 ## Next steps
 

@@ -1,5 +1,5 @@
 import * as zod from "zod"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 
 import { Button, Heading, Input, Text, Textarea, toast } from "@medusajs/ui"
@@ -10,7 +10,7 @@ import {
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpTypes } from "@medusajs/types"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import React from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"

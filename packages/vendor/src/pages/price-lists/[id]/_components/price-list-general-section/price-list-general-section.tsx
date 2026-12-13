@@ -3,7 +3,7 @@ import { HttpTypes } from "@medusajs/types"
 import { Container, Heading, StatusBadge, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
-import { DisplayExtensionZone, DisplayField } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, DisplayField } from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "@components/common/action-menu"
 import { useDeletePriceListAction } from "../../../common/hooks/use-delete-price-list-action"

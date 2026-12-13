@@ -20,7 +20,7 @@ Each resolution stamps an actor and a time on the record:
 The actor fields are plain text. Vendor routes write the seller id (`sel_…`) into `created_by`, and admin routes write the operator’s user id. Two notes travel with the change: `internal_note` for operators and `external_note` for the seller.
 
 ```ts
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 const productEdit = container.resolve(MercurModules.PRODUCT_EDIT)
 

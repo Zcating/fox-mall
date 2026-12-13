@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Button, Text, toast } from "@medusajs/ui"
 import { HttpTypes } from "@medusajs/types"
-import { ProductChangeStatus, SellerDTO } from "@mercurjs/types"
+import { ProductChangeStatus, SellerDTO } from "@fox-mall/types"
 import {
   ProductChangePanel,
   type ProductChangeAttribute,
@@ -10,7 +10,7 @@ import {
   type ProductChangeVariant,
   usePermissions,
   PermissionAction,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 import { ConfirmPrompt } from "../../../../../components/common/confirm-prompt"

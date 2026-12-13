@@ -1,5 +1,5 @@
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
-import { LayoutComposer, useExtension } from "@mercurjs/dashboard-shared"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
+import { LayoutComposer, useExtension } from "@fox-mall/dashboard-shared"
 
 import { useMe } from "../../../../hooks/api"
 import { ProfileGeneralSection } from "./components/profile-general-section"

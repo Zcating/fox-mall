@@ -7,7 +7,7 @@ import {
   type PermissionMap,
   type PermissionRight,
   type PermissionsContextValue,
-} from "@mercurjs/dashboard-sdk"
+} from "@fox-mall/dashboard-sdk"
 import { PermissionsContext } from "./permissions-context"
 
 export interface PermissionsProviderProps extends PropsWithChildren {

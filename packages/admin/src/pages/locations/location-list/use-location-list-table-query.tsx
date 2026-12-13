@@ -1,5 +1,5 @@
 import { useQueryParams } from "../../../hooks/use-query-params";
-import { InferClientInput } from "@mercurjs/client";
+import { InferClientInput } from "@fox-mall/client";
 import { sdk } from "@/lib/client";
 
 export const useLocationListTableQuery = ({

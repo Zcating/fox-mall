@@ -34,7 +34,7 @@ import {
   ProductStatus,
   type CreateOfferDTO,
   type CreateProductDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import {
   approveSellerWorkflow,
   createOffersWorkflow,
@@ -43,7 +43,7 @@ import {
   createSellerAccountWorkflow,
   createSellerShippingOptionsWorkflow,
   createSellerStockLocationsWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 /**
  * Seeds a marketplace sized for the k6 load tests in /perf.

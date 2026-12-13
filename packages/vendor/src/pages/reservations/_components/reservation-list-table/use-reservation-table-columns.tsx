@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import { DateCell } from "@components/table/table-cells/common/date-cell"
 import { PlaceholderCell } from "@components/table/table-cells/common/placeholder-cell"
 import { ExtendedReservationItem } from "../../../inventory/[id]/_components/reservations-table/use-reservation-list-table-columns"

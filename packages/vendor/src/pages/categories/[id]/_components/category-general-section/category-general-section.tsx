@@ -1,6 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
 import { Container, Heading, Text } from "@medusajs/ui"
-import { DisplayExtensionZone, DisplayField } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, DisplayField } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 type CategoryGeneralSectionProps = {
   category: HttpTypes.AdminProductCategory

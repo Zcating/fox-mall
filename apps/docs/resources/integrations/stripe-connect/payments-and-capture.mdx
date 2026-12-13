@@ -16,7 +16,7 @@ Stripe hides payment methods that can't authorize and capture separately, such a
 
 ```ts title="medusa-config.ts"
 {
-  resolve: "@mercurjs/stripe-connector-plugin/providers/payment-stripe",
+  resolve: "@fox-mall/stripe-connector-plugin/providers/payment-stripe",
   id: "stripe",
   options: {
     apiKey: process.env.STRIPE_API_KEY,

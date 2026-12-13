@@ -1,4 +1,4 @@
-import { useQueryParams } from "@mercurjs/dashboard-shared";
+import { useQueryParams } from "@fox-mall/dashboard-shared";
 
 type UseReviewTableQueryProps = {
   prefix?: string;

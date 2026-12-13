@@ -16,7 +16,7 @@ import {
   MercurModules,
   ProductAttributeValueDTO,
   UpsertProductAttributeValueDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import type ProductAttributeModuleService from "../../../modules/product-attribute/service"
 

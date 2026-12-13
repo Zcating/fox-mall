@@ -1,4 +1,4 @@
-import { adminAuth, adminTokenStore, resolveAuthHeaders } from '@mercurjs/client'
+import { adminAuth, adminTokenStore, resolveAuthHeaders } from '@fox-mall/client'
 
 export const getAuthToken = () => adminTokenStore.get()
 export const setAuthToken = (token: string) => adminTokenStore.set(token)

@@ -3,7 +3,7 @@ import { Button, Input, toast } from "@medusajs/ui"
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 import * as z from "zod"
 import { Form } from "../../../../../components/common/form"

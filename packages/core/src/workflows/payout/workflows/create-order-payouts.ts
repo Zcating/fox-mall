@@ -10,7 +10,7 @@ import {
   when,
 } from "@medusajs/framework/workflows-sdk"
 import { createRemoteLinkStep, emitEventStep, useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { MercurModules, PayoutDTO, PayoutModuleEvents, PayoutStatus } from "@mercurjs/types"
+import { MercurModules, PayoutDTO, PayoutModuleEvents, PayoutStatus } from "@fox-mall/types"
 
 import { createPayoutsStep, processPayoutsStep, updatePayoutsStep } from "../steps"
 import {

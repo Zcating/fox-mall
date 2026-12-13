@@ -1,6 +1,6 @@
 import { WorkflowResponse, createWorkflow, when } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
-import { PayoutModuleEvents } from "@mercurjs/types"
+import { PayoutModuleEvents } from "@fox-mall/types"
 
 import { createOnboardingStep, syncPayoutAccountStep } from "../steps"
 

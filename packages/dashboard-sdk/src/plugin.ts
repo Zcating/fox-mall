@@ -116,7 +116,7 @@ function packageName(specifier: string): string {
 }
 
 // Walks node_modules the way Node does, without going through `exports`:
-// packages such as `@mercurjs/dashboard-shared` only export an `import`
+// packages such as `@fox-mall/dashboard-shared` only export an `import`
 // condition, so `require.resolve` rejects them even though Vite resolves them.
 function findPackageDir(specifier: string, fromDir: string): string | null {
     const name = packageName(specifier);
@@ -411,7 +411,7 @@ function resolvePluginExtensions(
             // Silently skipping leaves the dashboard missing whatever the plugin
             // contributes, with a build that still looks clean.
             console.warn(
-                `[@mercurjs/dashboard-sdk] Could not resolve plugin "${resolve}" from ${configDir}. ` +
+                `[@fox-mall/dashboard-sdk] Could not resolve plugin "${resolve}" from ${configDir}. ` +
                     `Its ${appType} extensions will be missing from the build.`,
             );
             continue;
@@ -559,7 +559,7 @@ async function loadMedusaConfig(
         // the panel is built with base "/" and no plugin extensions, and a panel served
         // under a sub-path (e.g. /dashboard) would then request assets that 404.
         console.warn(
-            `[@mercurjs/dashboard-sdk] Could not load the Medusa config from "${medusaConfigPath}": ` +
+            `[@fox-mall/dashboard-sdk] Could not load the Medusa config from "${medusaConfigPath}": ` +
                 `${error instanceof Error ? error.message : String(error)}. ` +
                 `Building with base "/" and no plugin extensions — if this panel is served ` +
                 `under a sub-path (e.g. /dashboard), its assets will not resolve.`,
@@ -578,7 +578,7 @@ export function mercurDashboardPlugin(pluginConfig: MercurConfig): Vite.Plugin {
     let config: BuiltMercurConfig;
 
     return {
-        name: "@mercurjs/dashboard-sdk",
+        name: "@fox-mall/dashboard-sdk",
         async config(viteConfig) {
             root = viteConfig.root || process.cwd();
             const isDevelopment =
@@ -661,9 +661,9 @@ export function mercurDashboardPlugin(pluginConfig: MercurConfig): Vite.Plugin {
                                     "@medusajs/ui",
                                     "@medusajs/icons",
                                     "@medusajs/dashboard",
-                                    "@mercurjs/client",
-                                    "@mercurjs/dashboard-shared",
-                                    "@mercurjs/dashboard-sdk",
+                                    "@fox-mall/client",
+                                    "@fox-mall/dashboard-shared",
+                                    "@fox-mall/dashboard-sdk",
                                     "@tanstack/react-query",
                                     "@tanstack/react-table",
                                     "react-hook-form",

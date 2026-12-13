@@ -50,7 +50,7 @@ Mercur gives an agent a fast, machine-checkable way to know whether a change is 
 | `bun run build` | Types resolve and the generated client matches the routes |
 | `bun run lint` | Code conforms to the project's rules |
 | Integration tests (`packages/api`) | Backend behavior still holds |
-| `bunx @mercurjs/cli@latest diff` | Local blocks vs. the registry: what changed and what drifted |
+| `bunx @fox-mall/cli@latest diff` | Local blocks vs. the registry: what changed and what drifted |
 
 Because these are objective, an agent can define what "done" looks like, run the checks, read the output, and iterate until they pass, instead of stopping at "looks plausible."
 
@@ -71,8 +71,8 @@ For chat assistants like Claude or ChatGPT, Mercur also publishes a hosted
 
 ### Offline docs
 
-Working without network access, or pinned to an older release? Install `@mercurjs/docs` to get the documentation for that exact version in `node_modules/@mercurjs/docs/` (`llms.txt` plus `content/**/*.mdx`), and point your `AGENTS.md` at it instead.
+Working without network access, or pinned to an older release? Install `@fox-mall/docs` to get the documentation for that exact version in `node_modules/@fox-mall/docs/` (`llms.txt` plus `content/**/*.mdx`), and point your `AGENTS.md` at it instead.
 
 ```bash
-bun add -D @mercurjs/docs
+bun add -D @fox-mall/docs
 ```

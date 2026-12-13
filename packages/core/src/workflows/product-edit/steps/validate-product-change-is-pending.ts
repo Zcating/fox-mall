@@ -1,6 +1,6 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { ProductChangeStatus } from "@mercurjs/types"
+import { ProductChangeStatus } from "@fox-mall/types"
 
 export const validateProductChangeIsPendingStepId =
   "pc-validate-product-change-is-pending"

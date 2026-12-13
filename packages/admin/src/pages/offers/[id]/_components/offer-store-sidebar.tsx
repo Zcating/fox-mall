@@ -1,7 +1,7 @@
 import { TriangleRightMini } from "@medusajs/icons"
 import { Avatar, Container, Heading } from "@medusajs/ui"
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
-import { SellerDTO } from "@mercurjs/types"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
+import { SellerDTO } from "@fox-mall/types"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 

@@ -1,4 +1,4 @@
-import { usePermissionGate } from "@mercurjs/dashboard-shared";
+import { usePermissionGate } from "@fox-mall/dashboard-shared";
 import { Heading, Input, Select } from "@medusajs/ui";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";

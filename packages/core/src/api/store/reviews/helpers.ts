@@ -9,7 +9,7 @@ import {
   ContainerRegistrationKeys,
   MedusaError,
 } from "@medusajs/framework/utils"
-import { ReviewReference, StoreReviewListResponse } from "@mercurjs/types"
+import { ReviewReference, StoreReviewListResponse } from "@fox-mall/types"
 
 import customerReview from "../../../links/customer-review"
 import { StoreGetPublicReviewsParamsType } from "./validators"

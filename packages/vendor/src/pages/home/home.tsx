@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { useNavigate } from "react-router-dom"
-import { usePermissions } from "@mercurjs/dashboard-shared"
+import { usePermissions } from "@fox-mall/dashboard-shared"
 
 import { useLandingRoute } from "../../components/layout/main-layout/main-layout"
 

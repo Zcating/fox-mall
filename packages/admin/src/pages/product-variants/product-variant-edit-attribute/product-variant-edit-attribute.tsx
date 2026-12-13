@@ -10,14 +10,14 @@ import {
   SectionNoAccess,
   isForbidden,
   useCan,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 import {
   useBatchVariantAttributes,
   useProductVariant,
   VariantAttributeBatchPayload,
 } from "../../../hooks/api/products";
-import { VariantAttributeBatchAdd } from "@mercurjs/types";
+import { VariantAttributeBatchAdd } from "@fox-mall/types";
 import { useProductAttribute } from "../../../hooks/api/product-attributes";
 
 export const ProductVariantEditAttribute = () => {

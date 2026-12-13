@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/e2e-host-vendor",
+  "name": "@fox-mall/e2e-host-vendor",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -7,9 +7,9 @@
     "dev": "vite"
   },
   "dependencies": {
-    "@mercurjs/client": "*",
-    "@mercurjs/dashboard-sdk": "*",
-    "@mercurjs/vendor": "*",
+    "@fox-mall/client": "*",
+    "@fox-mall/dashboard-sdk": "*",
+    "@fox-mall/vendor": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

@@ -2,7 +2,7 @@ import { Heading } from "@medusajs/ui"
 import {
   ExtendableFormField,
   FormExtensionZone,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 import { useTabbedForm } from "@components/tabbed-form/tabbed-form"

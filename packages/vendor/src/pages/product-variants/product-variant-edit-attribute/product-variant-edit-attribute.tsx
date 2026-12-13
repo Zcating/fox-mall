@@ -9,8 +9,8 @@ import {
   ProductAttributeBatchPayload,
   RouteDrawer,
   SectionNoAccess,
-} from "@mercurjs/dashboard-shared"
-import { MercurFeatureFlags, VariantAttributeBatchAdd } from "@mercurjs/types"
+} from "@fox-mall/dashboard-shared"
+import { MercurFeatureFlags, VariantAttributeBatchAdd } from "@fox-mall/types"
 
 import { useFeatureFlags } from "@hooks/api"
 import {

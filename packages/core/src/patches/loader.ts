@@ -70,7 +70,7 @@ export function registerOverrides(
   }
 }
 
-// `@mercurjs/core` is not always the first thing to pull in a target package —
+// `@fox-mall/core` is not always the first thing to pull in a target package —
 // `@medusajs/test-utils` requires core-flows before it loads the config. A module already in the cache would keep its
 // unpatched source forever, so the patched files are evicted and required again
 // through the override above.
@@ -179,7 +179,7 @@ function adoptExports(
   }
 }
 
-// Resolved from the patched package, not from `@mercurjs/core`: bun and pnpm
+// Resolved from the patched package, not from `@fox-mall/core`: bun and pnpm
 // give each dependent its own copy, and a `WorkflowManager` from a different
 // copy holds a different registry than the one `createWorkflow` writes to.
 function loadWorkflowManager(packageDir: string): WorkflowManagerLike | null {

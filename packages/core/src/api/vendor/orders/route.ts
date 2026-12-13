@@ -4,7 +4,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework"
 import { OrderDTO } from "@medusajs/framework/types"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import {
   normalizeVendorOrderPayments,

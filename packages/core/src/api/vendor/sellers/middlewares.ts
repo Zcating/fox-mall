@@ -20,7 +20,7 @@ import {
   MedusaError,
 } from "@medusajs/framework/utils"
 import { MiddlewareRoute } from "@medusajs/medusa"
-import { MercurFeatureFlags } from "@mercurjs/types"
+import { MercurFeatureFlags } from "@fox-mall/types"
 
 import * as QueryConfig from "./query-config"
 import {

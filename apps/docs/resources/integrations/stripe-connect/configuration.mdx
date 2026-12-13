@@ -10,7 +10,7 @@ The integration is configured in four places in `medusa-config.ts`, plus two web
 | --- | --- |
 | The plugin entry under `plugins` | Jobs, capture timing, settlements, notifications and alerts |
 | The payment provider on `@medusajs/medusa/payment` | How the cart is charged |
-| The payout provider on `@mercurjs/core/modules/payout` | How connected accounts are created and validated |
+| The payout provider on `@fox-mall/core/modules/payout` | How connected accounts are created and validated |
 | The payout module's own options | Where sellers land after onboarding |
 
 ## Credentials
@@ -27,7 +27,7 @@ The integration is configured in four places in `medusa-config.ts`, plus two web
 module.exports = withMercur({
   plugins: [
     {
-      resolve: "@mercurjs/stripe-connector-plugin",
+      resolve: "@fox-mall/stripe-connector-plugin",
       options: {
         apiKey: process.env.STRIPE_SECRET_KEY,
         webhookSecret: process.env.STRIPE_SELLERS_WEBHOOK_SECRET,
@@ -45,7 +45,7 @@ module.exports = withMercur({
       options: {
         providers: [
           {
-            resolve: "@mercurjs/stripe-connector-plugin/providers/payment-stripe",
+            resolve: "@fox-mall/stripe-connector-plugin/providers/payment-stripe",
             id: "stripe",
             options: {
               apiKey: process.env.STRIPE_SECRET_KEY,
@@ -56,11 +56,11 @@ module.exports = withMercur({
       },
     },
     {
-      resolve: "@mercurjs/core/modules/payout",
+      resolve: "@fox-mall/core/modules/payout",
       options: {
         providers: [
           {
-            resolve: "@mercurjs/stripe-connector-plugin/providers/payout-stripe-connect",
+            resolve: "@fox-mall/stripe-connector-plugin/providers/payout-stripe-connect",
             id: "stripe",
             options: {
               apiKey: process.env.STRIPE_SECRET_KEY,
@@ -126,7 +126,7 @@ A connected account is `active` when every enabled check passes. An account that
 
 ## Payout module
 
-These options belong to `@mercurjs/core/modules/payout` and apply to any provider.
+These options belong to `@fox-mall/core/modules/payout` and apply to any provider.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ These options belong to `@mercurjs/core/modules/payout` and apply to any provide
 
 ## Plugin
 
-These go on the plugin entry under `plugins`, typed by `StripeConnectorPluginOptions` from `@mercurjs/stripe-connector-plugin/types`.
+These go on the plugin entry under `plugins`, typed by `StripeConnectorPluginOptions` from `@fox-mall/stripe-connector-plugin/types`.
 
 ### Credentials
 

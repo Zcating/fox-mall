@@ -1,6 +1,6 @@
 import { MedusaNextFunction, MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { MercurModules } from "@mercurjs/types"
-import type { CustomFieldsModuleService } from "@mercurjs/core/modules/custom-fields"
+import { MercurModules } from "@fox-mall/types"
+import type { CustomFieldsModuleService } from "@fox-mall/core/modules/custom-fields"
 
 export function excludePendingRequestEntities(alias: string) {
   return async function (

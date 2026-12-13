@@ -1,5 +1,5 @@
 import { ModuleProvider } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 import { StripeConnectPayoutProviderService } from "./service"
 

@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useState } from "react"
 
 import { ThumbnailBadge } from "@medusajs/icons"
-import { ListBadge } from "@mercurjs/dashboard-shared"
+import { ListBadge } from "@fox-mall/dashboard-shared"
 import { HttpTypes } from "@medusajs/types"
 import {
   Button,

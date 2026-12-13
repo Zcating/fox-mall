@@ -1,6 +1,6 @@
 import { model } from "@medusajs/framework/utils";
 
-import { PayoutAccountStatus, PayoutKycStatus } from "@mercurjs/types";
+import { PayoutAccountStatus, PayoutKycStatus } from "@fox-mall/types";
 import { Onboarding } from "./onboarding";
 import { Payout } from "./payout";
 

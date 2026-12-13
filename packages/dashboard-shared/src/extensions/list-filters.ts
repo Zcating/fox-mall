@@ -1,4 +1,4 @@
-import type { CustomListFilter } from "@mercurjs/dashboard-sdk"
+import type { CustomListFilter } from "@fox-mall/dashboard-sdk"
 
 type Keyed = { key: string }
 

@@ -1,6 +1,6 @@
-import type { CustomFieldsConfig } from "@mercurjs/dashboard-sdk"
+import type { CustomFieldsConfig } from "@fox-mall/dashboard-sdk"
 
-declare module "@mercurjs/dashboard-sdk" {
+declare module "@fox-mall/dashboard-sdk" {
   interface CustomFieldsRegistry {
     offer: {
       formZones: "create" | "edit"

@@ -1,6 +1,6 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
-import { IOfferModuleService, MercurModules } from "@mercurjs/types"
+import { IOfferModuleService, MercurModules } from "@fox-mall/types"
 
 import {
   adminHeaders,

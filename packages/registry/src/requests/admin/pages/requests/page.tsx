@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom";
-import type { RouteConfig } from "@mercurjs/dashboard-sdk";
+import type { RouteConfig } from "@fox-mall/dashboard-sdk";
 import { InboxSolid } from "@medusajs/icons";
 
 export const config: RouteConfig = {

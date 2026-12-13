@@ -16,13 +16,13 @@ import {
   createOrderPayoutsWorkflow,
   deleteCommissionRatesWorkflow,
   processPayoutWorkflow,
-} from "@mercurjs/core/workflows"
-import { PayoutStatus } from "@mercurjs/types"
-import { getStripeClient } from "@mercurjs/stripe-connector-plugin/lib/stripe-client"
-import { JobTrigger, PAYOUT_JOBS, PayoutJobName } from "@mercurjs/stripe-connector-plugin/types"
-import { resolveConnector, resolvePayoutModule } from "@mercurjs/stripe-connector-plugin/utils/payout-module"
-import { runJob } from "@mercurjs/stripe-connector-plugin/utils/run-job"
-import { jobWorkflow } from "@mercurjs/stripe-connector-plugin/workflows/jobs"
+} from "@fox-mall/core/workflows"
+import { PayoutStatus } from "@fox-mall/types"
+import { getStripeClient } from "@fox-mall/stripe-connector-plugin/lib/stripe-client"
+import { JobTrigger, PAYOUT_JOBS, PayoutJobName } from "@fox-mall/stripe-connector-plugin/types"
+import { resolveConnector, resolvePayoutModule } from "@fox-mall/stripe-connector-plugin/utils/payout-module"
+import { runJob } from "@fox-mall/stripe-connector-plugin/utils/run-job"
+import { jobWorkflow } from "@fox-mall/stripe-connector-plugin/workflows/jobs"
 
 import { requireStripeTestKey } from "./utils/stripe-test-key"
 

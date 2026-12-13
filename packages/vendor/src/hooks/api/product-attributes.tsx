@@ -1,4 +1,4 @@
-import { ClientError, InferClientInput, InferClientOutput } from "@mercurjs/client"
+import { ClientError, InferClientInput, InferClientOutput } from "@fox-mall/client"
 import { QueryKey, UseQueryOptions, useQuery } from "@tanstack/react-query"
 
 import { sdk } from "../../lib/client"

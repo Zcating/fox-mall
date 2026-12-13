@@ -12,7 +12,7 @@ import {
   SellerDTO,
   SellerRole,
   SellerStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { AdditionalData } from "@medusajs/framework/types"
 
 import {

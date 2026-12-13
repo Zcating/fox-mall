@@ -1,12 +1,12 @@
 import { useLoaderData, useParams } from "react-router-dom";
 
 import { TwoColumnPageSkeleton } from "@components/common/skeleton";
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   detailPageDefaultEntries,
   LayoutComposer,
   useLinkQuery,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useInventoryItem } from "@hooks/api/inventory";
 
 import { InventoryItemAttributeSection } from "./_components/inventory-item-attributes/attributes-section";

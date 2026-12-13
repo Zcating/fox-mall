@@ -1,4 +1,4 @@
-import { OfferDTO } from '@mercurjs/types';
+import { OfferDTO } from '@fox-mall/types';
 
 /**
  * `inventory_quantity` is a computed field the store offers route adds when

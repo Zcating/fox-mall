@@ -1,5 +1,5 @@
 import { loadEnv } from '@medusajs/framework/utils'
-import { withMercur } from '@mercurjs/core'
+import { withMercur } from '@fox-mall/core'
 import fs from 'fs'
 import path from 'path'
 
@@ -33,14 +33,14 @@ module.exports = withMercur({
   },
   modules: [
     {
-      resolve: '@mercurjs/core/modules/admin-ui',
+      resolve: '@fox-mall/core/modules/admin-ui',
       options: {
         appDir: dashboardAppDir('admin'),
         path: '/dashboard',
       }
     },
     {
-      resolve: '@mercurjs/core/modules/vendor-ui',
+      resolve: '@fox-mall/core/modules/vendor-ui',
       options: {
         appDir: dashboardAppDir('vendor'),
         path: '/seller',

@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { useParams, useSearchParams } from "react-router-dom"
 
-import { SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess } from "@fox-mall/dashboard-shared"
 import { RouteFocusModal } from "@components/modals"
 import { usePriceListEditGrid } from "../[variant_id]/edit/price-list-prices-edit-form/use-price-list-edit-grid"
 import { PriceListPricesEditForm } from "../[variant_id]/edit/price-list-prices-edit-form"

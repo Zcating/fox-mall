@@ -4,7 +4,7 @@ import {
   transform,
 } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep, useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { UpdateReviewDTO } from "@mercurjs/types"
+import { UpdateReviewDTO } from "@fox-mall/types"
 
 import { updateReviewStep } from "../steps"
 import { buildReviewEventData, linkedReviewFields } from "../utils"

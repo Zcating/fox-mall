@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { Button } from "@medusajs/ui"
 import { ArrowDownTray, ArrowUpTray } from "@medusajs/icons"
-import { ProductListPage } from "@mercurjs/vendor/pages"
+import { ProductListPage } from "@fox-mall/vendor/pages"
 
 export default function ProductsWithImportExport() {
   return (

@@ -24,7 +24,7 @@ You need the following:
       MedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { getOrderGroupDetailWorkflow } from "@mercurjs/core/workflows"
+    import { getOrderGroupDetailWorkflow } from "@fox-mall/core/workflows"
 
     export async function GET(req: MedusaRequest, res: MedusaResponse) {
       const { result: order_group } = await getOrderGroupDetailWorkflow(

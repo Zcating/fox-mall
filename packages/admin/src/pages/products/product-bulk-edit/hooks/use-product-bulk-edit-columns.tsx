@@ -1,4 +1,4 @@
-import { ProductDTO } from "@mercurjs/types"
+import { ProductDTO } from "@fox-mall/types"
 import { Select, Switch, clx } from "@medusajs/ui"
 import { useMemo } from "react"
 import { Controller } from "react-hook-form"

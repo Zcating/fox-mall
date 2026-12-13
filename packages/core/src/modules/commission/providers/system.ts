@@ -10,7 +10,7 @@ import {
   CommissionRateType,
   CreateCommissionLineDTO,
   ICommissionProvider,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { CommissionRate, CommissionRule } from "../models"
 

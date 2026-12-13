@@ -5,7 +5,7 @@ import {
   KeyboundForm,
   RouteFocusModal,
   useRouteModal,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"

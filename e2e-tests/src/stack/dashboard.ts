@@ -30,7 +30,7 @@ async function waitForServer(url: string, timeoutMs: number): Promise<void> {
 }
 
 // Each dashboard runs as its own Vite child process from a host sub-package.
-// This keeps the UI dependency closure (vite/react/@mercurjs/admin) out of the
+// This keeps the UI dependency closure (vite/react/@fox-mall/admin) out of the
 // Medusa-booting e2e-tests package, which otherwise forks @medusajs/framework
 // into a second copy and breaks the shared config singleton. The backend URL is
 // injected via env, exactly like apps/admin-test and apps/vendor.

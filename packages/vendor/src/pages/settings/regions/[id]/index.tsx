@@ -1,11 +1,11 @@
 import { useLoaderData, useParams } from "react-router-dom";
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   detailPageDefaultEntries,
   LayoutComposer,
   useCan,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 import { useRegion } from "@hooks/api/regions";
 import { RegionCountrySection } from "./_components/region-country-section";

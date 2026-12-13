@@ -4,7 +4,7 @@ import {
   promiseAll,
 } from "@medusajs/framework/utils"
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { ProductChangeActionType, ProductStatus } from "@mercurjs/types"
+import { ProductChangeActionType, ProductStatus } from "@fox-mall/types"
 
 import type { ProductVisibility } from "../../utils/list-products"
 

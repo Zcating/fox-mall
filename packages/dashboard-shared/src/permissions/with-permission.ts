@@ -1,4 +1,4 @@
-import type { Permission, PermissionMap } from "@mercurjs/dashboard-sdk"
+import type { Permission, PermissionMap } from "@fox-mall/dashboard-sdk"
 import { permissionMapAllows } from "./permission-check"
 
 type Loader<TArgs, TResult> = (args: TArgs) => TResult | Promise<TResult>

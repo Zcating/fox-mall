@@ -6,13 +6,13 @@ import { RegionGeneralSection } from "./components/region-general-section";
 import { RegionSellerSection } from "./components/region-seller-section";
 import { regionLoader } from "./loader";
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   LayoutComposer,
   detailPageDefaultEntries,
   isForbidden,
   useCan,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { SingleColumnPageSkeleton } from "../../../components/common/skeleton";
 import { usePricePreferences } from "../../../hooks/api/price-preferences";
 import { REGION_DETAIL_FIELDS } from "./constants";

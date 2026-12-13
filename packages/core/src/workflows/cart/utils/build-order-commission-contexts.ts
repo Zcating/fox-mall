@@ -2,7 +2,7 @@ import { BigNumberInput } from "@medusajs/framework/types"
 import {
     CommissionCalculationContext,
     CommissionCalculationShippingLine,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 type Ref = { id: string }
 

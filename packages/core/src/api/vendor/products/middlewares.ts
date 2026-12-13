@@ -37,7 +37,7 @@ import {
   FeatureFlag,
   MedusaError,
 } from "@medusajs/framework/utils"
-import { MercurFeatureFlags } from "@mercurjs/types"
+import { MercurFeatureFlags } from "@fox-mall/types"
 
 const ensureProductVisibleToSeller = async (
   req: AuthenticatedMedusaRequest,

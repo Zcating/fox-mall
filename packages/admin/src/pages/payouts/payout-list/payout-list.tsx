@@ -5,7 +5,7 @@ import { keepPreviousData } from "@tanstack/react-query"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslation } from "react-i18next"
 
-import { WidgetZone } from "@mercurjs/dashboard-shared"
+import { WidgetZone } from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "../../../components/common/action-menu"
 import { SingleColumnPage } from "../../../components/layout/pages"

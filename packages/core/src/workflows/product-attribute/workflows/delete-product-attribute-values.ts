@@ -14,7 +14,7 @@ import {
   updateProductOptionsStep,
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
-import { AttributeType, MercurModules } from "@mercurjs/types"
+import { AttributeType, MercurModules } from "@fox-mall/types"
 
 import { ProductAttributeValueWorkflowEvents } from "../events"
 import {

@@ -1,7 +1,7 @@
 import { Button, Text, usePrompt } from "@medusajs/ui"
 import { AdminReturn } from "@medusajs/types"
 import { useTranslation } from "react-i18next"
-import { PermissionAction } from "@mercurjs/dashboard-shared"
+import { PermissionAction } from "@fox-mall/dashboard-shared"
 import { useCancelReturn } from "@hooks/api/returns"
 
 type ReturnBodyProps = {

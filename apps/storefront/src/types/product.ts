@@ -1,4 +1,4 @@
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 
 export interface AdditionalAttributeProps {
   id: string

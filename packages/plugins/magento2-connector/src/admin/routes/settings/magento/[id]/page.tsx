@@ -1,4 +1,4 @@
-import { SingleColumnPage, SingleColumnPageSkeleton, WidgetZone } from "@mercurjs/dashboard-shared"
+import { SingleColumnPage, SingleColumnPageSkeleton, WidgetZone } from "@fox-mall/dashboard-shared"
 import { useParams, type UIMatch } from "react-router-dom"
 
 import { useMagentoWebhook } from "../../../../hooks/api/magento"

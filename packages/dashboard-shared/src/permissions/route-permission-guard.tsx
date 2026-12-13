@@ -3,7 +3,7 @@ import { Container, Heading, Text } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { Navigate, Outlet, useMatches } from "react-router-dom"
-import type { Permission, RouteHandle } from "@mercurjs/dashboard-sdk"
+import type { Permission, RouteHandle } from "@fox-mall/dashboard-sdk"
 import { usePermissions } from "./use-permissions"
 
 type ResolvedRequirement = {

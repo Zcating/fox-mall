@@ -1,7 +1,7 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { SellerRole } from "@mercurjs/types"
+import { SellerRole } from "@fox-mall/types"
 import { createHash } from "node:crypto"
 
 import {

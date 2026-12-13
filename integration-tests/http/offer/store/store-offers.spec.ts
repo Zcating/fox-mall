@@ -12,7 +12,7 @@ import {
     ISellerModuleService,
     MercurModules,
     SellerStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
 import { createVendorProduct } from "../../../helpers/create-product"

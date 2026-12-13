@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
 
-import type { Filter } from "@mercurjs/dashboard-shared";
+import type { Filter } from "@fox-mall/dashboard-shared";
 
 export const useRequestTableFilters = (): Filter[] => {
   const { t } = useTranslation();

@@ -2,7 +2,7 @@ import {
   ClientError,
   InferClientInput,
   InferClientOutput,
-} from "@mercurjs/client";
+} from "@fox-mall/client";
 import {
   useMutation,
   UseMutationOptions,

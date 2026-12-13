@@ -10,7 +10,7 @@ Create commission rates from your own server code, for example to seed a new mar
 
 You need the following:
 
-- A Mercur project with `@mercurjs/core` registered through `withMercur()`
+- A Mercur project with `@fox-mall/core` registered through `withMercur()`
 - The id of any seller, product, or category you want to scope a rate to
 
 <Steps>
@@ -19,8 +19,8 @@ You need the following:
 
     ```ts title="src/scripts/seed-commission.ts"
     import type { ExecArgs } from "@medusajs/framework/types"
-    import { CommissionRateType } from "@mercurjs/types"
-    import { createCommissionRatesWorkflow } from "@mercurjs/core/workflows"
+    import { CommissionRateType } from "@fox-mall/types"
+    import { createCommissionRatesWorkflow } from "@fox-mall/core/workflows"
 
     export default async function seedCommission({ container }: ExecArgs) {
       const { result } = await createCommissionRatesWorkflow(container).run({
@@ -55,7 +55,7 @@ You need the following:
     Attach rules with `batchCommissionRulesWorkflow`, passing the id of the rate you created.
 
     ```ts title="src/scripts/seed-commission.ts"
-    import { batchCommissionRulesWorkflow } from "@mercurjs/core/workflows"
+    import { batchCommissionRulesWorkflow } from "@fox-mall/core/workflows"
 
     await batchCommissionRulesWorkflow(container).run({
       input: {
@@ -98,8 +98,8 @@ Declaring the rate as a variable keeps TypeScript from rejecting the extra `valu
 The global rate is the one with `is_default: true`. Look it up, then update it with `updateCommissionRatesWorkflow`.
 
 ```ts title="src/scripts/seed-commission.ts"
-import { MercurModules } from "@mercurjs/types"
-import { updateCommissionRatesWorkflow } from "@mercurjs/core/workflows"
+import { MercurModules } from "@fox-mall/types"
+import { updateCommissionRatesWorkflow } from "@fox-mall/core/workflows"
 
 const commission = container.resolve(MercurModules.COMMISSION)
 const [globalRate] = await commission.listCommissionRates({
@@ -126,8 +126,8 @@ The admin commission forms are custom-field zones of the `commission_rate` model
 | `delete` | The delete confirmation |
 
 ```tsx title="src/admin/custom-fields/commission-rate.tsx"
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
-import { createFormHelper } from "@mercurjs/dashboard-shared"
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
+import { createFormHelper } from "@fox-mall/dashboard-shared"
 
 const form = createFormHelper()
 

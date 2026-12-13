@@ -3,7 +3,7 @@ import { HttpTypes } from "@medusajs/types"
 import { RowSelectionState } from "@tanstack/react-table"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { isForbidden, SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { isForbidden, SectionNoAccess } from "@fox-mall/dashboard-shared"
 import * as zod from "zod"
 
 import { zodResolver } from "@hookform/resolvers/zod"

@@ -1,4 +1,4 @@
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 import { useSearchParams } from "react-router-dom"
 import { RouteFocusModal } from "../../../components/modals"

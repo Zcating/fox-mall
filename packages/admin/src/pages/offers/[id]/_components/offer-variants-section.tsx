@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next"
 import {
   DisplayExtensionZone,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "../../../../components/common/action-menu"
 import { Thumbnail } from "../../../../components/common/thumbnail"
@@ -24,7 +24,7 @@ import { DataTableOrderByKey } from "../../../../components/table/data-table/dat
 import { useBulkDeleteOffers } from "../../../../hooks/api/offers"
 import { useDataTable } from "../../../../hooks/use-data-table"
 import { useQueryParams } from "../../../../hooks/use-query-params"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import { OfferProductVariant } from "../../common/types"
 
 const PAGE_SIZE = 10

@@ -1,5 +1,5 @@
 import { Container, Heading } from "@medusajs/ui"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import { useTranslation } from "react-i18next"
 
 import { SidebarLink } from "@components/common/sidebar-link/sidebar-link"

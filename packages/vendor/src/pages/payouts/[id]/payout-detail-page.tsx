@@ -1,11 +1,11 @@
 import { useParams } from "react-router-dom";
 
 import { TwoColumnPageSkeleton } from "@components/common/skeleton";
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   detailPageDefaultEntries,
   LayoutComposer,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { usePayout } from "@hooks/api/payouts";
 
 import { PayoutGeneralSection } from "./_components/payout-general-section";

@@ -1,5 +1,5 @@
 import { Badge, Container, Heading, StatusBadge, Text, Tooltip } from "@medusajs/ui"
-import { SectionRow, Skeleton, useDate } from "@mercurjs/dashboard-shared"
+import { SectionRow, Skeleton, useDate } from "@fox-mall/dashboard-shared"
 
 import { useMagentoStatus } from "../../../../hooks/api/magento"
 import type { MagentoStatus, MagentoWebhookDeliveryStatus } from "../../../../lib/client"

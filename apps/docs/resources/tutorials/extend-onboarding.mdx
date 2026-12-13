@@ -22,10 +22,10 @@ A "Tax ID" prompt on the vendor store-setup surface. The vendor types a VAT numb
 
 ## Register the typed targets
 
-Widget zones are typed ids the vendor panel generates from its own pages and ships as `@mercurjs/vendor/extension-targets`. Register them once. `create-mercur-app` ships this file for you.
+Widget zones are typed ids the vendor panel generates from its own pages and ships as `@fox-mall/vendor/extension-targets`. Register them once. `create-mercur-app` ships this file for you.
 
 ```typescript apps/vendor/src/extension-targets.d.ts
-/// <reference types="@mercurjs/vendor/extension-targets" />
+/// <reference types="@fox-mall/vendor/extension-targets" />
 ```
 
 With it present, `seller.setup` autocompletes and an invalid zone fails `tsc` instead of silently doing nothing.
@@ -37,9 +37,9 @@ With it present, `seller.setup` autocompletes and an invalid zone fails `tsc` in
     Drop a file under `src/widgets/`. Export the component as the **default** and a `config` with `zone: "seller.setup.before"`. The zone hands your component the `seller` as `data`.
 
     ```tsx apps/vendor/src/widgets/tax-id-setup.tsx
-    import "@mercurjs/vendor/extension-targets"
-    import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
-    import { SellerDTO } from "@mercurjs/types"
+    import "@fox-mall/vendor/extension-targets"
+    import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
+    import { SellerDTO } from "@fox-mall/types"
     import { Container, Heading, Input, Button, Text, toast } from "@medusajs/ui"
     import { useMutation } from "@tanstack/react-query"
     import { useState } from "react"
@@ -147,7 +147,7 @@ That is the whole wiring step. Your `{ tax_id }` payload arrives in the workflow
       // ...
       modules: [
         {
-          resolve: "@mercurjs/core/modules/custom-fields",
+          resolve: "@fox-mall/core/modules/custom-fields",
           options: {
             customFields: {
               Seller: {
@@ -168,8 +168,8 @@ That is the whole wiring step. Your `{ tax_id }` payload arrives in the workflow
     Drop a file under `src/workflows/` in your Medusa app. Medusa imports everything under `src/workflows` at boot, so registering the hook is just defining it. Read `additional_data` and upsert through the Custom Fields service.
 
     ```ts apps/api/src/workflows/hooks/seller-tax-id.ts
-    import { updateSellersWorkflow } from "@mercurjs/core/workflows"
-    import { MercurModules } from "@mercurjs/types"
+    import { updateSellersWorkflow } from "@fox-mall/core/workflows"
+    import { MercurModules } from "@fox-mall/types"
 
     updateSellersWorkflow.hooks.sellersUpdated(
       async ({ sellers, additional_data }, { container }) => {

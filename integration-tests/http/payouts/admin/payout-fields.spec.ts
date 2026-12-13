@@ -1,8 +1,8 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { MercurModules, PayoutStatus } from "@mercurjs/types"
-import { createOrRefreshSellerPayoutAccountWorkflow } from "@mercurjs/core/workflows"
+import { MercurModules, PayoutStatus } from "@fox-mall/types"
+import { createOrRefreshSellerPayoutAccountWorkflow } from "@fox-mall/core/workflows"
 
 import { adminHeaders, createAdminUser } from "../../../helpers/create-admin-user"
 import { createSellerUser } from "../../../helpers/create-seller-user"

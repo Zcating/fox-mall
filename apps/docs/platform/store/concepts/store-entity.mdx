@@ -20,7 +20,7 @@ A seller has four unique fields besides its id:
 The service validates `handle` on create and update. A handle with characters that aren’t URL safe fails with an `INVALID_DATA` error.
 
 ```ts
-import { createSellersWorkflow } from "@mercurjs/core/workflows"
+import { createSellersWorkflow } from "@fox-mall/core/workflows"
 
 const { result } = await createSellersWorkflow(container).run({
   input: {

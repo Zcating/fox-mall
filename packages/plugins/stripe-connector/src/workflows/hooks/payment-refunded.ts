@@ -1,4 +1,4 @@
-import { refundPaymentWorkflow } from "@mercurjs/core/workflows"
+import { refundPaymentWorkflow } from "@fox-mall/core/workflows"
 
 import { JobTrigger } from "../../types/common"
 import { runJob } from "../../utils/run-job"

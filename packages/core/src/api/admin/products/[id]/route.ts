@@ -10,7 +10,7 @@ import {
 } from "@medusajs/framework/utils"
 
 import { AdditionalData } from "@medusajs/framework/types"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows"
 import {

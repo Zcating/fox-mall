@@ -1,6 +1,6 @@
-import { usePermissionGate } from "@mercurjs/dashboard-shared";
+import { usePermissionGate } from "@fox-mall/dashboard-shared";
 import { HttpTypes } from "@medusajs/types";
-import { SellerDTO } from "@mercurjs/types";
+import { SellerDTO } from "@fox-mall/types";
 import { Button, toast } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 import * as zod from "zod";

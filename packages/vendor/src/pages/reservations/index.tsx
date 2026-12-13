@@ -1,6 +1,6 @@
 // Route: /reservations
 import { SingleColumnPage } from "@components/layout/pages";
-import { WidgetZone } from "@mercurjs/dashboard-shared";
+import { WidgetZone } from "@fox-mall/dashboard-shared";
 import { ReservationListTable } from "./_components/reservation-list-table";
 
 export const Component = () => {

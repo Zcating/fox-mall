@@ -30,14 +30,14 @@ export {
   RoutePermissionGuard,
   usePermissions,
   useResourcePermissions,
-} from '@mercurjs/dashboard-shared'
-export type { PermissionGuardProps } from '@mercurjs/dashboard-shared'
+} from '@fox-mall/dashboard-shared'
+export type { PermissionGuardProps } from '@fox-mall/dashboard-shared'
 export type {
   Permission,
   PermissionKey,
   PermissionMap,
   PermissionRight,
   RouteHandle,
-} from '@mercurjs/dashboard-sdk'
+} from '@fox-mall/dashboard-sdk'
 
 export { getAuthHeaders } from './lib/client/auth-token'

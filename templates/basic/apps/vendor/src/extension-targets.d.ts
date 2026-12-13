@@ -1,1 +1,1 @@
-/// <reference types="@mercurjs/vendor/extension-targets" />
+/// <reference types="@fox-mall/vendor/extension-targets" />

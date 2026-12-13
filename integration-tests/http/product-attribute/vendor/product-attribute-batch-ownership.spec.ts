@@ -4,7 +4,7 @@ import { MedusaContainer } from "@medusajs/framework/types"
 import {
   applyProductAttributeChangeActionsWorkflow,
   createProductAttributesWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 import {
   adminHeaders,

@@ -1,7 +1,7 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 import { StepResponse } from "@medusajs/framework/workflows-sdk"
-import { createProductsWorkflow } from "@mercurjs/core/workflows"
+import { createProductsWorkflow } from "@fox-mall/core/workflows"
 
 import {
   adminHeaders,

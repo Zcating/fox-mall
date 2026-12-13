@@ -10,8 +10,8 @@ Create global catalog attributes from your own server code, for example when you
 
 You need the following:
 
-- **A Mercur server**: an API app with `@mercurjs/core` registered through `withMercur()`
-- **Workflow imports**: every workflow on this page comes from `@mercurjs/core/workflows`
+- **A Mercur server**: an API app with `@fox-mall/core` registered through `withMercur()`
+- **Workflow imports**: every workflow on this page comes from `@fox-mall/core/workflows`
 
 ## Create the attribute
 
@@ -21,8 +21,8 @@ You need the following:
 
     ```ts title="src/api/admin/catalog-import/attributes/route.ts"
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-    import { AttributeType } from "@mercurjs/types"
-    import { createProductAttributesWorkflow } from "@mercurjs/core/workflows"
+    import { AttributeType } from "@fox-mall/types"
+    import { createProductAttributesWorkflow } from "@fox-mall/core/workflows"
 
     export async function POST(req: MedusaRequest, res: MedusaResponse) {
       const { result } = await createProductAttributesWorkflow(req.scope).run({
@@ -67,7 +67,7 @@ You need the following:
     Run `createProductAttributeValuesWorkflow` to add values to an existing select attribute. It takes one `attribute_id` and the new values.
 
     ```ts
-    import { createProductAttributeValuesWorkflow } from "@mercurjs/core/workflows"
+    import { createProductAttributeValuesWorkflow } from "@fox-mall/core/workflows"
 
     await createProductAttributeValuesWorkflow(req.scope).run({
       input: {
@@ -86,7 +86,7 @@ You need the following:
 Every catalog workflow accepts `additional_data` and passes it to its completion hook. Register a handler on `productAttributesCreated` to store your own data next to the attribute without forking the workflow.
 
 ```ts title="src/workflows/hooks/product-attributes-created.ts"
-import { createProductAttributesWorkflow } from "@mercurjs/core/workflows"
+import { createProductAttributesWorkflow } from "@fox-mall/core/workflows"
 
 createProductAttributesWorkflow.hooks.productAttributesCreated(
   async ({ attributes, additional_data }, { container }) => {
@@ -111,7 +111,7 @@ Pass the data when you run the workflow, for example `additional_data: { importe
 - **Deletes check usage**: `deleteProductAttributesWorkflow` throws `NOT_ALLOWED` while any value is linked to a product
 
 ```ts
-import { updateProductAttributesWorkflow } from "@mercurjs/core/workflows"
+import { updateProductAttributesWorkflow } from "@fox-mall/core/workflows"
 
 await updateProductAttributesWorkflow(req.scope).run({
   input: {

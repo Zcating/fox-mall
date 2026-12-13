@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/registry",
+  "name": "@fox-mall/registry",
   "version": "2.2.0-canary.2",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@mercurjs/cli": "*",
+    "@fox-mall/cli": "*",
     "@types/node": "^22",
     "@types/unzipper": "^0.10.10",
     "@medusajs/admin-sdk": "2.23.2",

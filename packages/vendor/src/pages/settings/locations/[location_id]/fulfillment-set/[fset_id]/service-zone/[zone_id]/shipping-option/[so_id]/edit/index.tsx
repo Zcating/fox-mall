@@ -2,7 +2,7 @@ import { Heading } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { RouteDrawer } from "@components/modals"
 import { useShippingOptions } from "@hooks/api/shipping-options"
 import { EditShippingOptionForm } from "./_components/edit-shipping-option-form"

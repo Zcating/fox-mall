@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { isForbidden, SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { isForbidden, SectionNoAccess } from "@fox-mall/dashboard-shared"
 
 import { Button, Checkbox, Hint, Tooltip, toast } from "@medusajs/ui"
 import {

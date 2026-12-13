@@ -7,7 +7,7 @@ import {
   CreateProductChangeActionDTO,
   ProductChangeDTO,
   ProductChangeStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   createProductChangeActionsStep,

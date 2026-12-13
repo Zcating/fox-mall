@@ -1,6 +1,6 @@
 import { Badge, Container, Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { ProductVariantDTO } from "@mercurjs/types"
+import { ProductVariantDTO } from "@fox-mall/types"
 
 import { SectionRow } from "../../../../../../components/common/section"
 

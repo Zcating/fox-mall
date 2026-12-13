@@ -3,7 +3,7 @@ import {
   CreateProductChangeDTO,
   MercurModules,
   ProductChangeStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import type ProductChangeModuleService from "../../../modules/product-edit/service"
 

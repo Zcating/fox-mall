@@ -2,8 +2,8 @@ import { toast } from "@medusajs/ui";
 import {
   VariantAttributeSection as SharedVariantAttributeSection,
   useCan,
-} from "@mercurjs/dashboard-shared";
-import { ProductAttributeDTO } from "@mercurjs/types";
+} from "@fox-mall/dashboard-shared";
+import { ProductAttributeDTO } from "@fox-mall/types";
 import { useTranslation } from "react-i18next";
 
 import { useBatchVariantAttributes } from "../../../../../hooks/api/products";

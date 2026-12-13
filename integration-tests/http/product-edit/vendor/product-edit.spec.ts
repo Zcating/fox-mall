@@ -5,7 +5,7 @@ import {
   MercurModules,
   ProductChangeActionType,
   ProductChangeStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   adminHeaders,

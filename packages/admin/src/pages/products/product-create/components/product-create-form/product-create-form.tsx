@@ -9,7 +9,7 @@ import {
   refineAdditionalData,
   useCan,
   useExtension,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import {
   RouteFocusModal,
   useRouteModal,

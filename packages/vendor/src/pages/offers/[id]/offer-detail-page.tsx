@@ -1,13 +1,13 @@
 import { useLoaderData, useParams } from "react-router-dom"
 
 import { Container } from "@medusajs/ui"
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
 import {
   isForbidden,
   LayoutComposer,
   SectionNoAccess,
   useLinkQuery,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { TwoColumnPageSkeleton } from "../../../components/common/skeleton"
 import { useProduct } from "../../../hooks/api/products"

@@ -1,10 +1,10 @@
 import { useLoaderData } from "react-router-dom"
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
 import {
   LayoutComposer,
   detailPageDefaultEntries,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { SingleColumnPageSkeleton } from "../../../components/common/skeleton"
 import { useStore } from "../../../hooks/api/store"
 import { MarketplaceCurrencySection } from "./components/marketplace-currency-section"

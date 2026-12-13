@@ -43,9 +43,9 @@ Building that on a single-store engine means writing the seller layer yourself: 
 | Surface | Who uses it | Package |
 | --- | --- | --- |
 | Storefront | Shoppers | Any framework on the [Store API](/references/api/store), or the starter storefront |
-| Admin panel | Operators | `@mercurjs/admin` |
-| Vendor panel | Sellers | `@mercurjs/vendor` |
-| Backend | Everyone | `@mercurjs/core` as a plugin on Medusa |
+| Admin panel | Operators | `@fox-mall/admin` |
+| Vendor panel | Sellers | `@fox-mall/vendor` |
+| Backend | Everyone | `@fox-mall/core` as a plugin on Medusa |
 
 - **Sellers and teams:** the [Store](/platform/store/overview) module holds seller accounts, their lifecycle (`pending_approval` → `open` → `suspended` / `terminated`) and members with per-store roles.
 - **Catalog:** [master products](/platform/catalog/overview) live in one shared catalog; a product–seller link allowlists who may sell them, and every edit flows through the [product change pipeline](/platform/product-edit/overview) with an audit trail.

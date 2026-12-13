@@ -1,6 +1,6 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { HttpTypes } from "@medusajs/framework/types"
-import { HttpTypes as MercurHttpTypes } from "@mercurjs/types"
+import { HttpTypes as MercurHttpTypes } from "@fox-mall/types"
 
 import { listSellerShippingOptionsForCartWorkflow } from "../../../workflows"
 

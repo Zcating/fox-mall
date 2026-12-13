@@ -1,5 +1,5 @@
 import type { BigNumberInput, FulfillmentStatus } from "@medusajs/framework/types"
-import type { PayoutStatus } from "@mercurjs/types"
+import type { PayoutStatus } from "@fox-mall/types"
 
 export const STRIPE_CONNECTOR_MODULE = "stripe_connector"
 

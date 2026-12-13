@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 
 import { PencilSquare, Trash } from "@medusajs/icons";
 import { HttpTypes } from "@medusajs/types";
-import { ProductDTO, ProductVariantDTO } from "@mercurjs/types";
+import { ProductDTO, ProductVariantDTO } from "@fox-mall/types";
 import {
   Badge,
   Button,
@@ -16,7 +16,7 @@ import {
   DisplayExtensionZone,
   PermissionAction,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { keepPreviousData } from "@tanstack/react-query";
 import { createColumnHelper, type ColumnDef } from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";

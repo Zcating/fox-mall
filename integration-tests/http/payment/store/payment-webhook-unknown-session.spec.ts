@@ -135,7 +135,7 @@ medusaIntegrationTestRunner({
                 )
 
                 const { processPaymentWorkflow } = await import(
-                    "@mercurjs/core/workflows/payment/workflows/process-payment"
+                    "@fox-mall/core/workflows/payment/workflows/process-payment"
                 )
                 await processPaymentWorkflow(appContainer).run({
                     input: {

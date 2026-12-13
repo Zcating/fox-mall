@@ -1,6 +1,6 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { MercurModules, RespondReviewDTO } from "@mercurjs/types"
+import { MercurModules, RespondReviewDTO } from "@fox-mall/types"
 
 import ReviewModuleService from "../../../modules/review/service"
 

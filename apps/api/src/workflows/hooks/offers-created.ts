@@ -1,4 +1,4 @@
-import { createOffersWorkflow } from "@mercurjs/core/workflows"
+import { createOffersWorkflow } from "@fox-mall/core/workflows"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 createOffersWorkflow.hooks.offersCreated(

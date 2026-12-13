@@ -5,7 +5,7 @@ import {
     MedusaContainer,
 } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
-import { markOrderFulfillmentAsDeliveredWorkflow } from "@mercurjs/core/workflows"
+import { markOrderFulfillmentAsDeliveredWorkflow } from "@fox-mall/core/workflows"
 import { createCustomerUser } from "../../../helpers/create-customer-user"
 import {
     generatePublishableKey,

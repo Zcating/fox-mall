@@ -40,7 +40,7 @@ import {
   SellerStatisticsInput,
   SellerStatisticsOutput,
   SellerStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 type SellerInput = Record<string, unknown> & {
   name?: string

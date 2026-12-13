@@ -6,7 +6,7 @@ import {
   IPermissionResolver,
   PERMISSIONS_MODULE,
   PermissionMap,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { createSellerUser } from "../../../helpers/create-seller-user"
 

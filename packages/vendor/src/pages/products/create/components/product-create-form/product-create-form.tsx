@@ -2,8 +2,8 @@ import {
   buildScopedAdditionalData,
   refineAdditionalData,
   useExtension,
-} from "@mercurjs/dashboard-shared"
-import { MercurFeatureFlags } from "@mercurjs/types"
+} from "@fox-mall/dashboard-shared"
+import { MercurFeatureFlags } from "@fox-mall/types"
 import { Button, toast } from "@medusajs/ui"
 import { ReactNode, useCallback, useEffect, useMemo, Children } from "react"
 import { useForm, DeepPartial } from "react-hook-form"

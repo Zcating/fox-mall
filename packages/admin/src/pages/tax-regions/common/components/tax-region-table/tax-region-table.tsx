@@ -6,7 +6,7 @@ import { Button } from "@medusajs/ui";
 import { Table } from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { PermissionAction } from "@mercurjs/dashboard-shared";
+import { PermissionAction } from "@fox-mall/dashboard-shared";
 
 import {
   NoRecords,

@@ -2,12 +2,12 @@ import { useCallback, useMemo } from "react";
 
 import { PencilSquare, Trash } from "@medusajs/icons";
 import { HttpTypes } from "@medusajs/types";
-import { ProductDTO, ProductVariantDTO } from "@mercurjs/types";
+import { ProductDTO, ProductVariantDTO } from "@fox-mall/types";
 import {
   DisplayExtensionZone,
   PermissionAction,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import {
   Badge,
   Button,

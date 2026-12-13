@@ -1,4 +1,4 @@
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { RouteFocusModal } from "@components/modals/route-focus-modal"
 import { usePaymentProviders } from "@hooks/api/payments"
 import { useCurrentSeller } from "@hooks/api/sellers"

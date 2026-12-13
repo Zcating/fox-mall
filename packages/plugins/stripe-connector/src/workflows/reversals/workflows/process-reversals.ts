@@ -1,5 +1,5 @@
 import { WorkflowResponse, createWorkflow, transform } from "@medusajs/framework/workflows-sdk"
-import { createPayoutReversalsWorkflow } from "@mercurjs/core/workflows"
+import { createPayoutReversalsWorkflow } from "@fox-mall/core/workflows"
 
 import { JobStats } from "../../../utils/run-job"
 import { setCheckpointsStep } from "../../common/steps"

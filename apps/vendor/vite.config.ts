@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
-import { mercurDashboardPlugin } from '@mercurjs/dashboard-sdk/vite'
+import { mercurDashboardPlugin } from '@fox-mall/dashboard-sdk/vite'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -15,15 +15,15 @@ export default defineConfig(({ mode }) => {
   return {
     resolve: {
       alias: {
-        // `@mercurjs/vendor/extension-targets` is a build-time marker module the
+        // `@fox-mall/vendor/extension-targets` is a build-time marker module the
         // dashboard-sdk emits (imported by `_navigation.ts` and every widget).
         // Vite's dev resolution of that `exports` subpath on the linked workspace
         // package is racy — it intermittently throws "Failed to resolve import ...
         // Does the file exist?" and blanks the app. Pin the exact specifier to the
         // same file the exports map points to so resolution is deterministic.
-        '@mercurjs/vendor/extension-targets': path.join(
+        '@fox-mall/vendor/extension-targets': path.join(
           rootDir,
-          'node_modules/@mercurjs/vendor/dist/extension-targets.js',
+          'node_modules/@fox-mall/vendor/dist/extension-targets.js',
         ),
       },
     },

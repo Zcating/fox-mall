@@ -6,7 +6,7 @@ import {
   UseMutationOptions,
 } from "@tanstack/react-query"
 import { client } from "../../lib/client"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 
 const FILTERS_KEY = "admin_messaging_filters" as const
 const BLOCKED_KEY = "admin_messaging_blocked" as const

@@ -16,7 +16,7 @@ import {
   Form,
   RouteFocusModal,
   useRouteModal,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useCreateVendorRequest } from "../../../../hooks/api/requests";
 
 const CreateCategoryRequestSchema = zod.object({

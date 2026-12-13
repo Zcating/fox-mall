@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { useCan, useExtensionActivity } from "@mercurjs/dashboard-shared"
+import { useCan, useExtensionActivity } from "@fox-mall/dashboard-shared"
 import { AdminClaim, AdminExchange, AdminReturn } from "@medusajs/types"
 import { Text } from "@medusajs/ui"
 import { ReactNode } from "react"

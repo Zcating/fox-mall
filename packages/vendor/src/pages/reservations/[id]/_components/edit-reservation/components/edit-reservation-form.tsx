@@ -9,7 +9,7 @@ import { KeyboundForm } from "@components/utilities/keybound-form"
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useUpdateReservationItem } from "@hooks/api/reservations"
 
 type EditReservationFormProps = {

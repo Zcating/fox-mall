@@ -10,7 +10,7 @@ import {
   MercurModules,
   PayoutStatus,
   PayoutStatusReason,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
 import {
@@ -24,7 +24,7 @@ import {
   createOrderPayoutsWorkflow,
   createPayoutAccountWorkflow,
   createPayoutReversalsWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 jest.setTimeout(120000)
 

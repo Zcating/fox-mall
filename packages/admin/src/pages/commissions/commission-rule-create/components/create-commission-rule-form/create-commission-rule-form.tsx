@@ -1,5 +1,5 @@
 import { toast } from "@medusajs/ui";
-import { useExtendableForm } from "@mercurjs/dashboard-shared";
+import { useExtendableForm } from "@fox-mall/dashboard-shared";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 

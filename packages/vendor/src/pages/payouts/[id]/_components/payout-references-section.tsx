@@ -1,6 +1,6 @@
 import { ShoppingCart } from "@medusajs/icons";
 import { Container, Heading, Text } from "@medusajs/ui";
-import { PayoutDTO } from "@mercurjs/types";
+import { PayoutDTO } from "@fox-mall/types";
 import { useTranslation } from "react-i18next";
 
 import { SidebarLink } from "@components/common/sidebar-link/sidebar-link";

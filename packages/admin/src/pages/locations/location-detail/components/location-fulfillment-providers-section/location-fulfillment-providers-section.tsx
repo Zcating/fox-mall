@@ -1,7 +1,7 @@
 import { HandTruck, PencilSquare } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import { Container, Heading } from "@medusajs/ui"
-import { SectionNoAccess, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, useCan } from "@fox-mall/dashboard-shared"
 import { Fragment } from "react"
 import { useTranslation } from "react-i18next"
 

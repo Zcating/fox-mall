@@ -7,7 +7,7 @@ import {
   deletePromotionsWorkflow,
   updatePromotionsWorkflow,
 } from "@medusajs/core-flows"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { refetchPromotion, validateSellerPromotion } from "../helpers"
 import { VendorUpdatePromotionType } from "../validators"

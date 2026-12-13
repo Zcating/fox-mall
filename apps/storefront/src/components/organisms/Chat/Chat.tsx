@@ -8,7 +8,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { ChatBox } from '@/components/cells/ChatBox/ChatBox';
 import { Modal } from '@/components/molecules/Modal/Modal';
 import { MessageIcon } from '@/icons';
-import { SellerDTO } from '@mercurjs/types';
+import { SellerDTO } from '@fox-mall/types';
 
 const TALKJS_APP_ID = process.env.NEXT_PUBLIC_TALKJS_APP_ID || '';
 

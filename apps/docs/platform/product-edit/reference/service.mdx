@@ -11,7 +11,7 @@ The Product Edit module service, `ProductChangeModuleService`, reads and writes 
 Resolve the service from the Medusa container with `MercurModules.PRODUCT_EDIT`:
 
 ```ts
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 const productEdit = container.resolve(MercurModules.PRODUCT_EDIT)
 
@@ -21,7 +21,7 @@ const [changes, count] = await productEdit.listAndCountProductChanges(
 )
 ```
 
-This returns the first 20 pending changes on a product, with their actions, and the total count. For a typed handle, import the class with `import type { ProductChangeModuleService } from "@mercurjs/core/modules/product-edit"` and pass it as the `resolve` generic.
+This returns the first 20 pending changes on a product, with their actions, and the total count. For a typed handle, import the class with `import type { ProductChangeModuleService } from "@fox-mall/core/modules/product-edit"` and pass it as the `resolve` generic.
 
 ## ProductChange methods
 

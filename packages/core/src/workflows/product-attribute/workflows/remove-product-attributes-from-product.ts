@@ -11,7 +11,7 @@ import {
   removeProductOptionsFromProductStep,
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
-import { AttributeType, MercurModules } from "@mercurjs/types"
+import { AttributeType, MercurModules } from "@fox-mall/types"
 
 import { validateProductAttributesNotRequiredStep } from "../steps"
 import { deleteProductAttributesWorkflow } from "./delete-product-attributes"

@@ -1,6 +1,6 @@
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { createOrRefreshSellerPayoutAccountWorkflow, syncPayoutAccountWorkflow } from "@mercurjs/core/workflows"
+import { createOrRefreshSellerPayoutAccountWorkflow, syncPayoutAccountWorkflow } from "@fox-mall/core/workflows"
 
 import { CaptureStatus, PayoutJobName } from "../types/common"
 import { resolveConnector } from "../utils/payout-module"

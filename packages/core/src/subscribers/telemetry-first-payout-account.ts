@@ -1,5 +1,5 @@
 import { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { IPayoutModuleService, MercurModules, PayoutAccountStatus, PayoutModuleEvents } from "@mercurjs/types"
+import { IPayoutModuleService, MercurModules, PayoutAccountStatus, PayoutModuleEvents } from "@fox-mall/types"
 
 import { recordMilestone, TelemetryMilestones } from "../utils/telemetry/milestones"
 

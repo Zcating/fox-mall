@@ -5,9 +5,9 @@ import {
   MercurModules,
   ProductChangeActionType,
   ProductChangeStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
-import { applyProductChangeActionsWorkflow } from "@mercurjs/core/workflows"
+import { applyProductChangeActionsWorkflow } from "@fox-mall/core/workflows"
 
 import {
   adminHeaders,

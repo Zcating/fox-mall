@@ -8,7 +8,7 @@ import {
   Tooltip,
   usePrompt,
 } from "@medusajs/ui"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import { type ColumnDef, createColumnHelper } from "@tanstack/react-table"
 import { useCallback, useMemo } from "react"
 import { useTranslation } from "react-i18next"
@@ -25,7 +25,7 @@ import { useQueryParams } from "../../../../hooks/use-query-params"
 import {
   DisplayExtensionZone,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { OfferProductVariant } from "../../common/types"
 

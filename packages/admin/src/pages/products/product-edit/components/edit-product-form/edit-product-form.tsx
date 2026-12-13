@@ -1,6 +1,6 @@
 import { HttpTypes } from "@medusajs/types";
 import { Button, Input, Select, Text, toast } from "@medusajs/ui";
-import { RichTextEditor, plainTextToHtml } from "@mercurjs/dashboard-shared";
+import { RichTextEditor, plainTextToHtml } from "@fox-mall/dashboard-shared";
 
 import { useTranslation } from "react-i18next";
 import * as zod from "zod";

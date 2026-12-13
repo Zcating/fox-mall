@@ -10,7 +10,7 @@ Stage a product edit as a `ProductChange` instead of writing to the product, so 
 
 You need the following in place:
 
-- A Mercur server with `@mercurjs/core` installed through `withMercur()`
+- A Mercur server with `@fox-mall/core` installed through `withMercur()`
 - A product id, and the id of the actor making the edit, such as a seller id (`sel_…`)
 
 ## Stage a field edit
@@ -26,7 +26,7 @@ You need the following in place:
       AuthenticatedMedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { productEditUpdateProductWorkflow } from "@mercurjs/core/workflows"
+    import { productEditUpdateProductWorkflow } from "@fox-mall/core/workflows"
 
     type Body = { title?: string; material?: string }
 
@@ -75,7 +75,7 @@ If no field differs, the workflow still stages a change, with no actions. Compar
 Variants and attributes have their own edit workflows, with the same pending check. `productEditUpdateVariantsWorkflow` takes a list of typed operations:
 
 ```ts
-import { productEditUpdateVariantsWorkflow } from "@mercurjs/core/workflows"
+import { productEditUpdateVariantsWorkflow } from "@fox-mall/core/workflows"
 
 await productEditUpdateVariantsWorkflow(container).run({
   input: {
@@ -100,8 +100,8 @@ Each operation becomes a `VARIANT_ADD`, `VARIANT_UPDATE`, or `VARIANT_REMOVE` ac
 For a mixed change, build the actions yourself and pass them to `stageProductChangeWorkflow`. It skips the diff and the pending check, so check for an open change first.
 
 ```ts
-import { ProductChangeActionType } from "@mercurjs/types"
-import { stageProductChangeWorkflow } from "@mercurjs/core/workflows"
+import { ProductChangeActionType } from "@fox-mall/types"
+import { stageProductChangeWorkflow } from "@fox-mall/core/workflows"
 
 await stageProductChangeWorkflow(container).run({
   input: {
@@ -130,8 +130,8 @@ Pass `auto_confirm: true` to `stageProductChangeWorkflow` or `productEditDeleteP
 `productEditUpdateProductWorkflow` and `productEditUpdateAttributesWorkflow` accept `additional_data` and pass it to their `productChangeCreated` hook. Use the hook to store your own data on the change:
 
 ```ts title="src/workflows/hooks/product-change-created.ts"
-import { productEditUpdateProductWorkflow } from "@mercurjs/core/workflows"
-import { MercurModules } from "@mercurjs/types"
+import { productEditUpdateProductWorkflow } from "@fox-mall/core/workflows"
+import { MercurModules } from "@fox-mall/types"
 
 productEditUpdateProductWorkflow.hooks.productChangeCreated(
   async ({ product_change, additional_data }, { container }) => {

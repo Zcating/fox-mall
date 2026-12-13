@@ -1,4 +1,4 @@
-import { FormExtensionZone } from "@mercurjs/dashboard-shared";
+import { FormExtensionZone } from "@fox-mall/dashboard-shared";
 
 import { useTabbedForm } from "../../../../../components/tabbed-form/tabbed-form";
 import { defineTabMeta } from "../../../../../components/tabbed-form/types";

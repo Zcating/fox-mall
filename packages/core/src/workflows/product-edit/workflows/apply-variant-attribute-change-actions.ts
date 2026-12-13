@@ -4,7 +4,7 @@ import {
   StepResponse,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { VariantAttributeBatchInput } from "@mercurjs/types"
+import { VariantAttributeBatchInput } from "@fox-mall/types"
 
 import { updateVariantAttributesWorkflow } from "../../product-attribute/workflows/update-variant-attributes"
 

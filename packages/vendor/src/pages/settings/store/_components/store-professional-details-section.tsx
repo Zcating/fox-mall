@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { ActionMenu } from "@components/common/action-menu";
 import { IconAvatar } from "@components/common/icon-avatar";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 
 type StoreProfessionalDetailsSectionProps = {
   seller: HttpTypes.StoreSellerResponse["seller"];

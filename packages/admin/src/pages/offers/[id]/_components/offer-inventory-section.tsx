@@ -4,7 +4,7 @@ import { type ColumnDef, createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
-import { useExtendableTable } from "@mercurjs/dashboard-shared"
+import { useExtendableTable } from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "../../../../components/common/action-menu"
 import { _DataTable } from "../../../../components/table/data-table"

@@ -8,8 +8,8 @@ import { StepResponse } from "@medusajs/framework/workflows-sdk"
 import {
   acceptMemberInviteWorkflow,
   createSellerAccountWorkflow,
-} from "@mercurjs/core/workflows"
-import { SellerRole } from "@mercurjs/types"
+} from "@fox-mall/core/workflows"
+import { SellerRole } from "@fox-mall/types"
 import {
   adminHeaders,
   createAdminUser,

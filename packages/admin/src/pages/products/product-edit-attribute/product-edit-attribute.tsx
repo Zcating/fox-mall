@@ -9,7 +9,7 @@ import {
   SectionNoAccess,
   isForbidden,
   useCan,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 import { useBatchProductAttributes, useProduct } from "../../../hooks/api/products";
 import { useProductAttribute } from "../../../hooks/api/product-attributes";

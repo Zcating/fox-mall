@@ -1,10 +1,10 @@
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
 import { Link } from "@medusajs/framework/modules-sdk"
-import { CreateReviewDTO } from "@mercurjs/types"
+import { CreateReviewDTO } from "@fox-mall/types"
 
 import ReviewModuleService from "../../../modules/review/service"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 export const createReviewStep = createStep(
   "create-review",

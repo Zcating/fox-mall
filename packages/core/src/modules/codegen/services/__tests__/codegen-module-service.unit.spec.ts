@@ -33,21 +33,21 @@ describe("CodegenModuleService", () => {
   } as unknown as Logger
 
   describe("resolveLocalCli", () => {
-    it("resolves installed @mercurjs/cli entry point from cwd", () => {
+    it("resolves installed @fox-mall/cli entry point from cwd", () => {
       const cliDir = path.join(tempDir, "node_modules", "@mercurjs", "cli")
       fs.mkdirSync(cliDir, { recursive: true })
       const entryFile = path.join(cliDir, "index.js")
       fs.writeFileSync(entryFile, "// entry")
       fs.writeFileSync(
         path.join(cliDir, "package.json"),
-        JSON.stringify({ name: "@mercurjs/cli", main: "index.js" })
+        JSON.stringify({ name: "@fox-mall/cli", main: "index.js" })
       )
 
       const resolved = resolveLocalCli(tempDir)
       expect(resolved).toBe(entryFile)
     })
 
-    it("returns null when @mercurjs/cli is not resolvable", () => {
+    it("returns null when @fox-mall/cli is not resolvable", () => {
       const emptyDir = path.join(tempDir, "isolated")
       fs.mkdirSync(emptyDir, { recursive: true })
 
@@ -118,7 +118,7 @@ describe("CodegenModuleService", () => {
       fs.writeFileSync(entryFile, "// entry")
       fs.writeFileSync(
         path.join(cliDir, "package.json"),
-        JSON.stringify({ name: "@mercurjs/cli", main: "index.js" })
+        JSON.stringify({ name: "@fox-mall/cli", main: "index.js" })
       )
 
       const execFileSpy = jest
@@ -146,7 +146,7 @@ describe("CodegenModuleService", () => {
       fs.writeFileSync(entryFile, "// entry")
       fs.writeFileSync(
         path.join(cliDir, "package.json"),
-        JSON.stringify({ name: "@mercurjs/cli", main: "index.js" })
+        JSON.stringify({ name: "@fox-mall/cli", main: "index.js" })
       )
 
       const timeoutError = Object.assign(new Error("Command failed"), {
@@ -178,7 +178,7 @@ describe("CodegenModuleService", () => {
       fs.writeFileSync(entryFile, "// entry")
       fs.writeFileSync(
         path.join(cliDir, "package.json"),
-        JSON.stringify({ name: "@mercurjs/cli", main: "index.js" })
+        JSON.stringify({ name: "@fox-mall/cli", main: "index.js" })
       )
 
       const executionError = new Error("Compilation error")
@@ -216,7 +216,7 @@ describe("CodegenModuleService", () => {
       await runCodegen(emptyDir)
 
       expect(execSpy).toHaveBeenCalledTimes(1)
-      expect(execSpy.mock.calls[0][0]).toBe("bunx @mercurjs/cli codegen")
+      expect(execSpy.mock.calls[0][0]).toBe("bunx @fox-mall/cli codegen")
       expect(execSpy.mock.calls[0][1]).toEqual({ cwd: emptyDir })
       execSpy.mockRestore()
     })

@@ -1,5 +1,5 @@
 import { loadEnv } from '@medusajs/framework/utils'
-import { withMercur } from '@mercurjs/core'
+import { withMercur } from '@fox-mall/core'
 
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 
@@ -24,7 +24,7 @@ module.exports = withMercur({
   },
   plugins: [
     {
-      resolve: '@mercurjs/stripe-connector-plugin',
+      resolve: '@fox-mall/stripe-connector-plugin',
       options: {
         apiKey: STRIPE_SECRET_KEY,
         webhookSecret: process.env.STRIPE_SELLERS_WEBHOOK_SECRET,
@@ -47,7 +47,7 @@ module.exports = withMercur({
             options: {
               providers: [
                 {
-                  resolve: '@mercurjs/stripe-connector-plugin/providers/payment-stripe',
+                  resolve: '@fox-mall/stripe-connector-plugin/providers/payment-stripe',
                   id: 'stripe',
                   options: {
                     apiKey: STRIPE_SECRET_KEY,
@@ -58,11 +58,11 @@ module.exports = withMercur({
             },
           },
           {
-            resolve: '@mercurjs/core/modules/payout',
+            resolve: '@fox-mall/core/modules/payout',
             options: {
               providers: [
                 {
-                  resolve: '@mercurjs/stripe-connector-plugin/providers/payout-stripe-connect',
+                  resolve: '@fox-mall/stripe-connector-plugin/providers/payout-stripe-connect',
                   id: 'stripe',
                   options: {
                     apiKey: STRIPE_SECRET_KEY,
@@ -80,7 +80,7 @@ module.exports = withMercur({
         ]
       : []),
     {
-      resolve: '@mercurjs/core/modules/admin-ui',
+      resolve: '@fox-mall/core/modules/admin-ui',
       options: {
         appDir: '../admin-test',
         path: '/',
@@ -88,7 +88,7 @@ module.exports = withMercur({
       }
     },
     {
-      resolve: '@mercurjs/core/modules/vendor-ui',
+      resolve: '@fox-mall/core/modules/vendor-ui',
       options: {
         appDir: '../vendor',
         path: '/',

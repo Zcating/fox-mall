@@ -1,5 +1,5 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { MercurModules, UpsertPromotionCostDTO } from "@mercurjs/types"
+import { MercurModules, UpsertPromotionCostDTO } from "@fox-mall/types"
 
 import type PromotionCostModuleService from "../../../modules/promotion-cost/service"
 

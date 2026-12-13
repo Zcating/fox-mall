@@ -1,5 +1,5 @@
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { MercurModules, MemberInviteDTO } from "@mercurjs/types"
+import { MercurModules, MemberInviteDTO } from "@fox-mall/types"
 
 import SellerModuleService from "../../../modules/seller/service"
 

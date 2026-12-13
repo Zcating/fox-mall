@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { usePermissionGate, useCan } from "@mercurjs/dashboard-shared"
+import { usePermissionGate, useCan } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"

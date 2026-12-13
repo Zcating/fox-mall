@@ -1,6 +1,6 @@
 import { Children, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useCan } from "@mercurjs/dashboard-shared";
+import { useCan } from "@fox-mall/dashboard-shared";
 import { RouteFocusModal } from "../../../components/modals";
 import { useSalesChannel } from "../../../hooks/api/sales-channels";
 import { useStore } from "../../../hooks/api/store";

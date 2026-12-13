@@ -3,7 +3,7 @@ import { Container, Heading, InlineTip } from "@medusajs/ui"
 
 import { PencilSquare } from "@medusajs/icons"
 import { useTranslation } from "react-i18next"
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { DateRangeDisplay } from "../../../../../components/common/date-range-display"
 

@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/core",
+  "name": "@fox-mall/core",
   "version": "2.5.0",
   "repository": {
     "type": "git",
@@ -47,7 +47,7 @@
     "medusa-v2"
   ],
   "scripts": {
-    "build": "bun ./node_modules/@mercurjs/cli/dist/index.js codegen && rm -rf .medusa && tsc --declaration --outDir .medusa/server && bun run copy:patches",
+    "build": "bun ./node_modules/@fox-mall/cli/dist/index.js codegen && rm -rf .medusa && tsc --declaration --outDir .medusa/server && bun run copy:patches",
     "copy:patches": "mkdir -p .medusa/server/src/patches/patches && cp src/patches/patches/*.patch .medusa/server/src/patches/patches/",
     "dev": "medusa plugin:develop",
     "prepublishOnly": "tsc --declaration --outDir .medusa/server && bun run copy:patches"
@@ -61,7 +61,7 @@
     "@medusajs/medusa": "2.23.2",
     "@medusajs/test-utils": "2.23.2",
     "@medusajs/ui": "4.3.2",
-    "@mercurjs/types": "2.5.0",
+    "@fox-mall/types": "2.5.0",
     "@swc/core": "^1.7.28",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.6",
@@ -81,7 +81,7 @@
     "multer": "^2.0.2",
     "http-proxy-middleware": "^3.0.3",
     "jsonwebtoken": "^9.0.3",
-    "@mercurjs/cli": "2.5.0"
+    "@fox-mall/cli": "2.5.0"
   },
   "peerDependencies": {
     "@medusajs/admin-sdk": ">=2.22.3 <2.24.0",

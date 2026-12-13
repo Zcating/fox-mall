@@ -4,7 +4,7 @@ sidebarTitle: "Events"
 description: "The events Mercur's product workflows emit, their payloads, and how to subscribe to them."
 ---
 
-Mercur's product workflows emit 4 events as products are created and reviewed. The names are exported as `ProductWorkflowEvents` from `@mercurjs/core/workflows`. Subscribe to them to notify stores, sync external systems, or reindex search.
+Mercur's product workflows emit 4 events as products are created and reviewed. The names are exported as `ProductWorkflowEvents` from `@fox-mall/core/workflows`. Subscribe to them to notify stores, sync external systems, or reindex search.
 
 ## Product events
 
@@ -27,7 +27,7 @@ Write a subscriber that listens for one of the events. This one logs the rejecti
 
 ```ts title="src/subscribers/product-rejected.ts"
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { ProductWorkflowEvents } from "@mercurjs/core/workflows"
+import { ProductWorkflowEvents } from "@fox-mall/core/workflows"
 
 export default async function productRejected({
   event,

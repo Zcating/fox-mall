@@ -23,7 +23,7 @@ import {
   CreateProductAttributeValueDTO,
   MercurModules,
   ProductAttributeDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 
 import { ProductAttributeWorkflowEvents } from "../events"

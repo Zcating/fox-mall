@@ -1,7 +1,7 @@
 import { Children, ReactNode } from "react";
 
 import { SingleColumnPage } from "@components/layout/pages";
-import { WidgetZone } from "@mercurjs/dashboard-shared";
+import { WidgetZone } from "@fox-mall/dashboard-shared";
 
 import {
   PriceListListTable,

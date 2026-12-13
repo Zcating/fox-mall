@@ -12,7 +12,7 @@ import {
 import { keepPreviousData } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
-import { usePermissions } from "@mercurjs/dashboard-shared"
+import { usePermissions } from "@fox-mall/dashboard-shared"
 
 import { DataTable } from "../../../../../components/data-table"
 import {

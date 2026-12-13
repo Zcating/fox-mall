@@ -1,7 +1,7 @@
 import { Button, toast } from "@medusajs/ui";
-import { usePermissionGate } from "@mercurjs/dashboard-shared";
+import { usePermissionGate } from "@fox-mall/dashboard-shared";
 import { ConditionalTooltip } from "@components/common/conditional-tooltip";
-import { MercurFeatureFlags } from "@mercurjs/types";
+import { MercurFeatureFlags } from "@fox-mall/types";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";

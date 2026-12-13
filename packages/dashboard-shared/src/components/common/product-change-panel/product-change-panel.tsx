@@ -1,6 +1,6 @@
 import { ExclamationCircleSolid } from "@medusajs/icons";
 import { Container, Heading, Text, clx } from "@medusajs/ui";
-import { ProductChangeActionDTO } from "@mercurjs/types";
+import { ProductChangeActionDTO } from "@fox-mall/types";
 import { useQueries } from "@tanstack/react-query";
 import { Fragment, ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,5 +1,5 @@
 import { model } from "@medusajs/framework/utils"
-import { CommissionRateType } from "@mercurjs/types"
+import { CommissionRateType } from "@fox-mall/types"
 
 import CommissionRule from "./commission-rule"
 import CommissionRateValue from "./commission-rate-value"

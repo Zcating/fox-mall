@@ -1,4 +1,4 @@
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import type { HttpTypes } from "@medusajs/types"
 import { Button, toast } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"

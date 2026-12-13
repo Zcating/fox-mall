@@ -1,4 +1,4 @@
-import { PayoutAccountStatus, PayoutProviderError, PayoutProviderErrorCode, PayoutStatus } from "@mercurjs/types"
+import { PayoutAccountStatus, PayoutProviderError, PayoutProviderErrorCode, PayoutStatus } from "@fox-mall/types"
 
 import { StripeConnectPayoutProviderService } from "../service"
 

@@ -4,7 +4,7 @@ import {
   transform,
 } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
-import { PayoutModuleEvents, PayoutReversalDTO, PayoutStatus } from "@mercurjs/types"
+import { PayoutModuleEvents, PayoutReversalDTO, PayoutStatus } from "@fox-mall/types"
 
 import { processPayoutReversalsStep } from "../steps"
 

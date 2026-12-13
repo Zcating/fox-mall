@@ -1,4 +1,4 @@
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 
 import {
   AdjustmentDTO,

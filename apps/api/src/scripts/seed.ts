@@ -9,7 +9,7 @@ import {
   ProductStatus,
   type CreateOfferDTO,
   type CreateProductDTO,
-} from "@mercurjs/types";
+} from "@fox-mall/types";
 import { seedCatalog } from "./seed-catalog";
 import { buildProductDescription } from "./seed-descriptions";
 import {
@@ -20,7 +20,7 @@ import {
   createSellerAccountWorkflow,
   createSellerShippingOptionsWorkflow,
   createSellerStockLocationsWorkflow,
-} from "@mercurjs/core/workflows";
+} from "@fox-mall/core/workflows";
 import {
   createWorkflow,
   transform,

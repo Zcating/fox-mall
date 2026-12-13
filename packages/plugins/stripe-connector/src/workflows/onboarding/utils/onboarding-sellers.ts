@@ -1,4 +1,4 @@
-import { SellerStatus } from "@mercurjs/types"
+import { SellerStatus } from "@fox-mall/types"
 
 export const ONBOARDING_CHECKPOINT = "onboarding"
 export const ONBOARDING_PAGE = 100

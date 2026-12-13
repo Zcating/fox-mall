@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { HttpTypes, ProductAttributeBatchInput } from "@mercurjs/types"
+import { HttpTypes, ProductAttributeBatchInput } from "@fox-mall/types"
 
 import { createAndLinkProductAttributesToProductWorkflow } from "../../../../../../workflows/product-attribute"
 import { productAttributeBatchResponseFields } from "../../../../../utils"

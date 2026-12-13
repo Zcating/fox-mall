@@ -1,4 +1,4 @@
-import { AdminReviewResponse } from "@mercurjs/types"
+import { AdminReviewResponse } from "@fox-mall/types"
 import { UIMatch } from "react-router-dom"
 
 import { useReview } from "../../../hooks/api/reviews"

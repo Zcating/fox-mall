@@ -19,7 +19,7 @@ import {
   DisplayExtensionZone,
   PermissionAction,
   usePermissionGate,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "@components/common/action-menu"
 import { useUpdateProduct } from "@hooks/api/products"

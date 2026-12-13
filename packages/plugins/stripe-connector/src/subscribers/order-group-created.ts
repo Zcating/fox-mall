@@ -1,5 +1,5 @@
 import { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { OrderGroupWorkflowEvents } from "@mercurjs/core/workflows"
+import { OrderGroupWorkflowEvents } from "@fox-mall/core/workflows"
 
 import { syncCapturesWorkflow } from "../workflows/captures/workflows/sync-captures"
 

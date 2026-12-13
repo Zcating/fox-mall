@@ -2,4 +2,4 @@ export {
   extractPricesFromOffers,
   getPriceListStatus,
   isProductRow,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"

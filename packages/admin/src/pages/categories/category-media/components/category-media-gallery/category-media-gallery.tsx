@@ -5,7 +5,7 @@ import {
   TriangleLeftMini,
   TriangleRightMini,
 } from "@medusajs/icons"
-import { ListBadge } from "@mercurjs/dashboard-shared"
+import { ListBadge } from "@fox-mall/dashboard-shared"
 import { HttpTypes } from "@medusajs/types"
 import { Button, IconButton, Text, Tooltip, clx, usePrompt } from "@medusajs/ui"
 import { useCallback, useEffect, useState } from "react"

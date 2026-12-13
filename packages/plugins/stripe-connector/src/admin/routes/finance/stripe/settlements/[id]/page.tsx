@@ -1,4 +1,4 @@
-import { TwoColumnPage, TwoColumnPageSkeleton, WidgetZone } from "@mercurjs/dashboard-shared"
+import { TwoColumnPage, TwoColumnPageSkeleton, WidgetZone } from "@fox-mall/dashboard-shared"
 import { useParams, type UIMatch } from "react-router-dom"
 
 import { useStripeSettlement } from "../../../../../hooks/api/stripe"

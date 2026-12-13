@@ -6,7 +6,7 @@ import { useLoaderData } from "react-router-dom";
 
 import { SidebarLink } from "@components/common/sidebar-link/sidebar-link";
 import { TwoColumnPage } from "@components/layout/pages";
-import { WidgetZone } from "@mercurjs/dashboard-shared";
+import { WidgetZone } from "@fox-mall/dashboard-shared";
 import { useStockLocations } from "@hooks/api/stock-locations";
 
 import LocationListItem from "./_components/location-list-item";

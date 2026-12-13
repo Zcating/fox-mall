@@ -7,7 +7,7 @@ import {
   MISSING_PERMISSION_CODE,
   PermissionRequirement,
   PermissionRight,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   requireAnyPermission,

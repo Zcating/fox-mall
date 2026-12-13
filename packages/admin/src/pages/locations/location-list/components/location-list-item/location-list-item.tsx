@@ -1,7 +1,7 @@
 import { Buildings, PencilSquare, Trash } from "@medusajs/icons"
 import type { HttpTypes } from "@medusajs/types"
 import { Container, StatusBadge, Text, toast, usePrompt } from "@medusajs/ui"
-import { WidgetZone } from "@mercurjs/dashboard-shared"
+import { WidgetZone } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"

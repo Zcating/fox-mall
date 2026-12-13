@@ -4,7 +4,7 @@ import type {
   LayoutConfig,
   Layouts,
   SectionNameFor,
-} from "@mercurjs/dashboard-sdk"
+} from "@fox-mall/dashboard-sdk"
 
 export type { LayoutComponentProps, LayoutConfig, Layouts, SectionNameFor }
 

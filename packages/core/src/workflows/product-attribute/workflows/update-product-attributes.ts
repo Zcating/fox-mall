@@ -15,7 +15,7 @@ import {
 import {
   ProductAttributeDTO,
   UpdateProductAttributeDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { ProductAttributeWorkflowEvents } from "../events"
 import {

@@ -1,4 +1,4 @@
-import { createClient, InferClient } from '@mercurjs/client';
+import { createClient, InferClient } from '@fox-mall/client';
 
 type Routes = Record<string, unknown>;
 

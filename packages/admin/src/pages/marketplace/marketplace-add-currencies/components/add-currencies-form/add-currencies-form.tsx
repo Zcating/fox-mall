@@ -10,7 +10,7 @@ import * as zod from "zod"
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpTypes } from "@medusajs/types"
-import { SectionNoAccess, isForbidden } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden } from "@fox-mall/dashboard-shared"
 import { keepPreviousData } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
 import {

@@ -1,5 +1,5 @@
-import type { Permission } from "@mercurjs/dashboard-sdk"
-import { createWithPermission } from "@mercurjs/dashboard-shared"
+import type { Permission } from "@fox-mall/dashboard-sdk"
+import { createWithPermission } from "@fox-mall/dashboard-shared"
 
 import { meQueryOptions } from "../../hooks/api/members"
 import { queryClient } from "../query-client"

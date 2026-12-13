@@ -1,4 +1,4 @@
-import { useLinkQuery } from "@mercurjs/dashboard-shared"
+import { useLinkQuery } from "@fox-mall/dashboard-shared"
 import { RouteDrawer } from "@components/modals"
 import { useInventoryItem } from "@hooks/api"
 import { Heading } from "@medusajs/ui"

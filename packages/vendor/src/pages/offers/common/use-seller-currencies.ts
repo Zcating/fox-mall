@@ -1,4 +1,4 @@
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { HttpTypes } from "@medusajs/types"
 import { useMemo } from "react"
 

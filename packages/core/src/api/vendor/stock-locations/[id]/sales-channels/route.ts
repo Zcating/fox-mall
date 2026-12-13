@@ -4,7 +4,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { HttpTypes } from "@medusajs/framework/types"
-import { HttpTypes as VendorHttpTypes } from "@mercurjs/types"
+import { HttpTypes as VendorHttpTypes } from "@fox-mall/types"
 
 import { refetchStockLocation, validateSellerStockLocation } from "../../helpers"
 

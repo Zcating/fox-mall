@@ -12,7 +12,7 @@ import {
   type ColumnDef,
 } from "@tanstack/react-table"
 
-import { useExtendableTable, useLinkQuery, mergeListFilters } from "@mercurjs/dashboard-shared"
+import { useExtendableTable, useLinkQuery, mergeListFilters } from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { _DataTable } from "../../../../../components/table/data-table"
@@ -22,7 +22,7 @@ import { useSellersTableColumns } from "../../../../../hooks/table/columns/use-s
 import { useSellerTableFilters } from "../../../../../hooks/table/filters"
 import { useSellersTableQuery } from "../../../../../hooks/table/query"
 import { useDataTable } from "../../../../../hooks/use-data-table"
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 
 const PAGE_SIZE = 10
 

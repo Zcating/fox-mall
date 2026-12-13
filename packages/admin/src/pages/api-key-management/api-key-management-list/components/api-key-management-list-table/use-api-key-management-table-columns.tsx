@@ -12,7 +12,7 @@ import {
   prettifyRedactedToken,
 } from "../../../common/utils";
 import { ApiKeyRowActions } from "./api-key-row-actions";
-import { ApiKeyDTO } from "@mercurjs/types";
+import { ApiKeyDTO } from "@fox-mall/types";
 
 const columnHelper = createColumnHelper<ApiKeyDTO>();
 

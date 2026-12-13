@@ -1,5 +1,5 @@
 import { Heading } from "@medusajs/ui";
-import { SectionNoAccess, useCan } from "@mercurjs/dashboard-shared";
+import { SectionNoAccess, useCan } from "@fox-mall/dashboard-shared";
 import { useTranslation } from "react-i18next";
 
 import { useParams } from "react-router-dom";

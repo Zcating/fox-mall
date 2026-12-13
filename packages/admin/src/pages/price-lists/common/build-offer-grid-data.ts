@@ -1,1 +1,1 @@
-export { buildOfferGridData } from "@mercurjs/dashboard-shared"
+export { buildOfferGridData } from "@fox-mall/dashboard-shared"

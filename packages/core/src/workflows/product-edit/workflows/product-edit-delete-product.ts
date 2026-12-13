@@ -12,7 +12,7 @@ import {
   ProductChangeActionType,
   ProductChangeDTO,
   ProductStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { validateNoPendingProductChangeStep } from "../steps"
 import { stageProductChangeWorkflow } from "./stage-product-change"

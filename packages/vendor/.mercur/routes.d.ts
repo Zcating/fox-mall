@@ -168,7 +168,7 @@ export type Routes = {
                 };
             };
         };
-        orders: typeof import("@mercurjs/core/api/admin/orders/route") & {
+        orders: typeof import("@fox-mall/core/api/admin/orders/route") & {
             $id: typeof import("@medusajs/medusa/api/admin/orders/[id]/route") & {
                 archive: typeof import("@medusajs/medusa/api/admin/orders/[id]/archive/route");
                 cancel: typeof import("@medusajs/medusa/api/admin/orders/[id]/cancel/route");
@@ -188,7 +188,7 @@ export type Routes = {
                 transfer: typeof import("@medusajs/medusa/api/admin/orders/[id]/transfer/route") & {
                     cancel: typeof import("@medusajs/medusa/api/admin/orders/[id]/transfer/cancel/route");
                 };
-                orderGroup: typeof import("@mercurjs/core/api/admin/orders/[id]/order-group/route");
+                orderGroup: typeof import("@fox-mall/core/api/admin/orders/[id]/order-group/route");
             };
             export: typeof import("@medusajs/medusa/api/admin/orders/export/route");
         };
@@ -216,10 +216,10 @@ export type Routes = {
         pricePreferences: typeof import("@medusajs/medusa/api/admin/price-preferences/route") & {
             $id: typeof import("@medusajs/medusa/api/admin/price-preferences/[id]/route");
         };
-        productCategories: typeof import("@mercurjs/core/api/admin/product-categories/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/product-categories/[id]/route") & {
-                products: typeof import("@mercurjs/core/api/admin/product-categories/[id]/products/route");
-                sellers: typeof import("@mercurjs/core/api/admin/product-categories/[id]/sellers/route");
+        productCategories: typeof import("@fox-mall/core/api/admin/product-categories/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/product-categories/[id]/route") & {
+                products: typeof import("@fox-mall/core/api/admin/product-categories/[id]/products/route");
+                sellers: typeof import("@fox-mall/core/api/admin/product-categories/[id]/sellers/route");
             };
         };
         productTags: typeof import("@medusajs/medusa/api/admin/product-tags/route") & {
@@ -229,8 +229,8 @@ export type Routes = {
             $id: typeof import("@medusajs/medusa/api/admin/product-types/[id]/route");
         };
         productVariants: typeof import("@medusajs/medusa/api/admin/product-variants/route");
-        products: typeof import("@mercurjs/core/api/admin/products/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/products/[id]/route") & {
+        products: typeof import("@fox-mall/core/api/admin/products/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/products/[id]/route") & {
                 images: {
                     $imageId: {
                         variants: {
@@ -241,8 +241,8 @@ export type Routes = {
                 options: typeof import("@medusajs/medusa/api/admin/products/[id]/options/route") & {
                     $optionId: typeof import("@medusajs/medusa/api/admin/products/[id]/options/[option_id]/route");
                 };
-                variants: typeof import("@mercurjs/core/api/admin/products/[id]/variants/route") & {
-                    $variantId: typeof import("@mercurjs/core/api/admin/products/[id]/variants/[variant_id]/route") & {
+                variants: typeof import("@fox-mall/core/api/admin/products/[id]/variants/route") & {
+                    $variantId: typeof import("@fox-mall/core/api/admin/products/[id]/variants/[variant_id]/route") & {
                         images: {
                             batch: typeof import("@medusajs/medusa/api/admin/products/[id]/variants/[variant_id]/images/batch/route");
                         };
@@ -255,16 +255,16 @@ export type Routes = {
                         batch: typeof import("@medusajs/medusa/api/admin/products/[id]/variants/inventory-items/batch/route");
                     };
                 };
-                attributes: typeof import("@mercurjs/core/api/admin/products/[id]/attributes/route") & {
-                    $attributeId: typeof import("@mercurjs/core/api/admin/products/[id]/attributes/[attribute_id]/route");
-                    batch: typeof import("@mercurjs/core/api/admin/products/[id]/attributes/batch/route");
+                attributes: typeof import("@fox-mall/core/api/admin/products/[id]/attributes/route") & {
+                    $attributeId: typeof import("@fox-mall/core/api/admin/products/[id]/attributes/[attribute_id]/route");
+                    batch: typeof import("@fox-mall/core/api/admin/products/[id]/attributes/batch/route");
                 };
-                confirm: typeof import("@mercurjs/core/api/admin/products/[id]/confirm/route");
-                preview: typeof import("@mercurjs/core/api/admin/products/[id]/preview/route");
-                reject: typeof import("@mercurjs/core/api/admin/products/[id]/reject/route");
-                requestChanges: typeof import("@mercurjs/core/api/admin/products/[id]/request-changes/route");
+                confirm: typeof import("@fox-mall/core/api/admin/products/[id]/confirm/route");
+                preview: typeof import("@fox-mall/core/api/admin/products/[id]/preview/route");
+                reject: typeof import("@fox-mall/core/api/admin/products/[id]/reject/route");
+                requestChanges: typeof import("@fox-mall/core/api/admin/products/[id]/request-changes/route");
             };
-            batch: typeof import("@mercurjs/core/api/admin/products/batch/route");
+            batch: typeof import("@fox-mall/core/api/admin/products/batch/route");
             export: typeof import("@medusajs/medusa/api/admin/products/export/route");
             import: typeof import("@medusajs/medusa/api/admin/products/import/route") & {
                 $transactionId: {
@@ -424,60 +424,60 @@ export type Routes = {
                 subscribe: typeof import("@medusajs/medusa/api/admin/workflows-executions/[workflow_id]/subscribe/route");
             };
         };
-        commissionRates: typeof import("@mercurjs/core/api/admin/commission-rates/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/commission-rates/[id]/route") & {
-                rules: typeof import("@mercurjs/core/api/admin/commission-rates/[id]/rules/route");
+        commissionRates: typeof import("@fox-mall/core/api/admin/commission-rates/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/commission-rates/[id]/route") & {
+                rules: typeof import("@fox-mall/core/api/admin/commission-rates/[id]/rules/route");
             };
         };
-        members: typeof import("@mercurjs/core/api/admin/members/route");
-        offers: typeof import("@mercurjs/core/api/admin/offers/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/offers/[id]/route");
-            batch: typeof import("@mercurjs/core/api/admin/offers/batch/route");
+        members: typeof import("@fox-mall/core/api/admin/members/route");
+        offers: typeof import("@fox-mall/core/api/admin/offers/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/offers/[id]/route");
+            batch: typeof import("@fox-mall/core/api/admin/offers/batch/route");
         };
-        orderGroups: typeof import("@mercurjs/core/api/admin/order-groups/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/order-groups/[id]/route");
+        orderGroups: typeof import("@fox-mall/core/api/admin/order-groups/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/order-groups/[id]/route");
         };
-        payouts: typeof import("@mercurjs/core/api/admin/payouts/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/payouts/[id]/route");
+        payouts: typeof import("@fox-mall/core/api/admin/payouts/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/payouts/[id]/route");
         };
-        productAttributes: typeof import("@mercurjs/core/api/admin/product-attributes/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/product-attributes/[id]/route") & {
-                values: typeof import("@mercurjs/core/api/admin/product-attributes/[id]/values/route") & {
-                    $valueId: typeof import("@mercurjs/core/api/admin/product-attributes/[id]/values/[value_id]/route");
+        productAttributes: typeof import("@fox-mall/core/api/admin/product-attributes/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/product-attributes/[id]/route") & {
+                values: typeof import("@fox-mall/core/api/admin/product-attributes/[id]/values/route") & {
+                    $valueId: typeof import("@fox-mall/core/api/admin/product-attributes/[id]/values/[value_id]/route");
                 };
             };
         };
-        productBrands: typeof import("@mercurjs/core/api/admin/product-brands/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/product-brands/[id]/route") & {
-                sellers: typeof import("@mercurjs/core/api/admin/product-brands/[id]/sellers/route");
+        productBrands: typeof import("@fox-mall/core/api/admin/product-brands/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/product-brands/[id]/route") & {
+                sellers: typeof import("@fox-mall/core/api/admin/product-brands/[id]/sellers/route");
             };
         };
         productChanges: {
             $id: {
-                cancel: typeof import("@mercurjs/core/api/admin/product-changes/[id]/cancel/route");
-                confirm: typeof import("@mercurjs/core/api/admin/product-changes/[id]/confirm/route");
+                cancel: typeof import("@fox-mall/core/api/admin/product-changes/[id]/cancel/route");
+                confirm: typeof import("@fox-mall/core/api/admin/product-changes/[id]/confirm/route");
             };
         };
-        sellers: typeof import("@mercurjs/core/api/admin/sellers/route") & {
-            $id: typeof import("@mercurjs/core/api/admin/sellers/[id]/route") & {
-                address: typeof import("@mercurjs/core/api/admin/sellers/[id]/address/route");
-                approve: typeof import("@mercurjs/core/api/admin/sellers/[id]/approve/route");
-                members: typeof import("@mercurjs/core/api/admin/sellers/[id]/members/route") & {
-                    $memberId: typeof import("@mercurjs/core/api/admin/sellers/[id]/members/[member_id]/route");
-                    invite: typeof import("@mercurjs/core/api/admin/sellers/[id]/members/invite/route");
-                    invites: typeof import("@mercurjs/core/api/admin/sellers/[id]/members/invites/route") & {
-                        $inviteId: typeof import("@mercurjs/core/api/admin/sellers/[id]/members/invites/[invite_id]/route") & {
-                            resend: typeof import("@mercurjs/core/api/admin/sellers/[id]/members/invites/[invite_id]/resend/route");
+        sellers: typeof import("@fox-mall/core/api/admin/sellers/route") & {
+            $id: typeof import("@fox-mall/core/api/admin/sellers/[id]/route") & {
+                address: typeof import("@fox-mall/core/api/admin/sellers/[id]/address/route");
+                approve: typeof import("@fox-mall/core/api/admin/sellers/[id]/approve/route");
+                members: typeof import("@fox-mall/core/api/admin/sellers/[id]/members/route") & {
+                    $memberId: typeof import("@fox-mall/core/api/admin/sellers/[id]/members/[member_id]/route");
+                    invite: typeof import("@fox-mall/core/api/admin/sellers/[id]/members/invite/route");
+                    invites: typeof import("@fox-mall/core/api/admin/sellers/[id]/members/invites/route") & {
+                        $inviteId: typeof import("@fox-mall/core/api/admin/sellers/[id]/members/invites/[invite_id]/route") & {
+                            resend: typeof import("@fox-mall/core/api/admin/sellers/[id]/members/invites/[invite_id]/resend/route");
                         };
                     };
                 };
-                paymentDetails: typeof import("@mercurjs/core/api/admin/sellers/[id]/payment-details/route");
-                products: typeof import("@mercurjs/core/api/admin/sellers/[id]/products/route");
-                professionalDetails: typeof import("@mercurjs/core/api/admin/sellers/[id]/professional-details/route");
-                suspend: typeof import("@mercurjs/core/api/admin/sellers/[id]/suspend/route");
-                terminate: typeof import("@mercurjs/core/api/admin/sellers/[id]/terminate/route");
-                unsuspend: typeof import("@mercurjs/core/api/admin/sellers/[id]/unsuspend/route");
-                unterminate: typeof import("@mercurjs/core/api/admin/sellers/[id]/unterminate/route");
+                paymentDetails: typeof import("@fox-mall/core/api/admin/sellers/[id]/payment-details/route");
+                products: typeof import("@fox-mall/core/api/admin/sellers/[id]/products/route");
+                professionalDetails: typeof import("@fox-mall/core/api/admin/sellers/[id]/professional-details/route");
+                suspend: typeof import("@fox-mall/core/api/admin/sellers/[id]/suspend/route");
+                terminate: typeof import("@fox-mall/core/api/admin/sellers/[id]/terminate/route");
+                unsuspend: typeof import("@fox-mall/core/api/admin/sellers/[id]/unsuspend/route");
+                unterminate: typeof import("@fox-mall/core/api/admin/sellers/[id]/unterminate/route");
             };
         };
     };
@@ -498,13 +498,13 @@ export type Routes = {
     store: {
         carts: typeof import("@medusajs/medusa/api/store/carts/route") & {
             $id: typeof import("@medusajs/medusa/api/store/carts/[id]/route") & {
-                complete: typeof import("@mercurjs/core/api/store/carts/[id]/complete/route");
+                complete: typeof import("@fox-mall/core/api/store/carts/[id]/complete/route");
                 customer: typeof import("@medusajs/medusa/api/store/carts/[id]/customer/route");
-                lineItems: typeof import("@mercurjs/core/api/store/carts/[id]/line-items/route") & {
+                lineItems: typeof import("@fox-mall/core/api/store/carts/[id]/line-items/route") & {
                     $lineId: typeof import("@medusajs/medusa/api/store/carts/[id]/line-items/[line_id]/route");
                 };
-                promotions: typeof import("@mercurjs/core/api/store/carts/[id]/promotions/route");
-                shippingMethods: typeof import("@mercurjs/core/api/store/carts/[id]/shipping-methods/route");
+                promotions: typeof import("@fox-mall/core/api/store/carts/[id]/promotions/route");
+                shippingMethods: typeof import("@fox-mall/core/api/store/carts/[id]/shipping-methods/route");
                 taxes: typeof import("@medusajs/medusa/api/store/carts/[id]/taxes/route");
             };
         };
@@ -538,8 +538,8 @@ export type Routes = {
             };
         };
         paymentProviders: typeof import("@medusajs/medusa/api/store/payment-providers/route");
-        productCategories: typeof import("@mercurjs/core/api/store/product-categories/route") & {
-            $id: typeof import("@mercurjs/core/api/store/product-categories/[id]/route");
+        productCategories: typeof import("@fox-mall/core/api/store/product-categories/route") & {
+            $id: typeof import("@fox-mall/core/api/store/product-categories/[id]/route");
         };
         productTags: typeof import("@medusajs/medusa/api/store/product-tags/route") & {
             $id: typeof import("@medusajs/medusa/api/store/product-tags/[id]/route");
@@ -550,8 +550,8 @@ export type Routes = {
         productVariants: typeof import("@medusajs/medusa/api/store/product-variants/route") & {
             $id: typeof import("@medusajs/medusa/api/store/product-variants/[id]/route");
         };
-        products: typeof import("@mercurjs/core/api/store/products/route") & {
-            $id: typeof import("@mercurjs/core/api/store/products/[id]/route");
+        products: typeof import("@fox-mall/core/api/store/products/route") & {
+            $id: typeof import("@fox-mall/core/api/store/products/[id]/route");
         };
         regions: typeof import("@medusajs/medusa/api/store/regions/route") & {
             $id: typeof import("@medusajs/medusa/api/store/regions/[id]/route");
@@ -560,239 +560,239 @@ export type Routes = {
             $id: typeof import("@medusajs/medusa/api/store/return-reasons/[id]/route");
         };
         returns: typeof import("@medusajs/medusa/api/store/returns/route");
-        shippingOptions: typeof import("@mercurjs/core/api/store/shipping-options/route") & {
+        shippingOptions: typeof import("@fox-mall/core/api/store/shipping-options/route") & {
             $id: {
                 calculate: typeof import("@medusajs/medusa/api/store/shipping-options/[id]/calculate/route");
             };
         };
-        orderGroups: typeof import("@mercurjs/core/api/store/order-groups/route") & {
-            $id: typeof import("@mercurjs/core/api/store/order-groups/[id]/route");
+        orderGroups: typeof import("@fox-mall/core/api/store/order-groups/route") & {
+            $id: typeof import("@fox-mall/core/api/store/order-groups/[id]/route");
         };
-        productAttributes: typeof import("@mercurjs/core/api/store/product-attributes/route") & {
-            $id: typeof import("@mercurjs/core/api/store/product-attributes/[id]/route");
+        productAttributes: typeof import("@fox-mall/core/api/store/product-attributes/route") & {
+            $id: typeof import("@fox-mall/core/api/store/product-attributes/[id]/route");
         };
-        productBrands: typeof import("@mercurjs/core/api/store/product-brands/route") & {
-            $id: typeof import("@mercurjs/core/api/store/product-brands/[id]/route");
+        productBrands: typeof import("@fox-mall/core/api/store/product-brands/route") & {
+            $id: typeof import("@fox-mall/core/api/store/product-brands/[id]/route");
         };
-        sellers: typeof import("@mercurjs/core/api/store/sellers/route") & {
-            $id: typeof import("@mercurjs/core/api/store/sellers/[id]/route");
+        sellers: typeof import("@fox-mall/core/api/store/sellers/route") & {
+            $id: typeof import("@fox-mall/core/api/store/sellers/[id]/route");
         };
     };
     hooks: {
-        payout: typeof import("@mercurjs/core/api/hooks/payout/route");
+        payout: typeof import("@fox-mall/core/api/hooks/payout/route");
     };
     vendor: {
-        campaigns: typeof import("@mercurjs/core/api/vendor/campaigns/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/campaigns/[id]/route") & {
-                promotions: typeof import("@mercurjs/core/api/vendor/campaigns/[id]/promotions/route");
+        campaigns: typeof import("@fox-mall/core/api/vendor/campaigns/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/campaigns/[id]/route") & {
+                promotions: typeof import("@fox-mall/core/api/vendor/campaigns/[id]/promotions/route");
             };
         };
-        collections: typeof import("@mercurjs/core/api/vendor/collections/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/collections/[id]/route") & {
-                products: typeof import("@mercurjs/core/api/vendor/collections/[id]/products/route");
+        collections: typeof import("@fox-mall/core/api/vendor/collections/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/collections/[id]/route") & {
+                products: typeof import("@fox-mall/core/api/vendor/collections/[id]/products/route");
             };
         };
-        currencies: typeof import("@mercurjs/core/api/vendor/currencies/route") & {
-            $code: typeof import("@mercurjs/core/api/vendor/currencies/[code]/route");
+        currencies: typeof import("@fox-mall/core/api/vendor/currencies/route") & {
+            $code: typeof import("@fox-mall/core/api/vendor/currencies/[code]/route");
         };
-        customers: typeof import("@mercurjs/core/api/vendor/customers/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/customers/[id]/route");
+        customers: typeof import("@fox-mall/core/api/vendor/customers/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/customers/[id]/route");
         };
-        featureFlags: typeof import("@mercurjs/core/api/vendor/feature-flags/route");
-        fulfillmentProviders: typeof import("@mercurjs/core/api/vendor/fulfillment-providers/route");
+        featureFlags: typeof import("@fox-mall/core/api/vendor/feature-flags/route");
+        fulfillmentProviders: typeof import("@fox-mall/core/api/vendor/fulfillment-providers/route");
         fulfillmentSets: {
-            $id: typeof import("@mercurjs/core/api/vendor/fulfillment-sets/[id]/route") & {
-                serviceZones: typeof import("@mercurjs/core/api/vendor/fulfillment-sets/[id]/service-zones/route") & {
-                    $zoneId: typeof import("@mercurjs/core/api/vendor/fulfillment-sets/[id]/service-zones/[zone_id]/route");
+            $id: typeof import("@fox-mall/core/api/vendor/fulfillment-sets/[id]/route") & {
+                serviceZones: typeof import("@fox-mall/core/api/vendor/fulfillment-sets/[id]/service-zones/route") & {
+                    $zoneId: typeof import("@fox-mall/core/api/vendor/fulfillment-sets/[id]/service-zones/[zone_id]/route");
                 };
             };
         };
-        inventoryItems: typeof import("@mercurjs/core/api/vendor/inventory-items/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/inventory-items/[id]/route") & {
-                locationLevels: typeof import("@mercurjs/core/api/vendor/inventory-items/[id]/location-levels/route") & {
-                    $locationId: typeof import("@mercurjs/core/api/vendor/inventory-items/[id]/location-levels/[location_id]/route");
-                    batch: typeof import("@mercurjs/core/api/vendor/inventory-items/[id]/location-levels/batch/route");
+        inventoryItems: typeof import("@fox-mall/core/api/vendor/inventory-items/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/inventory-items/[id]/route") & {
+                locationLevels: typeof import("@fox-mall/core/api/vendor/inventory-items/[id]/location-levels/route") & {
+                    $locationId: typeof import("@fox-mall/core/api/vendor/inventory-items/[id]/location-levels/[location_id]/route");
+                    batch: typeof import("@fox-mall/core/api/vendor/inventory-items/[id]/location-levels/batch/route");
                 };
             };
             locationLevels: {
-                batch: typeof import("@mercurjs/core/api/vendor/inventory-items/location-levels/batch/route");
+                batch: typeof import("@fox-mall/core/api/vendor/inventory-items/location-levels/batch/route");
             };
         };
         members: {
             invites: {
-                accept: typeof import("@mercurjs/core/api/vendor/members/invites/accept/route");
+                accept: typeof import("@fox-mall/core/api/vendor/members/invites/accept/route");
             };
-            me: typeof import("@mercurjs/core/api/vendor/members/me/route");
+            me: typeof import("@fox-mall/core/api/vendor/members/me/route");
         };
-        offers: typeof import("@mercurjs/core/api/vendor/offers/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/offers/[id]/route") & {
+        offers: typeof import("@fox-mall/core/api/vendor/offers/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/offers/[id]/route") & {
                 inventoryItems: {
-                    batch: typeof import("@mercurjs/core/api/vendor/offers/[id]/inventory-items/batch/route");
+                    batch: typeof import("@fox-mall/core/api/vendor/offers/[id]/inventory-items/batch/route");
                 };
             };
-            batch: typeof import("@mercurjs/core/api/vendor/offers/batch/route");
+            batch: typeof import("@fox-mall/core/api/vendor/offers/batch/route");
         };
-        orders: typeof import("@mercurjs/core/api/vendor/orders/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/orders/[id]/route") & {
-                cancel: typeof import("@mercurjs/core/api/vendor/orders/[id]/cancel/route");
-                changes: typeof import("@mercurjs/core/api/vendor/orders/[id]/changes/route");
-                complete: typeof import("@mercurjs/core/api/vendor/orders/[id]/complete/route");
-                fulfillments: typeof import("@mercurjs/core/api/vendor/orders/[id]/fulfillments/route") & {
+        orders: typeof import("@fox-mall/core/api/vendor/orders/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/orders/[id]/route") & {
+                cancel: typeof import("@fox-mall/core/api/vendor/orders/[id]/cancel/route");
+                changes: typeof import("@fox-mall/core/api/vendor/orders/[id]/changes/route");
+                complete: typeof import("@fox-mall/core/api/vendor/orders/[id]/complete/route");
+                fulfillments: typeof import("@fox-mall/core/api/vendor/orders/[id]/fulfillments/route") & {
                     $fulfillmentId: {
-                        cancel: typeof import("@mercurjs/core/api/vendor/orders/[id]/fulfillments/[fulfillment_id]/cancel/route");
-                        markAsDelivered: typeof import("@mercurjs/core/api/vendor/orders/[id]/fulfillments/[fulfillment_id]/mark-as-delivered/route");
-                        shipments: typeof import("@mercurjs/core/api/vendor/orders/[id]/fulfillments/[fulfillment_id]/shipments/route");
+                        cancel: typeof import("@fox-mall/core/api/vendor/orders/[id]/fulfillments/[fulfillment_id]/cancel/route");
+                        markAsDelivered: typeof import("@fox-mall/core/api/vendor/orders/[id]/fulfillments/[fulfillment_id]/mark-as-delivered/route");
+                        shipments: typeof import("@fox-mall/core/api/vendor/orders/[id]/fulfillments/[fulfillment_id]/shipments/route");
                     };
                 };
-                preview: typeof import("@mercurjs/core/api/vendor/orders/[id]/preview/route");
+                preview: typeof import("@fox-mall/core/api/vendor/orders/[id]/preview/route");
             };
         };
-        payments: typeof import("@mercurjs/core/api/vendor/payments/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/payments/[id]/route") & {
-                capture: typeof import("@mercurjs/core/api/vendor/payments/[id]/capture/route");
-                refund: typeof import("@mercurjs/core/api/vendor/payments/[id]/refund/route");
+        payments: typeof import("@fox-mall/core/api/vendor/payments/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/payments/[id]/route") & {
+                capture: typeof import("@fox-mall/core/api/vendor/payments/[id]/capture/route");
+                refund: typeof import("@fox-mall/core/api/vendor/payments/[id]/refund/route");
             };
-            paymentProviders: typeof import("@mercurjs/core/api/vendor/payments/payment-providers/route");
+            paymentProviders: typeof import("@fox-mall/core/api/vendor/payments/payment-providers/route");
         };
-        payoutAccounts: typeof import("@mercurjs/core/api/vendor/payout-accounts/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/payout-accounts/[id]/route") & {
-                onboarding: typeof import("@mercurjs/core/api/vendor/payout-accounts/[id]/onboarding/route");
+        payoutAccounts: typeof import("@fox-mall/core/api/vendor/payout-accounts/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/payout-accounts/[id]/route") & {
+                onboarding: typeof import("@fox-mall/core/api/vendor/payout-accounts/[id]/onboarding/route");
             };
         };
-        payouts: typeof import("@mercurjs/core/api/vendor/payouts/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/payouts/[id]/route");
+        payouts: typeof import("@fox-mall/core/api/vendor/payouts/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/payouts/[id]/route");
         };
-        priceLists: typeof import("@mercurjs/core/api/vendor/price-lists/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/price-lists/[id]/route") & {
-                prices: typeof import("@mercurjs/core/api/vendor/price-lists/[id]/prices/route") & {
-                    batch: typeof import("@mercurjs/core/api/vendor/price-lists/[id]/prices/batch/route");
+        priceLists: typeof import("@fox-mall/core/api/vendor/price-lists/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/price-lists/[id]/route") & {
+                prices: typeof import("@fox-mall/core/api/vendor/price-lists/[id]/prices/route") & {
+                    batch: typeof import("@fox-mall/core/api/vendor/price-lists/[id]/prices/batch/route");
                 };
-                products: typeof import("@mercurjs/core/api/vendor/price-lists/[id]/products/route");
+                products: typeof import("@fox-mall/core/api/vendor/price-lists/[id]/products/route");
             };
         };
-        pricePreferences: typeof import("@mercurjs/core/api/vendor/price-preferences/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/price-preferences/[id]/route");
+        pricePreferences: typeof import("@fox-mall/core/api/vendor/price-preferences/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/price-preferences/[id]/route");
         };
-        productAttributes: typeof import("@mercurjs/core/api/vendor/product-attributes/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/product-attributes/[id]/route");
+        productAttributes: typeof import("@fox-mall/core/api/vendor/product-attributes/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/product-attributes/[id]/route");
         };
-        productBrands: typeof import("@mercurjs/core/api/vendor/product-brands/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/product-brands/[id]/route");
+        productBrands: typeof import("@fox-mall/core/api/vendor/product-brands/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/product-brands/[id]/route");
         };
-        productCategories: typeof import("@mercurjs/core/api/vendor/product-categories/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/product-categories/[id]/route");
+        productCategories: typeof import("@fox-mall/core/api/vendor/product-categories/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/product-categories/[id]/route");
         };
-        productTags: typeof import("@mercurjs/core/api/vendor/product-tags/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/product-tags/[id]/route");
+        productTags: typeof import("@fox-mall/core/api/vendor/product-tags/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/product-tags/[id]/route");
         };
-        productTypes: typeof import("@mercurjs/core/api/vendor/product-types/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/product-types/[id]/route");
+        productTypes: typeof import("@fox-mall/core/api/vendor/product-types/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/product-types/[id]/route");
         };
-        productVariants: typeof import("@mercurjs/core/api/vendor/product-variants/route");
-        products: typeof import("@mercurjs/core/api/vendor/products/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/products/[id]/route") & {
-                attributes: typeof import("@mercurjs/core/api/vendor/products/[id]/attributes/route") & {
-                    $attributeId: typeof import("@mercurjs/core/api/vendor/products/[id]/attributes/[attribute_id]/route");
+        productVariants: typeof import("@fox-mall/core/api/vendor/product-variants/route");
+        products: typeof import("@fox-mall/core/api/vendor/products/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/products/[id]/route") & {
+                attributes: typeof import("@fox-mall/core/api/vendor/products/[id]/attributes/route") & {
+                    $attributeId: typeof import("@fox-mall/core/api/vendor/products/[id]/attributes/[attribute_id]/route");
                 };
-                cancel: typeof import("@mercurjs/core/api/vendor/products/[id]/cancel/route");
-                preview: typeof import("@mercurjs/core/api/vendor/products/[id]/preview/route");
-                variants: typeof import("@mercurjs/core/api/vendor/products/[id]/variants/route") & {
-                    $variantId: typeof import("@mercurjs/core/api/vendor/products/[id]/variants/[variant_id]/route");
+                cancel: typeof import("@fox-mall/core/api/vendor/products/[id]/cancel/route");
+                preview: typeof import("@fox-mall/core/api/vendor/products/[id]/preview/route");
+                variants: typeof import("@fox-mall/core/api/vendor/products/[id]/variants/route") & {
+                    $variantId: typeof import("@fox-mall/core/api/vendor/products/[id]/variants/[variant_id]/route");
                 };
             };
         };
-        promotions: typeof import("@mercurjs/core/api/vendor/promotions/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/promotions/[id]/route") & {
-                $ruleType: typeof import("@mercurjs/core/api/vendor/promotions/[id]/[rule_type]/route");
+        promotions: typeof import("@fox-mall/core/api/vendor/promotions/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/promotions/[id]/route") & {
+                $ruleType: typeof import("@fox-mall/core/api/vendor/promotions/[id]/[rule_type]/route");
                 buyRules: {
-                    batch: typeof import("@mercurjs/core/api/vendor/promotions/[id]/buy-rules/batch/route");
+                    batch: typeof import("@fox-mall/core/api/vendor/promotions/[id]/buy-rules/batch/route");
                 };
                 rules: {
-                    batch: typeof import("@mercurjs/core/api/vendor/promotions/[id]/rules/batch/route");
+                    batch: typeof import("@fox-mall/core/api/vendor/promotions/[id]/rules/batch/route");
                 };
                 targetRules: {
-                    batch: typeof import("@mercurjs/core/api/vendor/promotions/[id]/target-rules/batch/route");
+                    batch: typeof import("@fox-mall/core/api/vendor/promotions/[id]/target-rules/batch/route");
                 };
             };
             ruleAttributeOptions: {
-                $ruleType: typeof import("@mercurjs/core/api/vendor/promotions/rule-attribute-options/[rule_type]/route");
+                $ruleType: typeof import("@fox-mall/core/api/vendor/promotions/rule-attribute-options/[rule_type]/route");
             };
             ruleValueOptions: {
                 $ruleType: {
-                    $ruleAttributeId: typeof import("@mercurjs/core/api/vendor/promotions/rule-value-options/[rule_type]/[rule_attribute_id]/route");
+                    $ruleAttributeId: typeof import("@fox-mall/core/api/vendor/promotions/rule-value-options/[rule_type]/[rule_attribute_id]/route");
                 };
             };
         };
-        refundReasons: typeof import("@mercurjs/core/api/vendor/refund-reasons/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/refund-reasons/[id]/route");
+        refundReasons: typeof import("@fox-mall/core/api/vendor/refund-reasons/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/refund-reasons/[id]/route");
         };
-        regions: typeof import("@mercurjs/core/api/vendor/regions/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/regions/[id]/route");
+        regions: typeof import("@fox-mall/core/api/vendor/regions/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/regions/[id]/route");
         };
-        returnReasons: typeof import("@mercurjs/core/api/vendor/return-reasons/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/return-reasons/[id]/route");
+        returnReasons: typeof import("@fox-mall/core/api/vendor/return-reasons/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/return-reasons/[id]/route");
         };
-        returns: typeof import("@mercurjs/core/api/vendor/returns/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/returns/[id]/route") & {
-                cancel: typeof import("@mercurjs/core/api/vendor/returns/[id]/cancel/route");
-                dismissItems: typeof import("@mercurjs/core/api/vendor/returns/[id]/dismiss-items/route") & {
-                    $actionId: typeof import("@mercurjs/core/api/vendor/returns/[id]/dismiss-items/[action_id]/route");
+        returns: typeof import("@fox-mall/core/api/vendor/returns/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/returns/[id]/route") & {
+                cancel: typeof import("@fox-mall/core/api/vendor/returns/[id]/cancel/route");
+                dismissItems: typeof import("@fox-mall/core/api/vendor/returns/[id]/dismiss-items/route") & {
+                    $actionId: typeof import("@fox-mall/core/api/vendor/returns/[id]/dismiss-items/[action_id]/route");
                 };
-                receive: typeof import("@mercurjs/core/api/vendor/returns/[id]/receive/route") & {
-                    confirm: typeof import("@mercurjs/core/api/vendor/returns/[id]/receive/confirm/route");
+                receive: typeof import("@fox-mall/core/api/vendor/returns/[id]/receive/route") & {
+                    confirm: typeof import("@fox-mall/core/api/vendor/returns/[id]/receive/confirm/route");
                 };
-                receiveItems: typeof import("@mercurjs/core/api/vendor/returns/[id]/receive-items/route") & {
-                    $actionId: typeof import("@mercurjs/core/api/vendor/returns/[id]/receive-items/[action_id]/route");
+                receiveItems: typeof import("@fox-mall/core/api/vendor/returns/[id]/receive-items/route") & {
+                    $actionId: typeof import("@fox-mall/core/api/vendor/returns/[id]/receive-items/[action_id]/route");
                 };
-                request: typeof import("@mercurjs/core/api/vendor/returns/[id]/request/route");
-                requestItems: typeof import("@mercurjs/core/api/vendor/returns/[id]/request-items/route") & {
-                    $actionId: typeof import("@mercurjs/core/api/vendor/returns/[id]/request-items/[action_id]/route");
+                request: typeof import("@fox-mall/core/api/vendor/returns/[id]/request/route");
+                requestItems: typeof import("@fox-mall/core/api/vendor/returns/[id]/request-items/route") & {
+                    $actionId: typeof import("@fox-mall/core/api/vendor/returns/[id]/request-items/[action_id]/route");
                 };
-                shippingMethod: typeof import("@mercurjs/core/api/vendor/returns/[id]/shipping-method/route") & {
-                    $actionId: typeof import("@mercurjs/core/api/vendor/returns/[id]/shipping-method/[action_id]/route");
+                shippingMethod: typeof import("@fox-mall/core/api/vendor/returns/[id]/shipping-method/route") & {
+                    $actionId: typeof import("@fox-mall/core/api/vendor/returns/[id]/shipping-method/[action_id]/route");
                 };
             };
         };
-        salesChannels: typeof import("@mercurjs/core/api/vendor/sales-channels/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/sales-channels/[id]/route") & {
-                products: typeof import("@mercurjs/core/api/vendor/sales-channels/[id]/products/route");
+        salesChannels: typeof import("@fox-mall/core/api/vendor/sales-channels/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/sales-channels/[id]/route") & {
+                products: typeof import("@fox-mall/core/api/vendor/sales-channels/[id]/products/route");
             };
         };
-        sellers: typeof import("@mercurjs/core/api/vendor/sellers/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/sellers/[id]/route") & {
-                address: typeof import("@mercurjs/core/api/vendor/sellers/[id]/address/route");
-                members: typeof import("@mercurjs/core/api/vendor/sellers/[id]/members/route") & {
-                    $memberId: typeof import("@mercurjs/core/api/vendor/sellers/[id]/members/[member_id]/route");
-                    invites: typeof import("@mercurjs/core/api/vendor/sellers/[id]/members/invites/route");
-                    me: typeof import("@mercurjs/core/api/vendor/sellers/[id]/members/me/route");
+        sellers: typeof import("@fox-mall/core/api/vendor/sellers/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/sellers/[id]/route") & {
+                address: typeof import("@fox-mall/core/api/vendor/sellers/[id]/address/route");
+                members: typeof import("@fox-mall/core/api/vendor/sellers/[id]/members/route") & {
+                    $memberId: typeof import("@fox-mall/core/api/vendor/sellers/[id]/members/[member_id]/route");
+                    invites: typeof import("@fox-mall/core/api/vendor/sellers/[id]/members/invites/route");
+                    me: typeof import("@fox-mall/core/api/vendor/sellers/[id]/members/me/route");
                 };
-                paymentDetails: typeof import("@mercurjs/core/api/vendor/sellers/[id]/payment-details/route");
-                professionalDetails: typeof import("@mercurjs/core/api/vendor/sellers/[id]/professional-details/route");
+                paymentDetails: typeof import("@fox-mall/core/api/vendor/sellers/[id]/payment-details/route");
+                professionalDetails: typeof import("@fox-mall/core/api/vendor/sellers/[id]/professional-details/route");
             };
-            me: typeof import("@mercurjs/core/api/vendor/sellers/me/route");
-            select: typeof import("@mercurjs/core/api/vendor/sellers/select/route");
+            me: typeof import("@fox-mall/core/api/vendor/sellers/me/route");
+            select: typeof import("@fox-mall/core/api/vendor/sellers/select/route");
         };
-        shippingOptionTypes: typeof import("@mercurjs/core/api/vendor/shipping-option-types/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/shipping-option-types/[id]/route");
+        shippingOptionTypes: typeof import("@fox-mall/core/api/vendor/shipping-option-types/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/shipping-option-types/[id]/route");
         };
-        shippingOptions: typeof import("@mercurjs/core/api/vendor/shipping-options/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/shipping-options/[id]/route") & {
+        shippingOptions: typeof import("@fox-mall/core/api/vendor/shipping-options/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/shipping-options/[id]/route") & {
                 rules: {
-                    batch: typeof import("@mercurjs/core/api/vendor/shipping-options/[id]/rules/batch/route");
+                    batch: typeof import("@fox-mall/core/api/vendor/shipping-options/[id]/rules/batch/route");
                 };
             };
         };
-        shippingProfiles: typeof import("@mercurjs/core/api/vendor/shipping-profiles/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/shipping-profiles/[id]/route");
+        shippingProfiles: typeof import("@fox-mall/core/api/vendor/shipping-profiles/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/shipping-profiles/[id]/route");
         };
-        stockLocations: typeof import("@mercurjs/core/api/vendor/stock-locations/route") & {
-            $id: typeof import("@mercurjs/core/api/vendor/stock-locations/[id]/route") & {
-                fulfillmentProviders: typeof import("@mercurjs/core/api/vendor/stock-locations/[id]/fulfillment-providers/route");
-                fulfillmentSets: typeof import("@mercurjs/core/api/vendor/stock-locations/[id]/fulfillment-sets/route");
-                salesChannels: typeof import("@mercurjs/core/api/vendor/stock-locations/[id]/sales-channels/route");
+        stockLocations: typeof import("@fox-mall/core/api/vendor/stock-locations/route") & {
+            $id: typeof import("@fox-mall/core/api/vendor/stock-locations/[id]/route") & {
+                fulfillmentProviders: typeof import("@fox-mall/core/api/vendor/stock-locations/[id]/fulfillment-providers/route");
+                fulfillmentSets: typeof import("@fox-mall/core/api/vendor/stock-locations/[id]/fulfillment-sets/route");
+                salesChannels: typeof import("@fox-mall/core/api/vendor/stock-locations/[id]/sales-channels/route");
             };
         };
-        stores: typeof import("@mercurjs/core/api/vendor/stores/route");
-        uploads: typeof import("@mercurjs/core/api/vendor/uploads/route");
+        stores: typeof import("@fox-mall/core/api/vendor/stores/route");
+        uploads: typeof import("@fox-mall/core/api/vendor/uploads/route");
     };
 };

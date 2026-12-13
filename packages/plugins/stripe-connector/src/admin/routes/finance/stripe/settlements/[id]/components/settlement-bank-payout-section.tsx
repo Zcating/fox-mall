@@ -1,5 +1,5 @@
 import { Container, Heading, StatusBadge } from "@medusajs/ui"
-import { SectionRow, useDate } from "@mercurjs/dashboard-shared"
+import { SectionRow, useDate } from "@fox-mall/dashboard-shared"
 
 import type { SettlementDetail } from "../../../../../../lib/client"
 import { PAYOUT_STATUS_COLOR, PAYOUT_STATUS_LABEL, formatSettlementPayout, statusProps } from "../../../../../../lib/status"

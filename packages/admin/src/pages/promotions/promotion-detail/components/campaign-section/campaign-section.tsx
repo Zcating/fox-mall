@@ -4,7 +4,7 @@ import { Container, Heading, InlineTip, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 
-import { DisplayExtensionZone, useLinkQuery } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, useLinkQuery } from "@fox-mall/dashboard-shared"
 
 import {
   ActionMenu,

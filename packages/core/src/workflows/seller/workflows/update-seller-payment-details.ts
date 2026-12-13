@@ -5,7 +5,7 @@ import {
   type Hook,
   type ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
-import { PaymentDetailsDTO, UpdatePaymentDetailsDTO } from "@mercurjs/types"
+import { PaymentDetailsDTO, UpdatePaymentDetailsDTO } from "@fox-mall/types"
 import { AdditionalData } from "@medusajs/framework/types"
 
 import { updatePaymentDetailsStep } from "../steps/update-payment-details"

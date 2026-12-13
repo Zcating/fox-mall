@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Form } from "@components/common/form";
 import { RouteDrawer, useRouteModal } from "@components/modals";
 import { KeyboundForm } from "@components/utilities/keybound-form";
-import { InferClientOutput } from "@mercurjs/client";
+import { InferClientOutput } from "@fox-mall/client";
 import { sdk } from "@lib/client";
 import { useUpdateSeller } from "@hooks/api/sellers";
 

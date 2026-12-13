@@ -2,7 +2,7 @@ import { asFunction, asValue, Lifetime } from "@medusajs/framework/awilix"
 import { moduleProviderLoader } from "@medusajs/framework/modules-sdk"
 import { LoaderOptions } from "@medusajs/framework/types"
 import { MedusaError } from "@medusajs/framework/utils"
-import { CommissionModuleOptions } from "@mercurjs/types"
+import { CommissionModuleOptions } from "@fox-mall/types"
 
 import { SystemCommissionProvider } from "../providers"
 import {

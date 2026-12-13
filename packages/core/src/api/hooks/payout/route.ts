@@ -1,6 +1,6 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { Modules } from "@medusajs/framework/utils"
-import { PayoutModuleEvents } from "@mercurjs/types"
+import { PayoutModuleEvents } from "@fox-mall/types"
 
 export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   try {

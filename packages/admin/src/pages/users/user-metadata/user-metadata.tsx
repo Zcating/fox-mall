@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { MetadataForm } from "@components/forms/metadata-form";
 import { RouteDrawer } from "@components/modals";
 import { useUpdateUser, useUser } from "@hooks/api";
-import { ClientError } from "@mercurjs/client";
+import { ClientError } from "@fox-mall/client";
 
 export const UserMetadata = () => {
   const { t } = useTranslation();

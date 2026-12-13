@@ -6,7 +6,7 @@ import {
   PayoutStatus,
   PayoutStatusReason,
   PayoutStatusReasonCode,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { getCurrencyDecimalDigits } from "../../payment/utils/split-order-payment"
 import {

@@ -1,4 +1,4 @@
-import { WidgetZone } from "@mercurjs/dashboard-shared";
+import { WidgetZone } from "@fox-mall/dashboard-shared";
 
 import { SingleColumnPage } from "@components/layout/pages";
 import { TaxRegionListView } from "./_components/tax-region-list-view";

@@ -4,7 +4,7 @@ import { HttpTypes } from "@medusajs/types"
 import { SellerInfo } from '@/components/molecules/SellerInfo/SellerInfo';
 import { useBuyboxOffer } from "@/hooks/useBuyboxOffer"
 import { StoreOffer } from "@/lib/helpers/buybox"
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 
 export const ProductDetailsSeller = ({ seller }: { seller?: SellerDTO }) => {
   if (!seller) return null

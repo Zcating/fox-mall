@@ -5,7 +5,7 @@ import {
   transform,
 } from "@medusajs/framework/workflows-sdk"
 import { createRemoteLinkStep, emitEventStep } from "@medusajs/medusa/core-flows"
-import { CreateReviewDTO, MercurModules } from "@mercurjs/types"
+import { CreateReviewDTO, MercurModules } from "@fox-mall/types"
 
 import { createReviewStep, validateReviewStep } from "../steps"
 import { ReviewEventData } from "../utils"

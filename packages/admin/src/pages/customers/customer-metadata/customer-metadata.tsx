@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 import { MetadataForm } from "@components/forms/metadata-form"
 import { useCustomer, useUpdateCustomer } from "@hooks/api"
 

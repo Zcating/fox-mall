@@ -1,5 +1,5 @@
 import { Badge, Container, Heading, Text } from "@medusajs/ui"
-import { SectionRow } from "@mercurjs/dashboard-shared"
+import { SectionRow } from "@fox-mall/dashboard-shared"
 
 import type { VendorAccount } from "../../../lib/client"
 import { humanizeRequirement, stripeRequirementsOf } from "../../../lib/status"

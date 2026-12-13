@@ -3,7 +3,7 @@ import {
   FormExtensionZone,
   useExtendableForm,
   useExtension,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";

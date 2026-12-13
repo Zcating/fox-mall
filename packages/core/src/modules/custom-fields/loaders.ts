@@ -6,7 +6,7 @@ import {
   normalizeMigrationSQL,
 } from "@medusajs/framework/utils";
 import { DatabaseSchema } from "@medusajs/framework/mikro-orm/knex";
-import { CustomFieldsModuleOptions } from "@mercurjs/types";
+import { CustomFieldsModuleOptions } from "@fox-mall/types";
 import { MedusaModule } from "@medusajs/framework/modules-sdk";
 import { generateEntity } from "./utils/generate-entity";
 

@@ -7,7 +7,7 @@ import {
 import {
     createOffersWorkflow,
     updateOffersWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
 import { createVendorProduct } from "../../../helpers/create-product"

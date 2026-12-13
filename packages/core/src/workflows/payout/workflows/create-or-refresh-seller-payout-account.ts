@@ -1,6 +1,6 @@
 import { ReturnWorkflow, WorkflowResponse, createWorkflow, transform, when } from "@medusajs/framework/workflows-sdk"
 import { useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { PayoutProviderInput } from "@mercurjs/types"
+import { PayoutProviderInput } from "@fox-mall/types"
 
 import { createOnboardingStep } from "../steps"
 import { createPayoutAccountWorkflow } from "./create-payout-account"

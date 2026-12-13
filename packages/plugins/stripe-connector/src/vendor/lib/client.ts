@@ -1,4 +1,4 @@
-import { createClient, vendorAuth, type InferClient } from "@mercurjs/client"
+import { createClient, vendorAuth, type InferClient } from "@fox-mall/client"
 import type { MedusaResponse } from "@medusajs/framework"
 import type {
   VendorPayoutAccountMeResponse,

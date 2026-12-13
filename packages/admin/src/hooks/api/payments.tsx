@@ -1,7 +1,7 @@
 import {
   ClientError,
   InferClientInput,
-} from "@mercurjs/client";
+} from "@fox-mall/client";
 import { AdminPaymentResponse, HttpTypes } from "@medusajs/types";
 import {
   QueryKey,

@@ -15,7 +15,7 @@ import {
   mergeListFilters,
   SectionNoAccess,
   useExtendableTable,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import {
   CategoryCell,

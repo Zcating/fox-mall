@@ -14,7 +14,7 @@ import {
 } from "@medusajs/ui";
 import { ExclamationCircleSolid, TriangleRightMini } from "@medusajs/icons";
 
-import { SingleColumnPage } from "@mercurjs/dashboard-shared";
+import { SingleColumnPage } from "@fox-mall/dashboard-shared";
 import {
   useRequest,
   useAcceptRequest,

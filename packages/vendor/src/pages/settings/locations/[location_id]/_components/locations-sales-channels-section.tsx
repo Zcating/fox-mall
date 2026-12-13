@@ -3,7 +3,7 @@ import { VendorExtendedAdminStockLocation } from "@custom-types/stock-location"
 import { Container, Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "@components/common/action-menu"
 import { NoRecords } from "@components/common/empty-table-content"
 import { IconAvatar } from "@components/common/icon-avatar"

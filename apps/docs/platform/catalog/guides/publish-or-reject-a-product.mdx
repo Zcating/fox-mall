@@ -26,7 +26,7 @@ The workflows fail with a `NOT_ALLOWED` error for any product that isn't `propos
       AuthenticatedMedusaRequest,
       MedusaResponse,
     } from "@medusajs/framework/http"
-    import { confirmProductsWorkflow } from "@mercurjs/core/workflows"
+    import { confirmProductsWorkflow } from "@fox-mall/core/workflows"
 
     type Body = { product_ids: string[] }
 
@@ -52,7 +52,7 @@ The workflows fail with a `NOT_ALLOWED` error for any product that isn't `propos
     `rejectProductWorkflow` handles one product. `message` is stored as the change's `external_note`, the note the store can read.
 
     ```ts
-    import { rejectProductWorkflow } from "@mercurjs/core/workflows"
+    import { rejectProductWorkflow } from "@fox-mall/core/workflows"
 
     await rejectProductWorkflow(container).run({
       input: {
@@ -69,7 +69,7 @@ The workflows fail with a `NOT_ALLOWED` error for any product that isn't `propos
     `requestProductChangeWorkflow` keeps the product `proposed` and records a `CHANGE_REQUESTED` action with your message.
 
     ```ts
-    import { requestProductChangeWorkflow } from "@mercurjs/core/workflows"
+    import { requestProductChangeWorkflow } from "@fox-mall/core/workflows"
 
     await requestProductChangeWorkflow(container).run({
       input: {
@@ -90,7 +90,7 @@ Review products automatically by running a workflow when they're created. This s
 
 ```ts title="src/subscribers/auto-publish-trusted.ts"
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { confirmProductsWorkflow } from "@mercurjs/core/workflows"
+import { confirmProductsWorkflow } from "@fox-mall/core/workflows"
 
 export default async function autoPublish({
   event,
@@ -125,7 +125,7 @@ Each review workflow exposes a hook that runs after the status change. Use it fo
 | `requestProductChangeWorkflow` | `productChangeRequested` | `product_id`, `message`, `additional_data` |
 
 ```ts title="src/workflows/hooks/product-rejected.ts"
-import { rejectProductWorkflow } from "@mercurjs/core/workflows"
+import { rejectProductWorkflow } from "@fox-mall/core/workflows"
 
 rejectProductWorkflow.hooks.productRejected(
   async ({ product_id, message }, { container }) => {

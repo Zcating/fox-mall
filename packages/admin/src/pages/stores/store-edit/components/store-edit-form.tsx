@@ -23,9 +23,9 @@ import { KeyboundForm } from "@components/utilities/keybound-form";
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { MediaSchema } from "@pages/products/product-create/constants";
-import { InferClientOutput } from "@mercurjs/client";
+import { InferClientOutput } from "@fox-mall/client";
 import { sdk } from "@lib/client";
 import {
   SELLER_STATUS_LABELS,
@@ -33,9 +33,9 @@ import {
   transitionSellerStatus,
   useUpdateSeller,
 } from "@hooks/api/sellers";
-import { useCan } from "@mercurjs/dashboard-shared";
+import { useCan } from "@fox-mall/dashboard-shared";
 import { currencies } from "@/lib/data/currencies";
-import { SellerStatus } from "@mercurjs/types";
+import { SellerStatus } from "@fox-mall/types";
 
 type Seller = InferClientOutput<typeof sdk.admin.sellers.$id.query>["seller"];
 

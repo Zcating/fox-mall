@@ -1,6 +1,6 @@
 import { WorkflowResponse, createWorkflow, transform } from "@medusajs/framework/workflows-sdk"
 import { useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { updateSellersWorkflow } from "@mercurjs/core/workflows"
+import { updateSellersWorkflow } from "@fox-mall/core/workflows"
 
 import { PAYOUT_IGNORED_KEY } from "../../../types/common"
 import { validateAccountSellerStep } from "../steps"

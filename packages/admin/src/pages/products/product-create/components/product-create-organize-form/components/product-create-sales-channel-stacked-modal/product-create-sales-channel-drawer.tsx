@@ -11,7 +11,7 @@ import {
   isForbidden,
   SectionNoAccess,
   useCan,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { keepPreviousData } from "@tanstack/react-query"
 import { DataTable } from "../../../../../../../components/data-table"
 import * as hooks from "../../../../../../../components/data-table/helpers/sales-channels"

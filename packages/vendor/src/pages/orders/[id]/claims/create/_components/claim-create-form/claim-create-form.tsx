@@ -20,7 +20,7 @@
 //     `/vendor/order-changes/:id` route yet; this is the only admin
 //     feature deferred in the port.
 import { zodResolver } from "@hookform/resolvers/zod"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import {
   AdminClaim,

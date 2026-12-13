@@ -2,7 +2,7 @@ import { BigNumberInput } from "@medusajs/framework/types"
 import { MathBN } from "@medusajs/framework/utils"
 import { WorkflowResponse, createWorkflow, transform, when } from "@medusajs/framework/workflows-sdk"
 import { cancelPaymentStep, useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { capturePaymentWorkflow } from "@mercurjs/core/workflows"
+import { capturePaymentWorkflow } from "@fox-mall/core/workflows"
 
 import { CaptureDTO, CaptureStatus } from "../../../types/common"
 import { captureStripePaymentIntentStep, updateStripeCapturesStep, validateCaptureSettleableStep } from "../steps"

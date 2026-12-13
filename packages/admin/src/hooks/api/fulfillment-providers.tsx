@@ -1,4 +1,4 @@
-import type { ClientError, InferClientInput, InferClientOutput } from "@mercurjs/client"
+import type { ClientError, InferClientInput, InferClientOutput } from "@fox-mall/client"
 import { type  QueryKey, useQuery, type UseQueryOptions } from "@tanstack/react-query"
 import type { ExtendedAdminFulfillmentProviderOptionsListResponse } from "@custom-types/fulfillment-providers/common"
 import { queryKeysFactory } from "@lib/query-key-factory"

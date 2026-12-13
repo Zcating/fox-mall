@@ -1,5 +1,5 @@
-import { createClient, InferClient, adminAuth } from '@mercurjs/client'
-import { Routes } from '@mercurjs/core/_generated'
+import { createClient, InferClient, adminAuth } from '@fox-mall/client'
+import { Routes } from '@fox-mall/core/_generated'
 import config from 'virtual:mercur/config'
 
 import { assetUrl } from '../../utils/asset-url'

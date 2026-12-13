@@ -1,5 +1,5 @@
 import { Input } from "@medusajs/ui"
-import { ExtendableFormField, RichTextEditor } from "@mercurjs/dashboard-shared"
+import { ExtendableFormField, RichTextEditor } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 import { uploadRichTextImage } from "@lib/upload-rich-text-image"

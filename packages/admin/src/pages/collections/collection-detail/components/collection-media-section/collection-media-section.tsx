@@ -1,5 +1,5 @@
 import { PencilSquare, ThumbnailBadge } from "@medusajs/icons"
-import { DisplayExtensionZone, ListBadge } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, ListBadge } from "@fox-mall/dashboard-shared"
 import { HttpTypes } from "@medusajs/types"
 import { Container, Heading, Text, Tooltip } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"

@@ -20,7 +20,7 @@ export type MercurInputConfig = Omit<InputConfigWithArrayModules, "projectConfig
     }
     mercur?: {
       /**
-       * @deprecated Patches are applied when `@mercurjs/core` is imported,
+       * @deprecated Patches are applied when `@fox-mall/core` is imported,
        * before this config is read. Set `MERCUR_DISABLED_PATCHES` (comma
        * separated) in the process environment instead; listing a patch only
        * here fails the boot.
@@ -107,9 +107,9 @@ export function withMercur(config: MercurInputConfig = {}): InputConfigWithArray
     ...(config.plugins ?? []),
     ...(!config.plugins?.some(
       (p) =>
-        (typeof p === "string" ? p : p.resolve) === "@mercurjs/core"
+        (typeof p === "string" ? p : p.resolve) === "@fox-mall/core"
     )
-      ? [{ resolve: "@mercurjs/core", options: {} }]
+      ? [{ resolve: "@fox-mall/core", options: {} }]
       : []),
   ]
 

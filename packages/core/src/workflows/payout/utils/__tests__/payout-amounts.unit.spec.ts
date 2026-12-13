@@ -1,4 +1,4 @@
-import { PayoutStatus, PayoutStatusReason } from "@mercurjs/types"
+import { PayoutStatus, PayoutStatusReason } from "@fox-mall/types"
 
 import { fulfillmentReached } from "../fulfillment-status"
 import { capturedNetOf, decideOrderPayout, decideReversal, grossTotalOf, planOrderPayouts } from "../payout-amounts"

@@ -40,8 +40,8 @@ The primary way to customise an existing entity's screens (product, order, custo
 You need two imports, and each lives in a different package.
 
 ```tsx
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"   // the config helper
-import { createFormHelper } from "@mercurjs/dashboard-shared"        // typed form fields (zod)
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"   // the config helper
+import { createFormHelper } from "@fox-mall/dashboard-shared"        // typed form fields (zod)
 ```
 
 <Note>
@@ -53,8 +53,8 @@ import { createFormHelper } from "@mercurjs/dashboard-shared"        // typed fo
 Contribute inputs into a built-in form `zone`. Values submit under `additional_data`.
 
 ```tsx apps/vendor/src/custom-fields/product.tsx
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
-import { createFormHelper } from "@mercurjs/dashboard-shared"
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
+import { createFormHelper } from "@fox-mall/dashboard-shared"
 
 const form = createFormHelper<{ custom_fields?: { is_featured?: boolean } }>()
 
@@ -139,7 +139,7 @@ A brand-new screen is one file. Drop a `page.tsx` under the host app's `src/rout
 ```tsx apps/vendor/src/routes/reviews/page.tsx
 import { Container, Heading } from "@medusajs/ui"
 import { Star } from "@medusajs/icons"
-import type { RouteConfig } from "@mercurjs/dashboard-sdk"
+import type { RouteConfig } from "@fox-mall/dashboard-sdk"
 
 export const config: RouteConfig = {
   label: "Reviews",
@@ -158,12 +158,12 @@ export default function ReviewsPage() {
 ```
 
 <Note>
-  Correct imports for a page: UI from `@medusajs/ui`, icons from `@medusajs/icons`, and the `RouteConfig` type from `@mercurjs/dashboard-sdk`. Dynamic segments use brackets: `src/routes/reviews/[id]/page.tsx` maps to `/reviews/:id`. See [Extending panels](/rc/resources/customization/extending-panels#routing-conventions).
+  Correct imports for a page: UI from `@medusajs/ui`, icons from `@medusajs/icons`, and the `RouteConfig` type from `@fox-mall/dashboard-sdk`. Dynamic segments use brackets: `src/routes/reviews/[id]/page.tsx` maps to `/reviews/:id`. See [Extending panels](/rc/resources/customization/extending-panels#routing-conventions).
 </Note>
 
 ## Compose a full page: layout, table, sections, edit
 
-For a real screen you assemble the same primitives the built-in pages use. They are all re-exported from `@mercurjs/dashboard-shared`, so you import from one place instead of Medusa internals.
+For a real screen you assemble the same primitives the built-in pages use. They are all re-exported from `@fox-mall/dashboard-shared`, so you import from one place instead of Medusa internals.
 
 ```tsx
 import {
@@ -175,13 +175,13 @@ import {
   RouteDrawer,
   Form,
   ActionMenu,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { Container, Heading, Text, Button, Input, toast } from "@medusajs/ui"
 import { createColumnHelper } from "@tanstack/react-table"
 ```
 
 <Warning>
-  Import these primitives from `@mercurjs/dashboard-shared`, not from deep Medusa dashboard paths like `../../../components/table/data-table`. The shared package is the public, stable surface. Relative Medusa-internal imports are not available to consumer apps and break on upgrade.
+  Import these primitives from `@fox-mall/dashboard-shared`, not from deep Medusa dashboard paths like `../../../components/table/data-table`. The shared package is the public, stable surface. Relative Medusa-internal imports are not available to consumer apps and break on upgrade.
 </Warning>
 
 ### Layout and list table
@@ -264,7 +264,7 @@ export default function EditReviewPage() {
 ```ts src/hooks/api/reviews.tsx
 import { useQuery } from "@tanstack/react-query"
 import { sdk } from "../../lib/client"
-import { queryKeysFactory } from "@mercurjs/dashboard-shared"
+import { queryKeysFactory } from "@fox-mall/dashboard-shared"
 
 const reviewKeys = queryKeysFactory("reviews")
 
@@ -280,9 +280,9 @@ Invalidate `lists()`, `details()`, and `detail(id)` in mutations. Throw on `isEr
 ## Checklist for panel work
 
 - **UI primitives:** built only from `@medusajs/ui` and `@medusajs/icons`, Medusa UI tokens only, no custom CSS.
-- **Extending a screen:** a `defineCustomFieldsConfig` file (`@mercurjs/dashboard-sdk`) with `createFormHelper` (`@mercurjs/dashboard-shared`). Forms submit under `additional_data`.
+- **Extending a screen:** a `defineCustomFieldsConfig` file (`@fox-mall/dashboard-sdk`) with `createFormHelper` (`@fox-mall/dashboard-shared`). Forms submit under `additional_data`.
 - **Read-only state:** status and flags surfaced via `displays`. Changes go through the typed SDK and a workflow hook, not a direct write.
-- **New screen:** a `page.tsx` under `src/routes/` with a typed `RouteConfig`. Compose it from `SingleColumnPage` or `TwoColumnPage`, `DataTable`, `SectionRow`, and `RouteDrawer`, all imported from `@mercurjs/dashboard-shared`, never Medusa-internal paths.
+- **New screen:** a `page.tsx` under `src/routes/` with a typed `RouteConfig`. Compose it from `SingleColumnPage` or `TwoColumnPage`, `DataTable`, `SectionRow`, and `RouteDrawer`, all imported from `@fox-mall/dashboard-shared`, never Medusa-internal paths.
 - **Data:** via `sdk.admin.*` or `sdk.vendor.*` in TanStack Query hooks. No raw `fetch`. Mutations invalidate the right keys.
 - **Strings and test ids:** every visible string translated, every interactive element has a `data-testid`.
 

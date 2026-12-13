@@ -1,7 +1,7 @@
 import { ActionMenu } from "@components/common/action-menu";
 import DisplayId from "@components/common/display-id/display-id";
 import { useCapturePayment } from "@hooks/api";
-import { isOrderActionable, PermissionAction } from "@mercurjs/dashboard-shared";
+import { isOrderActionable, PermissionAction } from "@fox-mall/dashboard-shared";
 import { formatCurrency } from "@lib/format-currency";
 import { getLocaleAmount, getStylizedAmount } from "@lib/money-amount-helpers";
 import { getOrderPaymentStatus } from "@lib/order-helpers";
@@ -25,7 +25,7 @@ import {
   Tooltip,
   usePrompt,
 } from "@medusajs/ui";
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared";
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared";
 import { format } from "date-fns";
 import { Trans, useTranslation } from "react-i18next";
 

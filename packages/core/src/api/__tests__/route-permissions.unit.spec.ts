@@ -8,7 +8,7 @@ jest.mock("sanitize-html", () =>
 import fs from "fs"
 import path from "path"
 import { MiddlewareRoute } from "@medusajs/framework/http"
-import { PermissionRequirement } from "@mercurjs/types"
+import { PermissionRequirement } from "@fox-mall/types"
 
 import { adminMiddlewares } from "../admin/middlewares"
 import { vendorMiddlewares } from "../vendor/middlewares"

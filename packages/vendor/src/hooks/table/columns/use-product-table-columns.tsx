@@ -21,7 +21,7 @@ import {
   VariantCell,
   VariantHeader,
 } from "../../../components/table/table-cells/product/variant-cell";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 
 import { ProductChangeRequestIcon } from "../../../components/common/product-change-request-icon";
 

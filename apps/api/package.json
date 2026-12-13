@@ -38,11 +38,11 @@
     "@medusajs/admin-shared": "2.23.2",
     "@medusajs/medusa": "2.23.2",
     "@medusajs/draft-order": "2.23.2",
-    "@mercurjs/core": "*",
-    "@mercurjs/stripe-connector-plugin": "*",
-    "@mercurjs/types": "*",
+    "@fox-mall/core": "*",
+    "@fox-mall/stripe-connector-plugin": "*",
+    "@fox-mall/types": "*",
     "http-proxy-middleware": "^3.0.3",
-    "@mercurjs/cli": "*"
+    "@fox-mall/cli": "*"
   },
   "devDependencies": {
     "@medusajs/test-utils": "2.23.2",

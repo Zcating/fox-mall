@@ -3,7 +3,7 @@ import { regionsQueryKeys } from "../../../hooks/api/regions"
 import { sdk } from "../../../lib/client"
 import { queryClient } from "../../../lib/query-client"
 import { REGION_DETAIL_FIELDS } from "./constants"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 const regionQuery = (id: string) => ({
   queryKey: regionsQueryKeys.detail(id),

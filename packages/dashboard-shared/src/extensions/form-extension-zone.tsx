@@ -1,7 +1,7 @@
 import { type ReactNode } from "react"
 import { type Control, type FieldValues } from "react-hook-form"
 import { Input, Select, Switch, Textarea } from "@medusajs/ui"
-import type { CustomFormField } from "@mercurjs/dashboard-sdk"
+import type { CustomFormField } from "@fox-mall/dashboard-sdk"
 import { Form } from "../components/common/form"
 import { useExtension } from "./context"
 import { resolveFormFieldType } from "./custom-fields-form"

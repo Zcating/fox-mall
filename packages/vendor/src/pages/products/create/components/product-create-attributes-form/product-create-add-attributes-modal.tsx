@@ -1,4 +1,4 @@
-import { ProductAttributeDTO } from "@mercurjs/types"
+import { ProductAttributeDTO } from "@fox-mall/types"
 import { Badge, Button, Checkbox } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"
 import {
@@ -8,7 +8,7 @@ import {
 } from "@tanstack/react-table"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { isForbidden, SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { isForbidden, SectionNoAccess } from "@fox-mall/dashboard-shared"
 
 import { StackedFocusModal, useStackedModal } from "@components/modals"
 import { _DataTable } from "@components/table/data-table"

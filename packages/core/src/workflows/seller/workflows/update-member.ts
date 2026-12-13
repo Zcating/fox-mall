@@ -6,7 +6,7 @@ import {
   type ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
 import { AdditionalData } from "@medusajs/framework/types"
-import { MemberDTO } from "@mercurjs/types"
+import { MemberDTO } from "@fox-mall/types"
 
 import { updateMembersStep } from "../steps"
 

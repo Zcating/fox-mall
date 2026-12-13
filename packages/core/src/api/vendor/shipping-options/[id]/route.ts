@@ -8,7 +8,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { MedusaError } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { refetchShippingOption, validateSellerShippingOption } from "../helpers"
 import { validateSellerRegionPrices } from "../../regions/helpers"

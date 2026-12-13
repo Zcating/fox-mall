@@ -2,7 +2,7 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
-import { HttpTypes, IOfferModuleService, MercurModules } from "@mercurjs/types"
+import { HttpTypes, IOfferModuleService, MercurModules } from "@fox-mall/types"
 
 import { AdminGetOfferStatisticsParamsType } from "../validators"
 

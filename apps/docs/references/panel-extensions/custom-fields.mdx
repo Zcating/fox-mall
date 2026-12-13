@@ -21,7 +21,7 @@ module data alongside it, and describes what to add to each surface.
     `product`.
 
     ```tsx apps/vendor/src/custom-fields/product.tsx
-    import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
+    import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
 
     export default defineCustomFieldsConfig({
       model: "product",
@@ -30,12 +30,12 @@ module data alongside it, and describes what to add to each surface.
   </Step>
 
   <Step title="Describe the field with `createFormHelper`">
-    Import `createFormHelper` from `@mercurjs/dashboard-shared` and turn a Zod
+    Import `createFormHelper` from `@fox-mall/dashboard-shared` and turn a Zod
     schema into an input type and validation. The Zod schema drives both the
     default input and the validation.
 
     ```tsx apps/vendor/src/custom-fields/product.tsx
-    import { createFormHelper } from "@mercurjs/dashboard-shared"
+    import { createFormHelper } from "@fox-mall/dashboard-shared"
 
     type ProductWithMeta = { metadata?: Record<string, unknown> }
     const form = createFormHelper<ProductWithMeta>()
@@ -162,7 +162,7 @@ and `edit` zones. For example, a marketplace that manages catalog SKUs through
 an import can hide the input in both forms:
 
 ```tsx apps/vendor/src/custom-fields/product-variant.ts
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
 
 export default defineCustomFieldsConfig({
   model: "product_variant",
@@ -277,8 +277,8 @@ cell for its `type`.
 The vendor onboarding wizard is the `onboarding` form zone of the `seller` model. Each step is a `tab`. Use the same `forms` entries to add fields to a step, add a step, remove a step, or reorder the steps.
 
 ```tsx apps/vendor/src/custom-fields/seller.tsx
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
-import { createFormHelper } from "@mercurjs/dashboard-shared"
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
+import { createFormHelper } from "@fox-mall/dashboard-shared"
 
 const form = createFormHelper()
 

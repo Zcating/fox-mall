@@ -1,4 +1,4 @@
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 
 /**
  * The Prices grid is keyed by **offer**, not variant: the same product sold by

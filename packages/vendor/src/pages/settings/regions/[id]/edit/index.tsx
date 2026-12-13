@@ -2,7 +2,7 @@ import { Heading } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 
-import { usePermissions } from "@mercurjs/dashboard-shared"
+import { usePermissions } from "@fox-mall/dashboard-shared"
 import { RouteDrawer } from "@components/modals"
 import { usePaymentProviders } from "@hooks/api/payments"
 import { useRegion } from "@hooks/api/regions"

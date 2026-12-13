@@ -18,7 +18,7 @@ import {
   MercurModules,
   OfferPriceDTO,
   UpsertOfferPriceDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   addOfferPricesStep,

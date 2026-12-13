@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next"
 
 import { StatusCell } from "../../common/status-cell"
-import { SellerStatus } from "@mercurjs/types"
+import { SellerStatus } from "@fox-mall/types"
 
 type SellerStatusCellProps = {
   status: SellerStatus

@@ -1,5 +1,5 @@
 import { LoaderFunctionArgs } from "react-router-dom"
-import { getLinkQuery } from "@mercurjs/dashboard-shared"
+import { getLinkQuery } from "@fox-mall/dashboard-shared"
 import { reservationItemsQueryKeys } from "../../../hooks/api/reservations"
 import { sdk } from "../../../lib/client"
 import { queryClient } from "../../../lib/query-client"

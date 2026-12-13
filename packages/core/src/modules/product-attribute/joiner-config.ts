@@ -1,5 +1,5 @@
 import { defineJoinerConfig } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 import ProductAttribute from "./models/product-attribute"
 import ProductAttributeValue from "./models/product-attribute-value"

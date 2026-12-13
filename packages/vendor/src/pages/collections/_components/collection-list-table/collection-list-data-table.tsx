@@ -3,8 +3,8 @@ import { keepPreviousData } from "@tanstack/react-query";
 import { type ColumnDef } from "@tanstack/react-table";
 import { useMemo } from "react";
 
-import { HttpTypes } from "@mercurjs/types";
-import { useExtendableTable, useLinkQuery, mergeListFilters } from "@mercurjs/dashboard-shared";
+import { HttpTypes } from "@fox-mall/types";
+import { useExtendableTable, useLinkQuery, mergeListFilters } from "@fox-mall/dashboard-shared";
 
 import { _DataTable } from "@components/table/data-table";
 import { useCollections } from "@hooks/api/collections";

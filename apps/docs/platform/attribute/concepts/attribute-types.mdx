@@ -12,8 +12,8 @@ Every attribute is a `ProductAttribute` record (id prefix `pattr`) with a `name`
 
 ```ts title="src/scripts/seed-attributes.ts"
 import type { ExecArgs } from "@medusajs/framework/types"
-import { AttributeType } from "@mercurjs/types"
-import { createProductAttributesWorkflow } from "@mercurjs/core/workflows"
+import { AttributeType } from "@fox-mall/types"
+import { createProductAttributesWorkflow } from "@fox-mall/core/workflows"
 
 export default async function seedAttributes({ container }: ExecArgs) {
   await createProductAttributesWorkflow(container).run({

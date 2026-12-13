@@ -1,10 +1,10 @@
 import { LoaderFunctionArgs } from "react-router-dom"
-import { getLinkQuery } from "@mercurjs/dashboard-shared"
+import { getLinkQuery } from "@fox-mall/dashboard-shared"
 
 import { productsQueryKeys } from "../../../hooks/api/products"
 import { sdk } from "../../../lib/client"
 import { queryClient } from "../../../lib/query-client"
-import { AdminProductResponse } from "@mercurjs/types"
+import { AdminProductResponse } from "@fox-mall/types"
 import { PRODUCT_DETAIL_QUERY } from "../constants"
 
 export const productDetailQueryWithLinks = () =>

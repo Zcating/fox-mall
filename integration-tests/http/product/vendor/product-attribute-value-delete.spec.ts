@@ -5,7 +5,7 @@ import { MedusaContainer } from "@medusajs/framework/types"
 import {
   createProductAttributesWorkflow,
   deleteProductAttributeValuesWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createVendorProduct } from "../../../helpers/create-product"

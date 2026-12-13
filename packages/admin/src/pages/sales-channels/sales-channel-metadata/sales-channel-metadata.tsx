@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { RouteDrawer } from "@components/modals";
 import { MetadataForm } from "@components/forms/metadata-form";
 import { useSalesChannel, useUpdateSalesChannel } from "@hooks/api";
-import { ClientError } from "@mercurjs/client";
+import { ClientError } from "@fox-mall/client";
 
 export const SalesChannelMetadata = () => {
   const { t } = useTranslation();

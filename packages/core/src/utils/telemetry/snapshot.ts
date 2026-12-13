@@ -1,6 +1,6 @@
 import { ConfigModule, MedusaContainer, RemoteQueryFunction } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { PayoutStatus, SellerStatus } from "@mercurjs/types"
+import { PayoutStatus, SellerStatus } from "@fox-mall/types"
 import { existsSync } from "node:fs"
 import os from "node:os"
 
@@ -94,7 +94,7 @@ export function collectBaseProperties(
     instance_age_days: daysBetween(installation.created_at),
     node_env: env.NODE_ENV ?? "development",
     demo_data: Boolean(installation.demo_data_seeded_at),
-    mercur_version: packageVersion("@mercurjs/core"),
+    mercur_version: packageVersion("@fox-mall/core"),
     medusa_version: packageVersion("@medusajs/medusa") ?? packageVersion("@medusajs/framework"),
     node_version: process.version,
     runtime: detectRuntime(),

@@ -2,12 +2,12 @@
 
 The map from a Figma element to the primitive you render. This replaces Code Connect: when you see a region in the design, find its row here and use that component. Everything comes from two sources only:
 
-- **`@mercurjs/dashboard-shared`** — the internal design-system layer (the primary "shared components" source).
+- **`@fox-mall/dashboard-shared`** — the internal design-system layer (the primary "shared components" source).
 - **`@medusajs/ui`** — Medusa's design system (raw primitives: `Button`, `Input`, `Select`, `Heading`, `Text`, `Badge`, `StatusBadge`, `Container`, `Tooltip`, `clx`, `toast`, `usePrompt`, …).
 
-Icons come from **`@medusajs/icons`** only. Data comes from **`@mercurjs/client`** (the typed SDK, `sdk.admin.*` / `sdk.vendor.*`) — not a UI concern. Headless primitives that shared components are built on (`radix-ui`, `@ariakit/react`, `cmdk`, `@tanstack/react-table`, `@tanstack/react-virtual`, `@dnd-kit/*`, `react-hook-form`, `zod`) are allowed but you rarely reach for them directly. Also available from Medusa: `@medusajs/dashboard`, `@medusajs/admin-shared`, `@medusajs/ui-preset` (Tailwind preset, dev).
+Icons come from **`@medusajs/icons`** only. Data comes from **`@fox-mall/client`** (the typed SDK, `sdk.admin.*` / `sdk.vendor.*`) — not a UI concern. Headless primitives that shared components are built on (`radix-ui`, `@ariakit/react`, `cmdk`, `@tanstack/react-table`, `@tanstack/react-virtual`, `@dnd-kit/*`, `react-hook-form`, `zod`) are allowed but you rarely reach for them directly. Also available from Medusa: `@medusajs/dashboard`, `@medusajs/admin-shared`, `@medusajs/ui-preset` (Tailwind preset, dev).
 
-**Never** introduce another component or icon library (no MUI, Chakra, Ant, Mantine, lucide, heroicons, react-icons, FontAwesome, styled-components, emotion). If a needed component isn't here, compose it from Medusa UI primitives or add it to `@mercurjs/dashboard-shared`.
+**Never** introduce another component or icon library (no MUI, Chakra, Ant, Mantine, lucide, heroicons, react-icons, FontAwesome, styled-components, emotion). If a needed component isn't here, compose it from Medusa UI primitives or add it to `@fox-mall/dashboard-shared`.
 
 ## Page archetypes → layout
 

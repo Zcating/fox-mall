@@ -1,7 +1,7 @@
 import { useLoaderData, useParams } from "react-router-dom"
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
-import { LayoutComposer, useLinkQuery } from "@mercurjs/dashboard-shared"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
+import { LayoutComposer, useLinkQuery } from "@fox-mall/dashboard-shared"
 
 import { TwoColumnPageSkeleton } from "../../../../../components/common/skeleton"
 import { useOffer } from "../../../../../hooks/api/offers"

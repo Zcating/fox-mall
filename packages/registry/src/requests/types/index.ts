@@ -1,4 +1,4 @@
-import { PaginatedResponse } from "@mercurjs/types"
+import { PaginatedResponse } from "@fox-mall/types"
 
 export enum RequestStatus {
   DRAFT = "draft",

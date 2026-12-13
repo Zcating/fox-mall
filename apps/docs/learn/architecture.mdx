@@ -5,8 +5,8 @@ description: "What runs where in a Mercur project, which package does what, and 
 
 Mercur is a [Medusa](https://medusajs.com) application with a marketplace layer on top. One Node process serves three HTTP APIs, two React panels and your storefront call it through a typed client, and PostgreSQL stores all data. This page lists each piece, the package it ships in, and where your own code fits.
 
-<img className="block dark:hidden" src="/images/figures/architecture-layers-light.svg" alt="Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @mercurjs/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @mercurjs/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers." />
-<img className="hidden dark:block" src="/images/figures/architecture-layers-dark.svg" alt="Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @mercurjs/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @mercurjs/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers." />
+<img className="block dark:hidden" src="/images/figures/architecture-layers-light.svg" alt="Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers." />
+<img className="hidden dark:block" src="/images/figures/architecture-layers-dark.svg" alt="Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers." />
 
 ## How a request runs
 
@@ -32,12 +32,12 @@ The backend is one Medusa server. Mercur adds a plugin and providers to it; it d
 
 Medusa is the commerce engine: products, pricing, carts, orders, payments, fulfillment, promotions, and the module, workflow, and event system the rest of Mercur is built on. Anything in [Medusa’s documentation](https://docs.medusajs.com/learn) works in a Mercur project.
 
-### `@mercurjs/core`
+### `@fox-mall/core`
 
 The marketplace plugin. It contains the marketplace modules (sellers and members, offers, commissions, payouts, product attributes, the product change pipeline, reviews, and custom fields), the workflows that connect them to commerce, the `/vendor` API, and the marketplace routes on `/admin` and `/store`. You register it by wrapping your Medusa config with `withMercur()`:
 
 ```ts medusa-config.ts
-import { withMercur } from "@mercurjs/core"
+import { withMercur } from "@fox-mall/core"
 
 module.exports = withMercur({
   projectConfig: {
@@ -51,7 +51,7 @@ Everything else in this file is standard Medusa configuration.
 
 [Source](https://github.com/mercurjs/mercur/tree/main/packages/core) · [Platform modules](/platform/store/overview)
 
-### `@mercurjs/stripe-connector-plugin`
+### `@fox-mall/stripe-connector-plugin`
 
 A Stripe payment provider and a payout provider built on Stripe Connect. It creates a connected account per seller, returns onboarding links, transfers each seller’s share, and maps Stripe webhooks to payout account statuses. It also brings the payout operations core leaves out: the scheduled capture, payout, reversal, and settlement jobs, settlements and bank payouts, operator adjustments, and the Integrations → Stripe screens.
 
@@ -68,7 +68,7 @@ Mercur doesn’t choose your payment gateway, carrier, email service, or search 
 | Concern | Provider interface | Available implementations |
 | --- | --- | --- |
 | Payments | Medusa payment module | Stripe, or your own provider |
-| Seller payouts | Mercur payout module, one provider per marketplace | `@mercurjs/stripe-connector-plugin` (Stripe Connect), the built-in `system` provider for development |
+| Seller payouts | Mercur payout module, one provider per marketplace | `@fox-mall/stripe-connector-plugin` (Stripe Connect), the built-in `system` provider for development |
 | Fulfillment | Medusa fulfillment module | Manual, or a carrier provider |
 | Notifications | Medusa notification module | Local, SendGrid |
 | Files | Medusa file module | Local, S3 |
@@ -76,11 +76,11 @@ Mercur doesn’t choose your payment gateway, carrier, email service, or search 
 | Search | Blocks | `algolia`, `meilisearch` |
 | Events, workflows, locking, cache | Medusa infrastructure modules | In-memory, Redis |
 
-Swapping a provider doesn’t touch marketplace code. A payout provider implements `IPayoutProvider` from `@mercurjs/types`, which has four methods: `createPayoutAccount`, `createOnboarding`, `createPayout`, and `getWebhookActionAndData`. You register it on the payout module:
+Swapping a provider doesn’t touch marketplace code. A payout provider implements `IPayoutProvider` from `@fox-mall/types`, which has four methods: `createPayoutAccount`, `createOnboarding`, `createPayout`, and `getWebhookActionAndData`. You register it on the payout module:
 
 ```ts medusa-config.ts
 {
-  resolve: "@mercurjs/core/modules/payout",
+  resolve: "@fox-mall/core/modules/payout",
   options: {
     providers: [
       {
@@ -99,30 +99,30 @@ For the Medusa provider types, see [Medusa’s integrations](https://docs.medusa
 
 The admin panel and the vendor panel are React 19 apps built with Vite and [Medusa UI](https://docs.medusajs.com/ui). They ship as packages that your host apps render, so you upgrade them by bumping a version.
 
-### `@mercurjs/admin` and `@mercurjs/vendor`
+### `@fox-mall/admin` and `@fox-mall/vendor`
 
-`@mercurjs/admin` is the operator panel and `@mercurjs/vendor` is the seller panel. A host app renders the panel and adds its stylesheet:
+`@fox-mall/admin` is the operator panel and `@fox-mall/vendor` is the seller panel. A host app renders the panel and adds its stylesheet:
 
 ```tsx apps/admin/src/main.tsx
 import { createRoot } from "react-dom/client"
-import App from "@mercurjs/admin"
-import "@mercurjs/admin/index.css"
+import App from "@fox-mall/admin"
+import "@fox-mall/admin/index.css"
 
 createRoot(document.getElementById("root")!).render(<App />)
 ```
 
-In development, the host apps run on ports 7000 and 7001. In production you can deploy them as static sites, or serve them from the backend with the `admin-ui` and `vendor-ui` modules of `@mercurjs/core`.
+In development, the host apps run on ports 7000 and 7001. In production you can deploy them as static sites, or serve them from the backend with the `admin-ui` and `vendor-ui` modules of `@fox-mall/core`.
 
 [Admin source](https://github.com/mercurjs/mercur/tree/main/packages/admin) · [Vendor source](https://github.com/mercurjs/mercur/tree/main/packages/vendor)
 
-### `@mercurjs/dashboard-sdk`
+### `@fox-mall/dashboard-sdk`
 
 A Vite plugin that turns files in a host app into panel extensions. Pages come from `src/routes/**/page.tsx`, widgets from `src/widgets/`, custom-field UI from `src/custom-fields/`, and sidebar changes from `src/_navigation.ts`:
 
 ```ts vite.config.ts
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
-import { mercurDashboardPlugin } from "@mercurjs/dashboard-sdk/vite"
+import { mercurDashboardPlugin } from "@fox-mall/dashboard-sdk/vite"
 
 export default defineConfig({
   plugins: [
@@ -136,7 +136,7 @@ The plugin also writes `extension-targets.d.ts` with every zone id and model nam
 
 [Source](https://github.com/mercurjs/mercur/tree/main/packages/dashboard-sdk) · [Panel extensions](/references/panel-extensions/overview)
 
-### `@mercurjs/dashboard-shared`
+### `@fox-mall/dashboard-shared`
 
 The UI primitives both panels are built from: forms, tabbed create flows, data tables, route modals and drawers, and query-key helpers. Use them in your own pages so they match the built-in screens.
 
@@ -146,12 +146,12 @@ The UI primitives both panels are built from: forms, tabbed create flows, data t
 
 Every Mercur client, the panels included, talks to the backend over HTTP through the same typed client.
 
-### `@mercurjs/client`
+### `@fox-mall/client`
 
 A typed fetch wrapper. `mercurjs codegen` reads your backend’s API routes, including the ones you add, and writes a `Routes` type. The client turns property access on that type into requests:
 
 ```ts src/lib/client.ts
-import { createClient, type InferClient } from "@mercurjs/client"
+import { createClient, type InferClient } from "@fox-mall/client"
 import type { Routes } from "@acme/api/_generated"
 
 export const client: InferClient<Routes> = createClient({
@@ -165,7 +165,7 @@ const { sellers } = await client.admin.sellers.query({ limit: 20 })
 
 [Source](https://github.com/mercurjs/mercur/tree/main/packages/client) · [Add a typed API route](/resources/tutorials/custom-api-route)
 
-### `@mercurjs/types`
+### `@fox-mall/types`
 
 Mercur’s entity and HTTP types (sellers, offers, commissions, payouts, order groups), plus re-exports of Medusa’s types. A storefront can type its responses with this package without importing the backend.
 
@@ -175,12 +175,12 @@ Mercur’s entity and HTTP types (sellers, offers, commissions, payouts, order g
 
 These packages run on your machine or in CI. None of them run in production.
 
-### `@mercurjs/cli`
+### `@fox-mall/cli`
 
 The `mercurjs` command. It installs and updates blocks (`add`, `diff`, `search`, `view`), generates route types (`codegen`), and builds plugins and registries:
 
 ```bash
-bunx @mercurjs/cli@latest add wishlist
+bunx @fox-mall/cli@latest add wishlist
 ```
 
 [Source](https://github.com/mercurjs/mercur/tree/main/packages/cli)
@@ -201,7 +201,7 @@ Blocks are features that the CLI copies into your project as source code: module
 
 [Blocks](/learn/blocks) · [Registry](/learn/registry)
 
-### `@mercurjs/docs`
+### `@fox-mall/docs`
 
 These docs as an installable package with an `llms.txt` index, for agents that work offline or need the docs for one exact version. By default agents read the docs through the [MCP server](/resources/ai/mcp).
 
@@ -222,7 +222,7 @@ Your code lives next to Mercur’s in the same project, and nothing requires a f
 | Store one extra property on a built-in entity | [Custom field](/resources/best-practices/custom-fields) | `medusa-config.ts` |
 | React to something that happened | [Subscriber](/resources/best-practices/subscribers-and-jobs) | `src/subscribers/` |
 | Show something in a panel | [Page or widget](/references/panel-extensions/overview) | `src/routes/`, `src/widgets/` |
-| Adopt a whole feature | [Block](/learn/blocks) | `bunx @mercurjs/cli@latest add` |
+| Adopt a whole feature | [Block](/learn/blocks) | `bunx @fox-mall/cli@latest add` |
 
 ## Design decisions
 

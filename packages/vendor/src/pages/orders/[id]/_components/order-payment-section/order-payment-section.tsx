@@ -11,13 +11,13 @@ import {
 
 import { useTranslation } from "react-i18next"
 
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "@components/common/action-menu"
 import DisplayId from "@components/common/display-id/display-id"
 import { getLocaleAmount, getStylizedAmount } from "@lib/money-amount-helpers"
 import { getOrderPaymentStatus } from "@lib/order-helpers"
 import { getTotalCaptured, getTotalPending } from "@lib/payment"
-import { isOrderActionable } from "@mercurjs/dashboard-shared"
+import { isOrderActionable } from "@fox-mall/dashboard-shared"
 import { useDate } from "@hooks/use-date"
 
 type PaymentRefund = {

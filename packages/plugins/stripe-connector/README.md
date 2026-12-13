@@ -1,4 +1,4 @@
-# @mercurjs/stripe-connector-plugin
+# @fox-mall/stripe-connector-plugin
 
 Connects a Mercur marketplace to Stripe. Mercur's payout module keeps the
 seller's payout account, one payout per order and the reversals of refunds;
@@ -33,7 +33,7 @@ adjustments).
 module.exports = withMercur({
   plugins: [
     {
-      resolve: "@mercurjs/stripe-connector-plugin",
+      resolve: "@fox-mall/stripe-connector-plugin",
       options: {
         apiKey: process.env.STRIPE_SECRET_KEY,
         webhookSecret: process.env.STRIPE_SELLERS_WEBHOOK_SECRET,
@@ -48,7 +48,7 @@ module.exports = withMercur({
       options: {
         providers: [
           {
-            resolve: "@mercurjs/stripe-connector-plugin/providers/payment-stripe",
+            resolve: "@fox-mall/stripe-connector-plugin/providers/payment-stripe",
             id: "stripe",
             options: {
               apiKey: process.env.STRIPE_SECRET_KEY,
@@ -59,11 +59,11 @@ module.exports = withMercur({
       },
     },
     {
-      resolve: "@mercurjs/core/modules/payout",
+      resolve: "@fox-mall/core/modules/payout",
       options: {
         providers: [
           {
-            resolve: "@mercurjs/stripe-connector-plugin/providers/payout-stripe-connect",
+            resolve: "@fox-mall/stripe-connector-plugin/providers/payout-stripe-connect",
             id: "stripe",
             options: {
               apiKey: process.env.STRIPE_SECRET_KEY,

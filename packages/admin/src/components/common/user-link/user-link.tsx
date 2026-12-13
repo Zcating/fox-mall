@@ -1,5 +1,5 @@
 import { Avatar, Text } from "@medusajs/ui"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { Link } from "react-router-dom"
 import { useUser } from "../../../hooks/api/users"
 

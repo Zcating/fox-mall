@@ -7,7 +7,7 @@ import {
   type ProductAttributeValueDTO,
   type WrappedProductAttributeDTO,
   type WrappedProductAttributeValueDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 const SELECT_TYPES = new Set<AttributeType>([
   AttributeType.SINGLE_SELECT,

@@ -5,7 +5,7 @@ import {
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import {
   HttpTypes
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { VendorUpsertSellerProfessionalDetailsType } from "../../validators"
 import {

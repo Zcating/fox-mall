@@ -6,7 +6,7 @@ import {
 } from "@medusajs/icons"
 import { ProductCategoryDTO } from "@medusajs/types"
 import { Divider, Text, clx } from "@medusajs/ui"
-import { isForbidden, usePermissionGate } from "@mercurjs/dashboard-shared"
+import { isForbidden, usePermissionGate } from "@fox-mall/dashboard-shared"
 import { Popover as RadixPopover } from "radix-ui"
 import {
   ComponentPropsWithoutRef,

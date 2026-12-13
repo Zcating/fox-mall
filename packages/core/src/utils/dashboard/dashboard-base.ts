@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import express from "express"
 import { createProxyMiddleware } from "http-proxy-middleware"
-import { DashboardModuleOptions, ServingMode } from "@mercurjs/types"
+import { DashboardModuleOptions, ServingMode } from "@fox-mall/types"
 import { Logger } from "@medusajs/medusa"
 
 export abstract class DashboardBase {

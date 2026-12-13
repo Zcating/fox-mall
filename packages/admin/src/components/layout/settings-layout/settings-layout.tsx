@@ -17,7 +17,7 @@ import {
   applyNavGroups,
   useExtension,
   usePermissions,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useExpandedSidebar } from "../../../providers/sidebar-provider";
 import {
   filterMenuItemsByPermissions,

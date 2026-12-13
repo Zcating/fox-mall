@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { keepPreviousData } from "@tanstack/react-query";
 import { Star } from "@medusajs/icons";
 
-import { _DataTable, useDataTable } from "@mercurjs/dashboard-shared";
+import { _DataTable, useDataTable } from "@fox-mall/dashboard-shared";
 
 import { useReviews } from "@hooks/api/reviews";
 import { useReviewTableColumns } from "./use-review-table-columns";

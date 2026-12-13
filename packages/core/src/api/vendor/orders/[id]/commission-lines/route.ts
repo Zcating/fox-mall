@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { MedusaError } from "@medusajs/framework/utils"
-import { CommissionLineDTO } from "@mercurjs/types"
+import { CommissionLineDTO } from "@fox-mall/types"
 
 import { getOrderCommissionLines } from "../../../../utils/order-commission-lines"
 

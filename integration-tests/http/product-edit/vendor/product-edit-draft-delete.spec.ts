@@ -12,7 +12,7 @@ import {
   ProductChangeActionType,
   ProductChangeStatus,
   ProductStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { createSellerUser } from "../../../helpers/create-seller-user"
 

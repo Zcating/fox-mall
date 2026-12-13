@@ -4,7 +4,7 @@ import {
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { AdditionalData } from "@medusajs/framework/types"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { AdminCreateProductCategoryType } from "./validators"
 import { createProductCategoryWithImagesWorkflow } from "../../../workflows/media/workflows/create-product-category-with-images"

@@ -4,7 +4,7 @@ import { Button, Container, Heading, Text, toast } from "@medusajs/ui"
 import { useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 
-import { DisplayExtensionZone, PermissionAction } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, PermissionAction } from "@fox-mall/dashboard-shared"
 import { useCancelReturnRequest } from "@hooks/api/returns"
 
 /**

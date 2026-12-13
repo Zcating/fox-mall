@@ -11,7 +11,7 @@ import {
 import customerWishlist from "../../../links/customer-wishlist";
 import { createWishlistEntryWorkflow } from "../../../workflows/wishlist/workflows/create-wishlist";
 import { StoreCreateWishlistType } from "./validators";
-import { ProductDTO } from "@mercurjs/types";
+import { ProductDTO } from "@fox-mall/types";
 
 export const POST = async (
   req: AuthenticatedMedusaRequest<StoreCreateWishlistType>,

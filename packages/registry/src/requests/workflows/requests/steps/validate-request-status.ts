@@ -2,7 +2,7 @@ import { createStep } from "@medusajs/framework/workflows-sdk"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 
 import { RequestStatus } from "../../../types"
-import { Query } from "@mercurjs/types"
+import { Query } from "@fox-mall/types"
 
 type ValidateRequestStatusStepInput = {
   alias: string

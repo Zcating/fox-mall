@@ -1,5 +1,5 @@
 import { Spinner } from "@medusajs/icons";
-import { PermissionsProvider } from "@mercurjs/dashboard-shared";
+import { PermissionsProvider } from "@fox-mall/dashboard-shared";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useMe } from "../../../hooks/api/members";
 import { SearchProvider } from "../../../providers/search-provider";

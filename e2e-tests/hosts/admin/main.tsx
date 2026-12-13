@@ -1,7 +1,7 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import "@mercurjs/admin/index.css"
-import App from "@mercurjs/admin"
+import "@fox-mall/admin/index.css"
+import App from "@fox-mall/admin"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

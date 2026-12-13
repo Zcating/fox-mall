@@ -1,7 +1,7 @@
 import { ComponentType } from "react"
 import { LoaderFunction, RouteObject } from "react-router-dom"
-import type { Permission, RouteHandle } from "@mercurjs/dashboard-sdk"
-import type { RenderDefaultProps } from "@mercurjs/dashboard-shared"
+import type { Permission, RouteHandle } from "@fox-mall/dashboard-sdk"
+import type { RenderDefaultProps } from "@fox-mall/dashboard-shared"
 import { ErrorBoundary } from "../components/utilities/error-boundary"
 
 export type Route = {

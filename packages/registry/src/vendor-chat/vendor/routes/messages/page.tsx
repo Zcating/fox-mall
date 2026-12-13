@@ -1,7 +1,7 @@
 import { Container, Heading, Text } from "@medusajs/ui";
 import { ChatBubbleLeftRight } from "@medusajs/icons";
 import { Inbox } from "@talkjs/react";
-import type { RouteConfig } from "@mercurjs/dashboard-sdk";
+import type { RouteConfig } from "@fox-mall/dashboard-sdk";
 
 declare const __TALK_JS_APP_ID__: string | undefined;
 

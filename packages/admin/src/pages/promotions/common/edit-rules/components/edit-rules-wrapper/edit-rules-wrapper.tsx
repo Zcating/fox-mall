@@ -17,7 +17,7 @@ import {
 import { RuleTypeValues } from "../../edit-rules";
 import { EditRulesForm } from "../edit-rules-form";
 import { getRuleValue } from "./utils";
-import { ClientError } from "@mercurjs/client";
+import { ClientError } from "@fox-mall/client";
 
 type EditPromotionFormProps = {
   promotion: PromotionDTO;

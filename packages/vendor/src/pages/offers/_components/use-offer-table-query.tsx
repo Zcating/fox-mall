@@ -1,5 +1,5 @@
-import { InferClientInput } from "@mercurjs/client"
-import { useLinkQuery } from "@mercurjs/dashboard-shared"
+import { InferClientInput } from "@fox-mall/client"
+import { useLinkQuery } from "@fox-mall/dashboard-shared"
 
 import { sdk } from "../../../lib/client"
 import { useQueryParams } from "../../../hooks/use-query-params"

@@ -7,8 +7,8 @@ import {
 import { useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
-import { OfferDTO } from "@mercurjs/types"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
+import { OfferDTO } from "@fox-mall/types"
 
 import { _DataTable } from "../../../../../components/table/data-table"
 import { useTabbedForm } from "../../../../../components/tabbed-form/tabbed-form"

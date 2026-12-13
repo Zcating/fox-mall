@@ -1,6 +1,6 @@
 import { validateAndTransformBody, validateAndTransformQuery } from "@medusajs/framework"
 import { MiddlewareRoute, defineMiddlewares } from "@medusajs/framework/http"
-import { requirePermission } from "@mercurjs/core/api/utils/index"
+import { requirePermission } from "@fox-mall/core/api/utils/index"
 
 import {
   AdminCreateAdjustment,

@@ -1,6 +1,6 @@
 import { Filter } from "@components/table/data-table"
 import { useStockLocations } from "@hooks/api/stock-locations"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 export const useInventoryTableFilters = () => {

@@ -30,7 +30,7 @@ import {
   StoreGetProductParams,
   StoreGetProductsParams,
 } from "./validators"
-import { ProductStatus } from "@mercurjs/types"
+import { ProductStatus } from "@fox-mall/types"
 
 const PRICE_FIELD_PATH = "variants.calculated_price"
 

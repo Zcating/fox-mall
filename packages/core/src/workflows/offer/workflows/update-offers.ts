@@ -9,7 +9,7 @@ import {
 } from "@medusajs/framework/workflows-sdk"
 import { AdditionalData } from "@medusajs/framework/types"
 import { emitEventStep, useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { UpdateOfferDTO, OfferDTO } from "@mercurjs/types"
+import { UpdateOfferDTO, OfferDTO } from "@fox-mall/types"
 
 import { updateOffersStep, validateOfferConditionsStep } from "../steps"
 import { upsertOfferPricesWorkflow } from "./upsert-offer-prices"

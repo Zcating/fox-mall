@@ -5,7 +5,7 @@ import { Modal } from '@/components/molecules/Modal/Modal';
 import { ReportSellerForm } from '@/components/molecules/ReportSellerForm/ReportSellerForm';
 import { DoneIcon } from "@/icons"
 import { SingleProductSeller } from "@/types/product"
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 import { format } from "date-fns"
 import { useState } from "react"
 

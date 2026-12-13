@@ -1,7 +1,7 @@
 import { ReactNode, Children } from "react";
 import { ShoppingBag, TruckFast } from "@medusajs/icons";
 import { Container, Heading } from "@medusajs/ui";
-import { WidgetZone } from "@mercurjs/dashboard-shared";
+import { WidgetZone } from "@fox-mall/dashboard-shared";
 import { useTranslation } from "react-i18next";
 
 import { useStockLocations } from "../../../hooks/api/stock-locations";

@@ -1,7 +1,7 @@
 import { ExecArgs } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { createOnboardingWorkflow, createPayoutAccountWorkflow } from "@mercurjs/core/workflows"
-import { MercurModules } from "@mercurjs/types"
+import { createOnboardingWorkflow, createPayoutAccountWorkflow } from "@fox-mall/core/workflows"
+import { MercurModules } from "@fox-mall/types"
 
 import { requireStripeTestKey } from "./utils/stripe-test-key"
 

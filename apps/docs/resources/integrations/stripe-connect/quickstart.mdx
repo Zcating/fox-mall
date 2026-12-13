@@ -20,7 +20,7 @@ Before you start, make sure you have:
 ## Step 1: Install the plugin
 
 ```bash
-bun add @mercurjs/stripe-connector-plugin
+bun add @fox-mall/stripe-connector-plugin
 ```
 
 ## Step 2: Set environment variables
@@ -50,7 +50,7 @@ Leave both forwarders running.
 module.exports = withMercur({
   plugins: [
     {
-      resolve: "@mercurjs/stripe-connector-plugin",
+      resolve: "@fox-mall/stripe-connector-plugin",
       options: {
         apiKey: process.env.STRIPE_SECRET_KEY,
         webhookSecret: process.env.STRIPE_SELLERS_WEBHOOK_SECRET,
@@ -63,7 +63,7 @@ module.exports = withMercur({
       options: {
         providers: [
           {
-            resolve: "@mercurjs/stripe-connector-plugin/providers/payment-stripe",
+            resolve: "@fox-mall/stripe-connector-plugin/providers/payment-stripe",
             id: "stripe",
             options: {
               apiKey: process.env.STRIPE_SECRET_KEY,
@@ -74,11 +74,11 @@ module.exports = withMercur({
       },
     },
     {
-      resolve: "@mercurjs/core/modules/payout",
+      resolve: "@fox-mall/core/modules/payout",
       options: {
         providers: [
           {
-            resolve: "@mercurjs/stripe-connector-plugin/providers/payout-stripe-connect",
+            resolve: "@fox-mall/stripe-connector-plugin/providers/payout-stripe-connect",
             id: "stripe",
             options: {
               apiKey: process.env.STRIPE_SECRET_KEY,

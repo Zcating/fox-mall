@@ -1,5 +1,5 @@
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk";
-import { createFormHelper } from "@mercurjs/dashboard-shared";
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk";
+import { createFormHelper } from "@fox-mall/dashboard-shared";
 import { Badge, Input, Text } from "@medusajs/ui";
 
 type VariantRow = {

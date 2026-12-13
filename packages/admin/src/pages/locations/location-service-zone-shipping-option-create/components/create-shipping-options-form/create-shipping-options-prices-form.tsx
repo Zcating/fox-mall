@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useWatch } from "react-hook-form"
 
 import type { HttpTypes } from "@medusajs/types"
-import { isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { isForbidden, useCan } from "@fox-mall/dashboard-shared"
 
 import { DataGrid } from "../../../../../components/data-grid"
 import {

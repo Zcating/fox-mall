@@ -1,7 +1,7 @@
 import { clx, Heading, Input, RadioGroup, Textarea } from "@medusajs/ui";
 import { useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { AttributeScope } from "@mercurjs/types";
+import { AttributeScope } from "@fox-mall/types";
 
 import { Form } from "../../../../components/common/form";
 import { SwitchBox } from "../../../../components/common/switch-box";

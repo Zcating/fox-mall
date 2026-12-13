@@ -1,6 +1,6 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { SellerStatus } from "@mercurjs/types"
+import { SellerStatus } from "@fox-mall/types"
 
 /**
  * Sellers whose offers may be added to a cart and checked out. Unlike the

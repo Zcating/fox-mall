@@ -67,7 +67,7 @@ A running Mercur marketplace with products and sellers already configured.
 From your Mercur project root, run:
 
 ```bash
-npx @mercurjs/cli add meilisearch
+npx @fox-mall/cli add meilisearch
 ```
 
 This copies the block source files into your project:

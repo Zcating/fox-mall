@@ -23,7 +23,7 @@ identifies a company, a person, a shop or a URL ever leaves your machine.
 - **Counts are ranges.** Entity counts are sent as one of `0`, `1-10`,
   `11-100`, `101-1k`, `1k-10k`, `10k-100k`, `100k+`. Exact numbers never leave.
 - **Only first-party names.** Plugin, module and provider names are reported
-  only when they start with `@mercurjs/` or `@medusajs/`. Anything else is
+  only when they start with `@fox-mall/` or `@medusajs/`. Anything else is
   counted (`custom_plugin_count`), never named. Block names are reported only
   for the official `@mercurjs` registry.
 - **Never in the way.** Every request has a 2 s timeout and every failure is
@@ -56,9 +56,9 @@ module.exports = withMercur({
 For the CLI only:
 
 ```bash
-bunx @mercurjs/cli@latest telemetry --disable   # persists in ~/.config/mercur/config.json
-bunx @mercurjs/cli@latest telemetry             # show current status
-bunx @mercurjs/cli@latest telemetry --enable
+bunx @fox-mall/cli@latest telemetry --disable   # persists in ~/.config/mercur/config.json
+bunx @fox-mall/cli@latest telemetry             # show current status
+bunx @fox-mall/cli@latest telemetry --enable
 ```
 
 For the admin and vendor dashboards, `projectConfig.mercur.telemetry: false`, `MERCUR_DISABLE_TELEMETRY`, and `DO_NOT_TRACK` (when set at panel build time) also hide the topbar **Feedback** button by default. You can control the topbar buttons explicitly in `vite.config.ts`:
@@ -88,7 +88,7 @@ installation or a person.
 | --- | --- |
 | `instance_started` | A few seconds after the HTTP server starts. Not sent by worker processes, migrations or `medusa exec`. |
 | `instance_heartbeat` | Once every 24 hours (plus up to an hour of jitter). With several replicas on one database only one of them sends. |
-| `instance_upgraded` | When a heartbeat sees a different `@mercurjs/core` version than the previous one. Carries `from_version` and `to_version`. |
+| `instance_upgraded` | When a heartbeat sees a different `@fox-mall/core` version than the previous one. Carries `from_version` and `to_version`. |
 | `installation_milestone` | The first time an installation reaches one of the milestones below. Carries `milestone` and `days_since_install`. Never carries ids, names or amounts. |
 
 Milestones: `first_production_boot`, `first_seller`, `first_seller_approved`,
@@ -108,7 +108,7 @@ Milestones: `first_production_boot`, `first_seller`, `first_seller_approved`,
 
 ## What the CLI sends
 
-Applies to `@mercurjs/cli` and `create-mercur-app`.
+Applies to `@fox-mall/cli` and `create-mercur-app`.
 
 | Event | When | Extra properties |
 | --- | --- | --- |

@@ -2,8 +2,8 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { StepResponse } from "@medusajs/framework/workflows-sdk"
-import { CommissionCalculationContext, MercurModules } from "@mercurjs/types"
-import { refreshOrderCommissionLinesWorkflow } from "@mercurjs/core/workflows"
+import { CommissionCalculationContext, MercurModules } from "@fox-mall/types"
+import { refreshOrderCommissionLinesWorkflow } from "@fox-mall/core/workflows"
 
 jest.setTimeout(60000)
 

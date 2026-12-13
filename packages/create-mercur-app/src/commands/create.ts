@@ -79,7 +79,7 @@ export const create = new Command()
   .option("--skip-email", "deprecated: the email prompt was removed, this flag has no effect.", false)
   .option(
     "--tag <tag>",
-    "the release channel to pin @mercurjs/* packages to: latest, rc, or canary. defaults to the channel of this CLI."
+    "the release channel to pin @fox-mall/* packages to: latest, rc, or canary. defaults to the channel of this CLI."
   )
   .option("--db-connection-string <string>", "PostgreSQL connection string.")
   .option("--db-host <host>", "PostgreSQL host.", "localhost")

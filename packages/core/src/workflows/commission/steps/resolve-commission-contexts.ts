@@ -1,6 +1,6 @@
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { CommissionCalculationContext } from "@mercurjs/types"
+import { CommissionCalculationContext } from "@fox-mall/types"
 
 export type ResolveCommissionContextsStepInput = {
   order_ids: string[]

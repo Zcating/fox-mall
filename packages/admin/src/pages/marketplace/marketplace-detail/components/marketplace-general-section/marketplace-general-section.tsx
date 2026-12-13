@@ -1,9 +1,9 @@
 import { PencilSquare } from "@medusajs/icons"
 import { AdminStore } from "@medusajs/types"
 import { Badge, Container, Heading, Text } from "@medusajs/ui"
-import { usePermissions } from "@mercurjs/dashboard-shared"
+import { usePermissions } from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
-import { getMarketplaceDefaultLeadtime } from "@mercurjs/types"
+import { getMarketplaceDefaultLeadtime } from "@fox-mall/types"
 
 import { Link } from "react-router-dom"
 import { ActionMenu } from "../../../../../components/common/action-menu"

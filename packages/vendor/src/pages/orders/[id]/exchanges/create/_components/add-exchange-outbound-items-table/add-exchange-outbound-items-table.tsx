@@ -1,6 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
-import { useCan } from "@mercurjs/dashboard-shared"
-import { OfferDTO } from "@mercurjs/types"
+import { useCan } from "@fox-mall/dashboard-shared"
+import { OfferDTO } from "@fox-mall/types"
 import { OnChangeFn, RowSelectionState } from "@tanstack/react-table"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"

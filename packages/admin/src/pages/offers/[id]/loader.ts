@@ -1,6 +1,6 @@
 import { LoaderFunctionArgs } from "react-router-dom"
-import { InferClientInput } from "@mercurjs/client"
-import { getLinkQuery } from "@mercurjs/dashboard-shared"
+import { InferClientInput } from "@fox-mall/client"
+import { getLinkQuery } from "@fox-mall/dashboard-shared"
 
 import { productsQueryKeys } from "../../../hooks/api/products"
 import { sdk } from "../../../lib/client"

@@ -1,4 +1,4 @@
-import { getLinkQuery } from "@mercurjs/dashboard-shared"
+import { getLinkQuery } from "@fox-mall/dashboard-shared"
 import { LoaderFunctionArgs } from "react-router-dom"
 import { priceListsQueryKeys } from "../../../hooks/api/price-lists"
 import { sdk } from "../../../lib/client"

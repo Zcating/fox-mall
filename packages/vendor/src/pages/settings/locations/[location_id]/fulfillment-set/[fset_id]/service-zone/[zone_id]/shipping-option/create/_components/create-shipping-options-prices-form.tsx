@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { UseFormReturn, useWatch } from "react-hook-form"
 
-import { isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { DataGrid } from "@components/data-grid"
 import {
   StackedFocusModal,

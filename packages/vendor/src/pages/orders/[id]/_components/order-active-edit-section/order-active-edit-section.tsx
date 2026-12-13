@@ -5,7 +5,7 @@ import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
 
-import { DisplayExtensionZone, PermissionAction } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, PermissionAction } from "@fox-mall/dashboard-shared"
 import { Thumbnail } from "@components/common/thumbnail/thumbnail"
 import {
   useCancelOrderEdit,

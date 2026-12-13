@@ -1,6 +1,6 @@
 import { ContainerRegistrationKeys, isPresent } from "@medusajs/framework/utils"
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { ProductStatus } from "@mercurjs/types"
+import { ProductStatus } from "@fox-mall/types"
 
 import {
   type IndexedShape,

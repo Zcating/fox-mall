@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { MercurFeatureFlags, ProductStatus } from "@mercurjs/types"
+import { MercurFeatureFlags, ProductStatus } from "@fox-mall/types"
 import {
   createFindParams,
   createOperatorMap,

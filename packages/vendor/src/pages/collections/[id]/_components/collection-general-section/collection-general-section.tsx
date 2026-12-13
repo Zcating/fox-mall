@@ -2,7 +2,7 @@ import { HttpTypes } from "@medusajs/types"
 import { Container, Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
-import { DisplayExtensionZone, DisplayField } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, DisplayField } from "@fox-mall/dashboard-shared"
 
 const GENERAL_FIELD_IDS = ["title", "handle"]
 

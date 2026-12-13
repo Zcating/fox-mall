@@ -37,7 +37,7 @@ bun run test:integration:tests       # Run integration tests
 - `packages/vendor` - Vendor panel UI package
 - `packages/registry` - Private workspace for the Mercur blocks registry
 - `packages/plugins/stripe-connector` - Stripe connector plugin: Stripe payment provider, Stripe Connect payout provider, admin and vendor Stripe screens
-- `apps/api` - Starter Medusa server wired to `@mercurjs/core`
+- `apps/api` - Starter Medusa server wired to `@fox-mall/core`
 - `apps/admin-test` - Starter admin Vite app (port 7000)
 - `apps/vendor` - Starter vendor Vite app (port 7001)
 - `apps/docs` - Documentation site (Mintlify)

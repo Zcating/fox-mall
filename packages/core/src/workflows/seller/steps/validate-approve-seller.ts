@@ -1,6 +1,6 @@
 import { createStep } from "@medusajs/framework/workflows-sdk"
 import { MedusaError } from "@medusajs/framework/utils"
-import { SellerDTO, SellerStatus } from "@mercurjs/types"
+import { SellerDTO, SellerStatus } from "@fox-mall/types"
 
 export const validateApproveSellerStep = createStep(
   "validate-approve-seller",

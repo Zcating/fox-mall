@@ -110,7 +110,7 @@ Every interactive element (buttons, inputs, selects, action menus, headings, sec
 
 ## Do-not list (quick scan)
 
-- No component library other than `@medusajs/ui` / `@mercurjs/dashboard-shared`.
+- No component library other than `@medusajs/ui` / `@fox-mall/dashboard-shared`.
 - No icon pack other than `@medusajs/icons`.
 - No raw `<input>` / `<textarea>` / `<select>` / `<Controller>` in forms.
 - No raw `FocusModal` / `Drawer` for page create/edit surfaces.

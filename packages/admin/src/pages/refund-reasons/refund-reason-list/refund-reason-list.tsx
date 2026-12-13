@@ -1,6 +1,6 @@
 import { Children, ReactNode } from "react";
 
-import { WidgetZone } from "@mercurjs/dashboard-shared";
+import { WidgetZone } from "@fox-mall/dashboard-shared";
 
 import { SingleColumnPage } from "../../../components/layout/pages";
 import { RefundReasonListTable } from "./components/refund-reason-list-table";

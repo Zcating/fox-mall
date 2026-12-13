@@ -1,10 +1,10 @@
-# UI Architecture — `@mercurjs/admin`, `@mercurjs/vendor`, `@mercurjs/dashboard-shared`
+# UI Architecture — `@fox-mall/admin`, `@fox-mall/vendor`, `@fox-mall/dashboard-shared`
 
 This document is the contract for every UI surface in the Mercur monorepo. It covers three packages that ship one consistent dashboard experience:
 
-- **`@mercurjs/dashboard-shared`** — the design-system layer. React primitives, hooks, and helpers (forms, modals, tables, layout shells, action menus, query-key factory) consumed by both dashboards.
-- **`@mercurjs/admin`** — the marketplace **operator** dashboard. Mounted by `apps/admin-test` on port `7000`. Hits `/admin/*` via `sdk.admin.*`.
-- **`@mercurjs/vendor`** — the **seller** dashboard. Mounted by `apps/vendor` on port `7001`. Hits `/vendor/*` via `sdk.vendor.*`.
+- **`@fox-mall/dashboard-shared`** — the design-system layer. React primitives, hooks, and helpers (forms, modals, tables, layout shells, action menus, query-key factory) consumed by both dashboards.
+- **`@fox-mall/admin`** — the marketplace **operator** dashboard. Mounted by `apps/admin-test` on port `7000`. Hits `/admin/*` via `sdk.admin.*`.
+- **`@fox-mall/vendor`** — the **seller** dashboard. Mounted by `apps/vendor` on port `7001`. Hits `/vendor/*` via `sdk.vendor.*`.
 
 Both dashboards share identical structure, primitives, and visual rules; they differ only in pages, the SDK namespace, sidebar route set, and which audience-specific data they fetch. Whenever this document says "the dashboard" without qualifier, the rule applies to both admin and vendor. Differences are called out explicitly.
 
@@ -13,8 +13,8 @@ Both dashboards share identical structure, primitives, and visual rules; they di
 ```
 +-----------------------------------------------------------------------+
 | Hosts                                                                 |
-|   apps/admin-test  (Vite, port 7000)  -> mounts @mercurjs/admin       |
-|   apps/vendor      (Vite, port 7001)  -> mounts @mercurjs/vendor      |
+|   apps/admin-test  (Vite, port 7000)  -> mounts @fox-mall/admin       |
+|   apps/vendor      (Vite, port 7001)  -> mounts @fox-mall/vendor      |
 +-----------------------------------------------------------------------+
 |  App root (packages/{admin,vendor}/src/app.tsx)                       |
 |   TooltipProvider                                                     |
@@ -36,12 +36,12 @@ Both dashboards share identical structure, primitives, and visual rules; they di
 |   - Edit   -> RouteDrawer + Form                                      |
 +-----------------------------------------------------------------------+
 |  Design-system layer                                                  |
-|   @mercurjs/dashboard-shared (Form, TabbedForm, RouteFocusModal,      |
+|   @fox-mall/dashboard-shared (Form, TabbedForm, RouteFocusModal,      |
 |     RouteDrawer, SingleColumnPage, TwoColumnPage, ActionMenu,         |
 |     DataTable, SwitchBox, FileUpload, ChipInput, queryKeysFactory)    |
 +-----------------------------------------------------------------------+
 |  Data layer                                                           |
-|   src/lib/client          -> @mercurjs/client (typed sdk)             |
+|   src/lib/client          -> @fox-mall/client (typed sdk)             |
 |   src/hooks/api/*.tsx     -> TanStack Query hooks per backend domain  |
 |   src/lib/query-key-factory -> queryKeysFactory(domain) for cache keys|
 +-----------------------------------------------------------------------+
@@ -49,7 +49,7 @@ Both dashboards share identical structure, primitives, and visual rules; they di
 
 ## Package map
 
-### `@mercurjs/dashboard-shared` — the primitives
+### `@fox-mall/dashboard-shared` — the primitives
 
 Library only. No pages, no routes, no providers, no i18n. Built with `tsup`, re-exports everything from `src/index.ts`.
 
@@ -95,12 +95,12 @@ import {
   ActionMenu, NoResults, NoRecords, Skeleton, SectionRow,
   // data-layer helper
   queryKeysFactory, type TQueryKey, type UseQueryOptionsWrapper,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 ```
 
 **Rule:** any new cross-dashboard primitive belongs in `dashboard-shared`. Page-specific composites stay in the consuming package.
 
-### `@mercurjs/admin` — operator dashboard
+### `@fox-mall/admin` — operator dashboard
 
 ```
 packages/admin/src/
@@ -123,7 +123,7 @@ packages/admin/src/
     common/, layout/, modals/, tabbed-form/, forms/, inputs/,
     data-table/, table/, filtering/, search/, utilities/
                                   (local equivalents kept until fully migrated to
-                                   `@mercurjs/dashboard-shared`)
+                                   `@fox-mall/dashboard-shared`)
   pages/<domain>/                 One folder per route segment (see Page anatomy)
 ```
 
@@ -133,7 +133,7 @@ Operator-specific characteristics:
 - Sidebar (`MainLayout`, `useCoreRoutes()`): Orders → Products → Inventory → Customers → Promotions → Price Lists → Stores → Payouts.
 - Authentication: login, accept-invite, reset-password are public routes; everything else under `<ProtectedRoute>`.
 
-### `@mercurjs/vendor` — seller dashboard
+### `@fox-mall/vendor` — seller dashboard
 
 ```
 packages/vendor/src/
@@ -160,7 +160,7 @@ Seller-specific characteristics:
 Routes live in two places and are merged at runtime:
 
 1. `src/get-route-map.tsx` — the static route map shipped by the dashboard package. Each leaf is a `lazy()` import of a page module. Pages export a `Component` (and optionally `loader`, `Breadcrumb`, `ErrorBoundary`).
-2. `virtual:mercur/routes` — generated by `@mercurjs/dashboard-sdk` from files dropped under `apps/<host>/src/routes/`. Pages with matching paths override the base; non-matching paths are appended (see `getRouteMap::mergeRoutes`).
+2. `virtual:mercur/routes` — generated by `@fox-mall/dashboard-sdk` from files dropped under `apps/<host>/src/routes/`. Pages with matching paths override the base; non-matching paths are appended (see `getRouteMap::mergeRoutes`).
 
 Three top-level buckets exist (`createRouteMap(getRoutesByType(customRoutes, type))`):
 
@@ -234,7 +234,7 @@ The Root pattern uses `Children.count(children) > 0 ? children : <DefaultContent
 
 ## Layout primitives
 
-All pages mount inside one of two layouts (`components/layout/pages` locally, or `@mercurjs/dashboard-shared`):
+All pages mount inside one of two layouts (`components/layout/pages` locally, or `@fox-mall/dashboard-shared`):
 
 ### `SingleColumnPage<TData>`
 
@@ -270,7 +270,7 @@ Every section inside a page is wrapped in `Container` from `@medusajs/ui` with t
 
 ## Forms
 
-Forms are built with React Hook Form + Zod + the `Form` primitive (`components/common/form`, also exported from `@mercurjs/dashboard-shared`). **Never** use raw `Controller` — always go through `Form.Field`.
+Forms are built with React Hook Form + Zod + the `Form` primitive (`components/common/form`, also exported from `@fox-mall/dashboard-shared`). **Never** use raw `Controller` — always go through `Form.Field`.
 
 ### The shape of every field
 
@@ -415,7 +415,7 @@ List pages mount a `SingleColumnPage` with a `Container` that holds a header + `
 
 ### Data table
 
-- Use `DataTable` (`_DataTable` in older admin imports) + `useDataTable` (`components/table/data-table`, `hooks/use-data-table`, or the `@mercurjs/dashboard-shared` exports).
+- Use `DataTable` (`_DataTable` in older admin imports) + `useDataTable` (`components/table/data-table`, `hooks/use-data-table`, or the `@fox-mall/dashboard-shared` exports).
 - Build columns with `createColumnHelper<Row>()` and an `actions` display column that renders `<ActionMenu>`.
 - For row navigation, pass `navigateTo={(row) => row.id}` so clicking a row enters the detail route.
 - Standard `PAGE_SIZE = 20`.
@@ -424,7 +424,7 @@ List pages mount a `SingleColumnPage` with a `Container` that holds a header + `
 
 ### Empty states
 
-Use the two variants from `components/common/empty-table-content` (or `@mercurjs/dashboard-shared`):
+Use the two variants from `components/common/empty-table-content` (or `@fox-mall/dashboard-shared`):
 
 - `<NoResults />` — filtered/searched view returned nothing (uses `MagnifyingGlass`).
 - `<NoRecords action={{ to, label }} />` — entity has no records yet (uses `ExclamationCircle`, optional CTA button or transparent-icon-left link).
@@ -466,8 +466,8 @@ All HTTP traffic goes through the typed SDK: `sdk` (and `fetchQuery` for the few
 
 | Package            | Namespace      | Example                                                         |
 | ------------------ | -------------- | --------------------------------------------------------------- |
-| `@mercurjs/admin`  | `sdk.admin.*`  | `sdk.admin.productCategories.$id.query({ $id: id, ...query })`  |
-| `@mercurjs/vendor` | `sdk.vendor.*` | `sdk.vendor.productCategories.$id.query({ $id: id, ...query })` |
+| `@fox-mall/admin`  | `sdk.admin.*`  | `sdk.admin.productCategories.$id.query({ $id: id, ...query })`  |
+| `@fox-mall/vendor` | `sdk.vendor.*` | `sdk.vendor.productCategories.$id.query({ $id: id, ...query })` |
 
 Both surfaces follow the same route-based pattern:
 
@@ -479,7 +479,7 @@ sdk.<surface>.entities.$id.mutate({ $id: id, ...payload })        // update (PAT
 sdk.<surface>.entities.$id.delete({ $id: id })                    // delete (DELETE)
 ```
 
-Inputs/outputs come from `InferClientInput` / `InferClientOutput` (`@mercurjs/client`). Errors are `ClientError` from `@mercurjs/client`.
+Inputs/outputs come from `InferClientInput` / `InferClientOutput` (`@fox-mall/client`). Errors are `ClientError` from `@fox-mall/client`.
 
 ### TanStack Query hooks (`src/hooks/api/<domain>.tsx`)
 
@@ -489,7 +489,7 @@ One file per backend domain. Each file:
 2. Exposes `useX(id, query?, options?)` for detail, `useXList(query?, options?)` for list, and `useCreate/Update/DeleteX(options?)` for mutations.
 3. Inside mutations, invalidate the right keys via `queryClient.invalidateQueries({ queryKey: xQueryKeys.lists() })` (or `details()`/`detail(id)`), and forward `onSuccess` through to the caller.
 
-`queryKeysFactory` from `@mercurjs/dashboard-shared` (or local `lib/query-key-factory.ts`) is the standard shape: `all / lists() / list(query) / details() / detail(id, query?)`. Use it for any new domain.
+`queryKeysFactory` from `@fox-mall/dashboard-shared` (or local `lib/query-key-factory.ts`) is the standard shape: `all / lists() / list(query) / details() / detail(id, query?)`. Use it for any new domain.
 
 For initial data, page detail components use a `loader.ts` (react-router data loader) and pass the result to the hook via `initialData`.
 
@@ -556,7 +556,7 @@ Every interactive element in a list, header, action, form, or modal should carry
 
 Consumers extend the dashboards without forking by:
 
-1. **Drop-in routes** — `apps/<host>/src/routes/**/page.tsx` is scanned by `@mercurjs/dashboard-sdk` and merged into the route map (see `get-route-map.tsx::mergeRoutes`).
+1. **Drop-in routes** — `apps/<host>/src/routes/**/page.tsx` is scanned by `@fox-mall/dashboard-sdk` and merged into the route map (see `get-route-map.tsx::mergeRoutes`).
 2. **Compound overrides** — every page exports `Object.assign(Root, { Header, HeaderTitle, HeaderActions, ... })`. Custom pages can re-render the page with their own children:
    ```tsx
    <CategoryListPage>
@@ -569,11 +569,11 @@ Consumers extend the dashboards without forking by:
    ```
 3. **Blocks** — installable feature packages via `mercurjs add`; declare `admin_ui` / `vendor_ui` entry points in `blocks.json`.
 4. **Public exports** — the canonical primitives consumers should import:
-   - From `@mercurjs/dashboard-shared`: `TabbedForm`, `useTabbedForm`, `defineTabMeta`, `TabDefinition`, `Form`, `SwitchBox`, `FileUpload`, `ChipInput`, `DataTable`, `useDataTable`, `Filter`, `SingleColumnPage`, `TwoColumnPage`, `RouteFocusModal`, `RouteDrawer`, `ActionMenu`, `NoResults`, `NoRecords`, `SectionRow`, `Skeleton`, `queryKeysFactory`, `TQueryKey`, `UseQueryOptionsWrapper`.
-   - From `@mercurjs/admin`: same primitives are re-exported plus `PRODUCT_DETAIL_FIELDS` / `PRODUCT_DETAIL_QUERY`, `CategoryCombobox` and `SingleCategoryCombobox`.
-   - From `@mercurjs/vendor`: `TabbedForm`, `useTabbedForm`, `TabDefinition`, `CategoryCombobox`, `SingleCategoryCombobox`.
+   - From `@fox-mall/dashboard-shared`: `TabbedForm`, `useTabbedForm`, `defineTabMeta`, `TabDefinition`, `Form`, `SwitchBox`, `FileUpload`, `ChipInput`, `DataTable`, `useDataTable`, `Filter`, `SingleColumnPage`, `TwoColumnPage`, `RouteFocusModal`, `RouteDrawer`, `ActionMenu`, `NoResults`, `NoRecords`, `SectionRow`, `Skeleton`, `queryKeysFactory`, `TQueryKey`, `UseQueryOptionsWrapper`.
+   - From `@fox-mall/admin`: same primitives are re-exported plus `PRODUCT_DETAIL_FIELDS` / `PRODUCT_DETAIL_QUERY`, `CategoryCombobox` and `SingleCategoryCombobox`.
+   - From `@fox-mall/vendor`: `TabbedForm`, `useTabbedForm`, `TabDefinition`, `CategoryCombobox`, `SingleCategoryCombobox`.
 
-When adding shared primitives, place them in `@mercurjs/dashboard-shared` and re-export from the dashboard packages only when there is a useful default to bake in.
+When adding shared primitives, place them in `@fox-mall/dashboard-shared` and re-export from the dashboard packages only when there is a useful default to bake in.
 
 ## Page-authoring checklist
 
@@ -609,4 +609,4 @@ When in doubt, mirror an existing page in the same family (lists → `category-l
 | A new translation key                                                      | `packages/<dashboard>/src/i18n/translations/en.json` first, then other locales |
 | Helpers used by multiple pages in the same dashboard                       | `packages/<dashboard>/src/lib/...`                                           |
 
-If the same primitive would land in both `packages/admin` and `packages/vendor`, prefer landing it once in `@mercurjs/dashboard-shared` and importing it from the consuming dashboards.
+If the same primitive would land in both `packages/admin` and `packages/vendor`, prefer landing it once in `@fox-mall/dashboard-shared` and importing it from the consuming dashboards.

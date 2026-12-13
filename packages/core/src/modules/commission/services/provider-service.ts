@@ -1,5 +1,5 @@
 import { MedusaError } from "@medusajs/framework/utils"
-import { ICommissionProvider } from "@mercurjs/types"
+import { ICommissionProvider } from "@fox-mall/types"
 
 export const CommissionProviderRegistrationPrefix = "cp_"
 export const CommissionDefaultProvider = "commission_default_provider"

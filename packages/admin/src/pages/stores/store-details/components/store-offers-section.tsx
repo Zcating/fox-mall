@@ -4,8 +4,8 @@ import { keepPreviousData } from "@tanstack/react-query";
 import { RowSelectionState } from "@tanstack/react-table";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { OfferDTO } from "@mercurjs/types";
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared";
+import { OfferDTO } from "@fox-mall/types";
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared";
 
 import { _DataTable } from "../../../../components/table/data-table";
 import { useOffers } from "../../../../hooks/api/offers";

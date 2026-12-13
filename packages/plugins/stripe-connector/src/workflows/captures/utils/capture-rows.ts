@@ -3,7 +3,7 @@ import { MathBN } from "@medusajs/framework/utils"
 import {
   FulfillableOrder,
   deriveFulfillmentStatus,
-} from "@mercurjs/core/workflows/payout/utils/fulfillment-status"
+} from "@fox-mall/core/workflows/payout/utils/fulfillment-status"
 
 import { CaptureDTO, CaptureStatus, ResolvedStripeConnectorOptions } from "../../../types/common"
 import { CaptureDecision, decideCapture } from "./capture-decision"

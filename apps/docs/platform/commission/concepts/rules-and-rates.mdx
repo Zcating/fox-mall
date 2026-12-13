@@ -28,8 +28,8 @@ The base amount is the line’s `subtotal`. A rate changes it with these flags:
 Each rate also has a `name` and a unique `code`. When you create a rate without a `code`, the module builds one from the name plus a random suffix, so `"Standard"` becomes something like `standard-k3x9qa`.
 
 ```ts
-import { CommissionRateType } from "@mercurjs/types"
-import { createCommissionRatesWorkflow } from "@mercurjs/core/workflows"
+import { CommissionRateType } from "@fox-mall/types"
+import { createCommissionRatesWorkflow } from "@fox-mall/core/workflows"
 
 await createCommissionRatesWorkflow(container).run({
   input: [

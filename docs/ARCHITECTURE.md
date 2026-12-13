@@ -14,7 +14,7 @@ The repository is a Turborepo monorepo managed with Bun. It contains the framewo
 |        (React app, mobile app, server-side calls, etc.)          |
 +-----------------------------------------------------------------+
                               |
-                              |  @mercurjs/client (typed proxy:
+                              |  @fox-mall/client (typed proxy:
                               |   .query / .mutate / .delete)
                               v
 +-----------------------------------------------------------------+
@@ -26,7 +26,7 @@ The repository is a Turborepo monorepo managed with Bun. It contains the framewo
                               |  HTTP routes -> workflows -> modules
                               v
 +-----------------------------------------------------------------+
-|                     @mercurjs/core (Medusa plugin)               |
+|                     @fox-mall/core (Medusa plugin)               |
 |  modules:    seller, commission, offer, payout, order-group,     |
 |              product-attribute, product-edit, media,             |
 |              shipping-profile, price-list, promotion, ...        |
@@ -45,9 +45,9 @@ Dashboards (separate Vite apps that talk to the API above):
 
 +-----------------------------------+   +---------------------------------+
 |  Admin (apps/admin-test :7000)    |   |  Vendor (apps/vendor :7001)     |
-|  @mercurjs/admin pages            |   |  @mercurjs/vendor pages         |
-|  @mercurjs/dashboard-shared       |   |  @mercurjs/dashboard-shared     |
-|  @mercurjs/dashboard-sdk (Vite    |   |  @mercurjs/dashboard-sdk        |
+|  @fox-mall/admin pages            |   |  @fox-mall/vendor pages         |
+|  @fox-mall/dashboard-shared       |   |  @fox-mall/dashboard-shared     |
+|  @fox-mall/dashboard-sdk (Vite    |   |  @fox-mall/dashboard-sdk        |
 |   plugin: file-based routing,     |   |   (same extension model)         |
 |   blocks, virtual route module)   |   |                                  |
 +-----------------------------------+   +---------------------------------+
@@ -71,7 +71,7 @@ Scaffolds and operates projects. Key commands:
 - `init` — initialize an existing project with a `blocks.json` configuration. (Bootstrapping new projects from `templates/basic` / `plugin` lives in the standalone `create-mercur-app` package under `packages/create-mercur-app`.)
 - `add`, `search`, `view`, `diff` — discover and install **blocks** declared in `blocks.json`.
 - `develop`, `start`, `build` — run the API + dashboards.
-- `codegen`, `registry-codegen`, `plugin-build`, `registry-build` — generate the typed route map consumed by `@mercurjs/client` and build registry/plugin artefacts.
+- `codegen`, `registry-codegen`, `plugin-build`, `registry-build` — generate the typed route map consumed by `@fox-mall/client` and build registry/plugin artefacts.
 
 ### `packages/client` — typed fetch wrapper
 `createClient(...)` returns a recursive `Proxy`. Accessing `sdk.admin.products.$id.query({ $id })` resolves to a `GET /admin/products/:id`; `.mutate(...)` is POST, `.delete(...)` is DELETE. Types come from the generated route map. This is the only HTTP layer used by the dashboards.
@@ -100,20 +100,20 @@ React primitives shared by Admin and Vendor: `TabbedForm`, `DataTable`, `Form`, 
 Private workspace holding the canonical block catalogue (team management, reviews, notifications, search integrations, chat, etc.). Backs `mercurjs search` / `mercurjs view` / `mercurjs add`.
 
 ### `packages/plugins/stripe-connector`
-`@mercurjs/stripe-connector-plugin`: a Medusa payment provider (`pp_stripe-connector_*`, manual capture on the platform account) and a Mercur payout provider (`pop_stripe-connect_*`: Express accounts, onboarding and login links, payouts as Connect transfers, reversals, Connect webhooks). On top of core's payout module it owns the payout operations: the scheduled jobs (onboarding sync, capture validation, payouts, reversals, settlements, failed-operation alerts, KYC monitoring), its own `stripe-connector` module (job runs, checkpoints, notification log, settlements with their bank payout, operator adjustments), the `/admin/stripe/*` and `/vendor/stripe/*` routes, the admin Integrations → Stripe area (Settlements, with Adjustments, Captures and Jobs nested under it), Settings → Stripe (webhooks, notifications, account mapping), widgets on the seller, order and payout-account pages, and the vendor Settings → Stripe page.
+`@fox-mall/stripe-connector-plugin`: a Medusa payment provider (`pp_stripe-connector_*`, manual capture on the platform account) and a Mercur payout provider (`pop_stripe-connect_*`: Express accounts, onboarding and login links, payouts as Connect transfers, reversals, Connect webhooks). On top of core's payout module it owns the payout operations: the scheduled jobs (onboarding sync, capture validation, payouts, reversals, settlements, failed-operation alerts, KYC monitoring), its own `stripe-connector` module (job runs, checkpoints, notification log, settlements with their bank payout, operator adjustments), the `/admin/stripe/*` and `/vendor/stripe/*` routes, the admin Integrations → Stripe area (Settlements, with Adjustments, Captures and Jobs nested under it), Settings → Stripe (webhooks, notifications, account mapping), widgets on the seller, order and payout-account pages, and the vendor Settings → Stripe page.
 
 ## Apps (starters wired to the packages)
 
 - **`apps/api`** — Medusa 2.x server. `medusa-config.ts` calls `withMercur()` to mount the core plugin and RBAC module. Exposes `/admin`, `/vendor`, and `/store` routes. Scripts: `dev`, `start`, `test:integration:http`, `test:integration:modules`, `test:unit`.
-- **`apps/admin-test`** — Vite app on **port 7000**. Mounts `@mercurjs/admin`, runs `mercurDashboardPlugin` from `@mercurjs/dashboard-sdk`, and points at the API. Drop a `page.tsx` under `src/routes` to add an admin page.
-- **`apps/vendor`** — Vite app on **port 7001**. Same setup as admin but mounts `@mercurjs/vendor`. Used by sellers.
+- **`apps/admin-test`** — Vite app on **port 7000**. Mounts `@fox-mall/admin`, runs `mercurDashboardPlugin` from `@fox-mall/dashboard-sdk`, and points at the API. Drop a `page.tsx` under `src/routes` to add an admin page.
+- **`apps/vendor`** — Vite app on **port 7001**. Same setup as admin but mounts `@fox-mall/vendor`. Used by sellers.
 - **`apps/docs`** — Mintlify documentation site.
 
 ## Templates (consumed by the CLI)
 
 - **`templates/basic`** — full marketplace starter (API + Admin + Vendor + workspace tooling). What `create-mercur-app` produces.
 - **`templates/plugin`** — scaffold for building a reusable Medusa/Mercur plugin that can be installed as a block into projects.
-- **`templates/registry`** — scaffold for hosting a custom block registry (alternative to the default `@mercurjs/registry`).
+- **`templates/registry`** — scaffold for hosting a custom block registry (alternative to the default `@fox-mall/registry`).
 
 ## Core Domain Concepts
 
@@ -124,7 +124,7 @@ Private workspace holding the canonical block catalogue (team management, review
 - **Product Change** — an immutable record in the product change-request pipeline (`product-edit` module). Captures every product edit as typed actions (`UPDATE`, `VARIANT_*`, `ATTRIBUTE_*`, `STATUS_CHANGE`, `PRODUCT_ADD/DELETE`); status `pending` → `confirmed` / `declined` / `canceled` / `requires_action`. Low-risk edits auto-confirm.
 - **Order-Group** — wrapper that lets a single customer cart contain items from multiple sellers. On placement, the cart is split into per-seller orders linked to a parent group. Has a serial `display_id`, read-only `cart_id`, and query-time computed `seller_count` / `total`.
 - **Commission** — fee structure applied during order placement, deducted from payouts. Rules match across `product` / `product_type` / `product_collection` / `product_category` / `seller`; most-specific wins (AND across dimensions, OR within), ties to oldest. Fixed rates support per-currency amounts; only the global rate may include shipping. Arithmetic uses BigNumber.
-- **Payout** — one provider per marketplace (the system provider when none is configured), shaped like Medusa's payment module. A `payout_account` mirrors the provider account (`external_id`, flags, `kyc_status`, a rotating onboarding token with a TTL) and owns an `onboarding` link record; a `payout` is the seller's share of one order (total − commission, net of earlier refunds) with one status machine (`pending`, `on_hold`, `processing`, `paid`, `failed`, `aborted`) and a stable `status_reason` code; a `payout_reversal` takes a later refund's share back, like `Refund` on `Payment`. Steps and subscribers resolve the module as `IPayoutModuleService` from `@mercurjs/types`. Scheduling, settlements and operator adjustments belong to the integration (the Stripe connector plugin), not core.
+- **Payout** — one provider per marketplace (the system provider when none is configured), shaped like Medusa's payment module. A `payout_account` mirrors the provider account (`external_id`, flags, `kyc_status`, a rotating onboarding token with a TTL) and owns an `onboarding` link record; a `payout` is the seller's share of one order (total − commission, net of earlier refunds) with one status machine (`pending`, `on_hold`, `processing`, `paid`, `failed`, `aborted`) and a stable `status_reason` code; a `payout_reversal` takes a later refund's share back, like `Refund` on `Payment`. Steps and subscribers resolve the module as `IPayoutModuleService` from `@fox-mall/types`. Scheduling, settlements and operator adjustments belong to the integration (the Stripe connector plugin), not core.
 - **Product Attributes** — an operator-managed, typed attribute catalog (`multi_select`, `single_select`, `text`, `unit`, `toggle`). A `multi_select` axis attribute (`is_variant_axis`) maps to a native Medusa `ProductOption` and generates variants; `is_filterable` exposes it as a storefront filter.
 - **Blocks** — feature packages distributed as **source code** (not npm packages): the CLI copies files into the project so you own them. Discovered via `blocks.json`, added with `mercurjs add`, updated via `mercurjs diff` + `--overwrite`.
 
@@ -133,7 +133,7 @@ Private workspace holding the canonical block catalogue (team management, review
 ### Vendor creates a product
 ```
 Vendor UI (apps/vendor) form submit
-  -> @mercurjs/client: sdk.vendor.products.mutate(payload)
+  -> @fox-mall/client: sdk.vendor.products.mutate(payload)
     -> POST /vendor/products on apps/api
       -> packages/core: vendor route + middleware (scopes to seller)
         -> createProductWorkflow (vendor variant) — product enters `proposed`,
@@ -170,7 +170,7 @@ Storefront cart contains offers from sellers A and B
 
 ## Extension Points
 
-1. **Custom pages** — drop `page.tsx` files under `apps/admin-test/src/routes` or `apps/vendor/src/routes`; `@mercurjs/dashboard-sdk` picks them up at build time.
+1. **Custom pages** — drop `page.tsx` files under `apps/admin-test/src/routes` or `apps/vendor/src/routes`; `@fox-mall/dashboard-sdk` picks them up at build time.
 2. **Blocks** — install with `mercurjs add <block>`; declared in `blocks.json`. Blocks can ship API routes, modules, workflows, and dashboard pages.
 3. **Workflows** — Medusa's workflow system lets you wrap or re-compose Mercur workflows in your own API routes.
 4. **Modules** — add new Medusa modules in `apps/api` alongside the core plugin.
@@ -180,16 +180,16 @@ Storefront cart contains offers from sellers A and B
 
 ```
 apps/api
-  └── @mercurjs/core ───────────────┐
-                                    ├── @mercurjs/types
+  └── @fox-mall/core ───────────────┐
+                                    ├── @fox-mall/types
 apps/admin-test    apps/vendor      │
-  ├── @mercurjs/admin / vendor      │
-  ├── @mercurjs/dashboard-shared ───┤
-  ├── @mercurjs/dashboard-sdk ──────┤
-  └── @mercurjs/client ─────────────┘
+  ├── @fox-mall/admin / vendor      │
+  ├── @fox-mall/dashboard-shared ───┤
+  ├── @fox-mall/dashboard-sdk ──────┤
+  └── @fox-mall/client ─────────────┘
 
-@mercurjs/cli ── orchestrates everything above + templates/
-@mercurjs/registry ── source for `mercurjs add`
+@fox-mall/cli ── orchestrates everything above + templates/
+@fox-mall/registry ── source for `mercurjs add`
 ```
 
 ## Build & Tooling
@@ -199,5 +199,5 @@ apps/admin-test    apps/vendor      │
 - **Bundlers**: `tsup` for libraries, Vite for dashboards, Medusa CLI for the API.
 - **Lint**: Oxlint.
 - **Tests**: Jest with `@medusajs/test-utils`; integration suites grouped by surface (`admin`, `vendor`, `store`) under `integration-tests/`.
-- **Code generation**: `mercurjs codegen` writes the route map at `packages/core-plugin/.mercur/_generated/index.ts` consumed by `@mercurjs/client`.
+- **Code generation**: `mercurjs codegen` writes the route map at `packages/core-plugin/.mercur/_generated/index.ts` consumed by `@fox-mall/client`.
 - **Standard scripts** (root): `bun install`, `bun run lint`, `bun run build`, `bun run dev`, `bun run test:integration:tests`.

@@ -1,5 +1,5 @@
 import { LoaderFunctionArgs } from "react-router-dom"
-import { getLinkQuery } from "@mercurjs/dashboard-shared"
+import { getLinkQuery } from "@fox-mall/dashboard-shared"
 import { customerGroupsQueryKeys } from "../../../hooks/api/customer-groups"
 import { sdk } from "../../../lib/client"
 import { queryClient } from "../../../lib/query-client"

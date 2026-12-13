@@ -1,6 +1,6 @@
 import { Container, Heading, StatusBadge } from "@medusajs/ui";
-import { PayoutDTO } from "@mercurjs/types";
-import { DisplayExtensionZone, DisplayField } from "@mercurjs/dashboard-shared";
+import { PayoutDTO } from "@fox-mall/types";
+import { DisplayExtensionZone, DisplayField } from "@fox-mall/dashboard-shared";
 import { useTranslation } from "react-i18next";
 
 import { SectionRow } from "@components/common/section";

@@ -19,7 +19,7 @@ The order detail page is a panel screen you don't own. To add a button, a badge,
     Drop a file under `src/widgets/`. Export the component as the **default** and a `config` built with `defineWidgetConfig`. Target `orders.detail.summary.after`. Your component renders in the order summary section footer and receives the loaded order as `data`.
 
     ```tsx apps/vendor/src/widgets/order-copy-link.tsx
-    import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+    import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
     import type { HttpTypes } from "@medusajs/types"
     import { Button, Container, toast } from "@medusajs/ui"
 

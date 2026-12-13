@@ -1,5 +1,5 @@
 import { AuthenticatedMedusaRequest } from "@medusajs/framework"
-import { SellerRole } from "@mercurjs/types"
+import { SellerRole } from "@fox-mall/types"
 
 import { satisfiesRight } from "../../../permissions"
 

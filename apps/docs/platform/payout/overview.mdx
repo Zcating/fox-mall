@@ -12,7 +12,7 @@ A payout is the seller’s share of one order, sent from the marketplace to the 
 <img className="hidden dark:block" src="/images/figures/payout-overview-dark.svg" alt="A Payouts list in front of a Payout accounts list. Payout #12 for ACME is accented: an order total of € 47.00 minus € 4.70 commission gives a € 42.30 payout, marked Paid. Behind it, ACME's payout account is Active and GLOBEX's is Restricted." />
 
 <Note>
-  Resolve the module service with `MercurModules.PAYOUT` from `@mercurjs/types`. Import the payout workflows from `@mercurjs/core/workflows`.
+  Resolve the module service with `MercurModules.PAYOUT` from `@fox-mall/types`. Import the payout workflows from `@fox-mall/core/workflows`.
 </Note>
 
 ## Key features
@@ -20,7 +20,7 @@ A payout is the seller’s share of one order, sent from the marketplace to the 
 The Payout module covers a seller’s connection to the provider and the money sent through it:
 
 - **One provider per marketplace**: the module loads exactly one `IPayoutProvider`, shaped like Medusa’s payment providers
-- **Stripe Connect plugin**: `@mercurjs/stripe-connector-plugin` creates Express accounts, onboarding and login links, and pays each payout as a Connect transfer
+- **Stripe Connect plugin**: `@fox-mall/stripe-connector-plugin` creates Express accounts, onboarding and login links, and pays each payout as a Connect transfer
 - **One account per store**: `createPayoutAccountWorkflow` refuses a second account for the same seller
 - **Re-runnable onboarding**: `createOnboardingWorkflow` creates the onboarding record once and updates it after that
 - **One payout per order**: `createOrderPayoutsWorkflow` pays the order total minus the order’s commission lines, puts orders that aren’t ready on hold, and never pays an order twice
@@ -38,7 +38,7 @@ A seller moves from no account to a paid order in 5 steps:
 5. Run `createPayoutReversalsWorkflow` after refunds. Provider webhooks update payout statuses along the way.
 
 <Warning>
-  `@mercurjs/core` ships no scheduled jobs, so it doesn’t decide when steps 4 and 5 run. The Stripe connector plugin brings its own schedule. Without it, call the workflows from your own job, subscriber, or route. See [The payout pipeline](/platform/payout/concepts/payout-pipeline).
+  `@fox-mall/core` ships no scheduled jobs, so it doesn’t decide when steps 4 and 5 run. The Stripe connector plugin brings its own schedule. Without it, call the workflows from your own job, subscriber, or route. See [The payout pipeline](/platform/payout/concepts/payout-pipeline).
 </Warning>
 
 ## Get started

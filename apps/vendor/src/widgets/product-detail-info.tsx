@@ -1,4 +1,4 @@
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import { Container, Heading, Text } from "@medusajs/ui"
 
 export const config = defineWidgetConfig({

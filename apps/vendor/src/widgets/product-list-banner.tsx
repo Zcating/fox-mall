@@ -1,5 +1,5 @@
-import "@mercurjs/vendor/extension-targets"
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import "@fox-mall/vendor/extension-targets"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import { Container, Text } from "@medusajs/ui"
 
 export const config = defineWidgetConfig({

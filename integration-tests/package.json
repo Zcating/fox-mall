@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/integration-tests",
+  "name": "@fox-mall/integration-tests",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -10,15 +10,15 @@
   "dependencies": {
     "@medusajs/framework": "2.23.2",
     "@medusajs/medusa": "2.23.2",
-    "@mercurjs/core": "*",
-    "@mercurjs/magento2-connector-plugin": "*",
+    "@fox-mall/core": "*",
+    "@fox-mall/magento2-connector-plugin": "*",
     "jsonwebtoken": "^9.0.3",
     "scrypt-kdf": "^2.0.1",
     "@medusajs/draft-order": "2.23.2",
     "meilisearch": "^0.59.0"
   },
   "devDependencies": {
-    "@mercurjs/types": "*",
+    "@fox-mall/types": "*",
     "@jest/test-sequencer": "^30.2.0",
     "@medusajs/test-utils": "2.23.2",
     "@swc/core": "^1.7.28",

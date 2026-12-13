@@ -1,8 +1,8 @@
 import { useLoaderData, useParams } from "react-router-dom";
 
 import { SingleColumnPageSkeleton } from "@components/common/skeleton";
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
-import { LayoutComposer } from "@mercurjs/dashboard-shared";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
+import { LayoutComposer } from "@fox-mall/dashboard-shared";
 import { useShippingProfile } from "@hooks/api/shipping-profiles";
 
 import { ShippingProfileGeneralSection } from "./_components/shipping-profile-general-section";

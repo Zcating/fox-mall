@@ -5,7 +5,7 @@ import { Link } from "react-router-dom"
 
 import { ProductVariantDTO } from "@medusajs/types"
 
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 
 import { Thumbnail } from "@components/common/thumbnail"
 

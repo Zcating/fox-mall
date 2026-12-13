@@ -2,7 +2,7 @@ import { Children, ReactNode } from "react"
 
 import { RouteFocusModal } from "../../../components/modals"
 import { TabbedForm } from "../../../components/tabbed-form/tabbed-form"
-import { SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess } from "@fox-mall/dashboard-shared"
 import { usePriceListCurrencyData } from "../common/hooks/use-price-list-currency-data"
 import { PriceListCreateForm } from "./components/price-list-create-form"
 import { PriceListDetailsForm } from "./components/price-list-create-form/price-list-details-form"

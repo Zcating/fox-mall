@@ -2,7 +2,7 @@ import { Children, ReactNode } from "react"
 import { Button, Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router-dom"
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
 import { getApiKeyTypeFromPathname } from "../../../common/utils"
 
 export const ApiKeyManagementListTitle = () => {

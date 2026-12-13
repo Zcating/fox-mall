@@ -1,4 +1,4 @@
-import { PayoutAccountDTO, PayoutDTO, PayoutReversalDTO } from "@mercurjs/types"
+import { PayoutAccountDTO, PayoutDTO, PayoutReversalDTO } from "@fox-mall/types"
 
 type PayoutSeller = { id: string; name: string | null; handle: string | null }
 

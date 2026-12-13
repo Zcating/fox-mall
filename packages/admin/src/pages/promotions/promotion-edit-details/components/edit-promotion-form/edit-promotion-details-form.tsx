@@ -20,7 +20,7 @@ import * as zod from "zod"
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 import { Form } from "../../../../../components/common/form"
 import { DeprecatedPercentageInput } from "../../../../../components/inputs/percentage-input"

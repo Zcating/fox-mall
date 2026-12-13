@@ -6,7 +6,7 @@ import {
 } from "@medusajs/framework/workflows-sdk"
 import { useQueryGraphStep, emitEventStep } from "@medusajs/medusa/core-flows"
 import { AdditionalData } from "@medusajs/framework/types"
-import { SellerStatus } from "@mercurjs/types"
+import { SellerStatus } from "@fox-mall/types"
 
 import { validateApproveSellerStep, updateSellersStep } from "../steps"
 import { SellerWorkflowEvents } from "../../events"

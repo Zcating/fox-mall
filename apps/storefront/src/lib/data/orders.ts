@@ -2,7 +2,7 @@
 
 import { HttpTypes } from '@medusajs/types';
 
-import { SellerDTO } from '@mercurjs/types';
+import { SellerDTO } from '@fox-mall/types';
 
 import { sdk } from '../client';
 import medusaError from '../helpers/medusa-error';

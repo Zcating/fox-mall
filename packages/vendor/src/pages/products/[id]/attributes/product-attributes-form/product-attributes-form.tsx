@@ -1,4 +1,4 @@
-import { ProductDTO } from "@mercurjs/types"
+import { ProductDTO } from "@fox-mall/types"
 import { Button, Input } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import * as zod from "zod"

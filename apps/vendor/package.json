@@ -12,10 +12,10 @@
     "@hookform/resolvers": "5.4.0",
     "@medusajs/icons": "2.23.2",
     "@medusajs/ui": "4.3.2",
-    "@mercurjs/client": "*",
-    "@mercurjs/dashboard-sdk": "*",
-    "@mercurjs/dashboard-shared": "*",
-    "@mercurjs/vendor": "*",
+    "@fox-mall/client": "*",
+    "@fox-mall/dashboard-sdk": "*",
+    "@fox-mall/dashboard-shared": "*",
+    "@fox-mall/vendor": "*",
     "@tanstack/react-query": "5.64.2",
     "@tanstack/react-table": "8.21.3",
     "i18next": "26.4.2",
@@ -46,6 +46,6 @@
     "turbo": "^2.7.4",
     "typescript": "5.9.3",
     "@types/node": "^26.1.0",
-    "@mercurjs/types": "workspace:*"
+    "@fox-mall/types": "workspace:*"
   }
 }

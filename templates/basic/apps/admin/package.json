@@ -10,7 +10,7 @@
     "preview": "vite preview --port 7000"
   },
   "dependencies": {
-    "@mercurjs/admin": "2.5.0",
+    "@fox-mall/admin": "2.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "7.18.1"

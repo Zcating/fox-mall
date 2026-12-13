@@ -5,7 +5,7 @@ import type { BuiltMercurConfig } from "./types"
 export function generateI18n(config: BuiltMercurConfig): string {
     const { header, names } = emitLayers(config, ["i18nModule"])
 
-    // deepMerge is inlined because the virtual module has no runtime dependency on @mercurjs/admin.
+    // deepMerge is inlined because the virtual module has no runtime dependency on @fox-mall/admin.
     return `${header}
 
 function deepMerge(target, source) {

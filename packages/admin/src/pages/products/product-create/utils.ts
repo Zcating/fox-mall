@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { AttributeType, ProductAttributeBatchAdd } from "@mercurjs/types"
+import { AttributeType, ProductAttributeBatchAdd } from "@fox-mall/types"
 import { UseFormReturn } from "react-hook-form"
 import { ProductCreateSchemaType } from "./types"
 

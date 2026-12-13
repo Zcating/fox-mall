@@ -12,8 +12,8 @@ import { DateCell } from "@components/table/table-cells/common/date-cell";
 import { useMe, useSellerMembers, useRemoveSellerMember } from "@hooks/api";
 import { useMemberTableQuery } from "@hooks/table/query";
 import { useDataTable } from "@hooks/use-data-table";
-import { SectionNoAccess, isForbidden } from "@mercurjs/dashboard-shared";
-import { SellerMemberDTO, SellerRole } from "@mercurjs/types";
+import { SectionNoAccess, isForbidden } from "@fox-mall/dashboard-shared";
+import { SellerMemberDTO, SellerRole } from "@fox-mall/types";
 
 const PAGE_SIZE = 20;
 

@@ -1,6 +1,6 @@
 import { LoaderFunctionArgs } from "react-router-dom";
 
-import { getLinkQuery } from "@mercurjs/dashboard-shared";
+import { getLinkQuery } from "@fox-mall/dashboard-shared";
 import { customersQueryKeys } from "@hooks/api/customers";
 import { fetchQuery } from "@lib/client";
 import { queryClient } from "@lib/query-client";

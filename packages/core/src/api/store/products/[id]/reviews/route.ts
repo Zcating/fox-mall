@@ -1,5 +1,5 @@
 import { MedusaResponse, MedusaStoreRequest } from "@medusajs/framework/http"
-import { StoreReviewListResponse } from "@mercurjs/types"
+import { StoreReviewListResponse } from "@fox-mall/types"
 
 import { listPublishedReviews } from "../../../reviews/helpers"
 import { StoreGetPublicReviewsParamsType } from "../../../reviews/validators"

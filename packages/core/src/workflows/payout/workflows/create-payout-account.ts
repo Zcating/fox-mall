@@ -1,6 +1,6 @@
 import { WorkflowResponse, createWorkflow, transform } from "@medusajs/framework/workflows-sdk"
 import { createRemoteLinkStep, useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { CreatePayoutAccountDTO, MercurModules, PayoutProviderInput } from "@mercurjs/types"
+import { CreatePayoutAccountDTO, MercurModules, PayoutProviderInput } from "@fox-mall/types"
 
 import { createOnboardingStep, createPayoutAccountStep, validateSellerWithoutPayoutAccountStep } from "../steps"
 

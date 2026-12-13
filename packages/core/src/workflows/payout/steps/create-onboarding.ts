@@ -1,5 +1,5 @@
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { CreateOnboardingDTO, IPayoutModuleService, MercurModules } from "@mercurjs/types"
+import { CreateOnboardingDTO, IPayoutModuleService, MercurModules } from "@fox-mall/types"
 
 export const createOnboardingStepId = "create-onboarding"
 

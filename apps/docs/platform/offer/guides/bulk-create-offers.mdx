@@ -22,10 +22,10 @@ You need these records in place:
 
 <Steps>
   <Step title="Map your rows to offer entries">
-    Turn each source row into a `CreateOfferDTO` from `@mercurjs/types`.
+    Turn each source row into a `CreateOfferDTO` from `@fox-mall/types`.
 
     ```ts title="src/lib/to-offers.ts"
-    import type { CreateOfferDTO } from "@mercurjs/types"
+    import type { CreateOfferDTO } from "@fox-mall/types"
 
     type Row = { variant_id: string; sku: string; price: number; qty: number }
 
@@ -54,7 +54,7 @@ You need these records in place:
 
     ```ts title="src/api/admin/custom/offers/import/route.ts"
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-    import { createOffersWorkflow } from "@mercurjs/core/workflows"
+    import { createOffersWorkflow } from "@fox-mall/core/workflows"
     import { toOffers } from "../../../../../lib/to-offers"
 
     export async function POST(req: MedusaRequest, res: MedusaResponse) {
@@ -81,7 +81,7 @@ You need these records in place:
 `updateOffersWorkflow` takes the same array shape, keyed by offer `id`. Every field except `id` is optional.
 
 ```ts
-import { updateOffersWorkflow } from "@mercurjs/core/workflows"
+import { updateOffersWorkflow } from "@fox-mall/core/workflows"
 
 await updateOffersWorkflow(req.scope).run({
   input: {
@@ -104,7 +104,7 @@ The first entry renames a SKU and keeps its prices. The second replaces that off
 `deleteOffersWorkflow` takes a list of ids and soft-deletes the offer rows.
 
 ```ts
-import { deleteOffersWorkflow } from "@mercurjs/core/workflows"
+import { deleteOffersWorkflow } from "@fox-mall/core/workflows"
 
 await deleteOffersWorkflow(req.scope).run({
   input: { ids: ["offer_01JD8Q1234567", "offer_01JD8Q1234568"] },

@@ -1,5 +1,5 @@
 import { TooltipProvider } from "@medusajs/ui"
-import { queryClient } from "@mercurjs/dashboard-shared"
+import { queryClient } from "@fox-mall/dashboard-shared"
 import { QueryClientProvider } from "@tanstack/react-query"
 import type { ReactNode } from "react"
 

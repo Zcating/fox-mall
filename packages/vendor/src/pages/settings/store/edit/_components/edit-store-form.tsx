@@ -16,7 +16,7 @@ import { useCallback } from "react";
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 import { FileType, FileUpload } from "@components/common/file-upload";
 import { Form } from "@components/common/form";
@@ -26,7 +26,7 @@ import { KeyboundForm } from "@components/utilities/keybound-form";
 import { sdk } from "@lib/client";
 import { currencies } from "@lib/data/currencies";
 import { MediaSchema } from "@pages/products/create/constants";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 import { useUpdateSeller } from "@hooks/api";
 
 type EditStoreFormProps = HttpTypes.StoreSellerResponse;

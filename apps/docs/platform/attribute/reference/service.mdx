@@ -12,7 +12,7 @@ Resolve the service from the container with `MercurModules.PRODUCT_ATTRIBUTE`, w
 
 ```ts title="src/api/admin/catalog-import/facets/route.ts"
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { AttributeType, MercurModules } from "@mercurjs/types"
+import { AttributeType, MercurModules } from "@fox-mall/types"
 
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const attributeService = req.scope.resolve(MercurModules.PRODUCT_ATTRIBUTE)

@@ -7,9 +7,9 @@ import { ActionMenu } from "@components/common/action-menu";
 import { LinkButton } from "@components/common/link-button";
 import { useDeleteStockLocation } from "@hooks/api/stock-locations";
 import { getFormattedAddress } from "@lib/addresses";
-import { WidgetZone } from "@mercurjs/dashboard-shared";
+import { WidgetZone } from "@fox-mall/dashboard-shared";
 import { FulfillmentSetType } from "@pages/settings/locations/_common/constants";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 
 // type SalesChannelsProps = {
 //   salesChannels?: HttpTypes.AdminSalesChannel[] | null

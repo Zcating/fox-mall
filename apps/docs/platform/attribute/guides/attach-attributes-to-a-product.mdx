@@ -23,7 +23,7 @@ You need the following:
     import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
     import {
       createAndLinkProductAttributesToProductWorkflow,
-    } from "@mercurjs/core/workflows"
+    } from "@fox-mall/core/workflows"
 
     export async function POST(req: MedusaRequest, res: MedusaResponse) {
       await createAndLinkProductAttributesToProductWorkflow(req.scope).run({

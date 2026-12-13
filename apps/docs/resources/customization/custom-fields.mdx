@@ -6,7 +6,7 @@ description: "Extend any Medusa entity with additional fields without modifying 
 Custom Fields let you attach extra data to any existing Medusa entity, such as products, customers, and orders, through configuration alone. No migrations to write, no models to define. The module handles table creation and schema updates automatically when you run `db:migrate`.
 
 <Info>
-  **Where this sits in the stack.** Custom Fields is a Mercur module (`@mercurjs/core/modules/custom-fields`) layered on top of Medusa's standard module-link system. It generates the side table, the link, and the schema for you. It's the lightest way to add data to an entity.
+  **Where this sits in the stack.** Custom Fields is a Mercur module (`@fox-mall/core/modules/custom-fields`) layered on top of Medusa's standard module-link system. It generates the side table, the link, and the schema for you. It's the lightest way to add data to an entity.
 </Info>
 
 <Note>
@@ -53,7 +53,7 @@ The Custom Fields module creates a separate table for each entity you extend (e.
       // ...
       modules: [
         {
-          resolve: "@mercurjs/core/modules/custom-fields",
+          resolve: "@fox-mall/core/modules/custom-fields",
           options: {
             customFields: {
               Product: {
@@ -128,7 +128,7 @@ The Custom Fields module creates a separate table for each entity you extend (e.
 The Custom Fields module exposes a service with `upsert`, `delete`, and `list` methods. You can use these in your own workflows and API routes:
 
 ```ts
-import { MercurModules } from "@mercurjs/types";
+import { MercurModules } from "@fox-mall/types";
 
 // In a step or API route
 const customFieldsService = container.resolve(MercurModules.CUSTOM_FIELDS);
@@ -154,7 +154,7 @@ The module ships with two workflow steps you can compose into your own workflows
 import {
   upsertCustomFieldsStep,
   deleteCustomFieldsStep,
-} from "@mercurjs/core/workflows";
+} from "@fox-mall/core/workflows";
 ```
 
 - **`upsertCustomFieldsStep`:** takes `{ alias, data }` where `alias` is the entity name (e.g. `"product"`) and `data` contains the entity ID and field values.

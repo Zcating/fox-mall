@@ -37,7 +37,7 @@ import {
     validateCartStep,
     validateLineItemPricesStep,
 } from "@medusajs/medusa/core-flows"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 import { createLinksStep } from "../../common/steps"
 import {
     cartFieldsForPricingContext,

@@ -4,7 +4,7 @@ import {
   type Permission,
   type PermissionMap,
   type PermissionsContextValue,
-} from "@mercurjs/dashboard-sdk"
+} from "@fox-mall/dashboard-sdk"
 
 type PermissionChecks = Pick<
   PermissionsContextValue,

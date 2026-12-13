@@ -1,5 +1,5 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { CreateCommissionRateDTO, MercurModules } from "@mercurjs/types"
+import { CreateCommissionRateDTO, MercurModules } from "@fox-mall/types"
 
 import CommissionModuleService from "../../../modules/commission/service"
 

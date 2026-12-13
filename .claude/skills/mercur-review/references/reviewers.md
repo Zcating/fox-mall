@@ -30,7 +30,7 @@ Do not flag backend code.
 You hunt correctness bugs in the diff and its direct callers. Assume the author is wrong until the code proves otherwise. Look for:
 - empty-input paths: `filters: { id: [] }`, `$or: []`, an empty `order_ids`. Medusa's query behavior on empty arrays is not guaranteed, so guard with `when`
 - nested `when(...)` inside a `.then()`: it breaks the outer condition at module load
-- `q: undefined` and other `undefined` query params sent through `@mercurjs/client` (serialized literally)
+- `q: undefined` and other `undefined` query params sent through `@fox-mall/client` (serialized literally)
 - unprefixed `fields` replacing route defaults (use `+`/`-`)
 - money math outside `MathBN`, rounding, sign of reversals and debits
 - transactions held across provider or network calls, missing row locks, double processing on retry, idempotency keys reused after a refused attempt

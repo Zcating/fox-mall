@@ -6,16 +6,16 @@ Shipping these through a package manager is not an option: `templates/basic`
 supports bun, yarn, pnpm and npm, whose patch mechanisms are mutually
 incompatible (`patchedDependencies` / the `patch:` protocol / `patchedDependencies`
 / nothing native), and none of them reach a marketplace that installed
-`@mercurjs/core` into an existing Medusa app.
+`@fox-mall/core` into an existing Medusa app.
 
 So the diffs live here and are applied as a side effect of importing
-`@mercurjs/core` (or `@mercurjs/core/workflows`), via `register.ts`. They travel
-with the package version and arrive on a normal `@mercurjs/core` upgrade.
+`@fox-mall/core` (or `@fox-mall/core/workflows`), via `register.ts`. They travel
+with the package version and arrive on a normal `@fox-mall/core` upgrade.
 
 It has to be the import, not the `withMercur()` call: a config's imports are all
-evaluated before any call in it, so a block imported next to `@mercurjs/core` in
+evaluated before any call in it, so a block imported next to `@fox-mall/core` in
 `medusa-config.ts` would load core-flows unpatched, and a workflow composed from
-unpatched source never gains the hooks a patch adds. Import `@mercurjs/core`
+unpatched source never gains the hooks a patch adds. Import `@fox-mall/core`
 before anything that pulls in core-flows.
 
 ## How they are applied
@@ -25,7 +25,7 @@ packages, and workers would race each other doing it. `loader.ts` installs a
 `.js` loader hook and compiles the patched source in place of the original on
 first require.
 
-`@mercurjs/core` is not always the first thing to pull in a target package —
+`@fox-mall/core` is not always the first thing to pull in a target package —
 `@medusajs/test-utils` requires `@medusajs/core-flows` before it loads
 `medusa-config` — so a patched file may already sit in the require cache with its
 unpatched source. Those files (only those files, never the whole package) are
@@ -52,7 +52,7 @@ through `transformIgnorePatterns` (see `integration-tests/jest.config.js`):
 ```js
 transform: {
   "node_modules[\\/].*(core-flows[\\/]dist[\\/](cart|order|payment)|order[\\/]dist[\\/]utils)[\\/].*\\.js$":
-    "@mercurjs/core/patches/jest-transformer",
+    "@fox-mall/core/patches/jest-transformer",
   "^.+\\.[jt]s$": ["@swc/jest", { /* ... */ }],
 },
 transformIgnorePatterns: ["/node_modules/(?!.*(core-flows[\\/]dist[\\/](cart|order|payment)|order[\\/]dist[\\/]utils)[\\/])"],
@@ -110,7 +110,7 @@ upstream in Medusa, not here.
 MERCUR_DISABLED_PATCHES="@medusajs+core-flows@2.18.0.patch" medusa develop
 ```
 
-Comma separated. It is read from the process environment when `@mercurjs/core`
+Comma separated. It is read from the process environment when `@fox-mall/core`
 is imported, so it must be set before `medusa-config.ts` is evaluated — a `.env`
 loaded by `loadEnv()` inside the config is too late. The older
 `projectConfig.mercur.disabledPatches` is read after the patches are applied, so

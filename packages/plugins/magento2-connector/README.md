@@ -1,4 +1,4 @@
-# @mercurjs/magento2-connector-plugin
+# @fox-mall/magento2-connector-plugin
 
 Server-side half of the Mercur Magento 2 connector. Pairs with the
 `mercurjs/magento2-connector` Composer package installed in Magento.
@@ -21,14 +21,14 @@ It adds to a Mercur API:
 ```ts
 // medusa-config.ts
 module.exports = withMercur({
-  plugins: [{ resolve: "@mercurjs/magento2-connector-plugin", options: {} }],
+  plugins: [{ resolve: "@fox-mall/magento2-connector-plugin", options: {} }],
   modules: [
     {
       resolve: "@medusajs/medusa/payment",
       options: {
         providers: [
           {
-            resolve: "@mercurjs/magento2-connector-plugin/providers/payment-external",
+            resolve: "@fox-mall/magento2-connector-plugin/providers/payment-external",
             id: "external",
           },
         ],

@@ -1,6 +1,6 @@
 import { clx } from "@medusajs/ui"
-import type { LayoutConfig, LayoutComponentProps } from "@mercurjs/dashboard-sdk"
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk"
+import type { LayoutConfig, LayoutComponentProps } from "@fox-mall/dashboard-sdk"
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk"
 
 export const SingleColumnLayoutComponent = ({ sections, className }: LayoutComponentProps) => (
   <div className={clx("flex flex-col gap-y-3", className)}>{sections.main}</div>

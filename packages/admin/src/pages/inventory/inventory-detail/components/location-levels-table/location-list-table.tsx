@@ -1,6 +1,6 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { useMemo } from "react";
-import { useExtendableTable } from "@mercurjs/dashboard-shared";
+import { useExtendableTable } from "@fox-mall/dashboard-shared";
 import type { ExtendedInventoryItemLevel } from "@custom-types/inventory";
 
 import { _DataTable } from "@components/table/data-table";

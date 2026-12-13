@@ -1,4 +1,4 @@
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import {
   AdminExchange,
   AdminOrder,

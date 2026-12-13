@@ -10,7 +10,7 @@ import {
   setAuthAppMetadataStep,
 } from "@medusajs/medusa/core-flows"
 import { AdditionalData } from "@medusajs/framework/types"
-import { MemberInviteDTO } from "@mercurjs/types"
+import { MemberInviteDTO } from "@fox-mall/types"
 
 import {
   validateMemberInviteTokenStep,

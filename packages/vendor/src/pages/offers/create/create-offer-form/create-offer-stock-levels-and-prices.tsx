@@ -3,7 +3,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import {
   useExtendableGrid,
   usePermissions,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { useCallback, useMemo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";

@@ -2,8 +2,8 @@ import {
   ClientError,
   InferClientInput,
   InferClientOutput,
-} from "@mercurjs/client"
-import { queryKeysFactory } from "@mercurjs/dashboard-shared"
+} from "@fox-mall/client"
+import { queryKeysFactory } from "@fox-mall/dashboard-shared"
 import {
   QueryKey,
   UseMutationOptions,

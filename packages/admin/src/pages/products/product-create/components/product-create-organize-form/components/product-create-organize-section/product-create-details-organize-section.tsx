@@ -1,4 +1,4 @@
-import { ExtendableFormField, usePermissionGate } from "@mercurjs/dashboard-shared"
+import { ExtendableFormField, usePermissionGate } from "@fox-mall/dashboard-shared"
 import { Heading } from "@medusajs/ui"
 import { useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"

@@ -1,6 +1,6 @@
 import { Container, Heading } from "@medusajs/ui"
 
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 
 import { ActionMenu } from "@components/common/action-menu"
 import { InventoryTypes } from "@medusajs/types"

@@ -1,5 +1,5 @@
 import type { PropsWithChildren, ReactNode } from "react"
-import type { Permission } from "@mercurjs/dashboard-sdk"
+import type { Permission } from "@fox-mall/dashboard-sdk"
 import { usePermissions } from "./use-permissions"
 
 export type PermissionGuardProps = PropsWithChildren<{

@@ -16,7 +16,7 @@ import {
   PayoutWebhookResult,
   RetrieveAccountInput,
   ReversePayoutInput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { AbstractPayoutProvider } from "../utils/abstract-payout-provider"
 

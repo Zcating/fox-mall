@@ -1,5 +1,5 @@
 import { MedusaContainer } from "@medusajs/framework/types"
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 
 import { CaptureStatus, PAYOUT_JOBS, PAYOUT_JOB_SCHEDULES, PayoutJobName } from "../../../../types/common"
 import { AdminPayoutJob } from "../../../../types/http"

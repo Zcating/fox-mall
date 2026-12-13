@@ -1,5 +1,5 @@
 import { model } from "@medusajs/framework/utils"
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 
 import { AdjustmentType } from "../../../types/common"
 import { SettlementLine } from "./settlement-line"

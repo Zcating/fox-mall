@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { PlaceholderCell } from "../../common/placeholder-cell";
-import { SellerDTO } from "@mercurjs/types";
+import { SellerDTO } from "@fox-mall/types";
 
 type SellerCellProps = {
   sellers?: SellerDTO[];

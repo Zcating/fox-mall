@@ -17,7 +17,7 @@ import { transformAndValidateSalesChannelIds } from "@medusajs/medusa/api/utils/
 import {
   getMarketplaceDefaultLeadtime,
   resolveLeadtimeToShip,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   getOfferInventoryQuantity,

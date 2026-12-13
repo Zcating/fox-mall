@@ -11,27 +11,27 @@ Add blocks (admin UI pages, vendor UI pages, workflows, modules, and more) from 
 Using npx (recommended):
 
 ```bash
-npx @mercurjs/cli@canary <command>
+npx @fox-mall/cli@canary <command>
 ```
 
 Or install globally:
 
 ```bash
-npm install -g @mercurjs/cli@canary
+npm install -g @fox-mall/cli@canary
 ```
 
 Any package manager works:
 
 ```bash
-pnpm add -g @mercurjs/cli@canary
-yarn global add @mercurjs/cli@canary
-bun add -g @mercurjs/cli@canary
+pnpm add -g @fox-mall/cli@canary
+yarn global add @fox-mall/cli@canary
+bun add -g @fox-mall/cli@canary
 ```
 
 Or install locally as a dev dependency:
 
 ```bash
-npm install -D @mercurjs/cli@canary
+npm install -D @fox-mall/cli@canary
 ```
 
 ## Quick Start
@@ -40,23 +40,23 @@ npm install -D @mercurjs/cli@canary
 
 ```bash
 # Create a new Mercur project
-npx @mercurjs/cli@canary create
+npx @fox-mall/cli@canary create
 
 # Create with a specific template
-npx @mercurjs/cli@canary create my-mercur --template basic
+npx @fox-mall/cli@canary create my-mercur --template basic
 ```
 
 **Or add blocks to an existing project:**
 
 ```bash
 # Initialize your project
-npx @mercurjs/cli@canary init
+npx @fox-mall/cli@canary init
 
 # Add a block from the registry
-npx @mercurjs/cli@canary add product-review
+npx @fox-mall/cli@canary add product-review
 
 # Search for available blocks
-npx @mercurjs/cli@canary search --query product
+npx @fox-mall/cli@canary search --query product
 ```
 
 ---
@@ -68,7 +68,7 @@ npx @mercurjs/cli@canary search --query product
 Create a new Mercur project with the selected template.
 
 ```bash
-npx @mercurjs/cli@canary create [name] [options]
+npx @fox-mall/cli@canary create [name] [options]
 ```
 
 **Arguments:**
@@ -92,16 +92,16 @@ npx @mercurjs/cli@canary create [name] [options]
 
 ```bash
 # Interactive project creation
-npx @mercurjs/cli@canary create
+npx @fox-mall/cli@canary create
 
 # Create with a specific name and template
-npx @mercurjs/cli@canary create my-marketplace --template basic
+npx @fox-mall/cli@canary create my-marketplace --template basic
 
 # Create without database setup
-npx @mercurjs/cli@canary create my-mercur --skip-db
+npx @fox-mall/cli@canary create my-mercur --skip-db
 
 # Create with a specific database connection
-npx @mercurjs/cli@canary create my-mercur --db-connection-string "postgresql://user:pass@localhost:5432/mydb"
+npx @fox-mall/cli@canary create my-mercur --db-connection-string "postgresql://user:pass@localhost:5432/mydb"
 ```
 
 ---
@@ -111,7 +111,7 @@ npx @mercurjs/cli@canary create my-mercur --db-connection-string "postgresql://u
 Initialize your project and create a `blocks.json` configuration file.
 
 ```bash
-npx @mercurjs/cli@canary init [options]
+npx @fox-mall/cli@canary init [options]
 ```
 
 **Options:**
@@ -127,13 +127,13 @@ npx @mercurjs/cli@canary init [options]
 
 ```bash
 # Interactive initialization
-npx @mercurjs/cli@canary init
+npx @fox-mall/cli@canary init
 
 # Non-interactive with defaults
-npx @mercurjs/cli@canary init --defaults
+npx @fox-mall/cli@canary init --defaults
 
 # Initialize in a specific directory
-npx @mercurjs/cli@canary init --cwd ./my-project
+npx @fox-mall/cli@canary init --cwd ./my-project
 ```
 
 ---
@@ -143,7 +143,7 @@ npx @mercurjs/cli@canary init --cwd ./my-project
 Add blocks to your project from the registry.
 
 ```bash
-npx @mercurjs/cli@canary add <blocks...> [options]
+npx @fox-mall/cli@canary add <blocks...> [options]
 ```
 
 **Arguments:**
@@ -165,16 +165,16 @@ npx @mercurjs/cli@canary add <blocks...> [options]
 
 ```bash
 # Add a single block
-npx @mercurjs/cli@canary add product-review
+npx @fox-mall/cli@canary add product-review
 
 # Add multiple blocks
-npx @mercurjs/cli@canary add product-review order-tracking wishlist
+npx @fox-mall/cli@canary add product-review order-tracking wishlist
 
 # Add with overwrite
-npx @mercurjs/cli@canary add product-review --overwrite
+npx @fox-mall/cli@canary add product-review --overwrite
 
 # Add to a specific directory
-npx @mercurjs/cli@canary add product-review --cwd ./my-project
+npx @fox-mall/cli@canary add product-review --cwd ./my-project
 ```
 
 ---
@@ -184,7 +184,7 @@ npx @mercurjs/cli@canary add product-review --cwd ./my-project
 Search blocks from registries by name or description.
 
 ```bash
-npx @mercurjs/cli@canary search [options]
+npx @fox-mall/cli@canary search [options]
 ```
 
 **Options:**
@@ -199,10 +199,10 @@ npx @mercurjs/cli@canary search [options]
 
 ```bash
 # Search for blocks with "product" in name or description
-npx @mercurjs/cli@canary search --query product
+npx @fox-mall/cli@canary search --query product
 
 # Search a custom registry
-npx @mercurjs/cli@canary search --query review --registry @my-registry
+npx @fox-mall/cli@canary search --query review --registry @my-registry
 ```
 
 ---
@@ -212,7 +212,7 @@ npx @mercurjs/cli@canary search --query review --registry @my-registry
 View detailed information about specific blocks from the registry.
 
 ```bash
-npx @mercurjs/cli@canary view <blocks...> [options]
+npx @fox-mall/cli@canary view <blocks...> [options]
 ```
 
 **Arguments:**
@@ -231,10 +231,10 @@ npx @mercurjs/cli@canary view <blocks...> [options]
 
 ```bash
 # View a block's details
-npx @mercurjs/cli@canary view product-review
+npx @fox-mall/cli@canary view product-review
 
 # View multiple blocks
-npx @mercurjs/cli@canary view product-review order-tracking
+npx @fox-mall/cli@canary view product-review order-tracking
 ```
 
 ---
@@ -244,7 +244,7 @@ npx @mercurjs/cli@canary view product-review order-tracking
 Check for updates by comparing local files against the registry.
 
 ```bash
-npx @mercurjs/cli@canary diff <blocks...> [options]
+npx @fox-mall/cli@canary diff <blocks...> [options]
 ```
 
 **Arguments:**
@@ -263,10 +263,10 @@ npx @mercurjs/cli@canary diff <blocks...> [options]
 
 ```bash
 # Check if a block has updates
-npx @mercurjs/cli@canary diff product-review
+npx @fox-mall/cli@canary diff product-review
 
 # Check multiple blocks for updates
-npx @mercurjs/cli@canary diff product-review order-tracking
+npx @fox-mall/cli@canary diff product-review order-tracking
 ```
 
 ---
@@ -276,7 +276,7 @@ npx @mercurjs/cli@canary diff product-review order-tracking
 Build the registry from a `registry.json` file.
 
 ```bash
-npx @mercurjs/cli@canary build [registry] [options]
+npx @fox-mall/cli@canary build [registry] [options]
 ```
 
 **Arguments:**
@@ -297,13 +297,13 @@ npx @mercurjs/cli@canary build [registry] [options]
 
 ```bash
 # Build with defaults
-npx @mercurjs/cli@canary build
+npx @fox-mall/cli@canary build
 
 # Build with custom paths
-npx @mercurjs/cli@canary build ./my-registry.json --output ./dist/registry
+npx @fox-mall/cli@canary build ./my-registry.json --output ./dist/registry
 
 # Build with verbose output
-npx @mercurjs/cli@canary build --verbose
+npx @fox-mall/cli@canary build --verbose
 ```
 
 ---
@@ -313,7 +313,7 @@ npx @mercurjs/cli@canary build --verbose
 Get information about your project and configuration.
 
 ```bash
-npx @mercurjs/cli@canary info [options]
+npx @fox-mall/cli@canary info [options]
 ```
 
 **Options:**
@@ -326,10 +326,10 @@ npx @mercurjs/cli@canary info [options]
 
 ```bash
 # Get project info
-npx @mercurjs/cli@canary info
+npx @fox-mall/cli@canary info
 
 # Get info for a specific directory
-npx @mercurjs/cli@canary info --cwd ./my-project
+npx @fox-mall/cli@canary info --cwd ./my-project
 ```
 
 ---
@@ -418,7 +418,7 @@ You can add custom registries to your `blocks.json`:
 
 ```bash
 # Create a new project
-npx @mercurjs/cli@canary create my-marketplace
+npx @fox-mall/cli@canary create my-marketplace
 
 # Follow the prompts to:
 # 1. Select a template (basic or registry)
@@ -430,23 +430,23 @@ npx @mercurjs/cli@canary create my-marketplace
 
 ```bash
 # Initialize the CLI in your project
-npx @mercurjs/cli@canary init
+npx @fox-mall/cli@canary init
 
 # Search for available blocks
-npx @mercurjs/cli@canary search --query product
+npx @fox-mall/cli@canary search --query product
 
 # Add blocks
-npx @mercurjs/cli@canary add product-review order-tracking
+npx @fox-mall/cli@canary add product-review order-tracking
 ```
 
 ### Checking for Updates
 
 ```bash
 # See what changed in a block
-npx @mercurjs/cli@canary diff product-review
+npx @fox-mall/cli@canary diff product-review
 
 # Update by overwriting
-npx @mercurjs/cli@canary add product-review --overwrite
+npx @fox-mall/cli@canary add product-review --overwrite
 ```
 
 ### Building a Custom Registry
@@ -454,7 +454,7 @@ npx @mercurjs/cli@canary add product-review --overwrite
 ```bash
 # Create a registry.json file with your blocks
 # Then build the registry
-npx @mercurjs/cli@canary build --verbose
+npx @fox-mall/cli@canary build --verbose
 
 # Output will be in ./registry directory
 ```

@@ -1,5 +1,5 @@
 import { WorkflowResponse, createWorkflow } from "@medusajs/framework/workflows-sdk"
-import { CreateOnboardingDTO } from "@mercurjs/types"
+import { CreateOnboardingDTO } from "@fox-mall/types"
 
 import { createOnboardingStep } from "../steps"
 

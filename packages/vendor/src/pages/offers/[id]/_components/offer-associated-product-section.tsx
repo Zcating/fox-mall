@@ -2,7 +2,7 @@ import { Container, Heading } from "@medusajs/ui"
 import { HttpTypes } from "@medusajs/types"
 import { useTranslation } from "react-i18next"
 
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 
 import { SidebarLink } from "../../../../components/common/sidebar-link/sidebar-link"
 import { Thumbnail } from "../../../../components/common/thumbnail"

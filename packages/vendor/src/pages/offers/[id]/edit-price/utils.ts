@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 
 import { castNumber } from "../../../../lib/cast-number"
 import { isBasePrice, isRegionPrice } from "../../common/region-prices"

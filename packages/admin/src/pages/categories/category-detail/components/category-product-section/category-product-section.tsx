@@ -5,8 +5,8 @@ import {
   mergeListFilters,
   useExtendableTable,
   usePermissionGate,
-} from "@mercurjs/dashboard-shared";
-import { ProductDTO } from "@mercurjs/types";
+} from "@fox-mall/dashboard-shared";
+import { ProductDTO } from "@fox-mall/types";
 import {
   Checkbox,
   CommandBar,

@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query"
 
 import { UniqueIdentifier } from "@dnd-kit/core"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 import { Button, toast } from "@medusajs/ui"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"

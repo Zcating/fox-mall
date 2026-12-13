@@ -21,7 +21,7 @@ import {
   VariantCell,
   VariantHeader,
 } from "../../../components/table/table-cells/product/variant-cell"
-import { ProductDTO } from "@mercurjs/types"
+import { ProductDTO } from "@fox-mall/types"
 
 const columnHelper = createColumnHelper<ProductDTO>()
 

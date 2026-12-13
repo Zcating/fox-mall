@@ -13,7 +13,7 @@ import {
   Text,
   Tooltip,
 } from "@medusajs/ui"
-import { isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { format } from "date-fns"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"

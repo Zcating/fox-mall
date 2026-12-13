@@ -7,7 +7,7 @@ import {
 } from "@hooks/api"
 import { MetadataForm } from "@components/forms/metadata-form"
 import { RouteDrawer } from "@components/modals"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 
 export const CategoriesMetadata = () => {
   const { t } = useTranslation()

@@ -4,7 +4,7 @@ sidebarTitle: "Workflows"
 description: "Input, output, hooks, steps, and events of the checkout split and the order group read workflows."
 ---
 
-Three workflows and one step make up the order group surface: the checkout split that creates groups, and two read workflows that return groups with derived child order statuses. Import them from `@mercurjs/core/workflows` and run them with the Medusa container.
+Three workflows and one step make up the order group surface: the checkout split that creates groups, and two read workflows that return groups with derived child order statuses. Import them from `@fox-mall/core/workflows` and run them with the Medusa container.
 
 ```ts
 import {
@@ -12,7 +12,7 @@ import {
   createOrderGroupStep,
   getOrderGroupDetailWorkflow,
   getOrderGroupsListWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 ```
 
 ## completeCartWithSplitOrdersWorkflow

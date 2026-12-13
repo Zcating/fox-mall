@@ -11,7 +11,7 @@ import { useShippingOptionTypeTableColumns } from "../../../../../hooks/table/co
 import { useShippingOptionTypeTableFilters } from "../../../../../hooks/table/filters/use-shipping-option-type-table-filters"
 import { useShippingOptionTypeTableQuery } from "../../../../../hooks/table/query/use-shipping-option-type-table-query"
 import { useDataTable } from "../../../../../hooks/use-data-table"
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
 import { ShippingOptionTypeRowActions } from "./shipping-option-type-table-row-actions"
 
 const PAGE_SIZE = 20

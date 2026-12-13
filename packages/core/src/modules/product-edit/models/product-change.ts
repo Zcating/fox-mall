@@ -1,5 +1,5 @@
 import { model } from "@medusajs/framework/utils"
-import { ProductChangeStatus } from "@mercurjs/types"
+import { ProductChangeStatus } from "@fox-mall/types"
 
 import ProductChangeAction from "./product-change-action"
 

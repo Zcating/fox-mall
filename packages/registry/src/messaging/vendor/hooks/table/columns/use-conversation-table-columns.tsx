@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { StatusBadge, Text } from "@medusajs/ui"
-import { DateCell, DateHeader } from "@mercurjs/dashboard-shared"
+import { DateCell, DateHeader } from "@fox-mall/dashboard-shared"
 import { ConversationDTO } from "../../api/messaging"
 
 const columnHelper = createColumnHelper<ConversationDTO>()

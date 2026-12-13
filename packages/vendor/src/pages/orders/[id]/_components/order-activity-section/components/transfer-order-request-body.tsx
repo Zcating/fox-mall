@@ -2,7 +2,7 @@ import { Text } from "@medusajs/ui"
 import { AdminOrderChange } from "@medusajs/types"
 import { useTranslation } from "react-i18next"
 import { useCustomer } from "@hooks/api"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 
 type TransferOrderRequestBodyProps = {
   transfer: AdminOrderChange

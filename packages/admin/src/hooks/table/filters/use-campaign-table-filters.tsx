@@ -1,4 +1,4 @@
-import { usePermissions } from "@mercurjs/dashboard-shared"
+import { usePermissions } from "@fox-mall/dashboard-shared"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 

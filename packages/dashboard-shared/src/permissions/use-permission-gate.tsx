@@ -1,6 +1,6 @@
 import { useContext } from "react"
 import { useTranslation } from "react-i18next"
-import type { Permission } from "@mercurjs/dashboard-sdk"
+import type { Permission } from "@fox-mall/dashboard-sdk"
 import { isPermitted } from "./permission-check"
 import { PermissionsContext } from "./permissions-context"
 

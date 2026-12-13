@@ -1,6 +1,6 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { MedusaError } from "@medusajs/framework/utils"
-import { AttributeType } from "@mercurjs/types"
+import { AttributeType } from "@fox-mall/types"
 
 export type ValidateProductAttributeValueRefsInput = {
   product_id: string

@@ -1,4 +1,4 @@
-import type { ClientError } from "@mercurjs/client"
+import type { ClientError } from "@fox-mall/client"
 import type { HttpTypes } from "@medusajs/types"
 import {
   type QueryKey,

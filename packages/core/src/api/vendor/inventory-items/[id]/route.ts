@@ -7,7 +7,7 @@ import {
   deleteInventoryItemWorkflow,
   updateInventoryItemsWorkflow,
 } from "@medusajs/core-flows"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { refetchInventoryItem, validateSellerInventoryItem } from "../helpers"
 import { VendorUpdateInventoryItemType } from "../validators"

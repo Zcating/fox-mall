@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { Filter } from "../../../components/table/data-table"
 import { useCustomerGroups } from "../../api/customer-groups"
 

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Badge, Button, Container, Heading, Input, Label, Text } from "@medusajs/ui"
-import type { RouteConfig } from "@mercurjs/dashboard-sdk"
+import type { RouteConfig } from "@fox-mall/dashboard-sdk"
 
 import { useAdminConversations, AdminConversationDTO } from "../../hooks/api/messaging"
 import { useAdminMessagingSSE } from "../../hooks/api/use-admin-messaging-sse"

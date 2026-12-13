@@ -2,7 +2,7 @@ import { ExclamationCircleSolid } from "@medusajs/icons";
 import { Container, Heading, Text } from "@medusajs/ui";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 
 import { useDate } from "@hooks/use-date";
 

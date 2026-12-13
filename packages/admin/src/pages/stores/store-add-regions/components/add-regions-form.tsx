@@ -12,8 +12,8 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import * as zod from "zod";
 
-import { InferClientOutput } from "@mercurjs/client";
-import { SellerRegionDTO } from "@mercurjs/types";
+import { InferClientOutput } from "@fox-mall/client";
+import { SellerRegionDTO } from "@fox-mall/types";
 import { sdk } from "@lib/client";
 
 import { RouteFocusModal, useRouteModal } from "../../../../components/modals";

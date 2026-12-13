@@ -18,7 +18,7 @@ import {
   EllipsisVertical,
   Trash,
 } from "@medusajs/icons"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 import { ComponentPropsWithoutRef, forwardRef } from "react"
 import { ConditionalTooltip } from "../../common/conditional-tooltip"
 import { Form } from "../../common/form"

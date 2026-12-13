@@ -7,7 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react"
-import type { ZonePreference } from "@mercurjs/dashboard-sdk"
+import type { ZonePreference } from "@fox-mall/dashboard-sdk"
 import type { SectionWidgetMap } from "../extensions/registry"
 import { LayoutEntry, type LayoutEntryProps } from "./entry"
 import type { DisplayEntry, RawEntry } from "./types"

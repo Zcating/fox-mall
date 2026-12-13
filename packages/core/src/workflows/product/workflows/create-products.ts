@@ -23,7 +23,7 @@ import {
   CreateProductDTO,
   ProductAttributeBatchAdd,
   ProductChangeActionType,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { addProductAttributesToProductWorkflow } from "../../product-attribute/workflows/add-product-attributes-to-product"
 import { recordProductAuditChangeWorkflow } from "../../product-edit/workflows/record-product-audit-change"

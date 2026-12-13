@@ -2,7 +2,7 @@ import { Button, Container, Heading } from "@medusajs/ui"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { NoRecords } from "../../../../components/common/empty-table-content"
 import { useRegions } from "../../../../hooks/api/regions"
 import { getLocaleAmount } from "../../../../lib/money-amount-helpers"

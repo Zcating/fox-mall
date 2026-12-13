@@ -16,13 +16,13 @@ import {
   useSellerMembers,
   useSuspendSeller,
 } from "../../../../hooks/api/sellers";
-import { InferClientOutput } from "@mercurjs/client";
+import { InferClientOutput } from "@fox-mall/client";
 import {
   DisplayExtensionZone,
   PermissionAction,
   useCan,
   usePermissionGate,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 import { sdk } from "@lib/client";
 
 type Seller = InferClientOutput<typeof sdk.admin.sellers.$id.query>["seller"];

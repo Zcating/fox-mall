@@ -1,4 +1,4 @@
-import { ClientError, InferClientInput, InferClientOutput } from "@mercurjs/client";
+import { ClientError, InferClientInput, InferClientOutput } from "@fox-mall/client";
 import type { HttpTypes } from "@medusajs/types";
 
 import type {

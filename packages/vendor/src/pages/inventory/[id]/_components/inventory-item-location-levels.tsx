@@ -3,7 +3,7 @@ import { Button, Container, Heading } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 
-import { DisplayExtensionZone, PermissionAction } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, PermissionAction } from "@fox-mall/dashboard-shared"
 
 import { ItemLocationListTable } from "./location-levels-table/location-list-table"
 

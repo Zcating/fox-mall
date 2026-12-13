@@ -8,7 +8,7 @@ import {
     ContainerRegistrationKeys,
     Modules,
 } from "@medusajs/framework/utils"
-import { MercurModules, SellerStatus } from "@mercurjs/types"
+import { MercurModules, SellerStatus } from "@fox-mall/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
 import {

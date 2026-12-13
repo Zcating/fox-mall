@@ -6,7 +6,7 @@ import {
   TextHeader,
   _DataTable,
   useDataTable,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"
 

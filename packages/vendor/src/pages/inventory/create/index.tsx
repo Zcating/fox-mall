@@ -1,7 +1,7 @@
 // Route: /inventory/create
 import { RouteFocusModal } from "@components/modals"
 import { useStockLocations } from "@hooks/api"
-import { isForbidden, SectionNoAccess, useCan } from "@mercurjs/dashboard-shared"
+import { isForbidden, SectionNoAccess, useCan } from "@fox-mall/dashboard-shared"
 import { InventoryCreateForm } from "./inventory-create-form"
 
 export const Component = () => {

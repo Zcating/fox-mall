@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next"
 import {
   DisplayExtensionZone,
   DisplayField,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { languages } from "../../../../../i18n/languages"
 

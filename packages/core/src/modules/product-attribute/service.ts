@@ -11,7 +11,7 @@ import {
   MedusaService,
   toHandle,
 } from "@medusajs/framework/utils"
-import { AttributeScope, AttributeType } from "@mercurjs/types"
+import { AttributeScope, AttributeType } from "@fox-mall/types"
 
 import { joinerConfig } from "./joiner-config"
 import {

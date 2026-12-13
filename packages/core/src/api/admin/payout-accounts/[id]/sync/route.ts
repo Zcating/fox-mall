@@ -1,5 +1,5 @@
 import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { syncPayoutAccountWorkflow } from "../../../../../workflows/payout"
 import { refetchPayoutAccount } from "../../helpers"

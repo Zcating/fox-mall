@@ -7,7 +7,7 @@ import {
   type ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
-import { OfferConditionDTO, UpdateOfferConditionDTO } from "@mercurjs/types"
+import { OfferConditionDTO, UpdateOfferConditionDTO } from "@fox-mall/types"
 
 import { updateOfferConditionsStep } from "../steps"
 import { OfferConditionWorkflowEvents } from "../../events"

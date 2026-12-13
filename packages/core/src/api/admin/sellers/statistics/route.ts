@@ -2,7 +2,7 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
-import { HttpTypes, ISellerModuleService, MercurModules } from "@mercurjs/types"
+import { HttpTypes, ISellerModuleService, MercurModules } from "@fox-mall/types"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest<{}, {}>,

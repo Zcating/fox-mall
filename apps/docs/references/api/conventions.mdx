@@ -13,7 +13,7 @@ Mercur exposes three HTTP surfaces on the Medusa server. They share the conventi
 | [Vendor API](/rc/references/api/vendor) | `/vendor/*` | Sellers | Member auth + seller scoping (below) |
 | [Store API](/rc/references/api/store) | `/store/*` | Storefront | Mostly public; customer auth where noted |
 
-All requests and responses are JSON. Call these APIs with the typed `@mercurjs/client`. Every route below maps 1:1 to a client call.
+All requests and responses are JSON. Call these APIs with the typed `@fox-mall/client`. Every route below maps 1:1 to a client call.
 
 ## Authentication
 
@@ -37,10 +37,10 @@ Store routes are public. Customer authentication (session or bearer) is **requir
 
 ### With the client
 
-`@mercurjs/client` carries the credential for you. Pass `auth` once and every request resolves it fresh, so a token stored after login is picked up by the next call:
+`@fox-mall/client` carries the credential for you. Pass `auth` once and every request resolves it fresh, so a token stored after login is picked up by the next call:
 
 ```typescript
-import { createClient, adminAuth, vendorAuth, apiKeyAuth, publishableKeyAuth } from "@mercurjs/client"
+import { createClient, adminAuth, vendorAuth, apiKeyAuth, publishableKeyAuth } from "@fox-mall/client"
 
 // inside the admin or vendor panel, or a plugin's dashboard code
 const admin = createClient({ baseUrl, auth: adminAuth() })

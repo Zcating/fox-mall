@@ -12,7 +12,7 @@ import {
   AdminReturn,
 } from "@medusajs/types";
 import { useTranslation } from "react-i18next";
-import { useExtensionActivity, useCan, PermissionAction } from "@mercurjs/dashboard-shared";
+import { useExtensionActivity, useCan, PermissionAction } from "@fox-mall/dashboard-shared";
 
 import { AdminOrderLineItem } from "@medusajs/types";
 import { By } from "../../../../../components/common/user-link";

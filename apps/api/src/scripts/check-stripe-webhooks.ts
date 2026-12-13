@@ -1,8 +1,8 @@
 import { ExecArgs } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { MercurModules, PayoutStatus } from "@mercurjs/types"
-import { getStripeClient } from "@mercurjs/stripe-connector-plugin/lib/stripe-client"
-import { STRIPE_CONNECTOR_MODULE } from "@mercurjs/stripe-connector-plugin/types"
+import { MercurModules, PayoutStatus } from "@fox-mall/types"
+import { getStripeClient } from "@fox-mall/stripe-connector-plugin/lib/stripe-client"
+import { STRIPE_CONNECTOR_MODULE } from "@fox-mall/stripe-connector-plugin/types"
 
 import { requireStripeTestKey } from "./utils/stripe-test-key"
 

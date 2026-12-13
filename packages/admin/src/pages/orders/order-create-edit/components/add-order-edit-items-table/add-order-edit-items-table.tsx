@@ -1,6 +1,6 @@
-import { SectionNoAccess, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, useCan } from "@fox-mall/dashboard-shared"
 import { HttpTypes } from "@medusajs/types"
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import { OnChangeFn, RowSelectionState } from "@tanstack/react-table"
 import { useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"

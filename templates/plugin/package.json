@@ -35,8 +35,8 @@
     "mercur-plugin"
   ],
   "scripts": {
-    "build": "npx @mercurjs/cli@latest plugin:build",
-    "prepublishOnly": "npx @mercurjs/cli@latest plugin:build"
+    "build": "npx @fox-mall/cli@latest plugin:build",
+    "prepublishOnly": "npx @fox-mall/cli@latest plugin:build"
   },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.23.2",

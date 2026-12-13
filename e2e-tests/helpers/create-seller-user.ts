@@ -9,7 +9,7 @@ import {
     Modules,
 } from "@medusajs/framework/utils"
 import Scrypt from "scrypt-kdf"
-import { createSellerAccountWorkflow } from "@mercurjs/core/workflows"
+import { createSellerAccountWorkflow } from "@fox-mall/core/workflows"
 
 export const vendorHeaders = {
     headers: { "x-medusa-access-token": "test_token" },

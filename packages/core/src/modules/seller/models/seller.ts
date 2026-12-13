@@ -1,5 +1,5 @@
 import { model } from "@medusajs/framework/utils"
-import { SellerStatus } from "@mercurjs/types"
+import { SellerStatus } from "@fox-mall/types"
 import ProfessionalDetails from "./professional-details"
 import SellerAddress from "./address"
 import PaymentDetails from "./payment-details"

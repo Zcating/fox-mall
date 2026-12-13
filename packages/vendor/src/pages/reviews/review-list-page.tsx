@@ -1,6 +1,6 @@
 import { Children, ReactNode } from "react";
 
-import { SingleColumnPage } from "@mercurjs/dashboard-shared";
+import { SingleColumnPage } from "@fox-mall/dashboard-shared";
 
 import {
   ReviewListTable,

@@ -1,4 +1,4 @@
-import { PermissionAction } from "@mercurjs/dashboard-shared"
+import { PermissionAction } from "@fox-mall/dashboard-shared"
 import { ArrowUturnLeft } from "@medusajs/icons"
 import { Button, Container, Heading, Text, toast } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"

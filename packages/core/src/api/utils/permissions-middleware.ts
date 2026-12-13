@@ -14,7 +14,7 @@ import {
   PermissionRequirement,
   PermissionRight,
   PermissionSurface,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   getPermissionCatalog,

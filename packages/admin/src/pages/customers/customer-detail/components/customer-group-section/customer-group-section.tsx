@@ -12,7 +12,7 @@ import { t } from "i18next"
 import { useMemo, useState } from "react"
 
 import { PencilSquare, Trash } from "@medusajs/icons"
-import { DisplayExtensionZone, PermissionAction } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone, PermissionAction } from "@fox-mall/dashboard-shared"
 import { keepPreviousData } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"

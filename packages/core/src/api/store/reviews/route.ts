@@ -6,7 +6,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import {
   StoreReviewListResponse,
   StoreReviewResponse,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { createReviewWorkflow } from "../../../workflows/review/workflows"
 import { StoreCreateReviewType, StoreGetReviewsParamsType } from "./validators"

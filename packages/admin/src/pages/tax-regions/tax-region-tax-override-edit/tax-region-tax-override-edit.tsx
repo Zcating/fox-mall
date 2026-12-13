@@ -4,7 +4,7 @@ import {
   SectionNoAccess,
   isForbidden,
   usePermissions,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 

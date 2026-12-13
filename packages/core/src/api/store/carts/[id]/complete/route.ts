@@ -1,6 +1,6 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import { completeCartWithSplitOrdersWorkflow } from "../../../../../workflows/cart"
 import { defaultStoreCartFields, refetchCart } from "../../helpers"

@@ -31,7 +31,7 @@ The plugin takes no options. Register it, and register its payment provider with
 ```ts medusa-config.ts
 module.exports = withMercur({
   plugins: [
-    { resolve: "@mercurjs/magento2-connector-plugin", options: {} },
+    { resolve: "@fox-mall/magento2-connector-plugin", options: {} },
   ],
   modules: [
     {
@@ -39,7 +39,7 @@ module.exports = withMercur({
       options: {
         providers: [
           {
-            resolve: "@mercurjs/magento2-connector-plugin/providers/payment-external",
+            resolve: "@fox-mall/magento2-connector-plugin/providers/payment-external",
             id: "external",
           },
         ],

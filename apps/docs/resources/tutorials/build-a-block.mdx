@@ -63,7 +63,7 @@ Each file in a block carries a `type` that maps to an alias in the consumer's `b
           "description": "Marketplace announcements with a vendor portal feed.",
           "dependencies": [],
           "registryDependencies": [],
-          "docs": "## Setup\n\nRegister the module in `medusa-config.ts`, then run `bunx medusa db:generate announcements && bunx medusa db:migrate`, and finally `bunx @mercurjs/cli@latest codegen`.",
+          "docs": "## Setup\n\nRegister the module in `medusa-config.ts`, then run `bunx medusa db:generate announcements && bunx medusa db:migrate`, and finally `bunx @fox-mall/cli@latest codegen`.",
           "categories": ["module", "api", "vendor"],
           "files": [
             { "path": "announcements/modules/announcements/index.ts", "type": "registry:module" },
@@ -81,7 +81,7 @@ Each file in a block carries a `type` that maps to an alias in the consumer's `b
     Run the CLI build from the registry root.
 
     ```bash Terminal
-    bunx @mercurjs/cli@latest build
+    bunx @fox-mall/cli@latest build
     ```
 
     This reads `registry.json`, resolves each block's imports, embeds file contents, and writes one JSON per block into `r/`: `r/announcements.json`, plus an index `r/registry.json`.
@@ -103,7 +103,7 @@ Each file in a block carries a `type` that maps to an alias in the consumer's `b
     Then install the block.
 
     ```bash Terminal
-    bunx @mercurjs/cli@latest add @my-org/announcements
+    bunx @fox-mall/cli@latest add @my-org/announcements
     ```
 
     The CLI fetches the JSON, maps each file's `type` to the consumer's aliases, rewrites imports, and prints your `docs` instructions.
@@ -117,7 +117,7 @@ Confirm the block built and installed correctly:
 1. `r/announcements.json` exists after the build and embeds every file's content.
 2. In the consumer project, the files landed under the alias-mapped paths and imports resolve.
 3. After following your own `docs` steps (module registration, migrations, codegen), `bun run build` passes and the vendor portal shows the Announcements page.
-4. `bunx @mercurjs/cli@latest diff @my-org/announcements` reports no changes. The installed copy matches the registry.
+4. `bunx @fox-mall/cli@latest diff @my-org/announcements` reports no changes. The installed copy matches the registry.
 
 ## FAQ
 

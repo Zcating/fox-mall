@@ -19,7 +19,7 @@ import {
   PayoutWebhookResult,
   RetrieveAccountInput,
   ReversePayoutInput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import Stripe from "stripe"
 
 import { getAmountFromSmallestUnit, getSmallestUnit } from "../../lib/amounts"

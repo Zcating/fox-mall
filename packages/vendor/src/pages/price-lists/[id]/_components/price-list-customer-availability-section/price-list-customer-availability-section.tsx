@@ -3,7 +3,7 @@ import { HttpTypes } from "@medusajs/types"
 import { Badge, Container, Heading } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
-import { SectionNoAccess, isForbidden, useCan } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess, isForbidden, useCan } from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "@components/common/action-menu"
 import { BadgeListSummary } from "@components/common/badge-list-summary"
 import { NoRecords } from "@components/common/empty-table-content"

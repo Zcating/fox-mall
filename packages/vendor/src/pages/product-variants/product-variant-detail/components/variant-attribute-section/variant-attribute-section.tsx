@@ -2,8 +2,8 @@ import { toast } from "@medusajs/ui"
 import {
   VariantAttributeSection as SharedVariantAttributeSection,
   useCan,
-} from "@mercurjs/dashboard-shared"
-import { MercurFeatureFlags, ProductAttributeDTO } from "@mercurjs/types"
+} from "@fox-mall/dashboard-shared"
+import { MercurFeatureFlags, ProductAttributeDTO } from "@fox-mall/types"
 import { useTranslation } from "react-i18next"
 
 import { useFeatureFlags } from "@hooks/api"

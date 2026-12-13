@@ -1,6 +1,6 @@
 // Route: /price-lists/create
 import { useTranslation } from "react-i18next"
-import { SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { SectionNoAccess } from "@fox-mall/dashboard-shared"
 import { RouteFocusModal } from "@components/modals"
 import { usePriceListCurrencyData } from "../common/hooks/use-price-list-currency-data"
 import { PriceListCreateForm } from "./price-list-create-form"

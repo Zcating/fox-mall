@@ -2,8 +2,8 @@ import { toast } from "@medusajs/ui";
 import {
   ProductAttributeSection as SharedProductAttributeSection,
   useCan,
-} from "@mercurjs/dashboard-shared";
-import { ProductAttributeDTO } from "@mercurjs/types";
+} from "@fox-mall/dashboard-shared";
+import { ProductAttributeDTO } from "@fox-mall/types";
 
 import { useProductAttributes } from "../../../../../hooks/api";
 import { useBatchProductAttributes } from "../../../../../hooks/api/products";

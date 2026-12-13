@@ -10,7 +10,7 @@ module.exports = {
     // consults Node's module hooks, so without this the patches are inert under
     // test and the suite silently exercises unpatched code.
     "node_modules[\\\\/].*(core-flows[\\\\/]dist[\\\\/](cart|order|payment)|order[\\\\/]dist[\\\\/]utils)[\\\\/].*\\.js$":
-      "@mercurjs/core/patches/jest-transformer",
+      "@fox-mall/core/patches/jest-transformer",
     "^.+\\.[jt]s$": [
       "@swc/jest",
       {
@@ -39,7 +39,7 @@ module.exports = {
 if (process.env.TEST_TYPE === "integration:http") {
   module.exports.testMatch = ["**/http/**/*.spec.[jt]s"]
   // The meilisearch specs exercise routes/modules that ship in the
-  // `@mercurjs/registry` block, which is only wired into the test app when
+  // `@fox-mall/registry` block, which is only wired into the test app when
   // MEILISEARCH_HOST is set (see the dedicated test:integration:meilisearch
   // script). Without it the routes 404, so skip them in the default HTTP run.
   if (!process.env.MEILISEARCH_HOST) {

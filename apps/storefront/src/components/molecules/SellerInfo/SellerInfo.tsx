@@ -1,4 +1,4 @@
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 import LocalizedClientLink from "../LocalizedLink/LocalizedLink"
 import { SellerInfoHeader } from "../SellerInfoHeader/SellerInfoHeader"
 

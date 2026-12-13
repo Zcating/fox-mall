@@ -1,5 +1,5 @@
 import { useContext, useMemo, type ReactNode } from "react"
-import type { Permission, PermissionsContextValue } from "@mercurjs/dashboard-sdk"
+import type { Permission, PermissionsContextValue } from "@fox-mall/dashboard-sdk"
 import { isPermitted } from "./permission-check"
 import { PermissionsContext } from "./permissions-context"
 

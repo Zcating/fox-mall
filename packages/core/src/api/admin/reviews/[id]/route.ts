@@ -3,7 +3,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import {
   AdminReviewDeleteResponse,
   AdminReviewResponse,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   deleteReviewWorkflow,

@@ -1,5 +1,5 @@
 import { Heading } from "@medusajs/ui";
-import { FormExtensionZone } from "@mercurjs/dashboard-shared";
+import { FormExtensionZone } from "@fox-mall/dashboard-shared";
 import { useTranslation } from "react-i18next";
 
 import { Form } from "../../../../../components/common/form";

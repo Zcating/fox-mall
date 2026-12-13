@@ -4,8 +4,8 @@ import { ExclamationCircleSolid } from "@medusajs/icons";
 import { useTranslation } from "react-i18next";
 
 import { HttpTypes } from "@medusajs/types";
-import { SellerDTO, ProductStatus } from "@mercurjs/types";
-import { DisplayExtensionZone, PermissionAction } from "@mercurjs/dashboard-shared";
+import { SellerDTO, ProductStatus } from "@fox-mall/types";
+import { DisplayExtensionZone, PermissionAction } from "@fox-mall/dashboard-shared";
 import { ConfirmPrompt } from "../../../../../components/common/confirm-prompt";
 import {
   useConfirmProduct,

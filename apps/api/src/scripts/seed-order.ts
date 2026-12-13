@@ -12,7 +12,7 @@ import {
 import {
   addSellerShippingMethodToCartWorkflow,
   completeCartWithSplitOrdersWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 /**
  * Seed a completed order for one seller using that seller's offers and a

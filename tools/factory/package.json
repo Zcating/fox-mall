@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/factory",
+  "name": "@fox-mall/factory",
   "private": true,
   "type": "module",
   "scripts": {

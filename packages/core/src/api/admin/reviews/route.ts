@@ -1,6 +1,6 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { AdminReviewListResponse } from "@mercurjs/types"
+import { AdminReviewListResponse } from "@fox-mall/types"
 
 export async function GET(
   req: MedusaRequest,

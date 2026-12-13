@@ -4,7 +4,7 @@ import type {
   CustomColumn,
   CustomListFilter,
   SectionAction,
-} from "@mercurjs/dashboard-sdk"
+} from "@fox-mall/dashboard-sdk"
 
 import { useExtension } from "./context"
 

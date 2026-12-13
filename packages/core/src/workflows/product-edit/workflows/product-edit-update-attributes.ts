@@ -18,7 +18,7 @@ import {
   ProductAttributeValueSnapshot,
   ProductChangeActionType,
   ProductChangeDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   SCALAR_VALUE_TYPES,

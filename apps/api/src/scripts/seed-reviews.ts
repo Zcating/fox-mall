@@ -4,7 +4,7 @@ import {
   ContainerRegistrationKeys,
   Modules,
 } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 import { seedSellerOrder, SeededOrder } from "./lib/seed-seller-order"
 

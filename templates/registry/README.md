@@ -18,7 +18,7 @@ Here is a short recap on how blocks work with Mercur, to learn more visit the [M
 To install any block, simply use the Mercur CLI:
 
 ```bash
-npx @mercurjs/cli add block-name
+npx @fox-mall/cli add block-name
 ```
 
 ### Block Types

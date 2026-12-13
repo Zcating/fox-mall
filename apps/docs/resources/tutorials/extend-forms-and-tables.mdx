@@ -19,18 +19,18 @@ An `ERP ID` field on the vendor product edit form, shown in the product's detail
 Models, form zones, display zones, and built-in field ids are typed per panel. You register them once, and `create-mercur-app` ships this reference for you.
 
 ```typescript apps/vendor/src/extension-targets.d.ts
-/// <reference types="@mercurjs/vendor/extension-targets" />
+/// <reference types="@fox-mall/vendor/extension-targets" />
 ```
 
 ## Build the config
 
 <Steps>
   <Step title="Create the model file">
-    Drop `src/custom-fields/<model>.tsx` and default-export a `defineCustomFieldsConfig`. `createFormHelper` from `@mercurjs/dashboard-shared` turns a Zod schema into an input type plus validation.
+    Drop `src/custom-fields/<model>.tsx` and default-export a `defineCustomFieldsConfig`. `createFormHelper` from `@fox-mall/dashboard-shared` turns a Zod schema into an input type plus validation.
 
     ```tsx apps/vendor/src/custom-fields/product.tsx
-    import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
-    import { createFormHelper } from "@mercurjs/dashboard-shared"
+    import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
+    import { createFormHelper } from "@fox-mall/dashboard-shared"
 
     type ProductWithMeta = { metadata?: Record<string, unknown> }
     const form = createFormHelper<ProductWithMeta>()

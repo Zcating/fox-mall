@@ -42,7 +42,7 @@ export default {
   name: "magento2-architecture",
   width: 1040,
   height: 964,
-  alt: "Magento 2, running the nine Mercur modules, sits above Mercur, running @mercurjs/magento2-connector-plugin beside the marketplace modules. Between them are three channels: the Admin API with a secret key and the Store API with a publishable key, which Magento calls, and signed webhooks to POST /mercur/webhook, which Mercur sends.",
+  alt: "Magento 2, running the nine Mercur modules, sits above Mercur, running @fox-mall/magento2-connector-plugin beside the marketplace modules. Between them are three channels: the Admin API with a secret key and the Store API with a publishable key, which Magento calls, and signed webhooks to POST /mercur/webhook, which Mercur sends.",
   draw(f) {
     const magento = f.panel({ x: X, y: 48, w: W, name: "magento" }, (p) => {
       p.header({ h: 68, marker: "hi", title: "Magento 2", note: "mercurjs/magento2-connector" })
@@ -75,8 +75,8 @@ export default {
       p.header({ h: 68, marker: "hi", title: "Mercur API", note: "withMercur()" })
       let y = 68 + 14
       const rows = [
-        { label: "Plugin", sub: "@mercurjs/magento2-connector-plugin", tags: PLUGIN },
-        { label: "Core", sub: "@mercurjs/core", tags: CORE },
+        { label: "Plugin", sub: "@fox-mall/magento2-connector-plugin", tags: PLUGIN },
+        { label: "Core", sub: "@fox-mall/core", tags: CORE },
       ]
       rows.forEach((r, i) => {
         p.label(24, y + 21, r.label, { size: 14, tone: "hi", caps: true })

@@ -1,7 +1,7 @@
 import { ComponentType, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useExtension, useLinkQuery } from "@mercurjs/dashboard-shared";
+import { useExtension, useLinkQuery } from "@fox-mall/dashboard-shared";
 import { useLogout, useSellers } from "@hooks/api";
 import { queryClient } from "@lib/query-client";
 import { WIZARD_STEPS, WizardStepId } from "./constants";

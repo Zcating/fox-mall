@@ -1,6 +1,6 @@
 import { keepPreviousData } from "@tanstack/react-query";
 import { type ColumnDef } from "@tanstack/react-table";
-import { useExtendableTable, useLinkQuery } from "@mercurjs/dashboard-shared";
+import { useExtendableTable, useLinkQuery } from "@fox-mall/dashboard-shared";
 import { useMemo } from "react";
 import { AdminProductCategoryResponse } from "@medusajs/types";
 

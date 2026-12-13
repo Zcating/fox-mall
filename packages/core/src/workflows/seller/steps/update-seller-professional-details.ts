@@ -3,7 +3,7 @@ import {
   MercurModules,
   ProfessionalDetailsDTO,
   UpdateProfessionalDetailsDTO,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import SellerModuleService from "../../../modules/seller/service"
 

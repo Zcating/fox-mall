@@ -1,1 +1,1 @@
-export type { SellerDTO } from "@mercurjs/types"
+export type { SellerDTO } from "@fox-mall/types"

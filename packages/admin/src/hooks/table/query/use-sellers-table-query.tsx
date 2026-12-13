@@ -1,6 +1,6 @@
-import { useLinkQuery } from "@mercurjs/dashboard-shared";
+import { useLinkQuery } from "@fox-mall/dashboard-shared";
 import { useQueryParams } from "@hooks/use-query-params";
-import { SellerStatus } from "@mercurjs/types";
+import { SellerStatus } from "@fox-mall/types";
 
 type UseSellersTableQueryProps = {
   prefix?: string;

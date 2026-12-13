@@ -8,7 +8,7 @@ import {
 } from "@medusajs/framework/utils"
 import { BatchMethodRequest } from "@medusajs/framework/types"
 import { batchPriceListPricesWorkflow } from "@medusajs/core-flows"
-import { HttpTypes } from "@mercurjs/types"
+import { HttpTypes } from "@fox-mall/types"
 
 import {
   validatePriceListPrices,

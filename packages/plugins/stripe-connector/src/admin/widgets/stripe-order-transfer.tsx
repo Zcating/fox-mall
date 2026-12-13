@@ -1,8 +1,8 @@
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import type { DetailWidgetProps } from "@medusajs/framework/types"
 import { ArrowPath } from "@medusajs/icons"
 import { Container, Heading, StatusBadge, Text, toast, usePrompt } from "@medusajs/ui"
-import { ActionMenu, getStylizedAmount, useDate } from "@mercurjs/dashboard-shared"
+import { ActionMenu, getStylizedAmount, useDate } from "@fox-mall/dashboard-shared"
 import { Link } from "react-router-dom"
 
 import { useRetryPayout, useStripePayouts } from "../hooks/api/stripe"

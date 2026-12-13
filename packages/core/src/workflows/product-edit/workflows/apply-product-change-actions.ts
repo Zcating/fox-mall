@@ -19,7 +19,7 @@ import {
   ProductChangeActionType,
   VariantAttributeBatchAdd,
   VariantAttributeBatchInput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   applyVariantImageLinksStep,

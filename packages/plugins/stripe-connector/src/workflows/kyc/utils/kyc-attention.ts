@@ -1,4 +1,4 @@
-import { PayoutKycStatus } from "@mercurjs/types"
+import { PayoutKycStatus } from "@fox-mall/types"
 
 export type KycAttention = { account_id: string; kyc_status: string | null; disabled_reason: string | null }
 

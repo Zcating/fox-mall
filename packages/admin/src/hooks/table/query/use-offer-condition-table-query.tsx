@@ -1,4 +1,4 @@
-import { InferClientInput } from "@mercurjs/client"
+import { InferClientInput } from "@fox-mall/client"
 
 import { sdk } from "../../../lib/client"
 import { useQueryParams } from "../../use-query-params"

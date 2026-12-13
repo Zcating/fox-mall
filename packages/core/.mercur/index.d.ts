@@ -436,7 +436,7 @@ export type Routes = {
             $id: typeof import("../../src/api/admin/payouts/[id]/route");
         };
         sellers: typeof import("../../src/api/admin/sellers/route") & {
-            invite: typeof import("@mercurjs/core/api/admin/sellers/invite/route");
+            invite: typeof import("@fox-mall/core/api/admin/sellers/invite/route");
             $id: typeof import("../../src/api/admin/sellers/[id]/route") & {
                 address: typeof import("../../src/api/admin/sellers/[id]/address/route");
                 approve: typeof import("../../src/api/admin/sellers/[id]/approve/route");
@@ -664,7 +664,7 @@ export type Routes = {
         };
         productCategories: typeof import("../../src/api/vendor/product-categories/route") & {
             $id: typeof import("../../src/api/vendor/product-categories/[id]/route") & {
-                products: typeof import("@mercurjs/core/api/vendor/product-categories/[id]/products/route");
+                products: typeof import("@fox-mall/core/api/vendor/product-categories/[id]/products/route");
             };
         };
         productTags: typeof import("../../src/api/vendor/product-tags/route") & {
@@ -675,8 +675,8 @@ export type Routes = {
         };
         products: typeof import("../../src/api/vendor/products/route") & {
             $id: typeof import("../../src/api/vendor/products/[id]/route") & {
-                options: typeof import("@mercurjs/core/api/vendor/products/[id]/options/route") & {
-                    $optionId: typeof import("@mercurjs/core/api/vendor/products/[id]/options/[option_id]/route");
+                options: typeof import("@fox-mall/core/api/vendor/products/[id]/options/route") & {
+                    $optionId: typeof import("@fox-mall/core/api/vendor/products/[id]/options/[option_id]/route");
                 };
                 variants: typeof import("../../src/api/vendor/products/[id]/variants/route") & {
                     $variantId: typeof import("../../src/api/vendor/products/[id]/variants/[variant_id]/route");

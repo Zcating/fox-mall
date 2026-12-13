@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 
 import { TwoColumnPageSkeleton } from "@components/common/skeleton";
 import { TwoColumnPage } from "@components/layout/pages";
-import { WidgetZone, useLinkQuery } from "@mercurjs/dashboard-shared";
+import { WidgetZone, useLinkQuery } from "@fox-mall/dashboard-shared";
 import { useMe, useSeller } from "@/hooks/api";
-import { SellerStatus } from "@mercurjs/types";
+import { SellerStatus } from "@fox-mall/types";
 
 import { StoreAddressSection } from "./_components/store-address-section";
 import { StoreTimeOffSection } from "./_components/store-time-off-section";

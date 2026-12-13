@@ -1,6 +1,6 @@
 import { Container, Heading } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared"
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared"
 import { ExtendedAdminOrder } from "@custom-types/order"
 import { OrderTimeline } from "./order-timeline"
 

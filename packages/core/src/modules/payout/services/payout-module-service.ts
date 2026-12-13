@@ -28,7 +28,7 @@ import {
     PayoutWebhookResult,
     ResolvedPayoutModuleOptions,
     resolvePayoutModuleOptions,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import PayoutProviderService from "./provider-service"
 import {
     Onboarding,
@@ -410,7 +410,7 @@ export default class PayoutModuleService
         }
     }
 
-    // Read structurally: the error may come from another copy of @mercurjs/types.
+    // Read structurally: the error may come from another copy of @fox-mall/types.
     protected providerErrorCode_(error: unknown): PayoutProviderErrorCode {
         const { code, final } = (error ?? {}) as { code?: unknown; final?: unknown }
         if (final === true || code === PayoutProviderErrorCode.FINAL) {

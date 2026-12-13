@@ -1,4 +1,4 @@
-import { useCan } from "@mercurjs/dashboard-shared";
+import { useCan } from "@fox-mall/dashboard-shared";
 import { Heading, Input, Text, clx } from "@medusajs/ui";
 import { CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";

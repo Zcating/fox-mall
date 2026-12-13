@@ -15,7 +15,7 @@ Both events come from `completeCartWithSplitOrdersWorkflow`. Neither is emitted 
 | `order_group.created` | Checkout creates a group for a completed cart | `{ id }`, the group id |
 | `order.placed` | Checkout creates a child order, once per seller | `{ id }`, the order id |
 
-The event name is available as `OrderGroupWorkflowEvents.CREATED` from `@mercurjs/core/workflows`. `order.placed` is Medusa’s `OrderWorkflowEvents.PLACED` from `@medusajs/framework/utils`.
+The event name is available as `OrderGroupWorkflowEvents.CREATED` from `@fox-mall/core/workflows`. `order.placed` is Medusa’s `OrderWorkflowEvents.PLACED` from `@medusajs/framework/utils`.
 
 ## Subscribe to a new group
 
@@ -23,7 +23,7 @@ Use `order_group.created` for work that concerns the whole purchase, such as one
 
 ```ts title="src/subscribers/order-group-created.ts"
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { getOrderGroupDetailWorkflow } from "@mercurjs/core/workflows"
+import { getOrderGroupDetailWorkflow } from "@fox-mall/core/workflows"
 
 export default async function orderGroupCreatedHandler({
   event,

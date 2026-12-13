@@ -149,7 +149,7 @@ Medusa's payment module.
   settlement builder), workflows for transfer/reversal/payout dispatch, account sync, capture/cancel, operator
   notifications; admin routes for accounts, transfers, settlements, adjustments, jobs, status, captures,
   notifications; vendor `payout-accounts/me`, `transfers`, `settlements`; public onboarding refresh.
-- Plugin `packages/plugins/stripe-connector` (`@mercurjs/stripe-connector-plugin`): Stripe payment provider
+- Plugin `packages/plugins/stripe-connector` (`@fox-mall/stripe-connector-plugin`): Stripe payment provider
   (manual capture, order-group metadata) + Stripe Connect payout provider, admin Finance → Stripe (tab per job),
   Settings → Stripe, seller/order widgets, vendor Settings → Stripe. `packages/providers` deleted; docs rewritten.
 - Verified: core tsc + build, plugin server/admin/vendor tsc + `dashboard:build`, `bun test` unit specs 35/35
@@ -182,7 +182,7 @@ Spec: `docs/specs/SPEC-003-magento2-connector.md` (local, `in_progress`). Design
 storefront, checkout, payment capture and 1P products; Mercur owns sellers, 3P offers, split orders,
 commissions, payouts. Checkout drives a shadow Mercur cart (line items by `offer_id`, per-seller
 shipping, `pp_external_external` session, complete).
-- New plugin `packages/plugins/magento2-connector` (`@mercurjs/magento2-connector-plugin`):
+- New plugin `packages/plugins/magento2-connector` (`@fox-mall/magento2-connector-plugin`):
   `magento_webhook` module (endpoints + signed, retried deliveries), `external` payment provider,
   `/admin/magento/*` routes (webhooks CRUD, deliveries, redeliver, status, external refund), fan-out
   subscriber, retry/prune jobs, admin UI at `/settings/magento` built with `mercurjs dashboard:build`.
@@ -216,7 +216,7 @@ selected, and needs `items.*` to derive line totals. Follow-ups listed in the PR
 ## Session — Dashboard extensions, OS deltas D-001…D-005 (2026-10-20), branch `feat/dashboard-layout-composer`
 
 Spec: `docs/specs/spec-dashboard-extensions/` (local; `docs/specs` is gitignored), `in_progress`. PR #1674.
-- `LayoutComposer` (Medusa port, no edit mode) in `@mercurjs/dashboard-shared`; registry gained layouts,
+- `LayoutComposer` (Medusa port, no edit mode) in `@fox-mall/dashboard-shared`; registry gained layouts,
   gates, layered preferences, `getWidgetsForSections`; `resolveRouteOverrides` gives overriding routes
   `renderDefault`. SDK: every virtual module merges ordered layers (`layers.ts`), new `layouts`/`preferences` modules, `defineRouteConfig`/`defineLayoutConfig`/`defineLayoutPreferences`.
 - Pilots on the composer: admin product detail, vendor offer detail (existing zone ids kept).
@@ -243,8 +243,8 @@ Known pre-existing: admin `validate-translations.spec.ts` fails on `sellers.*` s
 
 Admin and vendor panels shared one API session cookie, so logging in to one logged the other out.
 Both panels now keep their JWT in origin-local storage and send `Authorization` (+ `x-seller-id`
-for vendor) via `getAuthHeaders` (exported from `@mercurjs/admin` / `@mercurjs/vendor`);
-`@mercurjs/client` gained a `headers` option; `POST /vendor/sellers/select` returns `seller_id` and
+for vendor) via `getAuthHeaders` (exported from `@fox-mall/admin` / `@fox-mall/vendor`);
+`@fox-mall/client` gained a `headers` option; `POST /vendor/sellers/select` returns `seller_id` and
 only writes the session for session-authenticated callers. Host apps + `templates/basic` clients
 updated. Verified: `bun run build`, `test:integration:http -- panel-auth` (2/2). Not verified in a
 browser. **Open risk**: the messaging block's panel SSE (`EventSource` + `withCredentials`) can't
@@ -304,7 +304,7 @@ offer items. The list must reach Product through the offer instead. Test #2 conf
 offer field/alias to use (verify `offer` vs `offers` when the suite runs), then update the column +
 the list `fields` request accordingly.
 
-Verify: `bun install` done; built `@mercurjs/types|client|dashboard-shared`; `tsc --noEmit`
+Verify: `bun install` done; built `@fox-mall/types|client|dashboard-shared`; `tsc --noEmit`
 touched-files clean (remaining errors are pre-existing `@custom-types/*` alias + workspace drift).
 
 ## Session — Vendor Campaigns Figma Sync (branch `feat/vendor-campaigns-figma-sync`)
@@ -357,12 +357,12 @@ checkout / CI (fresh worktree has no install).
 
 ### Session: 2026-07-29 -- Admin Reviews (MER-152, SPEC-2)
 
-- **Goal.** Promote reviews from the registry block into `@mercurjs/core` and build the
+- **Goal.** Promote reviews from the registry block into `@fox-mall/core` and build the
   admin reviews UI to match Figma (canvas `40015049:1019815`, BASIC/store reviews).
 - **Backend.** `packages/core/src/modules/review` (model + `status` enum + migration + service);
   links customer/order/seller/product; `workflows/review` (create/update/respond-add-once/delete
   + validate); admin/vendor/store API routes + validators + query-config + middlewares (registered
-  in all three aggregators). `MercurModules.REVIEW` + review DTOs added to `@mercurjs/types`.
+  in all three aggregators). `MercurModules.REVIEW` + review DTOs added to `@fox-mall/types`.
 - **Admin UI.** `pages/reviews/{review-list,review-detail,review-edit,review-respond,common}` +
   `hooks/api/reviews.tsx`; route in `get-route-map.tsx`; sidebar entry after Stores; `reviews.*`
   i18n. List (Review ID/Rating stars/Content/Store/Customer/Date/Status badge/Response + Rating/

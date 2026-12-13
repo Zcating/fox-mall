@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import type { ColumnDef } from "@tanstack/react-table"
-import type { CustomFormField } from "@mercurjs/dashboard-sdk"
+import type { CustomFormField } from "@fox-mall/dashboard-sdk"
 
 import { useExtension } from "./context"
 import type { ExtensionRegistry } from "./registry"

@@ -13,7 +13,7 @@ import {
 } from "@medusajs/medusa/core-flows"
 import { deduplicate, filterObjectByKeys, isDefined } from "@medusajs/framework/utils"
 import { cartFieldsForPricingContext, pricingContextResult, shippingOptionsContextResult } from "../utils"
-import { SellerDTO } from "@mercurjs/types"
+import { SellerDTO } from "@fox-mall/types"
 
 export type ListSellerShippingOptionsForCartWorkflowInput = {
     cart_id: string

@@ -13,7 +13,7 @@ import {
   emitEventStep,
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
-import { BatchOfferInventoryItemsDTO, MercurModules } from "@mercurjs/types"
+import { BatchOfferInventoryItemsDTO, MercurModules } from "@fox-mall/types"
 
 import { OfferWorkflowEvents } from "../../events"
 

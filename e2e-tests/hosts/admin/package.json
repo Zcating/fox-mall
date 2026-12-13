@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/e2e-host-admin",
+  "name": "@fox-mall/e2e-host-admin",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -7,9 +7,9 @@
     "dev": "vite"
   },
   "dependencies": {
-    "@mercurjs/admin": "*",
-    "@mercurjs/client": "*",
-    "@mercurjs/dashboard-sdk": "*",
+    "@fox-mall/admin": "*",
+    "@fox-mall/client": "*",
+    "@fox-mall/dashboard-sdk": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

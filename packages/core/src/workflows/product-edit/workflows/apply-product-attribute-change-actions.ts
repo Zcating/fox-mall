@@ -7,7 +7,7 @@ import {
 import {
   ProductAttributeBatchAdd,
   ProductAttributeBatchUpdate,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import { createAndLinkProductAttributesToProductWorkflow } from "../../product-attribute"
 

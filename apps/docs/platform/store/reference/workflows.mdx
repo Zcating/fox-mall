@@ -4,10 +4,10 @@ sidebarTitle: "Workflows"
 description: "Every store, lifecycle, business-detail, and team workflow in the Seller module, with inputs, hooks, and events."
 ---
 
-This reference lists every workflow that writes Seller module data. Import them from `@mercurjs/core/workflows` and run them against the Medusa container: `await workflow(container).run({ input })`. Workflows roll back their completed steps when a later step fails.
+This reference lists every workflow that writes Seller module data. Import them from `@fox-mall/core/workflows` and run them against the Medusa container: `await workflow(container).run({ input })`. Workflows roll back their completed steps when a later step fails.
 
 ```ts
-import { approveSellerWorkflow } from "@mercurjs/core/workflows"
+import { approveSellerWorkflow } from "@fox-mall/core/workflows"
 
 await approveSellerWorkflow(container).run({
   input: { seller_id: "sel_01JD8Q1234567" },

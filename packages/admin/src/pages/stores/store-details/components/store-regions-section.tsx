@@ -2,9 +2,9 @@ import { MapPin, PlusMini, Trash } from "@medusajs/icons";
 import { Badge, Container, Heading, Text, toast, usePrompt } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 
-import { InferClientOutput } from "@mercurjs/client";
-import { DisplayExtensionZone } from "@mercurjs/dashboard-shared";
-import { SellerRegionDTO } from "@mercurjs/types";
+import { InferClientOutput } from "@fox-mall/client";
+import { DisplayExtensionZone } from "@fox-mall/dashboard-shared";
+import { SellerRegionDTO } from "@fox-mall/types";
 import { sdk } from "@lib/client";
 
 import { ActionMenu } from "../../../../components/common/action-menu";

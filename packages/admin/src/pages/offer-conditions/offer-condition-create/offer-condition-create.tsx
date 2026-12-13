@@ -1,4 +1,4 @@
-import { RouteFocusModal } from "@mercurjs/dashboard-shared"
+import { RouteFocusModal } from "@fox-mall/dashboard-shared"
 
 import { OfferConditionCreateForm } from "./components/offer-condition-create-form"
 

@@ -1,5 +1,5 @@
 import { Button, toast, usePrompt } from "@medusajs/ui"
-import { ProductChangeStatus } from "@mercurjs/types"
+import { ProductChangeStatus } from "@fox-mall/types"
 import {
   PermissionAction,
   ProductChangePanel,
@@ -8,7 +8,7 @@ import {
   type ProductChangeProduct,
   type ProductChangeResolvers,
   type ProductChangeVariant,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 import { useCancelProductEdit, useProductChange } from "@hooks/api/products"

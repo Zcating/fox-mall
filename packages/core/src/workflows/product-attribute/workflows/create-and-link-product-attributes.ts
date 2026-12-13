@@ -8,7 +8,7 @@ import {
   type Hook,
   type ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
-import { ProductAttributeBatchInput } from "@mercurjs/types"
+import { ProductAttributeBatchInput } from "@fox-mall/types"
 
 import { addProductAttributesToProductWorkflow } from "./add-product-attributes-to-product"
 import { removeProductAttributesFromProductWorkflow } from "./remove-product-attributes-from-product"

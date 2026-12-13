@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { useCustomerGroup, useUpdateCustomerGroup } from "@hooks/api";
 import { MetadataForm } from "@components/forms/metadata-form";
-import { ClientError } from "@mercurjs/client";
+import { ClientError } from "@fox-mall/client";
 
 export const CustomerGroupMetadata = () => {
   const { t } = useTranslation();

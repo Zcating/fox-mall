@@ -1,4 +1,4 @@
-jest.mock("@mercurjs/client", () => ({
+jest.mock("@fox-mall/client", () => ({
   createClient: jest.fn((opts) => ({ opts })),
   vendorAuth: jest.fn(() => "vendor-auth"),
 }))
@@ -17,7 +17,7 @@ describe("vendor client backendUrl", () => {
 
   it("uses __BACKEND_URL__ when defined", () => {
     ;(globalThis as Record<string, unknown>).__BACKEND_URL__ = "https://api.example.com"
-    const { createClient } = require("@mercurjs/client")
+    const { createClient } = require("@fox-mall/client")
     const { backendUrl } = require("../client")
 
     expect(backendUrl).toBe("https://api.example.com")
@@ -28,7 +28,7 @@ describe("vendor client backendUrl", () => {
 
   it("preserves empty string __BACKEND_URL__ for same-origin requests", () => {
     ;(globalThis as Record<string, unknown>).__BACKEND_URL__ = ""
-    const { createClient } = require("@mercurjs/client")
+    const { createClient } = require("@fox-mall/client")
     const { backendUrl } = require("../client")
 
     expect(backendUrl).toBe("")
@@ -39,7 +39,7 @@ describe("vendor client backendUrl", () => {
 
   it("falls back to http://localhost:9000 when __BACKEND_URL__ is undefined", () => {
     delete (globalThis as Record<string, unknown>).__BACKEND_URL__
-    const { createClient } = require("@mercurjs/client")
+    const { createClient } = require("@fox-mall/client")
     const { backendUrl } = require("../client")
 
     expect(backendUrl).toBe("http://localhost:9000")

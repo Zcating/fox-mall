@@ -4,11 +4,11 @@ sidebarTitle: "Events"
 description: "Every event the store and team workflows emit, when each fires, and its payload."
 ---
 
-The Seller module workflows emit events after they write. Subscribe to them to send notifications, sync an outside system, or start follow-up work without polling. The event names are exported from `@mercurjs/core/workflows` as `SellerWorkflowEvents`, `SellerMemberWorkflowEvents`, and `MemberInviteWorkflowEvents`.
+The Seller module workflows emit events after they write. Subscribe to them to send notifications, sync an outside system, or start follow-up work without polling. The event names are exported from `@fox-mall/core/workflows` as `SellerWorkflowEvents`, `SellerMemberWorkflowEvents`, and `MemberInviteWorkflowEvents`.
 
 ```ts title="src/subscribers/store-approved.ts"
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 
 export default async function storeApproved({
   event,

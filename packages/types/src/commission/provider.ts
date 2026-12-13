@@ -56,6 +56,6 @@ export interface CommissionModuleOptions {
 
 declare module "@medusajs/types" {
   interface ModuleOptions {
-    "@mercurjs/core/modules/commission": CommissionModuleOptions
+    "@fox-mall/core/modules/commission": CommissionModuleOptions
   }
 }

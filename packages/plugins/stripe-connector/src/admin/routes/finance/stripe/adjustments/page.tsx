@@ -11,8 +11,8 @@ import {
   PermissionGuard,
   useDataTable,
   type Filter,
-} from "@mercurjs/dashboard-shared"
-import { defineRouteConfig } from "@mercurjs/dashboard-sdk"
+} from "@fox-mall/dashboard-shared"
+import { defineRouteConfig } from "@fox-mall/dashboard-sdk"
 import { keepPreviousData } from "@tanstack/react-query"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"

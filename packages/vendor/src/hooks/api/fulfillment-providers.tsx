@@ -2,7 +2,7 @@ import {
   ClientError,
   InferClientInput,
   InferClientOutput,
-} from "@mercurjs/client";
+} from "@fox-mall/client";
 import { useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { sdk, fetchQuery } from "../../lib/client";
 import { queryKeysFactory } from "../../lib/query-key-factory";

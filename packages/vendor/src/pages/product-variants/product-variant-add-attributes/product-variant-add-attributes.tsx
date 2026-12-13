@@ -17,7 +17,7 @@ import {
   MercurFeatureFlags,
   ProductAttributeDTO,
   VariantAttributeBatchAdd,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 import { useEffect, useMemo, useState } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -26,7 +26,7 @@ import { keepPreviousData } from "@tanstack/react-query"
 import { zodResolver } from "@hookform/resolvers/zod"
 import i18n from "i18next"
 import * as zod from "zod"
-import { isForbidden, SectionNoAccess } from "@mercurjs/dashboard-shared"
+import { isForbidden, SectionNoAccess } from "@fox-mall/dashboard-shared"
 
 import { DataTable } from "@components/data-table"
 import { AttributeValueInput } from "@components/inputs/attribute-value-input"

@@ -1,9 +1,9 @@
-import { OfferDTO } from "@mercurjs/types"
+import { OfferDTO } from "@fox-mall/types"
 import {
   buildOfferGridData,
   isForbidden,
   usePermissions,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 import { useMemo } from "react"
 
 import { useOffers } from "@hooks/api/offers"

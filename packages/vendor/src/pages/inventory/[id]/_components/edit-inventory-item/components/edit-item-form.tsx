@@ -10,7 +10,7 @@ import { useUpdateInventoryItem } from "@hooks/api/inventory"
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 type EditInventoryItemFormProps = {
   item: HttpTypes.AdminInventoryItem

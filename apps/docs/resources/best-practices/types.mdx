@@ -4,7 +4,7 @@ sidebarTitle: "Use Shared Types"
 description: "Type the panels against your own backend extensions by augmenting framework DTOs with declaration merging."
 ---
 
-The panels are fully typed against the API through `@mercurjs/types` and the typed SDK. When you extend the backend with [custom fields](/rc/resources/best-practices/custom-fields), a [linked module](/rc/resources/best-practices/module-links), or an extra field on a DTO, those additions are not in the shipped types yet. You close the gap in the frontend with a small declaration-merging `.d.ts` file. Write it once, and every SDK call that returns the entity carries your field, typed.
+The panels are fully typed against the API through `@fox-mall/types` and the typed SDK. When you extend the backend with [custom fields](/rc/resources/best-practices/custom-fields), a [linked module](/rc/resources/best-practices/module-links), or an extra field on a DTO, those additions are not in the shipped types yet. You close the gap in the frontend with a small declaration-merging `.d.ts` file. Write it once, and every SDK call that returns the entity carries your field, typed.
 
 <Warning>
   Never use `any` to paper over a missing field. Casting a response to `any`, or to `as { custom_fields: … }` at each call site, throws away type-checking and has to be repeated everywhere. Augment the type once instead.
@@ -20,7 +20,7 @@ Fix it in the panel with a declaration-merging file.
 
 The `ProductDTO` the SDK returns ultimately resolves to Medusa's upstream `ProductDTO`, which is declared as an `interface` in `@medusajs/types`. Interfaces are open, so you can merge into it with `declare module "@medusajs/types"`.
 
-Everything downstream refers back to that same interface: `@mercurjs/types`, the SDK response wrappers such as `AdminProductResponse` and list responses, and the panel hooks. Your added members appear in all of them at once. You augment in one place and every product-returning endpoint is typed.
+Everything downstream refers back to that same interface: `@fox-mall/types`, the SDK response wrappers such as `AdminProductResponse` and list responses, and the panel hooks. Your added members appear in all of them at once. You augment in one place and every product-returning endpoint is typed.
 
 ### Add the `.d.ts` in the panel
 
@@ -41,7 +41,7 @@ declare module "@medusajs/types" {
 <Warning>
   Follow two rules, or the augmentation silently does nothing:
 
-  - The module name in `declare module "..."` must be the package that declares the interface you are merging into. Here that is `@medusajs/types`, the owner of `UpstreamProductDTO`, not `@mercurjs/types`, which only aliases it.
+  - The module name in `declare module "..."` must be the package that declares the interface you are merging into. Here that is `@medusajs/types`, the owner of `UpstreamProductDTO`, not `@fox-mall/types`, which only aliases it.
   - The file must be a module. Add an `import "@medusajs/types"`, or a trailing `export {}`, so TypeScript treats it as one.
 </Warning>
 
@@ -106,10 +106,10 @@ product.brand?.name // ✅ present (via link) and typed (via augmentation)
 | --- | --- |
 | A field your API now returns on an entity | A panel `.d.ts` merging into the framework DTO (`declare module "@medusajs/types"`) |
 | A one-off request/response shape for a custom route | Infer it from the Zod validator (`z.infer<typeof Schema>`) and export it |
-| A brand-new Mercur/domain DTO | The domain folder in `@mercurjs/types`, re-exported from `index.ts` |
+| A brand-new Mercur/domain DTO | The domain folder in `@fox-mall/types`, re-exported from `index.ts` |
 
 <Warning>
-  DTOs and enums the platform already ships (`ProductDTO`, `SellerStatus`, `MercurModules`, `HttpTypes`) are imported from `@mercurjs/types`, never redeclared. In the dashboards, `HttpTypes` comes from `@mercurjs/types` too, which is what keeps request/response types aligned with Mercur's extended routes.
+  DTOs and enums the platform already ships (`ProductDTO`, `SellerStatus`, `MercurModules`, `HttpTypes`) are imported from `@fox-mall/types`, never redeclared. In the dashboards, `HttpTypes` comes from `@fox-mall/types` too, which is what keeps request/response types aligned with Mercur's extended routes.
 </Warning>
 
 ## Checklist
@@ -118,7 +118,7 @@ product.brand?.name // ✅ present (via link) and typed (via augmentation)
 - Backend additions typed in the panel via a `.d.ts` merging into the framework interface that owns the DTO.
 - Augmentation files name the correct package and are real modules (`import` / `export {}`).
 - Extended fields are requested with `+field.*` so they actually arrive.
-- Shipped types imported from `@mercurjs/types`; one-off shapes inferred from Zod.
+- Shipped types imported from `@fox-mall/types`; one-off shapes inferred from Zod.
 
 ## Next steps
 

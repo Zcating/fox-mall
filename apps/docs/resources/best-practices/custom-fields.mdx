@@ -37,7 +37,7 @@ Register the Custom Fields module and describe the field in `medusa-config.ts`. 
 
 ```ts medusa-config.ts
 {
-  resolve: "@mercurjs/core/modules/custom-fields",
+  resolve: "@fox-mall/core/modules/custom-fields",
   options: {
     customFields: {
       Product: {
@@ -63,8 +63,8 @@ The value now lives in the module's own `custom_fields` side table. It is linked
 Drop one file per model under the panel's `src/custom-fields/`. A single config contributes form fields (edit drawer, submitted under `additional_data`), read-only displays (detail sections), and list columns. Declare `link: "custom_fields"` so the module's data is fetched alongside the product and available to your fields and displays.
 
 ```tsx apps/vendor/src/custom-fields/product.tsx
-import { defineCustomFieldsConfig } from "@mercurjs/dashboard-sdk"
-import { createFormHelper } from "@mercurjs/dashboard-shared"
+import { defineCustomFieldsConfig } from "@fox-mall/dashboard-sdk"
+import { createFormHelper } from "@fox-mall/dashboard-shared"
 
 type ProductWithCustomFields = { custom_fields?: { is_featured?: boolean } }
 
@@ -190,10 +190,10 @@ The flow has three links in the chain.
   </Step>
 
   <Step title="A workflow hook consumes it">
-    Mercur's product create workflow is `createProductsWorkflow` from `@mercurjs/core/workflows` (id `mercur-create-products`). It is what the vendor route runs, and it exposes a `productsCreated` hook that runs after the products are created, receiving both the created records and your `additional_data`. Consume it to perform the real work, here [linking](/rc/resources/best-practices/module-links) the product to a brand, with a compensation function so a failure rolls the link back.
+    Mercur's product create workflow is `createProductsWorkflow` from `@fox-mall/core/workflows` (id `mercur-create-products`). It is what the vendor route runs, and it exposes a `productsCreated` hook that runs after the products are created, receiving both the created records and your `additional_data`. Consume it to perform the real work, here [linking](/rc/resources/best-practices/module-links) the product to a brand, with a compensation function so a failure rolls the link back.
 
     ```ts src/workflows/hooks/created-product.ts
-    import { createProductsWorkflow } from "@mercurjs/core/workflows"
+    import { createProductsWorkflow } from "@fox-mall/core/workflows"
     import { StepResponse } from "@medusajs/framework/workflows-sdk"
     import { Modules } from "@medusajs/framework/utils"
     import { LinkDefinition } from "@medusajs/framework/types"

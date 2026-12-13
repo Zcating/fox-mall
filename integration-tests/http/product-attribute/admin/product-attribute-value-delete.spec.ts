@@ -2,7 +2,7 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { MedusaContainer } from "@medusajs/framework/types"
 
-import { deleteProductAttributeValuesWorkflow } from "@mercurjs/core/workflows"
+import { deleteProductAttributeValuesWorkflow } from "@fox-mall/core/workflows"
 
 import { adminHeaders, createAdminUser } from "../../../helpers/create-admin-user"
 import { createSellerUser } from "../../../helpers/create-seller-user"

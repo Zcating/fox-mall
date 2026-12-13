@@ -22,7 +22,7 @@ function importType(specifier: string): string {
 }
 
 async function collectMedusaRoutes(): Promise<Record<string, string>> {
-    // @medusajs/medusa is a dependency of @mercurjs/core / apps/api, not the CLI,
+    // @medusajs/medusa is a dependency of @fox-mall/core / apps/api, not the CLI,
     // so resolve it from those package roots.
     const medusaPkg = require.resolve("@medusajs/medusa/package.json", {
         paths: [coreRoot, path.join(repoRoot, "apps", "api"), repoRoot],
@@ -47,7 +47,7 @@ async function collectMedusaRoutes(): Promise<Record<string, string>> {
 async function collectCoreRoutes(): Promise<Record<string, string>> {
     const routes: Record<string, string> = {};
     for (const { filePath, route } of await getRoutes(coreApiDir)) {
-        const specifier = `@mercurjs/core/api/${filePath.replace(/\.ts$/, "")}`;
+        const specifier = `@fox-mall/core/api/${filePath.replace(/\.ts$/, "")}`;
         routes[route] = importType(specifier);
     }
     return routes;

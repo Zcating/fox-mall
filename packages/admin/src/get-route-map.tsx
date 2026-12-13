@@ -1,5 +1,5 @@
 import type { HttpTypes } from "@medusajs/types";
-import type { AdminReviewResponse } from "@mercurjs/types";
+import type { AdminReviewResponse } from "@fox-mall/types";
 
 import { t } from "i18next";
 import { Outlet, type RouteObject, type UIMatch } from "react-router-dom";
@@ -9,7 +9,7 @@ import { MainLayout } from "@components/layout/main-layout";
 import { PublicLayout } from "@components/layout/public-layout";
 import { SettingsLayout } from "@components/layout/settings-layout";
 import { ErrorBoundary } from "@components/utilities/error-boundary";
-import { overrideLazyRoute, RoutePermissionGuard } from "@mercurjs/dashboard-shared";
+import { overrideLazyRoute, RoutePermissionGuard } from "@fox-mall/dashboard-shared";
 import {
   withLoaderPermission,
   withPermission,

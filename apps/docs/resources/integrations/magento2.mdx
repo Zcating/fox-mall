@@ -8,7 +8,7 @@ The Magento 2 connector lets a store you already run sell marketplace offers nex
 
 The integration has two halves:
 
-- **`@mercurjs/magento2-connector-plugin`**, a plugin for your Mercur API that adds outbound webhooks, an external payment provider and a few admin routes
+- **`@fox-mall/magento2-connector-plugin`**, a plugin for your Mercur API that adds outbound webhooks, an external payment provider and a few admin routes
 - **`mercurjs/magento2-connector`**, a Composer package of Magento modules that mirrors sellers and offers into Magento and talks to Mercur during checkout
 
 <Tip>
@@ -24,7 +24,7 @@ The integration has two halves:
     ```ts
     module.exports = withMercur({
       plugins: [
-        { resolve: "@mercurjs/magento2-connector-plugin", options: {} },
+        { resolve: "@fox-mall/magento2-connector-plugin", options: {} },
       ],
       modules: [
         {
@@ -32,7 +32,7 @@ The integration has two halves:
           options: {
             providers: [
               {
-                resolve: "@mercurjs/magento2-connector-plugin/providers/payment-external",
+                resolve: "@fox-mall/magento2-connector-plugin/providers/payment-external",
                 id: "external",
               },
             ],

@@ -14,8 +14,8 @@ import type {
   Permission,
   SectionAction,
   ZonePreference,
-} from "@mercurjs/dashboard-sdk"
-import { NAV_ZONES } from "@mercurjs/dashboard-sdk"
+} from "@fox-mall/dashboard-sdk"
+import { NAV_ZONES } from "@fox-mall/dashboard-sdk"
 import { mergeLayoutPreferences, navOverridesFromPreferences } from "./preferences"
 
 export type WidgetPlacement = "before" | "after"

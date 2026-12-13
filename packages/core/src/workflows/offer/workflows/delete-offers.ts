@@ -13,7 +13,7 @@ import {
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
 import { Modules } from "@medusajs/framework/utils"
-import { MercurModules, OfferDTO } from "@mercurjs/types"
+import { MercurModules, OfferDTO } from "@fox-mall/types"
 
 import { deleteOffersStep } from "../steps"
 import { OfferWorkflowEvents } from "../../events"

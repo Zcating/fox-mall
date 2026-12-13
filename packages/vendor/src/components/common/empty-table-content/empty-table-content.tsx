@@ -1,5 +1,5 @@
-import type { Permission } from "@mercurjs/dashboard-sdk"
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import type { Permission } from "@fox-mall/dashboard-sdk"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { cloneElement, type ReactElement } from "react"
 import { ExclamationCircle, MagnifyingGlass, PlusMini } from "@medusajs/icons"
 import { Button, Text, clx, Tooltip } from "@medusajs/ui"

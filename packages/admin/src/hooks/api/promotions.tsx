@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { ClientError } from "@mercurjs/client"
+import { ClientError } from "@fox-mall/client"
 import {
   QueryKey,
   useMutation,

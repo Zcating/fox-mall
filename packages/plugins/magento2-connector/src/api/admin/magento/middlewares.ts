@@ -3,7 +3,7 @@ import {
   validateAndTransformQuery,
 } from "@medusajs/framework"
 import { MiddlewareRoute } from "@medusajs/framework/http"
-import { requirePermission } from "@mercurjs/core/api/utils/permissions-middleware"
+import { requirePermission } from "@fox-mall/core/api/utils/permissions-middleware"
 
 import { AdminRecordExternalRefund } from "./orders/validators"
 import {

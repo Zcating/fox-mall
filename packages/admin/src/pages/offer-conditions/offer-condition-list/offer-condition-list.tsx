@@ -1,6 +1,6 @@
 import { Children, ReactNode } from "react"
 
-import { SingleColumnPage, WidgetZone } from "@mercurjs/dashboard-shared"
+import { SingleColumnPage, WidgetZone } from "@fox-mall/dashboard-shared"
 
 import {
   OfferConditionListActions,

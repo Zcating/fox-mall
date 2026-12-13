@@ -8,7 +8,7 @@ import {
   Trash,
   XMark,
 } from "@medusajs/icons";
-import { ListBadge } from "@mercurjs/dashboard-shared";
+import { ListBadge } from "@fox-mall/dashboard-shared";
 import { DropdownMenu, IconButton, Text, Tooltip, clx } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 

@@ -1,7 +1,7 @@
 import { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
 import { ProviderWebhookPayload } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
-import { IPayoutModuleService, MercurModules, PayoutModuleEvents } from "@mercurjs/types"
+import { IPayoutModuleService, MercurModules, PayoutModuleEvents } from "@fox-mall/types"
 
 import { processPayoutForWebhookWorkflowId } from "../workflows/payout"
 

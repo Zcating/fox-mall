@@ -3,7 +3,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework"
 import { MedusaError } from "@medusajs/framework/utils"
-import { SellerRole } from "@mercurjs/types"
+import { SellerRole } from "@fox-mall/types"
 
 import { VendorUpdateMemberRoleType } from "../../../validators"
 import { canAssignAdministration } from "../../../helpers"

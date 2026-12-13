@@ -6,7 +6,7 @@ import {
 } from "@medusajs/framework/utils"
 
 import { EntitySchema } from "@medusajs/framework/mikro-orm/core"
-import { Field } from "@mercurjs/types"
+import { Field } from "@fox-mall/types"
 
 function getClass(className: string, ...properties) {
     const cls = {

@@ -29,7 +29,7 @@ The product has three audiences:
 - Commission visibility for both marketplace operators and individual vendors.
 
 ### Vendor Payouts
-- Single payout provider per marketplace, modelled on Medusa's payment providers: configure exactly one provider on the payout module (the built-in system provider is used when none is configured). Webhooks arrive at `/hooks/payout`. **Stripe Connect** ships in `@mercurjs/stripe-connector-plugin`; any other provider implements `IPayoutProvider` (`createAccount`, `retrieveAccount`, `createOnboarding`, `createPayout`, `reversePayout`, `getWebhookActionAndData`).
+- Single payout provider per marketplace, modelled on Medusa's payment providers: configure exactly one provider on the payout module (the built-in system provider is used when none is configured). Webhooks arrive at `/hooks/payout`. **Stripe Connect** ships in `@fox-mall/stripe-connector-plugin`; any other provider implements `IPayoutProvider` (`createAccount`, `retrieveAccount`, `createOnboarding`, `createPayout`, `reversePayout`, `getWebhookActionAndData`).
 - Payout account creation and onboarding flows (`create-payout-account`, `create-onboarding`, `create-or-refresh-seller-payout-account`). Each account carries an onboarding record holding provider-specific data (e.g. Stripe Connect links).
 - Payout account lifecycle: `PENDING` → `ACTIVE`, then `ACTIVE` ↔ `RESTRICTED` (provider flagged, e.g. missing KYC) or `ACTIVE` → `REJECTED`, driven by provider webhooks.
 - One `payout` per seller order (order total minus commission, net of refunds that landed before it) and one `payout_reversal` per later refund (net of its commission share), mirroring Medusa's `Payment` → `Refund`. Status: `pending`, `on_hold`, `processing`, `paid`, `failed`, `aborted`. `create-order-payouts` puts an order that is not ready (no active account, not fulfilled, payment not captured) on hold and re-decides it on the next call; `create-payout-reversals` takes the refunded share back; `retry-payout` retries a failed or held payout.
@@ -112,30 +112,30 @@ The product has three audiences:
 
 ## Developer & Extensibility Features
 
-### Dashboard SDK (`@mercurjs/dashboard-sdk`)
+### Dashboard SDK (`@fox-mall/dashboard-sdk`)
 - Vite plugin shared by admin and vendor apps.
 - File-based routing — drop a file in `src/routes/` and the page is registered.
 - Automatic navigation generation with labels, icons, rank, nesting, i18n namespaces.
 - Component overrides for layout primitives (sidebars, topbar, store setup, onboarding fields).
 - Build-time configuration for backend/vendor URLs and i18n.
 
-### Dashboard Shared (`@mercurjs/dashboard-shared`)
+### Dashboard Shared (`@fox-mall/dashboard-shared`)
 - Reusable React UI primitives, hooks, and form/table utilities used by both panels.
 - Built on Medusa UI, Radix, and TanStack Query / Table.
 
-### Typed API Client (`@mercurjs/client`)
+### Typed API Client (`@fox-mall/client`)
 - Fully typed fetch wrapper for the Admin, Vendor, and Store APIs.
 - Types are generated from real route definitions, so requests and responses stay in sync with the backend.
 - Route-based access pattern: `sdk.admin.entities.$id.query({ $id })`, `sdk.admin.entities.mutate(payload)`.
 
-### Core Plugin (`@mercurjs/core`)
+### Core Plugin (`@fox-mall/core`)
 - Installed as a standard Medusa plugin and provides every marketplace module, link, workflow, API route, and subscriber.
 - Extended through Medusa's normal extension model: custom modules, module links, workflow hooks, subscribers, and additional API routes inside the consuming project.
 
 ### Blocks & Registry
 - **Blocks** are the primary way marketplace features ship — distributed as **source code**, not packages. The CLI copies files directly into the project, so you own every line (no hidden abstractions or version conflicts). A block can bundle modules, workflows, API routes, links, and vendor/admin UI extensions; installation may require registering a module, adding middlewares, running migrations, and codegen.
-- Updates are explicit: `bunx @mercurjs/cli@rc diff <block>` shows upstream changes; re-install with `--overwrite`.
-- **Registries** catalog blocks via a `registry.json` (file types `registry:module` / `:workflow` / `:api` / `:link` / `:vendor` / `:admin` / `:lib`, with dependencies). `bunx @mercurjs/cli@rc build` embeds file contents into JSON, which can be hosted on any static host (GitHub Pages, S3, …). Custom registries can be added to `blocks.json` with optional auth headers.
+- Updates are explicit: `bunx @fox-mall/cli@rc diff <block>` shows upstream changes; re-install with `--overwrite`.
+- **Registries** catalog blocks via a `registry.json` (file types `registry:module` / `:workflow` / `:api` / `:link` / `:vendor` / `:admin` / `:lib`, with dependencies). `bunx @fox-mall/cli@rc build` embeds file contents into JSON, which can be hosted on any static host (GitHub Pages, S3, …). Custom registries can be added to `blocks.json` with optional auth headers.
 
 ### Templates
 - **basic** — full-stack marketplace monorepo (API, admin, vendor) with Turborepo, ready for production.
@@ -156,7 +156,7 @@ The product has three audiences:
 | Vendor Portal  (port 7001)        ─ Vendor API (/vendor/*)    |
 | Admin Panel    (port 7000)        ─ Admin API  (/admin/*)     |
 +---------------------------------------------------------------+
-|                  Mercur Core Plugin (@mercurjs/core)          |
+|                  Mercur Core Plugin (@fox-mall/core)          |
 |  Modules: Seller · Commission · Offer · Payout ·              |
 |           Product Attribute · Product Edit (change pipeline) · |
 |           Order Group · Media · Custom Fields ·               |
@@ -176,16 +176,16 @@ The product has three audiences:
 - **Framework lock**: peer-pinned to `@medusajs/framework` `>=2.22.3 <2.24.0` across core and providers (the workspace resolves 2.23.2). The dashboards need Medusa UI 4.3, so they require 2.23.
 - **Languages**: TypeScript end-to-end; React 19 for the dashboards.
 - **License**: MIT, open-core. No transaction fees, no commercial lock-in, no hosted vendor required.
-- **Payout providers**: only Stripe Connect ships out of the box (in the Stripe connector plugin); others implement `IPayoutProvider` from `@mercurjs/types`.
+- **Payout providers**: only Stripe Connect ships out of the box (in the Stripe connector plugin); others implement `IPayoutProvider` from `@fox-mall/types`.
 
 ## Distribution Surface
 
-- `@mercurjs/core` — marketplace plugin for the Medusa server.
-- `@mercurjs/client` — typed API client.
-- `@mercurjs/types` — shared TypeScript contracts.
-- `@mercurjs/dashboard-sdk` — Vite plugin and types for admin/vendor extensibility.
-- `@mercurjs/dashboard-shared` — shared dashboard primitives.
-- `@mercurjs/admin` — admin panel UI package.
-- `@mercurjs/vendor` — vendor portal UI package.
-- `@mercurjs/stripe-connector-plugin` — Stripe payment provider, Stripe Connect payout provider and the Stripe admin/vendor screens.
+- `@fox-mall/core` — marketplace plugin for the Medusa server.
+- `@fox-mall/client` — typed API client.
+- `@fox-mall/types` — shared TypeScript contracts.
+- `@fox-mall/dashboard-sdk` — Vite plugin and types for admin/vendor extensibility.
+- `@fox-mall/dashboard-shared` — shared dashboard primitives.
+- `@fox-mall/admin` — admin panel UI package.
+- `@fox-mall/vendor` — vendor portal UI package.
+- `@fox-mall/stripe-connector-plugin` — Stripe payment provider, Stripe Connect payout provider and the Stripe admin/vendor screens.
 - Templates (`basic`, `plugin`) — starter scaffolds.

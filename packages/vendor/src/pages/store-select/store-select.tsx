@@ -4,12 +4,12 @@ import { Avatar, Heading, StatusBadge, Text } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 
-import { DisplayExtensionZone, DisplayField } from "@mercurjs/dashboard-shared";
+import { DisplayExtensionZone, DisplayField } from "@fox-mall/dashboard-shared";
 
 import AvatarBox from "@components/common/logo-box/avatar-box";
 import { AuthLayout } from "@components/layout/auth-layout";
 import { useSelectSeller, useSellers } from "@hooks/api";
-import { SellerMemberDTO, SellerStatus } from "@mercurjs/types";
+import { SellerMemberDTO, SellerStatus } from "@fox-mall/types";
 
 const getSellerStatusBadge = (
   status: string,

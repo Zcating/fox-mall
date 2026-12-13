@@ -8,7 +8,7 @@ import {
   type ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
-import { CreateProductChangeDTO, ProductChangeDTO } from "@mercurjs/types"
+import { CreateProductChangeDTO, ProductChangeDTO } from "@fox-mall/types"
 
 import { ProductChangeWorkflowEvents } from "../events"
 import {

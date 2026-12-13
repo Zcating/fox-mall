@@ -8,7 +8,7 @@ Every product change has a status that says whether it’s waiting for review or
 
 ## The status lifecycle
 
-The `status` field takes one of the four `ProductChangeStatus` values, exported from `@mercurjs/types`. Each resolution has its own workflow, which checks that the change is still `pending`, stamps the actor field, and emits an event.
+The `status` field takes one of the four `ProductChangeStatus` values, exported from `@fox-mall/types`. Each resolution has its own workflow, which checks that the change is still `pending`, stamps the actor field, and emits an event.
 
 <img className="block dark:hidden" src="/images/figures/product-edit-lifecycle-light.svg" alt="The ProductChangeStatus table: a change enters pending through stageProductChangeWorkflow, then confirmProductChangeWorkflow, rejectProductChangeWorkflow, or cancelProductChangeWorkflow moves it to confirmed, declined, or canceled, each emitting its own event and stamping its own actor field." />
 <img className="hidden dark:block" src="/images/figures/product-edit-lifecycle-dark.svg" alt="The ProductChangeStatus table: a change enters pending through stageProductChangeWorkflow, then confirmProductChangeWorkflow, rejectProductChangeWorkflow, or cancelProductChangeWorkflow moves it to confirmed, declined, or canceled, each emitting its own event and stamping its own actor field." />
@@ -61,7 +61,7 @@ There’s no risk scoring: Mercur doesn’t classify edits as low or high risk. 
 
 ```ts title="src/workflows/hooks/hold-catalog-edits.ts"
 import { StepResponse } from "@medusajs/framework/workflows-sdk"
-import { stageProductChangeWorkflow } from "@mercurjs/core/workflows"
+import { stageProductChangeWorkflow } from "@fox-mall/core/workflows"
 
 stageProductChangeWorkflow.hooks.setAutoConfirm(({ product }) => {
   if (product.status === "proposed") {

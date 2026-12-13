@@ -9,7 +9,7 @@ import {
     Modules,
     ProductStatus,
 } from "@medusajs/framework/utils"
-import { MercurModules } from "@mercurjs/types"
+import { MercurModules } from "@fox-mall/types"
 import {
     adminHeaders,
     createAdminUser,

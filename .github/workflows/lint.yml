@@ -69,9 +69,9 @@ jobs:
 
       - name: Check routes manifest is up to date
         run: |
-          bun run --filter @mercurjs/cli routes-manifest
+          bun run --filter @fox-mall/cli routes-manifest
           if ! git diff --quiet packages/cli/routes-manifest.json; then
-            echo "::error::packages/cli/routes-manifest.json is stale. Run 'bun run --filter @mercurjs/cli routes-manifest' and commit the result."
+            echo "::error::packages/cli/routes-manifest.json is stale. Run 'bun run --filter @fox-mall/cli routes-manifest' and commit the result."
             git --no-pager diff packages/cli/routes-manifest.json
             exit 1
           fi

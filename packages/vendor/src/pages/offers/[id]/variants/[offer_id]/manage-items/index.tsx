@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 
-import { useLinkQuery } from "@mercurjs/dashboard-shared"
+import { useLinkQuery } from "@fox-mall/dashboard-shared"
 
 import { RouteFocusModal } from "../../../../../../components/modals"
 import { useOffer } from "../../../../../../hooks/api/offers"

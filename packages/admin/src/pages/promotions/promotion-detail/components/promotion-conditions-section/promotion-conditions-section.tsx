@@ -7,7 +7,7 @@ import { Badge, Container, Heading } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
-import { DisplayExtensionZone, useLinkQuery } from "@mercurjs/dashboard-shared";
+import { DisplayExtensionZone, useLinkQuery } from "@fox-mall/dashboard-shared";
 
 import { ActionMenu } from "../../../../../components/common/action-menu";
 import { BadgeListSummary } from "../../../../../components/common/badge-list-summary";

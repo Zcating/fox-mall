@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { ActionMenu } from "@components/common/action-menu";
 import { DateRangeDisplay } from "@components/common/date-range-display";
-import { HttpTypes } from "@mercurjs/types";
+import { HttpTypes } from "@fox-mall/types";
 
 type StoreConfigurationSectionProps = {
   seller: HttpTypes.StoreSellerResponse["seller"];

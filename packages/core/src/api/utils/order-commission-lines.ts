@@ -1,6 +1,6 @@
 import { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { CommissionLineDTO } from "@mercurjs/types"
+import { CommissionLineDTO } from "@fox-mall/types"
 
 const COMMISSION_LINE_FIELDS = [
   "id",

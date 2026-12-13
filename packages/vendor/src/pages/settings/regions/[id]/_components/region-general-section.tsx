@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next"
 
 import { HttpTypes } from "@medusajs/types"
 import { useNavigate } from "react-router-dom"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { ActionMenu } from "@components/common/action-menu/index.ts"
 import { ListSummary } from "@components/common/list-summary/index.ts"
 import { useDeleteRegion } from "@hooks/api/regions.tsx"

@@ -1,20 +1,20 @@
-# Architecture — `@mercurjs/dashboard-shared`
+# Architecture — `@fox-mall/dashboard-shared`
 
-Reusable React UI primitives, hooks, and helpers shared by the two Mercur dashboards (`@mercurjs/admin`, `@mercurjs/vendor`) and by external blocks installed through `@mercurjs/dashboard-sdk` / `@mercurjs/registry`. This package owns no routes and no business logic — it is the design-system layer that every dashboard page composes on top of.
+Reusable React UI primitives, hooks, and helpers shared by the two Mercur dashboards (`@fox-mall/admin`, `@fox-mall/vendor`) and by external blocks installed through `@fox-mall/dashboard-sdk` / `@fox-mall/registry`. This package owns no routes and no business logic — it is the design-system layer that every dashboard page composes on top of.
 
 ## Layer diagram
 
 ```
 +-----------------------------------------------------------------+
 |  Consumer apps / packages                                       |
-|    @mercurjs/admin   @mercurjs/vendor   @mercurjs/registry      |
+|    @fox-mall/admin   @fox-mall/vendor   @fox-mall/registry      |
 |    apps/admin-test   apps/vendor        custom block packages   |
 +-----------------------------------------------------------------+
                               |
-                              |  import { ... } from "@mercurjs/dashboard-shared"
+                              |  import { ... } from "@fox-mall/dashboard-shared"
                               v
 +-----------------------------------------------------------------+
-|                   @mercurjs/dashboard-shared                    |
+|                   @fox-mall/dashboard-shared                    |
 |                                                                 |
 |  components/                                                    |
 |    layout/pages         SingleColumnPage, TwoColumnPage         |
@@ -229,21 +229,21 @@ import {
   RouteFocusModal,
   RouteDrawer,
   TabbedForm,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 ```
 
-Reaching into `@mercurjs/dashboard-shared/dist/...` is not supported; only the package root is published.
+Reaching into `@fox-mall/dashboard-shared/dist/...` is not supported; only the package root is published.
 
 ## How the dashboards consume it
 
-`@mercurjs/admin` and `@mercurjs/vendor` ship their own concrete pages on top of these primitives. They re-export the curated subset that downstream block authors need from their own `src/index.ts` (see `packages/admin/ARCHITECTURE.md`, "Public exports"):
+`@fox-mall/admin` and `@fox-mall/vendor` ship their own concrete pages on top of these primitives. They re-export the curated subset that downstream block authors need from their own `src/index.ts` (see `packages/admin/ARCHITECTURE.md`, "Public exports"):
 
 - `TabbedForm`, `useTabbedForm`, `defineTabMeta`, `TabDefinition`
 - `Form`, `SwitchBox`, `FileUpload`, `ChipInput`
 - `DataTable`, `Filter`, `useDataTable`
 - `SingleColumnPage`, `ActionMenu`, `Notifications`
 
-Custom registry blocks (`@mercurjs/registry`) and any user-authored block packages import the primitives directly from `@mercurjs/dashboard-shared` — that is the supported public boundary for third-party extensions.
+Custom registry blocks (`@fox-mall/registry`) and any user-authored block packages import the primitives directly from `@fox-mall/dashboard-shared` — that is the supported public boundary for third-party extensions.
 
 ## Component usage rules
 
@@ -374,7 +374,7 @@ This package is the seam between Mercur's first-party dashboards and any extensi
 
 1. **Stable named imports from the package root.** Anything in `src/index.ts` is part of the public API. Sub-paths are not.
 2. **No routing or domain logic.** Everything here is presentation + form state + cache plumbing. Block authors are free to compose these primitives without inheriting Mercur's route map or sidebar.
-3. **`@medusajs/ui` as the lowest common denominator.** A block authored against `@mercurjs/dashboard-shared` automatically inherits the same Medusa UI theme as admin and vendor — there is no theming surface to configure.
-4. **Pair with `@mercurjs/dashboard-sdk`.** The SDK provides file-based routing, the virtual route module, and the `blocks.json` resolver; `dashboard-shared` provides the UI building blocks the resulting pages render.
+3. **`@medusajs/ui` as the lowest common denominator.** A block authored against `@fox-mall/dashboard-shared` automatically inherits the same Medusa UI theme as admin and vendor — there is no theming surface to configure.
+4. **Pair with `@fox-mall/dashboard-sdk`.** The SDK provides file-based routing, the virtual route module, and the `blocks.json` resolver; `dashboard-shared` provides the UI building blocks the resulting pages render.
 
-When in doubt about how to use a primitive, mirror the canonical reference in `@mercurjs/admin` (list → category-list, detail → category-detail, create wizard → product-create, drawer edit → category-edit) — those pages are the source of truth for how everything in this package is meant to be composed.
+When in doubt about how to use a primitive, mirror the canonical reference in `@fox-mall/admin` (list → category-list, detail → category-detail, create wizard → product-create, drawer edit → category-edit) — those pages are the source of truth for how everything in this package is meant to be composed.

@@ -2,7 +2,7 @@ import { ExclamationCircleSolid } from "@medusajs/icons";
 import { Button, Container, Heading, Text, toast } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 
-import { PermissionAction } from "@mercurjs/dashboard-shared";
+import { PermissionAction } from "@fox-mall/dashboard-shared";
 import { useCreatePayoutOnboarding, useMyPayoutAccount } from "@hooks/api/payout-accounts";
 
 type OnboardingLink = { url?: string; kind?: string } | null | undefined;

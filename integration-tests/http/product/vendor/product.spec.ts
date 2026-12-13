@@ -5,7 +5,7 @@ import { MedusaContainer } from "@medusajs/framework/types"
 import {
   createProductAttributesWorkflow,
   createProductsWorkflow,
-} from "@mercurjs/core/workflows"
+} from "@fox-mall/core/workflows"
 
 import {
   adminHeaders,
@@ -18,7 +18,7 @@ import {
   MercurModules,
   ProductChangeActionType,
   ProductChangeStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 jest.setTimeout(60000)
 

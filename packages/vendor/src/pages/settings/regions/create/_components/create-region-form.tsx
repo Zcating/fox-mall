@@ -19,7 +19,7 @@ import * as zod from "zod"
 
 import { PaymentProviderDTO } from "@medusajs/types"
 
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { usePermissionGate } from "@fox-mall/dashboard-shared"
 import { ConditionalTooltip } from "@components/common/conditional-tooltip"
 import { Form } from "@components/common/form"
 import { Combobox } from "@components/inputs/combobox"

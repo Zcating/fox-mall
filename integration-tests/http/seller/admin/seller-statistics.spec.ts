@@ -9,7 +9,7 @@ import {
   PERMISSIONS_MODULE,
   PermissionMap,
   SellerStatus,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   adminHeaders,

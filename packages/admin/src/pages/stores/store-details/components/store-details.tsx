@@ -2,18 +2,18 @@ import { ReactNode, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { CORE_LAYOUT_IDS } from "@mercurjs/dashboard-sdk";
+import { CORE_LAYOUT_IDS } from "@fox-mall/dashboard-sdk";
 import {
   LayoutComposer,
   useLinkQuery,
   usePermissions,
   useWidgetTabs,
   type WidgetTab,
-} from "@mercurjs/dashboard-shared";
+} from "@fox-mall/dashboard-shared";
 
 import { TwoColumnPageSkeleton } from "../../../../components/common/skeleton";
 import { useSeller } from "@/hooks/api";
-import { SellerStatus } from "@mercurjs/types";
+import { SellerStatus } from "@fox-mall/types";
 
 import { STORE_DETAIL_FIELDS } from "../loader";
 import { StoreGeneralSection } from "./store-general-section";

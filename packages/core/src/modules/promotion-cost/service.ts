@@ -1,5 +1,5 @@
 import { MedusaService } from "@medusajs/framework/utils"
-import { UpsertPromotionCostDTO } from "@mercurjs/types"
+import { UpsertPromotionCostDTO } from "@fox-mall/types"
 
 import { PromotionCost } from "./models"
 

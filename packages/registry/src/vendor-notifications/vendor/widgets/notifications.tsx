@@ -6,14 +6,14 @@ import {
 import { clx, Drawer, Heading, IconButton, Text } from "@medusajs/ui"
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
-import { defineWidgetConfig } from "@mercurjs/dashboard-sdk"
-import { getAuthHeaders } from "@mercurjs/vendor"
+import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
+import { getAuthHeaders } from "@fox-mall/vendor"
 import {
   FilePreview,
   InfiniteList,
   queryKeysFactory,
   useDate,
-} from "@mercurjs/dashboard-shared"
+} from "@fox-mall/dashboard-shared"
 
 declare const __BACKEND_URL__: string
 

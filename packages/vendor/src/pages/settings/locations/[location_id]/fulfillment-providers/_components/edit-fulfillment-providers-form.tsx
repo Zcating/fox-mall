@@ -17,7 +17,7 @@ import {
   RouteFocusModal,
   useRouteModal,
 } from "@components/modals"
-import { useCan } from "@mercurjs/dashboard-shared"
+import { useCan } from "@fox-mall/dashboard-shared"
 import { _DataTable } from "@components/table/data-table"
 import { KeyboundForm } from "@components/utilities/keybound-form"
 import { useFulfillmentProviders } from "@hooks/api/fulfillment-providers"

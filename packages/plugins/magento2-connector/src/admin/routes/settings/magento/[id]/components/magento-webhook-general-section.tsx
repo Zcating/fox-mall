@@ -1,6 +1,6 @@
 import { PauseSolid, PlaySolid, Trash } from "@medusajs/icons"
 import { Badge, Container, Heading, StatusBadge, toast, usePrompt } from "@medusajs/ui"
-import { ActionMenu, SectionRow } from "@mercurjs/dashboard-shared"
+import { ActionMenu, SectionRow } from "@fox-mall/dashboard-shared"
 import { useNavigate } from "react-router-dom"
 
 import {

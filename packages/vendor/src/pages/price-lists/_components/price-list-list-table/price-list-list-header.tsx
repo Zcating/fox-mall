@@ -1,7 +1,7 @@
 import { Children, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { PermissionGuard } from "@mercurjs/dashboard-shared"
+import { PermissionGuard } from "@fox-mall/dashboard-shared"
 import { Button, Heading } from "@medusajs/ui";
 
 export const PriceListListTitle = () => {

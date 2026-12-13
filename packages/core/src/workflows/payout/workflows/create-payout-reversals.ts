@@ -5,7 +5,7 @@ import {
   when,
 } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep, useQueryGraphStep } from "@medusajs/medusa/core-flows"
-import { PayoutDTO, PayoutModuleEvents, PayoutReversalDTO, PayoutStatus } from "@mercurjs/types"
+import { PayoutDTO, PayoutModuleEvents, PayoutReversalDTO, PayoutStatus } from "@fox-mall/types"
 
 import { createPayoutReversalsStep, processPayoutReversalsStep, updatePayoutReversalsStep } from "../steps"
 import {

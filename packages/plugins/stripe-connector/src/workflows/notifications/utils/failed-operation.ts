@@ -1,4 +1,4 @@
-import { PayoutStatus } from "@mercurjs/types"
+import { PayoutStatus } from "@fox-mall/types"
 
 import { INSUFFICIENT_BALANCE_REASON } from "../../../types/common"
 import type { NotifyOperatorWorkflowInput } from "../workflows/notify-operator"

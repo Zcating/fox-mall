@@ -26,7 +26,7 @@ describe("parseMenuItemFile", () => {
   test("extracts the settings group from the route config", () => {
     const { file, routesDir } = writeRoute(
       "settings/webhooks",
-      `import type { RouteConfig } from "@mercurjs/dashboard-sdk"
+      `import type { RouteConfig } from "@fox-mall/dashboard-sdk"
 export const config: RouteConfig = { label: "Webhooks", group: "developer" }
 export default () => null
 `

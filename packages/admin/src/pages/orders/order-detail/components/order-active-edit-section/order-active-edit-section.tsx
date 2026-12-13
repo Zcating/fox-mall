@@ -1,4 +1,4 @@
-import { PermissionAction } from "@mercurjs/dashboard-shared";
+import { PermissionAction } from "@fox-mall/dashboard-shared";
 import { Button, Container, Copy, Heading, toast } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
 import { ExclamationCircleSolid } from "@medusajs/icons";

@@ -1,5 +1,5 @@
 {
-  "name": "@mercurjs/storefront",
+  "name": "@fox-mall/storefront",
   "version": "2.5.0",
   "private": true,
   "scripts": {
@@ -15,8 +15,8 @@
     "@medusajs/medusa": "2.23.2",
     "@medusajs/types": "2.23.2",
     "@medusajs/ui": "^4.0.33",
-    "@mercurjs/client": "2.5.0",
-    "@mercurjs/types": "2.5.0",
+    "@fox-mall/client": "2.5.0",
+    "@fox-mall/types": "2.5.0",
     "@stripe/react-stripe-js": "^3.7.0",
     "@stripe/stripe-js": "^7.1.0",
     "@talkjs/react": "^0.1.11",

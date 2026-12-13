@@ -13,7 +13,7 @@ import {
   AttributeScope,
   ProductAttributeDTO,
   VariantAttributeBatchInput,
-} from "@mercurjs/types"
+} from "@fox-mall/types"
 
 import {
   createProductAttributeValuesStep,

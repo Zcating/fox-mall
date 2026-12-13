@@ -34,7 +34,7 @@ The workflow creates everything for the group in one run:
 7. Authorize the payment session, split a captured payment, and refresh commission lines per order.
 
 ```ts
-import { completeCartWithSplitOrdersWorkflow } from "@mercurjs/core/workflows"
+import { completeCartWithSplitOrdersWorkflow } from "@fox-mall/core/workflows"
 
 const { result } = await completeCartWithSplitOrdersWorkflow(container).run({
   input: { cart_id: "cart_01JD8Q1234567" },

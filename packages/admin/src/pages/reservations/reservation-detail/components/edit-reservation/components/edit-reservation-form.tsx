@@ -15,8 +15,8 @@ import { z } from "zod"
 import {
   FormExtensionZone,
   useExtendableForm,
-} from "@mercurjs/dashboard-shared"
-import { SellerDTO } from "@mercurjs/types"
+} from "@fox-mall/dashboard-shared"
+import { SellerDTO } from "@fox-mall/types"
 import { Form } from "../../../../../../components/common/form"
 import { KeyboundForm } from "../../../../../../components/utilities/keybound-form"
 import { useUpdateReservationItem } from "../../../../../../hooks/api/reservations"
