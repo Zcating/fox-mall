@@ -207,7 +207,7 @@ Both the TypeScript and `tsup` builds expose four aliases under `src/`:
 | `@hooks/*`     | `src/hooks/*`      |
 | `@lib/*`       | `src/lib/*`        |
 
-`react`, `react-dom`, and the SDK virtual modules (`virtual:mercur/config`, `virtual:mercur/routes`) are marked external — the package never bundles them.
+`react`, `react-dom`, and the SDK virtual modules (`virtual:fox-mall/config`, `virtual:fox-mall/routes`) are marked external — the package never bundles them.
 
 ## Public surface
 

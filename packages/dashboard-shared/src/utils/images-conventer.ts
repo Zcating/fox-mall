@@ -1,4 +1,4 @@
-import config from "virtual:mercur/config"
+import config from "virtual:fox-mall/config"
 
 export default function imagesConverter(images: string) {
   const isLocalhost =

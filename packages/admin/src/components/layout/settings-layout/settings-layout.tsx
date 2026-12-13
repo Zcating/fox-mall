@@ -10,7 +10,7 @@ import { Link, useLocation } from "react-router-dom";
 import { type INavItem, NavItem } from "@components/layout/nav-item";
 import { Shell } from "@components/layout/shell";
 import { UserMenu } from "@components/layout/user-menu";
-import menuItemsModule from "virtual:mercur/menu-items";
+import menuItemsModule from "virtual:fox-mall/menu-items";
 import {
   type NavGroup,
   type NavGroupItem,

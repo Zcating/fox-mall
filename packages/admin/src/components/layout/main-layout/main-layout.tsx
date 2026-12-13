@@ -41,7 +41,7 @@ import { Skeleton } from "../../common/skeleton";
 import { INavItem, NavItem } from "../../layout/nav-item";
 import { Shell } from "../../layout/shell";
 import { UserMenu } from "../user-menu";
-import menuItemsModule from "virtual:mercur/menu-items";
+import menuItemsModule from "virtual:fox-mall/menu-items";
 import {
   applyNavOverrides,
   groupNavItems,

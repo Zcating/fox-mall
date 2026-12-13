@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 
 import { IconAvatar } from "../icon-avatar";
-import config from "virtual:mercur/config";
+import config from "virtual:fox-mall/config";
 
 export default function AvatarBox({ checked }: { checked?: boolean }) {
   const fallbackLetter = config.name?.charAt(0)?.toUpperCase() ?? "M";

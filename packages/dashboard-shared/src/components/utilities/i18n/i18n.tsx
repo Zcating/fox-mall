@@ -4,8 +4,8 @@ import { initReactI18next } from "react-i18next";
 
 import { defaultI18nOptions } from "../../../i18n/config";
 import translations from "../../../i18n/translations";
-import customI18nResources from "virtual:mercur/i18n";
-import config from "virtual:mercur/config";
+import customI18nResources from "virtual:fox-mall/i18n";
+import config from "virtual:fox-mall/config";
 
 function deepMerge(
   target: Record<string, any>,

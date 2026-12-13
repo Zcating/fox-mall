@@ -116,7 +116,7 @@ function splitZone(zone: string): { slot: string; placement: WidgetPlacement } {
 
 /**
  * Per-panel singleton mirroring Medusa's `DashboardApp`. Built once at app root
- * from the aggregated `virtual:mercur/{widgets,navigation}` modules; the zone
+ * from the aggregated `virtual:fox-mall/{widgets,navigation}` modules; the zone
  * hosts read from it via `useExtension()`.
  */
 export class ExtensionRegistry {

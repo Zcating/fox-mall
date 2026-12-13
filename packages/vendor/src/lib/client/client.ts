@@ -1,6 +1,6 @@
 import { createClient, InferClient, vendorAuth } from '@fox-mall/client'
 import { Routes } from '@fox-mall/core/_generated'
-import config from 'virtual:mercur/config'
+import config from 'virtual:fox-mall/config'
 
 import { assetUrl } from '../../utils/asset-url'
 import { clearAuthToken, getAuthHeaders } from './auth-token'

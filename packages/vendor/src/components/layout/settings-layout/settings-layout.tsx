@@ -8,7 +8,7 @@ import { Link, useLocation } from "react-router-dom";
 import { INavItem, NavItem } from "../nav-item";
 import { Shell } from "../shell";
 import { UserMenu } from "../user-menu";
-import menuItemsModule from "virtual:mercur/menu-items";
+import menuItemsModule from "virtual:fox-mall/menu-items";
 import {
   type NavGroup,
   type NavGroupItem,

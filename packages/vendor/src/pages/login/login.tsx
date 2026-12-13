@@ -14,7 +14,7 @@ import AvatarBox from "@components/common/logo-box/avatar-box";
 import { AuthLayout } from "@components/layout/auth-layout";
 import { useFeatureFlags, useSignInWithEmailPass } from "@hooks/api";
 import { isFetchError } from "@lib/is-fetch-error";
-import config from "virtual:mercur/config";
+import config from "virtual:fox-mall/config";
 
 const LoginSchema = z.object({
   email: z

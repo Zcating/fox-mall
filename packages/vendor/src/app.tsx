@@ -1,9 +1,9 @@
-import { customRoutes } from "virtual:mercur/routes";
-import widgets from "virtual:mercur/widgets";
-import navigation from "virtual:mercur/navigation";
-import customFields from "virtual:mercur/custom-fields";
-import layouts from "virtual:mercur/layouts";
-import preferences from "virtual:mercur/preferences";
+import { customRoutes } from "virtual:fox-mall/routes";
+import widgets from "virtual:fox-mall/widgets";
+import navigation from "virtual:fox-mall/navigation";
+import customFields from "virtual:fox-mall/custom-fields";
+import layouts from "virtual:fox-mall/layouts";
+import preferences from "virtual:fox-mall/preferences";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ExtensionProvider, resolveRouteOverrides } from "@fox-mall/dashboard-shared";

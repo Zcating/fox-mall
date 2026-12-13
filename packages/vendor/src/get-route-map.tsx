@@ -80,7 +80,7 @@ export function getRouteMap({
           children: [
             {
               // Pathless wrapper so every route below — including extension
-              // routes merged in from virtual:mercur/routes — is enforced
+              // routes merged in from virtual:fox-mall/routes — is enforced
               // without each one wiring its own guard element.
               element: <RoutePermissionGuard />,
               children: mergeRoutes(

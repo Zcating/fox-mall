@@ -12,7 +12,7 @@ import {
   useNavigation,
 } from "react-router-dom"
 
-import config from "virtual:mercur/config"
+import config from "virtual:fox-mall/config"
 
 import { TopbarActions, WidgetZone } from "@fox-mall/dashboard-shared"
 import { KeybindProvider } from "../../../providers/keybind-provider"

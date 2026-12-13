@@ -6,7 +6,7 @@ import { FormExtensionZone, useExtendableForm } from "@fox-mall/dashboard-shared
 import { MercurFeatureFlags } from "@fox-mall/types"
 import { Trans, useTranslation } from "react-i18next"
 import { Link, Navigate, useNavigate } from "react-router-dom"
-import config from "virtual:mercur/config"
+import config from "virtual:fox-mall/config"
 
 import { Form } from "@components/common/form"
 import AvatarBox from "@components/common/logo-box/avatar-box"

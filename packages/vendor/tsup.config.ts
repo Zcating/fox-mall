@@ -8,5 +8,5 @@ export default defineConfig({
   // Kept external so the host app bundles Medusa's fonts; Tailwind would inline it
   // and lose the relative font URLs.
   banner: { css: '@import "@medusajs/dashboard/css";' },
-  external: ["react", "react-dom", "react-router-dom", "virtual:mercur/config", "virtual:mercur/routes", "virtual:mercur/menu-items", "virtual:mercur/i18n", "virtual:mercur/widgets", "virtual:mercur/navigation", "virtual:mercur/custom-fields", "virtual:mercur/layouts", "virtual:mercur/preferences"],
+  external: ["react", "react-dom", "react-router-dom", "virtual:fox-mall/config", "virtual:fox-mall/routes", "virtual:fox-mall/menu-items", "virtual:fox-mall/i18n", "virtual:fox-mall/widgets", "virtual:fox-mall/navigation", "virtual:fox-mall/custom-fields", "virtual:fox-mall/layouts", "virtual:fox-mall/preferences"],
 });

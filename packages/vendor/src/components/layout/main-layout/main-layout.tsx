@@ -39,7 +39,7 @@ import {
 } from "../../../providers/sidebar-provider";
 import { UserMenu } from "../user-menu";
 import { useDocumentDirection } from "../../../hooks/use-document-direction";
-import menuItemsModule from "virtual:mercur/menu-items";
+import menuItemsModule from "virtual:fox-mall/menu-items";
 import {
   applyNavOverrides,
   groupNavItems,
