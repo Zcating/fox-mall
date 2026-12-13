@@ -10,7 +10,7 @@ export const getPaymentsFromOrder = (order: HttpTypes.AdminOrder) => {
 /**
  * Returns a limit for number of reservations that order can have.
  *
- * Mercur offers link inventory items to the offer (not the product variant),
+ * fox-mall offers link inventory items to the offer (not the product variant),
  * so `variant.inventory_items` is empty for offer-based orders. Count the
  * offer's `inventory_item_link` rows first — a kit offer reserves one
  * inventory item per link — and only fall back to the variant inventory

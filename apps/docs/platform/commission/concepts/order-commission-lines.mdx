@@ -1,10 +1,10 @@
 ---
 title: "Commission lines on orders"
 sidebarTitle: "Order commission lines"
-description: "What a commission line records, when Mercur writes and rewrites it, and how payouts read it."
+description: "What a commission line records, when fox-mall writes and rewrites it, and how payouts read it."
 ---
 
-A commission line is the resolved commission for one line item or one shipping method of an order. It’s derived data: Mercur computes it from the current rates and the order’s contents, writes it at checkout, and rewrites it whenever the order changes. Payouts read these lines to work out what the seller receives.
+A commission line is the resolved commission for one line item or one shipping method of an order. It’s derived data: fox-mall computes it from the current rates and the order’s contents, writes it at checkout, and rewrites it whenever the order changes. Payouts read these lines to work out what the seller receives.
 
 ## What a line records
 
@@ -36,7 +36,7 @@ The fields carry these values from the `system` provider:
 
 ## When lines are written
 
-Mercur writes lines at checkout and rewrites them when the order’s contents change. Both paths run `refreshOrderCommissionLinesWorkflow`:
+fox-mall writes lines at checkout and rewrites them when the order’s contents change. Both paths run `refreshOrderCommissionLinesWorkflow`:
 
 | Trigger | Where it runs |
 | --- | --- |

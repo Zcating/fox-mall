@@ -11,7 +11,7 @@ Run the checkout split yourself when you build a custom completion flow, or hook
 You need the following:
 
 - **A cart ready to complete**: items bought through offers, a shipping method for each seller that ships, and a payment session
-- **Mercur’s cart completion in place**: Mercur’s cart completion route already runs this workflow, so you only need your own route for a custom flow
+- **fox-mall’s cart completion in place**: fox-mall’s cart completion route already runs this workflow, so you only need your own route for a custom flow
 
 ## Complete a cart from a custom route
 
@@ -65,7 +65,7 @@ You need the following:
 
 ## Handle a failed payment authorization
 
-The workflow authorizes the payment session after it creates the orders. If authorization fails, the workflow rolls back: it deletes the group, and Medusa’s steps undo the orders, links, and reservations. Mercur’s own route answers `PAYMENT_AUTHORIZATION_ERROR` and `PAYMENT_REQUIRES_MORE_ERROR` with a `200` that carries the cart and the error, so the storefront can retry payment. Do the same in a custom route:
+The workflow authorizes the payment session after it creates the orders. If authorization fails, the workflow rolls back: it deletes the group, and Medusa’s steps undo the orders, links, and reservations. fox-mall’s own route answers `PAYMENT_AUTHORIZATION_ERROR` and `PAYMENT_REQUIRES_MORE_ERROR` with a `200` that carries the cart and the error, so the storefront can retry payment. Do the same in a custom route:
 
 ```ts
 import { MedusaError } from "@medusajs/framework/utils"

@@ -5,7 +5,7 @@ import { PaymentWebhookEvents } from "../../../../workflows/events"
 
 // Overrides Medusa's `/hooks/payment/:provider` route — plugin routes are
 // registered after core's, so this file wins the path. It is identical except
-// for the event name: emitting Mercur's own event keeps Medusa's
+// for the event name: emitting fox-mall's own event keeps Medusa's
 // `payment-webhook` subscriber — and with it the stock cart completion — out
 // of the marketplace checkout entirely.
 export const POST = async (req: MedusaRequest, res: MedusaResponse) => {

@@ -13,7 +13,7 @@ jest.setTimeout(60000)
 
 medusaIntegrationTestRunner({
   testSuite: ({ getContainer, api, dbConnection }) => {
-    describe("Admin - native product routes Mercur does not override", () => {
+    describe("Admin - native product routes fox-mall does not override", () => {
       let appContainer: MedusaContainer
       let productId: string
       let variantIds: string[]

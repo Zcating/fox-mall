@@ -16,7 +16,7 @@ export type EmitRefundRequestedWorkflowInput = {
 
 export const emitRefundRequestedWorkflowId = "emit-refund-requested"
 /**
- * A refund recorded in Mercur on an external-provider payment moved no money:
+ * A refund recorded in fox-mall on an external-provider payment moved no money:
  * the storefront that captured the payment has to execute it. This announces
  * it as `order.refund_requested`.
  */

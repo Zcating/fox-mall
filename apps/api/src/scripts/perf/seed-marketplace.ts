@@ -70,7 +70,7 @@ const LOOKUP_BATCH = 500
 const ENDPOINT = process.env.PERF_ENDPOINT || "https://mercur.medusajs.app"
 
 const SELLER_PASSWORD = "supersecret"
-const ADMIN_EMAIL = process.env.PERF_ADMIN_EMAIL || "admin@mercur.dev"
+const ADMIN_EMAIL = process.env.PERF_ADMIN_EMAIL || "admin@fox-mall.dev"
 const API_KEY_TITLE = "k6 load test"
 const SHIPPING_PROFILE_NAME = "Marketplace Shipping"
 const PROMO_CODE = "10OFF"
@@ -240,7 +240,7 @@ const sellerSpec = (index: number) => {
   return {
     index,
     name,
-    email: `perf-seller-${pad(index + 1, 4)}@mercur.dev`,
+    email: `perf-seller-${pad(index + 1, 4)}@fox-mall.dev`,
     country_code: SELLER_COUNTRIES[index % SELLER_COUNTRIES.length],
     standardOptionName: `${name} Standard`,
   }
@@ -380,7 +380,7 @@ async function setup(container: MedusaContainer): Promise<SetupResult> {
     input: {
       selector: { id: store.id },
       update: {
-        name: "Mercur Load Test Marketplace",
+        name: "fox-mall Load Test Marketplace",
         default_sales_channel_id: salesChannel.id,
         default_region_id: regionByName.get(REGIONS[0].name)!.id,
       },
@@ -864,7 +864,7 @@ async function seedProducts(
     return value.id
   }
 
-  // Mercur's wrapper passes these through to Medusa's createProductsWorkflow,
+  // fox-mall's wrapper passes these through to Medusa's createProductsWorkflow,
   // which links the product to the sales channel and shipping profile.
   type SeedProduct = CreateProductDTO & {
     sales_channels: { id: string }[]

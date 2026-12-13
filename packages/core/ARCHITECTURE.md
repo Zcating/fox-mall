@@ -13,7 +13,7 @@ The plugin contributes:
 - Custom data modules (sellers, members, invites, commissions, payouts,
   attributes, vendor-product attributes, custom fields, embedded
   admin/vendor dashboards, codegen).
-- Module links that associate Mercur entities with first-party Medusa
+- Module links that associate fox-mall entities with first-party Medusa
   entities (product, order, cart, fulfillment, inventory, promotion,
   etc.).
 - HTTP routes for three scopes: `/admin/*` (marketplace operator),
@@ -88,10 +88,10 @@ The plugin contributes:
 It returns an `InputConfigWithArrayModules` produced by
 `defineConfig(...)` and is responsible for:
 
-- Forwarding user `projectConfig.http`, including the Mercur-specific
+- Forwarding user `projectConfig.http`, including the fox-mall-specific
   `vendorCors` extension typed on `MercurInputConfig`.
 - Disabling the legacy Medusa admin app by default
-  (`admin.disable: true`) so the Mercur admin dashboard can be served
+  (`admin.disable: true`) so the fox-mall admin dashboard can be served
   in its place.
 - Enabling the `rbac` feature flag unless explicitly overridden.
 - Idempotently appending Medusa's `rbac` module and the `@fox-mall/core`
@@ -128,7 +128,7 @@ Conventions:
 ## Module Links (`src/links/`)
 
 Module links are the marketplace's seams. They use
-`defineLink(...)` to wire Mercur tables to Medusa core tables (and to
+`defineLink(...)` to wire fox-mall tables to Medusa core tables (and to
 each other) without breaking module isolation. Notable links:
 
 - `product-seller-link`, `order-seller-link`, `promotion-seller-link`,
@@ -140,7 +140,7 @@ each other) without breaking module isolation. Notable links:
   `payout-seller-link`, `order-payout-link` -- attach core entities to
   a `Seller`.
 - `line-item-commission-line-link`, `order-group-cart-link`,
-  `order-group-order-link` -- wire Mercur-specific entities into the
+  `order-group-order-link` -- wire fox-mall-specific entities into the
   cart/order graph.
 - `category-attribute-link`, `seller-attribute-link`,
   `seller-attribute-value-link`, `product-attribute-value-link`,

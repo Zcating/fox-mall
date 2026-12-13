@@ -1,20 +1,20 @@
 ---
-title: "Self-host Mercur"
+title: "Self-host fox-mall"
 sidebarTitle: "Self-host"
-description: "Deploy a Mercur marketplace to your own infrastructure: the API, the panels, and the databases behind them."
+description: "Deploy a fox-mall marketplace to your own infrastructure: the API, the panels, and the databases behind them."
 ---
 
-This guide covers the general steps to self-host a Mercur marketplace. Mercur is a
+This guide covers the general steps to self-host a fox-mall marketplace. fox-mall is a
 Medusa plugin, so deployment follows Medusa's model, with one addition: the Vendor
 panel is a separate app. Apply these steps to the hosting provider of your choice.
 
 ## What you'll deploy
 
-A Mercur marketplace has several parts.
+A fox-mall marketplace has several parts.
 
 - **PostgreSQL:** the primary database.
 - **Redis:** session storage, the event bus, the workflow engine, and caching.
-- **Mercur API:** a Medusa server running the Mercur plugin. You deploy it twice, one instance in server mode and one in worker mode.
+- **fox-mall API:** a Medusa server running the fox-mall plugin. You deploy it twice, one instance in server mode and one in worker mode.
 - **Admin panel:** served by the API server.
 - **Vendor panel:** a separate static app that talks to the Vendor API.
 - **Storefront (optional):** your own frontend on the Store API.

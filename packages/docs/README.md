@@ -1,6 +1,6 @@
 # @fox-mall/docs
 
-Bundled Mercur documentation, shipped as a dependency so AI agents can read it
+Bundled fox-mall documentation, shipped as a dependency so AI agents can read it
 locally — offline and version-matched to the installed packages.
 
 ## For agents

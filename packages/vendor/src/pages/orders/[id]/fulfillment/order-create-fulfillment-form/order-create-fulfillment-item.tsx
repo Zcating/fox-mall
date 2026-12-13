@@ -11,7 +11,7 @@ import { getFulfillableQuantity } from "@lib/order-item"
 import { CreateFulfillmentSchema } from "./constants"
 import { InformationCircleSolid } from "@medusajs/icons"
 
-// In Mercur inventory is owned by the offer's inventory item link
+// In fox-mall inventory is owned by the offer's inventory item link
 // (per-seller), exposing per-location stock levels. The create-fulfillment
 // row reads available / in-stock quantities from there — the same source the
 // allocate-items flow uses — rather than the product variant, which is not

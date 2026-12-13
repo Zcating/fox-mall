@@ -13,8 +13,8 @@
     "ecommerce",
     "marketplace-types"
   ],
-  "description": "Type definitions for Mercur",
-  "author": "Mercur",
+  "description": "Type definitions for fox-mall",
+  "author": "fox-mall",
   "license": "MIT",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

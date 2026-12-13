@@ -6,7 +6,7 @@ const clients = new Map<string, Stripe>()
 export function getStripeClient(apiKey: string): Stripe {
   let client = clients.get(apiKey)
   if (!client) {
-    client = new Stripe(apiKey, { appInfo: { name: "Mercur Stripe connector" } })
+    client = new Stripe(apiKey, { appInfo: { name: "fox-mall Stripe connector" } })
     clients.set(apiKey, client)
   }
   return client

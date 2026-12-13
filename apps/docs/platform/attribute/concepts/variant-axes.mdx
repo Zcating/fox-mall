@@ -4,7 +4,7 @@ sidebarTitle: "Variant axes"
 description: "How a multi_select axis attribute mirrors a native Medusa ProductOption, and how products pick a subset of its values."
 ---
 
-A variant axis is a `multi_select` attribute that a product varies along, such as Size or Color. Mercur doesn’t invent its own variant system: each axis is backed by a native Medusa `ProductOption`, so variants, carts, and orders keep working the way Medusa expects while operators manage sizes and colors as catalog attributes.
+A variant axis is a `multi_select` attribute that a product varies along, such as Size or Color. fox-mall doesn’t invent its own variant system: each axis is backed by a native Medusa `ProductOption`, so variants, carts, and orders keep working the way Medusa expects while operators manage sizes and colors as catalog attributes.
 
 <img className="block dark:hidden" src="/images/figures/attribute-variant-axis-light.svg" alt="The Size axis attribute maps each value to a Medusa option value, S to optval_01JD8Q1 and so on, and the Linen shirt selects only S and M, so its variants behind it are S and M." />
 <img className="hidden dark:block" src="/images/figures/attribute-variant-axis-dark.svg" alt="The Size axis attribute maps each value to a Medusa option value, S to optval_01JD8Q1 and so on, and the Linen shirt selects only S and M, so its variants behind it are S and M." />
@@ -39,7 +39,7 @@ This run creates the `Size` attribute, a global `Size` option with values `S`, `
 
 ## Global options and exclusive options
 
-Since Medusa 2.16, a product option can be shared by several products, and products attach to it. Mercur uses both kinds of option Medusa offers:
+Since Medusa 2.16, a product option can be shared by several products, and products attach to it. fox-mall uses both kinds of option Medusa offers:
 
 | Axis | Option created | `is_exclusive` | Shared by |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ The product now has the `Size` option restricted to two values. You change the s
 
 ## Variants bind to the option by title
 
-Attaching an axis doesn’t create variants. You create variants yourself, and each one names its option values by option title, for example `options: { Size: "M" }`. Mercur’s `createProductsWorkflow` takes `attributes` and `variants` together, attaches the axes first, and then creates the variants against them.
+Attaching an axis doesn’t create variants. You create variants yourself, and each one names its option values by option title, for example `options: { Size: "M" }`. fox-mall’s `createProductsWorkflow` takes `attributes` and `variants` together, attaches the axes first, and then creates the variants against them.
 
 <Note>
   A product with no axis still needs an option for Medusa to accept variants. `createProductsWorkflow` gives every new product a placeholder `__default__` option and removes it once a real axis is attached.

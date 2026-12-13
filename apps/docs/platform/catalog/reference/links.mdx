@@ -1,10 +1,10 @@
 ---
 title: "Catalog module links"
 sidebarTitle: "Links"
-description: "Every Mercur link on Product module models: both sides, cardinality, source file, and how to query it."
+description: "Every fox-mall link on Product module models: both sides, cardinality, source file, and how to query it."
 ---
 
-Mercur connects Medusa's Product module to its own modules through module links defined in `packages/core/src/links`. Read across a link with `query.graph` and the link's alias. Read-only links have no pivot table: they resolve from a foreign key column on one side, and you change them by updating that column.
+fox-mall connects Medusa's Product module to its own modules through module links defined in `packages/core/src/links`. Read across a link with `query.graph` and the link's alias. Read-only links have no pivot table: they resolve from a foreign key column on one side, and you change them by updating that column.
 
 Resolve `query` from the container before you run the examples:
 
@@ -194,7 +194,7 @@ const { data } = await query.graph({
 
 ## ProductCategory and ProductCollection images
 
-Categories and collections own gallery and icon images from Mercur's media module.
+Categories and collections own gallery and icon images from fox-mall's media module.
 
 - **Sides**: `ProductCategory` (one) to `MediaImage` (many), and `ProductCollection` (one) to `MediaImage` (many)
 - **Alias**: `media_images` on both

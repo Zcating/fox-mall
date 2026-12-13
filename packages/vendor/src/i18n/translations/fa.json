@@ -3894,7 +3894,7 @@
       "manageEntities": "مدیریت موجودیت‌ها",
       "manageLocales": "مدیریت زبان‌ها"
     },
-    "subtitle": "ترجمه‌های داده‌های خود در Mercur را مدیریت کنید",
+    "subtitle": "ترجمه‌های داده‌های خود در fox-mall را مدیریت کنید",
     "list": {
       "metrics": "{{translated}} از {{total}} ترجمه"
     },
@@ -4088,7 +4088,7 @@
         "accountNameRequired": "لطفاً نام حساب را وارد کنید"
       },
       "preview": {
-        "title": "به Mercur خوش آمدید",
+        "title": "به fox-mall خوش آمدید",
         "description": "پرتال همه‌کاره فروشندگان شما برای مدیریت فروشگاه، محصولات، سفارش‌ها و پرداخت‌ها.",
         "placeholder": "پیش‌نمایش برنامه"
       }
@@ -4153,7 +4153,7 @@
   "auth": {
     "login": {
       "authenticationFailed": "احراز هویت ناموفق بود",
-      "cloud": "ورود با Mercur"
+      "cloud": "ورود با fox-mall"
     }
   }
 }

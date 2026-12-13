@@ -33,7 +33,7 @@ The Product Attribute module covers the full life of a catalog attribute:
 An attribute reaches a product in four steps:
 
 1. An operator runs `createProductAttributesWorkflow`. For a variant axis, it also creates a global `ProductOption` with the same values.
-2. A product is created with Mercur’s `createProductsWorkflow`, or edited with `createAndLinkProductAttributesToProductWorkflow`, and picks the attributes and values it uses.
+2. A product is created with fox-mall’s `createProductsWorkflow`, or edited with `createAndLinkProductAttributesToProductWorkflow`, and picks the attributes and values it uses.
 3. Selected values link to the product. For an axis, the product also gets the option with only the selected subset of values.
 4. Variants bind to the axis option by its title, for example `{ Size: "M" }`, and the storefront filters products by those option values.
 

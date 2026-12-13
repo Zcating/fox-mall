@@ -144,10 +144,10 @@ const hasAnyPermission = (req: AuthenticatedMedusaRequest) =>
   Object.values(req.permissions ?? {}).some((right) => !!right)
 
 /**
- * Guards the core Medusa admin routes Mercur exposes. The map is Mercur's own
+ * Guards the core Medusa admin routes fox-mall exposes. The map is fox-mall's own
  * and deliberately independent of Medusa's route `policies` declarations.
  *
- * Mercur-owned routes carry their own `requirePermission` middleware and are
+ * fox-mall-owned routes carry their own `requirePermission` middleware and are
  * not in the table. Any other admin path the table does not know is only let
  * through to an actor that holds at least one permission, so a role with an
  * empty grant cannot reach handlers the table missed.

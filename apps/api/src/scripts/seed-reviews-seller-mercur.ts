@@ -4,7 +4,7 @@ import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { MercurModules } from "@fox-mall/types"
 
 /**
- * Seed seller reviews for the demo seller behind member `seller@mercur.dev`.
+ * Seed seller reviews for the demo seller behind member `seller@fox-mall.dev`.
  *
  * Only seller-reference reviews are seeded: the vendor panel surfaces reviews
  * through the seller↔review link, so product reviews would never show there.
@@ -17,7 +17,7 @@ import { MercurModules } from "@fox-mall/types"
  *   bun --cwd apps/api run medusa exec ./src/scripts/seed-reviews-seller-mercur.ts
  */
 
-const SELLER_MEMBER_EMAIL = "seller@mercur.dev"
+const SELLER_MEMBER_EMAIL = "seller@fox-mall.dev"
 
 type ReviewSeed = {
   rating: number
@@ -105,9 +105,9 @@ export default async function seedReviewsForMercurSeller({
   if (!customers.length) {
     logger.info("No customers found, creating demo customers...")
     const created = await customerModule.createCustomers([
-      { email: "ava.reviewer@mercur.dev", first_name: "Ava", last_name: "Nguyen" },
-      { email: "liam.reviewer@mercur.dev", first_name: "Liam", last_name: "Meyer" },
-      { email: "sofia.reviewer@mercur.dev", first_name: "Sofia", last_name: "Rossi" },
+      { email: "ava.reviewer@fox-mall.dev", first_name: "Ava", last_name: "Nguyen" },
+      { email: "liam.reviewer@fox-mall.dev", first_name: "Liam", last_name: "Meyer" },
+      { email: "sofia.reviewer@fox-mall.dev", first_name: "Sofia", last_name: "Rossi" },
     ])
     customers = created.map((c) => ({ id: c.id }))
   }

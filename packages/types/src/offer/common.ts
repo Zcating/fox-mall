@@ -94,7 +94,7 @@ export interface OfferDTO {
    * Joined through the writable `offer ↔ price` list-link defined in
    * `packages/core/src/links/offer-price-link.ts`. Carries the offer's
    * Price rows on the variant's shared `PriceSet` (filtered by the
-   * `offer_id` `PriceRule` Mercur stamps on every offer-owned row).
+   * `offer_id` `PriceRule` fox-mall stamps on every offer-owned row).
    */
   prices?: OfferPriceDTO[]
   /**

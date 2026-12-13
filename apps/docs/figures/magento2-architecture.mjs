@@ -42,7 +42,7 @@ export default {
   name: "magento2-architecture",
   width: 1040,
   height: 964,
-  alt: "Magento 2, running the nine Mercur modules, sits above Mercur, running @fox-mall/magento2-connector-plugin beside the marketplace modules. Between them are three channels: the Admin API with a secret key and the Store API with a publishable key, which Magento calls, and signed webhooks to POST /mercur/webhook, which Mercur sends.",
+  alt: "Magento 2, running the nine fox-mall modules, sits above fox-mall, running @fox-mall/magento2-connector-plugin beside the marketplace modules. Between them are three channels: the Admin API with a secret key and the Store API with a publishable key, which Magento calls, and signed webhooks to POST /mercur/webhook, which fox-mall sends.",
   draw(f) {
     const magento = f.panel({ x: X, y: 48, w: W, name: "magento" }, (p) => {
       p.header({ h: 68, marker: "hi", title: "Magento 2", note: "mercurjs/magento2-connector" })
@@ -72,7 +72,7 @@ export default {
     CHANNELS.forEach((_, i) => f.wire([[cx(i) + cw / 2, chanBottom], [cx(i) + cw / 2, mercurTop]]))
 
     const mercur = f.panel({ x: X, y: mercurTop, w: W, name: "mercur" }, (p) => {
-      p.header({ h: 68, marker: "hi", title: "Mercur API", note: "withMercur()" })
+      p.header({ h: 68, marker: "hi", title: "fox-mall API", note: "withMercur()" })
       let y = 68 + 14
       const rows = [
         { label: "Plugin", sub: "@fox-mall/magento2-connector-plugin", tags: PLUGIN },

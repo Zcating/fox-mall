@@ -1,16 +1,16 @@
 ---
 title: "Architecture"
-description: "What runs where in a Mercur project, which package does what, and where your own code goes."
+description: "What runs where in a fox-mall project, which package does what, and where your own code goes."
 ---
 
-Mercur is a [Medusa](https://medusajs.com) application with a marketplace layer on top. One Node process serves three HTTP APIs, two React panels and your storefront call it through a typed client, and PostgreSQL stores all data. This page lists each piece, the package it ships in, and where your own code fits.
+fox-mall is a [Medusa](https://medusajs.com) application with a marketplace layer on top. One Node process serves three HTTP APIs, two React panels and your storefront call it through a typed client, and PostgreSQL stores all data. This page lists each piece, the package it ships in, and where your own code fits.
 
-<img className="block dark:hidden" src="/images/figures/architecture-layers-light.svg" alt="Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers." />
-<img className="hidden dark:block" src="/images/figures/architecture-layers-dark.svg" alt="Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers." />
+<img className="block dark:hidden" src="/images/figures/architecture-layers-light.svg" alt="fox-mall's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers." />
+<img className="hidden dark:block" src="/images/figures/architecture-layers-dark.svg" alt="fox-mall's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers." />
 
 ## How a request runs
 
-Mercur keeps Medusa’s layers as they are, so [Medusa’s architecture guide](https://docs.medusajs.com/learn/introduction/architecture) applies to every Mercur project. A request passes through four layers:
+fox-mall keeps Medusa’s layers as they are, so [Medusa’s architecture guide](https://docs.medusajs.com/learn/introduction/architecture) applies to every fox-mall project. A request passes through four layers:
 
 1. **API route**: an HTTP handler under `/admin`, `/vendor`, or `/store`. Middleware authenticates the caller first; on `/vendor` it also resolves the caller’s seller before any handler runs, including handlers you add.
 2. **Workflow**: the handler runs a workflow for every write. Each step has a compensation function, so when a step fails, the steps before it roll back.
@@ -26,11 +26,11 @@ Checkout uses all four layers in a single request. `completeCartWithSplitOrdersW
 
 ## Backend packages
 
-The backend is one Medusa server. Mercur adds a plugin and providers to it; it doesn’t replace or fork the framework.
+The backend is one Medusa server. fox-mall adds a plugin and providers to it; it doesn’t replace or fork the framework.
 
 ### Medusa
 
-Medusa is the commerce engine: products, pricing, carts, orders, payments, fulfillment, promotions, and the module, workflow, and event system the rest of Mercur is built on. Anything in [Medusa’s documentation](https://docs.medusajs.com/learn) works in a Mercur project.
+Medusa is the commerce engine: products, pricing, carts, orders, payments, fulfillment, promotions, and the module, workflow, and event system the rest of fox-mall is built on. Anything in [Medusa’s documentation](https://docs.medusajs.com/learn) works in a fox-mall project.
 
 ### `@fox-mall/core`
 
@@ -63,12 +63,12 @@ PostgreSQL is the only supported database. The starter `medusa-config.ts` uses R
 
 ## Providers
 
-Mercur doesn’t choose your payment gateway, carrier, email service, or search engine. Each integration sits behind a provider interface, and you pick the implementation in `medusa-config.ts`:
+fox-mall doesn’t choose your payment gateway, carrier, email service, or search engine. Each integration sits behind a provider interface, and you pick the implementation in `medusa-config.ts`:
 
 | Concern | Provider interface | Available implementations |
 | --- | --- | --- |
 | Payments | Medusa payment module | Stripe, or your own provider |
-| Seller payouts | Mercur payout module, one provider per marketplace | `@fox-mall/stripe-connector-plugin` (Stripe Connect), the built-in `system` provider for development |
+| Seller payouts | fox-mall payout module, one provider per marketplace | `@fox-mall/stripe-connector-plugin` (Stripe Connect), the built-in `system` provider for development |
 | Fulfillment | Medusa fulfillment module | Manual, or a carrier provider |
 | Notifications | Medusa notification module | Local, SendGrid |
 | Files | Medusa file module | Local, S3 |
@@ -144,7 +144,7 @@ The UI primitives both panels are built from: forms, tabbed create flows, data t
 
 ## Client packages
 
-Every Mercur client, the panels included, talks to the backend over HTTP through the same typed client.
+Every fox-mall client, the panels included, talks to the backend over HTTP through the same typed client.
 
 ### `@fox-mall/client`
 
@@ -167,7 +167,7 @@ const { sellers } = await client.admin.sellers.query({ limit: 20 })
 
 ### `@fox-mall/types`
 
-Mercur’s entity and HTTP types (sellers, offers, commissions, payouts, order groups), plus re-exports of Medusa’s types. A storefront can type its responses with this package without importing the backend.
+fox-mall’s entity and HTTP types (sellers, offers, commissions, payouts, order groups), plus re-exports of Medusa’s types. A storefront can type its responses with this package without importing the backend.
 
 [Source](https://github.com/mercurjs/mercur/tree/main/packages/types)
 
@@ -209,7 +209,7 @@ These docs as an installable package with an `llms.txt` index, for agents that w
 
 ## Where your code goes
 
-Your code lives next to Mercur’s in the same project, and nothing requires a fork. Each kind of change has one place to go:
+Your code lives next to fox-mall’s in the same project, and nothing requires a fork. Each kind of change has one place to go:
 
 <img className="block dark:hidden" src="/images/figures/extension-zones-light.svg" alt="Stacked panels for Blocks, Panels, and Backend, with an Extensions table in front listing one file per zone: a workflow hook, an API route, a module, a custom field, a page, and a widget, each with its typed target." />
 <img className="hidden dark:block" src="/images/figures/extension-zones-dark.svg" alt="Stacked panels for Blocks, Panels, and Backend, with an Extensions table in front listing one file per zone: a workflow hook, an API route, a module, a custom field, a page, and a widget, each with its typed target." />
@@ -228,8 +228,8 @@ Your code lives next to Mercur’s in the same project, and nothing requires a f
 
 These decisions explain the shape of the packages above:
 
-- **A Mercur project is a Medusa project**: Mercur adds modules, routes, and workflows to Medusa and changes none of its layers
-- **Modules don’t import each other**: links connect them, so you can replace Mercur’s commission module or remove a module you don’t use
+- **A fox-mall project is a Medusa project**: fox-mall adds modules, routes, and workflows to Medusa and changes none of its layers
+- **Modules don’t import each other**: links connect them, so you can replace fox-mall’s commission module or remove a module you don’t use
 - **Integrations are providers**: payments, payouts, fulfillment, notifications, files, and search each sit behind an interface you implement or swap
 - **Seller scoping runs before handlers**: `/vendor` middleware resolves the seller before your code runs
 - **Types come from the backend**: codegen reads your routes, the client reads the generated types, and the panels use the client

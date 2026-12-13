@@ -431,7 +431,7 @@ const Item = ({
   const hasUnfulfilledItems =
     item.quantity - (item.detail?.fulfilled_quantity ?? 0) > 0
 
-  // `offer` is wired through Mercur's order-line-item-offer link but isn't in
+  // `offer` is wired through fox-mall's order-line-item-offer link but isn't in
   // Medusa's public AdminOrderLineItem type. Pull it off the runtime shape.
   const offerSku =
     (item as unknown as { offer?: { sku?: string | null } }).offer?.sku ?? null

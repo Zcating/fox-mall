@@ -1,12 +1,12 @@
 <br>
 <p align="center">
   <a href="https://github.com/mercurjs/mercur">
-    <img width="100%" alt="Mercur Admin Vendor Storefonrt" src="https://github.com/user-attachments/assets/4a0c801b-1d69-40dc-a075-f96a97774079" />
+    <img width="100%" alt="fox-mall Admin Vendor Storefonrt" src="https://github.com/user-attachments/assets/4a0c801b-1d69-40dc-a075-f96a97774079" />
   </a>
 </p>
 
 <h1 align="center">
-  Mercur
+  fox-mall
 </h1>
 
 <div align="center">
@@ -32,19 +32,19 @@
 
 </div>
 
-## What is Mercur
+## What is fox-mall
 
 <img width="100%" alt="demo-screen" src="https://github.com/user-attachments/assets/8b73163c-230a-46c4-b86c-fed4fa339964" />
 
-**Mercur** is an open-source, headless platform for building multi-vendor marketplaces. Add vendor onboarding, multi-vendor catalogs, offers, commissions, and automated payouts on top of a commerce core you can change at its foundation. Run B2C, B2B, and hybrid marketplaces without choosing between a profit-draining SaaS platform and a build from scratch.
+**fox-mall** is an open-source, headless platform for building multi-vendor marketplaces. Add vendor onboarding, multi-vendor catalogs, offers, commissions, and automated payouts on top of a commerce core you can change at its foundation. Run B2C, B2B, and hybrid marketplaces without choosing between a profit-draining SaaS platform and a build from scratch.
 
 - **Own your marketplace, no fees**: Self-host on your own infrastructure with full source access. No percentage of GMV, no per-transaction cut, no vendor lock-in — your data, your customers, and your roadmap stay yours.
 - **Built for the marketplace model**: Vendor onboarding, multi-vendor catalogs, offers, commissions, and automated payouts are built in — multiple sellers can list offers against the same product, so you're not rebuilding marketplace logic on top of a single-seller commerce engine.
 - **Headless and customizable, no forks**: TypeScript, event-driven, and API-first — serve any storefront or frontend. Extend or override workflows, products, and vendor rules through a composable architecture built for the most complex B2B and multi-vendor models, without patching the core.
-- **Standing on [Medusa](https://medusajs.com/)**: Inherit a mature, battle-tested commerce core — catalog, orders, payments, shipping, tax, and stock — instead of reinventing it. Mercur adds the marketplace layer on top of **[Medusa](https://medusajs.com/)**.
+- **Standing on [Medusa](https://medusajs.com/)**: Inherit a mature, battle-tested commerce core — catalog, orders, payments, shipping, tax, and stock — instead of reinventing it. fox-mall adds the marketplace layer on top of **[Medusa](https://medusajs.com/)**.
 - **Production-ready and AI-native**: Run real marketplaces in production today, on an architecture designed for AI-assisted development — an introspectable, API-first stack that works hand in hand with your AI coding tools.
 
-![Mercur Use Cases](https://github.com/user-attachments/assets/808e283e-6d42-4c9f-bcd7-53c318f6f1e3)
+![fox-mall Use Cases](https://github.com/user-attachments/assets/808e283e-6d42-4c9f-bcd7-53c318f6f1e3)
 
 <!-- GETTING STARTED -->
 
@@ -54,7 +54,7 @@ To get a local marketplace up and running, please follow these simple steps.
 
 ### Prerequisites
 
-Here's what you need to run Mercur.
+Here's what you need to run fox-mall.
 
 - Node.js (Version: >=20.x)
 - PostgreSQL (Version: >=13.x)
@@ -65,7 +65,7 @@ Here's what you need to run Mercur.
 
 ### Setup
 
-1. Create a new Mercur project
+1. Create a new fox-mall project
 
    ```sh
    bun create mercur-app@latest my-marketplace
@@ -83,7 +83,7 @@ Here's what you need to run Mercur.
    - Admin Panel: `http://localhost:9000/dashboard`
    - Vendor Panel: `http://localhost:9000/seller`
 
-   Your marketplace comes seeded with a demo store out of the box — a ready-to-go seller (`seller@mercur.dev` / `supersecret`) with a full catalog of products and offers, so you can explore the admin and vendor panels immediately. Sign in to the Vendor Panel with those credentials, or manage everything from the Admin Panel.
+   Your marketplace comes seeded with a demo store out of the box — a ready-to-go seller (`seller@fox-mall.dev` / `supersecret`) with a full catalog of products and offers, so you can explore the admin and vendor panels immediately. Sign in to the Vendor Panel with those credentials, or manage everything from the Admin Panel.
 
 ### Built With
 
@@ -97,27 +97,27 @@ Here's what you need to run Mercur.
 
 ## Architecture
 
-Mercur is modular. Each piece is a separate, independently deployable app that talks to the core over APIs.
+fox-mall is modular. Each piece is a separate, independently deployable app that talks to the core over APIs.
 
-- **Mercur Core**: the marketplace engine on top of Medusa, with vendors, commissions, payouts, and multi-vendor primitives.
+- **fox-mall Core**: the marketplace engine on top of Medusa, with vendors, commissions, payouts, and multi-vendor primitives.
 - **Admin Panel**: marketplace operators manage vendors, catalog, categories, commissions, and rules.
 - **Vendor Panel**: sellers manage their products, orders, and payouts.
 - **Storefronts**: customer-facing B2C/B2B apps with multi-vendor browsing, cart, and checkout.
 
-<img width="100%" alt="Mercur Admin Vendor Storefonrt" src="https://github.com/user-attachments/assets/cda889e8-03fe-4ac1-9999-3c798bc61f5f" />
+<img width="100%" alt="fox-mall Admin Vendor Storefonrt" src="https://github.com/user-attachments/assets/cda889e8-03fe-4ac1-9999-3c798bc61f5f" />
 
 
 ## What's in this repo
 
-This is the Mercur development monorepo: the `@fox-mall/core` plugin, the React + Vite admin and vendor dashboards, the `@fox-mall/cli`, the typed API client, the dashboard SDK, the Stripe Connect payout provider, and the cross-package integration suites. If you just want to build a marketplace, run `bun create mercur-app@latest` (see [Getting Started](#getting-started)) - clone this repo only when you want to contribute to Mercur itself.
+This is the fox-mall development monorepo: the `@fox-mall/core` plugin, the React + Vite admin and vendor dashboards, the `@fox-mall/cli`, the typed API client, the dashboard SDK, the Stripe Connect payout provider, and the cross-package integration suites. If you just want to build a marketplace, run `bun create mercur-app@latest` (see [Getting Started](#getting-started)) - clone this repo only when you want to contribute to fox-mall itself.
 
 ## Deployment
 
-Because Mercur is a plain Node.js application backed by PostgreSQL and Redis, it deploys the same way whether you ship it as a container, orchestrate it with Kubernetes, push it to a managed cloud, or lock it inside an air-gapped network. There's no proprietary runtime to adopt and no hosting tier you're forced onto, so where your marketplace lives and where its data sits stay entirely under your control. Prefer a managed backend? Mercur also deploys to [Medusa Cloud](https://medusajs.com/pricing/) with push-to-deploy and auto-scaling.
+Because fox-mall is a plain Node.js application backed by PostgreSQL and Redis, it deploys the same way whether you ship it as a container, orchestrate it with Kubernetes, push it to a managed cloud, or lock it inside an air-gapped network. There's no proprietary runtime to adopt and no hosting tier you're forced onto, so where your marketplace lives and where its data sits stay entirely under your control. Prefer a managed backend? fox-mall also deploys to [Medusa Cloud](https://medusajs.com/pricing/) with push-to-deploy and auto-scaling.
 
 ## License
 
-This repository is **Mercur core**, licensed under the [MIT License](./LICENSE) and fully open source. It's the marketplace engine on top of [Medusa](https://medusajs.com) — vendors, multi-vendor catalogs, offers, commissions, and payouts, with the admin and vendor dashboards and APIs to run a marketplace yourself.
+This repository is **fox-mall core**, licensed under the [MIT License](./LICENSE) and fully open source. It's the marketplace engine on top of [Medusa](https://medusajs.com) — vendors, multi-vendor catalogs, offers, commissions, and payouts, with the admin and vendor dashboards and APIs to run a marketplace yourself.
 
 **Mercur Enterprise** adds a licensed suite of advanced modules (EAN matching & deduplication, a Buy Box / winning-offer engine, master-data governance, multi-channel stock sync, automated split payouts, vendor KYC, and much more), all maintained, tested, and upgraded by the core team. You deploy and run Enterprise on your own infrastructure, exactly like the open-source core.
 
@@ -127,11 +127,11 @@ It comes backed by a direct support relationship with the people who build the p
 
 ## Professional services
 
-Mercur is built and maintained by [Rigby](https://rigbyjs.com), a team that has designed, built, and launched multi-vendor marketplaces in production. If you'd rather not do it alone, we work alongside your engineers — from architecture reviews and integrating Mercur with your existing stack to hardening, scaling, and getting your marketplace live on schedule. [Talk to our team](https://www.mercurjs.com/contact).
+Mercur is built and maintained by [Rigby](https://rigbyjs.com), a team that has designed, built, and launched multi-vendor marketplaces in production. If you'd rather not do it alone, we work alongside your engineers — from architecture reviews and integrating fox-mall with your existing stack to hardening, scaling, and getting your marketplace live on schedule. [Talk to our team](https://www.mercurjs.com/contact).
 
 ## Contribution
 
-Mercur is an Open Source project and we encourage everyone to help us make it better. If you are interested in contributing to the project, please read our [Contributing Guide](./CONTRIBUTING.md) and [Code of Conduct](./CODE_OF_CONDUCT.md).
+fox-mall is an Open Source project and we encourage everyone to help us make it better. If you are interested in contributing to the project, please read our [Contributing Guide](./CONTRIBUTING.md) and [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 If you have any questions about contributing, please join our [Discord server](https://discord.gg/hnZBzc4NJU) - we are happy to help you!
 
@@ -139,12 +139,12 @@ Discovered a 🐛 or have feature suggestion? Feel free to [create an issue](htt
 
 ## Upgrades
 
-Follow the [Release Notes](https://github.com/mercurjs/mercur/releases) to keep your Mercur marketplace up-to-date.
+Follow the [Release Notes](https://github.com/mercurjs/mercur/releases) to keep your fox-mall marketplace up-to-date.
 
 ## Contributors
 
 <a href="https://github.com/mercurjs/mercur/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=mercurjs/mercur" alt="Mercur contributors" />
+  <img src="https://contrib.rocks/image?repo=mercurjs/mercur" alt="fox-mall contributors" />
 </a>
 
 ## Star history

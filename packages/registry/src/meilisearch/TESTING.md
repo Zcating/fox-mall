@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Meilisearch block provides full-text product search for multi-vendor Mercur marketplaces. This document covers the test suite architecture, how to run tests, and how to extend coverage.
+The Meilisearch block provides full-text product search for multi-vendor fox-mall marketplaces. This document covers the test suite architecture, how to run tests, and how to extend coverage.
 
 ## Test Architecture
 

@@ -1,7 +1,7 @@
 ---
 title: "Create a master product from server code"
 sidebarTitle: "Create a master product"
-description: "Add a product to the shared catalog with Mercur's createProductsWorkflow, including attributes, variants, and an allowlist."
+description: "Add a product to the shared catalog with fox-mall's createProductsWorkflow, including attributes, variants, and an allowlist."
 ---
 
 Run `createProductsWorkflow` to add a product to the shared catalog from a custom route, a seed script, or an import job. It creates the product and its variants, attaches attributes, links any stores you name, and records the submission.
@@ -10,7 +10,7 @@ Run `createProductsWorkflow` to add a product to the shared catalog from a custo
 
 You need the following in place:
 
-- A Mercur server with `@fox-mall/core` installed
+- A fox-mall server with `@fox-mall/core` installed
 - The ids of any [attributes](/platform/attribute/overview) and stores you want to reference
 
 <Warning>
@@ -45,7 +45,7 @@ You need the following in place:
     }
     ```
 
-    `created_by` is required. Mercur stores it on the `PRODUCT_ADD` change as the submitter. Without a `status`, the product starts as `draft`.
+    `created_by` is required. fox-mall stores it on the `PRODUCT_ADD` change as the submitter. Without a `status`, the product starts as `draft`.
   </Step>
   <Step title="Add attributes and variants">
     Pass `attributes` instead of native `options`. A `multi_select` attribute with `is_variant_axis` becomes the option that variants bind to by title.
@@ -86,7 +86,7 @@ You need the following in place:
 
 ## Submit on behalf of a store
 
-Pass the store's seller id as `created_by` to make the product a submission from that store. That's what the vendor API does, and it's how Mercur lets a store see its own `draft` and `proposed` products.
+Pass the store's seller id as `created_by` to make the product a submission from that store. That's what the vendor API does, and it's how fox-mall lets a store see its own `draft` and `proposed` products.
 
 ```ts
 await createProductsWorkflow(container).run({
@@ -122,7 +122,7 @@ The hook receives the raw `input` and its `products` array, so you can check any
 
 ## Attach custom data with additional_data
 
-Pass `additional_data` to carry extra values through the run. Mercur forwards it to Medusa's product and variant workflows and to the `productsCreated` hook.
+Pass `additional_data` to carry extra values through the run. fox-mall forwards it to Medusa's product and variant workflows and to the `productsCreated` hook.
 
 ```ts title="src/workflows/hooks/products-created.ts"
 import { createProductsWorkflow } from "@fox-mall/core/workflows"

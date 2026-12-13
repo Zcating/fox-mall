@@ -1,13 +1,13 @@
 {
   "name": "@fox-mall/magento2-connector-plugin",
   "version": "2.5.0",
-  "description": "Mercur plugin that lets a Magento 2 storefront sell marketplace offers: outbound webhooks, an external payment provider, and external refund recording.",
+  "description": "fox-mall plugin that lets a Magento 2 storefront sell marketplace offers: outbound webhooks, an external payment provider, and external refund recording.",
   "repository": {
     "type": "git",
     "url": "https://github.com/mercurjs/mercur",
     "directory": "packages/plugins/magento2-connector"
   },
-  "author": "Mercur",
+  "author": "fox-mall",
   "license": "MIT",
   "files": [
     ".medusa/server"

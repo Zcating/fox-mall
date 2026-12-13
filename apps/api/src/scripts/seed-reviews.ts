@@ -106,9 +106,9 @@ export default async function seedReviews({ container }: ExecArgs) {
   if (!customers.length) {
     logger.info("No customers found, creating demo customers...")
     const created = await customerModule.createCustomers([
-      { email: "ava.reviewer@mercur.dev", first_name: "Ava", last_name: "Nguyen" },
-      { email: "liam.reviewer@mercur.dev", first_name: "Liam", last_name: "Meyer" },
-      { email: "sofia.reviewer@mercur.dev", first_name: "Sofia", last_name: "Rossi" },
+      { email: "ava.reviewer@fox-mall.dev", first_name: "Ava", last_name: "Nguyen" },
+      { email: "liam.reviewer@fox-mall.dev", first_name: "Liam", last_name: "Meyer" },
+      { email: "sofia.reviewer@fox-mall.dev", first_name: "Sofia", last_name: "Rossi" },
     ])
     customers = created.map((c) => ({ id: c.id }))
   }

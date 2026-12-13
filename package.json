@@ -1,5 +1,5 @@
 {
-  "name": "mercur",
+  "name": "fox-mall",
   "private": true,
   "scripts": {
     "build": "turbo run build",

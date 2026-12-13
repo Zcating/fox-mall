@@ -1,20 +1,20 @@
 # @fox-mall/magento2-connector-plugin
 
-Server-side half of the Mercur Magento 2 connector. Pairs with the
+Server-side half of the fox-mall Magento 2 connector. Pairs with the
 `mercurjs/magento2-connector` Composer package installed in Magento.
 
-It adds to a Mercur API:
+It adds to a fox-mall API:
 
 - **Outbound webhooks** (`magento_webhook` module): register endpoints under
-  `/admin/magento/webhooks`, pick the events to receive, and Mercur POSTs each
+  `/admin/magento/webhooks`, pick the events to receive, and fox-mall POSTs each
   event with an HMAC-SHA256 signature in `x-mercur-signature`. Failed
   deliveries retry on a 1m / 5m / 30m / 2h / 12h ladder, then stop.
 - **External payment provider** (`pp_external_external`): lets a storefront
-  that already captured the customer's payment complete a Mercur cart with
+  that already captured the customer's payment complete a fox-mall cart with
   the captured amount, so split orders, commission lines, and payouts run on
-  real numbers without Mercur charging anything.
+  real numbers without fox-mall charging anything.
 - **External refunds**: `POST /admin/magento/orders/:id/refunds/external`
-  mirrors a refund that happened in the storefront onto the Mercur order.
+  mirrors a refund that happened in the storefront onto the fox-mall order.
 
 ## Install
 
@@ -56,7 +56,7 @@ Run `medusa db:migrate` afterwards.
    with each one's `seller`, so the storefront can map its lines to seller orders without further calls.
 7. When the storefront invoices the order,
    `POST /admin/magento/order-groups/:id/payments/capture` (optional
-   `{ reference }`). Mercur captures the cart payment once, splits it between
+   `{ reference }`). fox-mall captures the cart payment once, splits it between
    the child orders, and emits `order.payment_captured`. Calling it again is a
    no-op. If the storefront cancels before invoicing,
    `POST /admin/magento/order-groups/:id/payments/cancel` cancels every child

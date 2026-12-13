@@ -1,6 +1,6 @@
 # @fox-mall/stripe-connector-plugin
 
-Connects a Mercur marketplace to Stripe. Mercur's payout module keeps the
+Connects a fox-mall marketplace to Stripe. fox-mall's payout module keeps the
 seller's payout account, one payout per order and the reversals of refunds;
 this plugin adds the Stripe adapters, the scheduled jobs that drive them, and
 the Stripe-specific bookkeeping (captures, settlements, bank payouts,

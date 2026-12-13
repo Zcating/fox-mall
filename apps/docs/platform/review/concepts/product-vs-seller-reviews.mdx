@@ -4,7 +4,7 @@ sidebarTitle: "Product vs seller reviews"
 description: "How the reference field picks a review's target, and the four links that anchor every review."
 ---
 
-A customer can rate the product they bought, the store that sold it, or both. Mercur uses one `Review` model for both cases and sets `reference` to `product` or `seller` to say which one a review rates. The target itself is stored as a module link, written when the review is created, alongside links to the order and the customer.
+A customer can rate the product they bought, the store that sold it, or both. fox-mall uses one `Review` model for both cases and sets `reference` to `product` or `seller` to say which one a review rates. The target itself is stored as a module link, written when the review is created, alongside links to the order and the customer.
 
 ## The reference field picks the link
 
@@ -32,7 +32,7 @@ const target = review.reference === "product"
 Only one of `review.product` and `review.seller` is set on any review.
 
 <Note>
-  Products are Mercur’s shared master catalog, not owned by a store. A product review rates the master product, so it has no link to the store that sold it. Only seller reviews are linked to a seller.
+  Products are fox-mall’s shared master catalog, not owned by a store. A product review rates the master product, so it has no link to the store that sold it. Only seller reviews are linked to a seller.
 </Note>
 
 ## Every review links to its order and customer

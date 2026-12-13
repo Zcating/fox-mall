@@ -4,15 +4,15 @@ sidebarTitle: "Overview"
 description: "Keep one shared product catalog, decide which stores may sell each product, and review what stores submit."
 ---
 
-Use Mercur to keep one product catalog for the whole marketplace and control which stores can sell each product.
+Use fox-mall to keep one product catalog for the whole marketplace and control which stores can sell each product.
 
-The catalog is Medusa's Product module (`Modules.PRODUCT`) with a marketplace layer on top. Products, variants, categories, collections, tags, and types are native Medusa models. Mercur adds the `product_seller` allowlist, a review flow over the product `status`, an audit record for every submission, and its own product workflows. No store owns a product: a store sells a master product through an [offer](/platform/offer/overview) that carries its own SKU, price, and stock.
+The catalog is Medusa's Product module (`Modules.PRODUCT`) with a marketplace layer on top. Products, variants, categories, collections, tags, and types are native Medusa models. fox-mall adds the `product_seller` allowlist, a review flow over the product `status`, an audit record for every submission, and its own product workflows. No store owns a product: a store sells a master product through an [offer](/platform/offer/overview) that carries its own SKU, price, and stock.
 
 <img className="block dark:hidden" src="/images/figures/catalog-overview-light.svg" alt="A product_seller link table behind a Products list of the shared catalog: each master product shows its status, the stores on its allowlist, and its offer count, with the Linen shirt restricted to ACME highlighted." />
 <img className="hidden dark:block" src="/images/figures/catalog-overview-dark.svg" alt="A product_seller link table behind a Products list of the shared catalog: each master product shows its status, the stores on its allowlist, and its offer count, with the Linen shirt restricted to ACME highlighted." />
 
 <Note>
-  There's no Mercur catalog module. Resolve the service with `Modules.PRODUCT` from `@medusajs/framework/utils`, and run Mercur's product workflows from `@fox-mall/core/workflows`. Mercur's `createProductsWorkflow` has the same name as Medusa's, so check the import path.
+  There's no fox-mall catalog module. Resolve the service with `Modules.PRODUCT` from `@medusajs/framework/utils`, and run fox-mall's product workflows from `@fox-mall/core/workflows`. fox-mall's `createProductsWorkflow` has the same name as Medusa's, so check the import path.
 </Note>
 
 ## Key features
@@ -23,7 +23,7 @@ The catalog layer covers how products enter the marketplace and who can sell the
 - **Store allowlist**: the `product_seller` link restricts a product to the stores on it; a product with no rows is open to every store
 - **Review flow**: vendor submissions start as `proposed` and an operator publishes or rejects them
 - **Submission audit**: every create and review step writes a confirmed `ProductChange` record with the actor who did it
-- **Attribute-driven variants**: products take Mercur attributes on create, and variant-axis attributes become the options variants bind to
+- **Attribute-driven variants**: products take fox-mall attributes on create, and variant-axis attributes become the options variants bind to
 - **Native structure**: variants, categories, collections, tags, and types come straight from Medusa's Product module
 
 ## How it works
@@ -42,7 +42,7 @@ Learn how master products, the allowlist, and statuses fit together.
 
 <CardGroup cols={2}>
   <Card title="Master products" icon="box" href="/platform/catalog/concepts/master-products">
-    Why products belong to the catalog and how Mercur records who submitted them.
+    Why products belong to the catalog and how fox-mall records who submitted them.
   </Card>
   <Card title="The store allowlist" icon="user-lock" href="/platform/catalog/concepts/product-seller-allowlist">
     How the `product_seller` link decides which stores see and sell a product.
@@ -51,7 +51,7 @@ Learn how master products, the allowlist, and statuses fit together.
     The four statuses and the workflow behind each transition.
   </Card>
   <Card title="Variants & categories" icon="sitemap" href="/platform/catalog/concepts/variants-categories-collections">
-    The Medusa models that structure the catalog, and where Mercur extends them.
+    The Medusa models that structure the catalog, and where fox-mall extends them.
   </Card>
 </CardGroup>
 
@@ -83,12 +83,12 @@ The data models, links, workflows, service methods, and events behind the catalo
     How products and categories link to stores, offers, attributes, changes, and media.
   </Card>
   <Card title="Workflows" icon="diagram-project" href="/platform/catalog/reference/workflows">
-    Mercur's create, review, allowlist, and category workflows with their hooks.
+    fox-mall's create, review, allowlist, and category workflows with their hooks.
   </Card>
   <Card title="Service" icon="gear" href="/platform/catalog/reference/service">
     Medusa's Product module service, resolved with `Modules.PRODUCT`.
   </Card>
   <Card title="Events" icon="bell" href="/platform/catalog/reference/events">
-    The events Mercur emits when products are created and reviewed.
+    The events fox-mall emits when products are created and reviewed.
   </Card>
 </CardGroup>

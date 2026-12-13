@@ -101,7 +101,7 @@ each in-range copy, that it reverses cleanly, and that a drifted context is
 refused rather than relocated. That suite is the drift gate — run it on every
 Medusa bump.
 
-Keep patches small. A large one means the change belongs in a Mercur workflow or
+Keep patches small. A large one means the change belongs in a fox-mall workflow or
 upstream in Medusa, not here.
 
 ## Escape hatch
@@ -123,7 +123,7 @@ Skipping a patch restores the upstream bug it corrects; the reason is logged.
 - **`@medusajs+core-flows@2.18.0.patch`** — disables the orphan-profile cleanup in
   `refreshCartShippingMethodsWorkflow`. Upstream deletes a shipping method whose
   profile is not required by any cart item, deriving that set from each item's
-  master product; in Mercur the shipping profile belongs to the offer (the
+  master product; in fox-mall the shipping profile belongs to the offer (the
   product link is one-to-one and the first offerer wins it), so in a
   multi-seller cart holding a co-sold product every other seller's method is
   judged orphaned and checkout fails. See
@@ -136,6 +136,6 @@ Skipping a patch restores the upstream bug it corrects; the reason is logged.
 
   **Consequence:** a genuinely orphaned method now survives — remove a seller's
   last item and their shipping method stays on the cart. Dropping it belongs to
-  Mercur's own cart flows.
+  fox-mall's own cart flows.
 
 Removable once the equivalent fix lands upstream in Medusa.

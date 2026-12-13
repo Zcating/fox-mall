@@ -1,4 +1,4 @@
-const OFFICIAL_REGISTRY = "@mercurjs";
+const OFFICIAL_REGISTRY = "@fox-mall";
 
 /**
  * Block names from other registries can reveal a company's internal tooling,

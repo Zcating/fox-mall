@@ -4,7 +4,7 @@ sidebarTitle: "Order splitting"
 description: "How completeCartWithSplitOrdersWorkflow turns one multi-seller cart into one order per seller under a group."
 ---
 
-Order splitting is what happens when a shopper completes a cart that holds offers from several sellers. Mercur replaces Medusa’s single-order checkout with `completeCartWithSplitOrdersWorkflow`, which creates one order per seller and wraps them in an order group. Understanding the split tells you where each seller’s items, shipping, promotions, and payment end up.
+Order splitting is what happens when a shopper completes a cart that holds offers from several sellers. fox-mall replaces Medusa’s single-order checkout with `completeCartWithSplitOrdersWorkflow`, which creates one order per seller and wraps them in an order group. Understanding the split tells you where each seller’s items, shipping, promotions, and payment end up.
 
 ## Items follow the offer’s seller
 
@@ -41,7 +41,7 @@ const { result } = await completeCartWithSplitOrdersWorkflow(container).run({
 })
 ```
 
-The run returns `{ order_group_id }`. Mercur’s cart completion route and its `processPaymentWorkflow` both run this workflow, so a webhook-driven checkout also produces a group.
+The run returns `{ order_group_id }`. fox-mall’s cart completion route and its `processPaymentWorkflow` both run this workflow, so a webhook-driven checkout also produces a group.
 
 ## Payment stays on the cart until capture
 

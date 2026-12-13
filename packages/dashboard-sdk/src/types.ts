@@ -3,7 +3,7 @@ import type { NavGroupId } from "./config/types";
 import type { Permission } from "./permissions";
 
 /**
- * Configuration for the Mercur dashboard plugin.
+ * Configuration for the fox-mall dashboard plugin.
  *
  * Passed to `mercurDashboardPlugin()` in `vite.config.ts` to configure
  * the vendor or admin dashboard at build time.
@@ -66,7 +66,7 @@ export interface MercurConfig {
          */
         feedback?: boolean
         /**
-         * Whether to show the Mercur version badge in the topbar.
+         * Whether to show the fox-mall version badge in the topbar.
          * @default true
          */
         version?: boolean

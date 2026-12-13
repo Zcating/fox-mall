@@ -1,8 +1,8 @@
-# Performance techniques from Medusa core, and how Mercur should apply them
+# Performance techniques from Medusa core, and how fox-mall should apply them
 
 Catalog of the optimization techniques used inside Medusa 2.x (read from the
 `develop` branch at 2.21.0; the repo now pins 2.23.2). Every item names
-where the technique lives in the Medusa source, what it does, and the rule Mercur
+where the technique lives in the Medusa source, what it does, and the rule fox-mall
 should follow. Paths are relative to the Medusa monorepo `packages/` directory.
 
 ## 1. Workflows
@@ -16,7 +16,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   memory. `completeCartWorkflow` is the deliberate exception
   (`store: true, retentionTime: 3 days`), and gets idempotency from the
   `order_cart` link check plus a lock, not from `idempotent: true`.
-- **Mercur rule:** never add those options to cart, offer, pricing, or listing
+- **fox-mall rule:** never add those options to cart, offer, pricing, or listing
   workflows. Get completion idempotency from a domain check (does the link
   exist?). Do not pass deterministic `transactionId`s on high-frequency routes
   (Medusa removed them in commit `990691e78a`).
@@ -26,7 +26,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   creation, `completed_at`, inventory reservation, promotion usage, and the
   `order.placed` event together. `create-carts.ts:204` runs sales channel,
   region and customer lookups together.
-- **Mercur rule:** seller lookup, commission rule resolution, and payout reads
+- **fox-mall rule:** seller lookup, commission rule resolution, and payout reads
   that do not depend on each other go in one `parallelize`.
 
 ### 1.3 `when()` guards and "skip if unchanged"
@@ -36,7 +36,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
 - `refresh-payment-collection.ts:124`: skips when amount and currency match.
   `refresh-cart-shipping-methods.ts:64`: skips when the cart has no methods.
 - `complete-cart.ts:409`: the whole order branch is `when(!orderId)`.
-- **Mercur rule:** gate commission recompute, split-order creation, and seller
+- **fox-mall rule:** gate commission recompute, split-order creation, and seller
   notifications on what actually changed. Every step returns early on empty
   input (30+ examples in `cart/steps`).
 
@@ -44,7 +44,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
 - `locking/steps/acquire-lock.ts:69`: inside a sub-workflow the step returns
   `StepResponse.skip()` unless `executeOnSubWorkflow` is set. Cart workflows use
   `timeout: 2, ttl: 10`; `completeCart` uses `timeout: 30, ttl: 120`.
-- **Mercur rule:** use `acquireLockStep` on `cart_id` in split-order completion
+- **fox-mall rule:** use `acquireLockStep` on `cart_id` in split-order completion
   with the same values. Lock inventory per inventory item
   (`reserve-inventory.ts:88`), never per seller or globally.
 
@@ -54,7 +54,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   (`completeCartFields`, `cartFieldsForPricingContext`, ...).
 - `get-variants-and-items-with-prices.ts` indexes variants in a `Map` (commit
   `5cc7fdef18`) so per-item lookup is O(1).
-- **Mercur rule:** define per-purpose field constants, accept a preloaded entity
+- **fox-mall rule:** define per-purpose field constants, accept a preloaded entity
   in sub-workflows, use `Map` lookups in `transform`, and return several fields
   from one `transform` since results are memoized per transaction.
 
@@ -64,7 +64,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   compensation snapshot) and one `updateLineItems(items)`.
 - `get-variant-price-sets.ts:117`: prices grouped by context, one
   `calculatePrices` per distinct context, not per item.
-- **Mercur rule:** pass `{ id, ...data }[]` to module update methods. Never
+- **fox-mall rule:** pass `{ id, ...data }[]` to module update methods. Never
   selector-per-row.
 
 ### 1.7 Cheap compensation
@@ -80,7 +80,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   Export: batch size 50. Translations: 100.
 - `async: true, backgroundExecution: true` on export, import, and reindex
   workflows. The HTTP request returns at once.
-- **Mercur rule:** vendor CSV import/export, payout batches, and reindex use
+- **fox-mall rule:** vendor CSV import/export, payout batches, and reindex use
   async background steps with 50 to 1000 item chunks. Never on cart paths.
 
 ### 1.9 Query cache inside workflows
@@ -88,7 +88,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   (region, shipping options, promotion codes, customer). Variant queries use
   `computeAutomaticTags: true` plus explicit link-table tags in
   `cart/utils/fields.ts:212`.
-- **Mercur rule:** Mercur link tables (seller-product, seller-order, offer
+- **fox-mall rule:** fox-mall link tables (seller-product, seller-order, offer
   links) need explicit `Link<Name>:list:*` tags or cached results go stale.
 
 ## 2. Query and data layer
@@ -101,7 +101,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   (`module-data-fetcher.ts:14`).
 - Nested relations are fetched without a limit (`module-data-fetcher.ts:263`).
 - A count query runs only when `skip` or `cursor` is set; `take` alone does not.
-- **Mercur rule:** one `query.graph` with explicit `fields`, never a loop over
+- **fox-mall rule:** one `query.graph` with explicit `fields`, never a loop over
   sellers calling services. Each link hop adds one sequential stage. Do not
   expand unbounded one-to-many links (seller to products) in list views. Pass
   only `take` for internal lookups to avoid the COUNT.
@@ -115,7 +115,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   Otherwise the filter becomes "residual": the whole root set is loaded and
   filtered in memory, and pagination is re-applied afterwards
   (`execute.ts:61-149`).
-- **Mercur rule:** keep every Mercur module on the shared connection (no
+- **fox-mall rule:** keep every fox-mall module on the shared connection (no
   `database.clientUrl`), use `model.define`, and filter only on persisted
   columns. This is the biggest cliff: filtering products by a seller field with
   pagination otherwise falls into memory.
@@ -135,7 +135,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   relation to dodge a MikroORM slow path (`product/src/repositories/product.ts:76`).
 - Inventory quantities are computed with raw knex sums
   (`inventory/src/repositories/inventory-level.ts:13`).
-- **Mercur rule:** thread `@MedusaContext() sharedContext` through every nested
+- **fox-mall rule:** thread `@MedusaContext() sharedContext` through every nested
   service call. Use bulk `create`/`update` arrays and `upsertWithReplace` for
   vendor imports. Raw knex is acceptable for aggregates.
 
@@ -148,7 +148,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
 - Composite example `pricing/src/models/price-rule.ts:15`:
   `["price_id","attribute","operator"]` unique and `["attribute","value","price_id"]`.
   GIN on jsonb: `price-list-rule.ts:22` (`type: "gin"`).
-- **Mercur rule:** declare composite indexes for every filter combination used
+- **fox-mall rule:** declare composite indexes for every filter combination used
   on list routes (`seller_id + status`, `seller_id + created_at`, offer
   `seller_id + sku`). Any raw SQL must include `deleted_at IS NULL` or the
   partial indexes are skipped. Add migrations for link `extraColumns` you
@@ -161,7 +161,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   `LATERAL` subquery. Denormalized `rules_count` columns avoid counting at
   query time. Contexts with more than 10 keys are pruned against a cached
   distinct-attribute set.
-- **Mercur rule:** offer-scoped prices as `offer_id` price rules already use
+- **fox-mall rule:** offer-scoped prices as `offer_id` price rules already use
   this single-query path. Pass the pricing context through
   `QueryContext(req.pricingContext)` on `variants.calculated_price`. Never call
   `calculatePrices` per variant. Keep the context under 10 keys.
@@ -173,7 +173,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   runs `SELECT DISTINCT root.id` with jsonb containment filters, then hydrates
   via `query.graph`. Count is `count_estimate()` from EXPLAIN, only when `skip`
   is set. Sync and listeners run only in worker/shared mode.
-- **Mercur rule:** mark the seller-product link `filterable` so Seller is
+- **fox-mall rule:** mark the seller-product link `filterable` so Seller is
   ingested and seller filtering stays inside the index. Accept estimated
   counts. Entity IDs must be ULIDs for keyset sync.
 
@@ -183,7 +183,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   `databaseDriverOptions.pool`. Parallel joiner stages can use up to 10
   connections per request.
 - No read replica support anywhere in core.
-- **Mercur rule:** set `pool: { min: 2, max: 20 }` per process and size
+- **fox-mall rule:** set `pool: { min: 2, max: 20 }` per process and size
   `(servers + workers) * max` within Postgres or PgBouncer limits.
 
 ### 2.8 Events
@@ -192,7 +192,7 @@ should follow. Paths are relative to the Medusa monorepo `packages/` directory.
   and release them only after commit (`workflow-export.ts:636`), staged in
   Redis with a 600 s TTL. Only events with subscribers are enqueued, via one
   `addBulk`.
-- **Mercur rule:** subscribers must handle `id: string[]`. Emit from workflows
+- **fox-mall rule:** subscribers must handle `id: string[]`. Emit from workflows
   with `emitEventStep` so events are dropped on rollback. Emit arrays in one
   call.
 
@@ -219,14 +219,14 @@ with a provider is registered. Medusa Cloud's published gains
   Redis provider gzips payloads over 2 KB and uses pipelines.
 - `useCache(cb, { key, tags, ttl })` and the `@Cached` decorator wrap any
   computation, and are no-ops when caching is off.
-- **Mercur rule:** pass `{ cache: { enable: true }, locale }` on seller and
-  product listing routes, as the core store products route does. Emit Mercur
+- **fox-mall rule:** pass `{ cache: { enable: true }, locale }` on seller and
+  product listing routes, as the core store products route does. Emit fox-mall
   module events as `seller.updated`, `commission_rate.updated` with `{ id }`
   so Seller entries invalidate. Always select `id` in cached queries. Wrap
   commission rule resolution and seller shipping aggregation in `useCache`.
   Never mutate cached results in place (memory provider uses `useClones:
   false`). Use a separate `CACHE_REDIS_URL` so cache evictions do not touch
-  queues. Core gaps to fix in Mercur copies: `setTaxContext` refetches the
+  queues. Core gaps to fix in fox-mall copies: `setTaxContext` refetches the
   region without cache, and customer groups in `setPricingContext` are not
   cached.
 
@@ -237,8 +237,8 @@ with a provider is registered. Medusa Cloud's published gains
   retries, index sync, and the cleaner run only in worker/shared.
 - `medusa start --cluster N --servers X --workers Y` forks processes and
   re-forks crashed ones.
-- **Mercur rule:** production runs N `WORKER_MODE=server` replicas plus one or
-  more `worker`. Mercur subscribers and payout jobs then run off the request
+- **fox-mall rule:** production runs N `WORKER_MODE=server` replicas plus one or
+  more `worker`. fox-mall subscribers and payout jobs then run off the request
   path automatically. Never do heavy work in `onApplicationStart` without
   checking `worker_mode !== "server"`.
 
@@ -246,8 +246,8 @@ with a provider is registered. Medusa Cloud's published gains
 - Store routes get `storeRelationsLimit` 3 (default) or per-route override;
   the products route uses 4. `fields` nested deeper than 2 levels are rejected.
   Default list limit is 50, and there is no maximum `limit` in core.
-- **Mercur rule:** `/vendor/*` routes never get `req.storeRelationsLimit`, so
-  add a vendor middleware that sets it. Add `.max(100)` to Mercur find-params
+- **fox-mall rule:** `/vendor/*` routes never get `req.storeRelationsLimit`, so
+  add a vendor middleware that sets it. Add `.max(100)` to fox-mall find-params
   `limit`. Use `allowFields(...)` instead of widening core allowlists. Request
   `inventory_quantity` only when needed. Vendor product lists must use curated
   fields, never the `*`-relation defaults.
@@ -264,7 +264,7 @@ with a provider is registered. Medusa Cloud's published gains
 
 ### 3.5 Redis modules
 - Event bus: `removeOnComplete: true`, `attempts: 1`, worker `concurrency: 1`
-  on Cloud. Set `workerOptions.concurrency: 5-10` on workers if Mercur
+  on Cloud. Set `workerOptions.concurrency: 5-10` on workers if fox-mall
   subscribers are I/O-bound and idempotent. Pass `attempts` and `backoff` per
   emit for notification events.
 - Locking: default lease 60 s, auto-renewed every lease/3, wait timeout 5 s,
@@ -288,7 +288,7 @@ is on and no tag/category/option filters are present, otherwise `query.graph`,
 both with `cache: { enable: true }`. Tax prices are wrapped in one batched
 `getTaxLines` call after the query.
 
-**Mercur rule:** reuse `normalizeDataForContext`, `setPricingContext`, and
+**fox-mall rule:** reuse `normalizeDataForContext`, `setPricingContext`, and
 `setTaxContext` from `@medusajs/medusa/api/utils/middlewares`. Copy the
 "skip the filter when only one exists" trick for seller filters.
 
@@ -324,9 +324,9 @@ both with `cache: { enable: true }`. Tax prices are wrapped in one batched
   (reference+status+created_at), `commission_rule` (reference+reference_id).
   `commission_line` declares the indexes its migration already created.
 
-## 5. Priority checklist for Mercur before load testing
+## 5. Priority checklist for fox-mall before load testing
 
-1. Audit every Mercur workflow for `retentionTime`, `idempotent`, `timeout`,
+1. Audit every fox-mall workflow for `retentionTime`, `idempotent`, `timeout`,
    `retryInterval`, and `async` on hot paths. Remove them.
 2. Audit every `query.graph` call for missing `fields`, `*`-relation defaults,
    and expanded unbounded links.
@@ -334,11 +334,11 @@ both with `cache: { enable: true }`. Tax prices are wrapped in one batched
    in-memory filtering, especially product-by-seller listing with pagination.
 4. Add composite partial indexes for the seller-scoped list filters on orders,
    offers, product changes, and payouts.
-5. Thread `sharedContext` through every nested service call in Mercur modules.
+5. Thread `sharedContext` through every nested service call in fox-mall modules.
 6. Mark the seller-product link `filterable` and move store listing to
    `query.index`.
-7. Enable the caching flag plus Redis provider, add link-table tags to Mercur
-   cached queries, and emit `<entity>.<op>` events from Mercur modules.
+7. Enable the caching flag plus Redis provider, add link-table tags to fox-mall
+   cached queries, and emit `<entity>.<op>` events from fox-mall modules.
 8. Cap `limit`, set the relations limit on `/vendor/*`, and set
    `databaseDriverOptions.pool.max`.
 9. Run server/worker split with `locking-redis` registered.

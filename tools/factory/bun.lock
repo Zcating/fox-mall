@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@mercurjs/factory",
+      "name": "@fox-mall/factory",
       "dependencies": {
         "@getpaseo/client": "0.20.0",
         "zod": "4.6.6",

@@ -50,7 +50,7 @@ medusaIntegrationTestRunner({
         container.register(PERMISSIONS_MODULE, asValue(resolver))
       }
 
-      it("allows core and Mercur routes without the permissions module", async () => {
+      it("allows core and fox-mall routes without the permissions module", async () => {
         const orders = await api.get("/admin/orders", adminHeaders)
         const sellers = await api.get("/admin/sellers", adminHeaders)
 
@@ -58,7 +58,7 @@ medusaIntegrationTestRunner({
         expect(sellers.status).toEqual(200)
       })
 
-      it("guards core Medusa routes through the Mercur route map", async () => {
+      it("guards core Medusa routes through the fox-mall route map", async () => {
         useResolver({ orders: "view" })
 
         const regions = await api

@@ -226,7 +226,7 @@ const CustomerGroupActions = ({
   )
 }
 
-// `seller` comes from the Mercur `customer_group_seller` link (requested via
+// `seller` comes from the fox-mall `customer_group_seller` link (requested via
 // `seller.id,seller.name`); it is not on Medusa's base customer-group type.
 type CustomerGroupRow = HttpTypes.AdminCustomerGroup & {
   seller?: { id: string; name: string } | null

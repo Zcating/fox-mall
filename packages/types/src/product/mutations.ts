@@ -8,7 +8,7 @@ import {
   ProductChangeStatus,
 } from "./common"
 
-// --- ProductAttributeValue (Mercur-only) ---
+// --- ProductAttributeValue (fox-mall-only) ---
 
 export interface CreateProductAttributeValueDTO {
   handle?: string
@@ -33,7 +33,7 @@ export interface UpsertProductAttributeValueDTO
   id?: string
 }
 
-// --- ProductAttribute (Mercur-only) ---
+// --- ProductAttribute (fox-mall-only) ---
 
 export interface CreateProductAttributeDTO {
   handle?: string
@@ -234,11 +234,11 @@ export type VariantAttributeBatchInput = {
 }
 
 
-// --- Product (Mercur overrides status + adds marketplace fields) ---
+// --- Product (fox-mall overrides status + adds marketplace fields) ---
 
 export type CreateProductDTO = Omit<UpstreamCreateProductDTO, "options"> & {
   /**
-   * Unified product attribute input resolved by the Mercur create-products
+   * Unified product attribute input resolved by the fox-mall create-products
    * wrapper into native options / value links. Each entry is one of the
    * {@link ProductAttributeBatchAdd} forms. Variant-axis `multi_select`
    * attributes become native (shared or exclusive) `ProductOption`s that
@@ -250,7 +250,7 @@ export type CreateProductDTO = Omit<UpstreamCreateProductDTO, "options"> & {
   attributes?: ProductAttributeBatchAdd[]
 }
 
-// --- ProductChange (Mercur-only) ---
+// --- ProductChange (fox-mall-only) ---
 
 export interface CreateProductChangeDTO {
   product_id: string

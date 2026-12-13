@@ -6,7 +6,7 @@ description: "Add a field to the vendor store-setup surface, carry it through ad
 
 Add a custom field to the vendor onboarding flow and store its value durably, end to end.
 
-The vendor store-setup and onboarding surface is a widget zone, `seller.setup`, that renders the full `seller` object as its `data`. That makes onboarding a full extension seam. You drop a widget to add UI, carry the new value to the API on the built-in seller routes through `additional_data`, and persist it from a workflow hook. These are the same three layers you wire in plain Medusa, kept intact by Mercur.
+The vendor store-setup and onboarding surface is a widget zone, `seller.setup`, that renders the full `seller` object as its `data`. That makes onboarding a full extension seam. You drop a widget to add UI, carry the new value to the API on the built-in seller routes through `additional_data`, and persist it from a workflow hook. These are the same three layers you wire in plain Medusa, kept intact by fox-mall.
 
 <Info>
   **Three layers, one flow.** The panel, a `seller.setup` widget, renders and collects. The vendor seller route carries the value through `additional_data` with no core schema change. A `sellersUpdated` workflow hook persists it. Each layer is additive: nothing built-in is replaced.
@@ -252,7 +252,7 @@ seller.custom_fields.tax_id  (durable, queryable)
 
 <CardGroup cols={2}>
   <Card title="Extend a workflow" href="/rc/resources/customization/extend-a-workflow">
-    The full hook and compensation model for Mercur workflows.
+    The full hook and compensation model for fox-mall workflows.
   </Card>
   <Card title="Custom Fields module" href="/rc/resources/customization/custom-fields">
     Durable, queryable storage for the data your hook writes.

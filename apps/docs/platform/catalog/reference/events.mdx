@@ -1,10 +1,10 @@
 ---
 title: "Catalog events"
 sidebarTitle: "Events"
-description: "The events Mercur's product workflows emit, their payloads, and how to subscribe to them."
+description: "The events fox-mall's product workflows emit, their payloads, and how to subscribe to them."
 ---
 
-Mercur's product workflows emit 4 events as products are created and reviewed. The names are exported as `ProductWorkflowEvents` from `@fox-mall/core/workflows`. Subscribe to them to notify stores, sync external systems, or reindex search.
+fox-mall's product workflows emit 4 events as products are created and reviewed. The names are exported as `ProductWorkflowEvents` from `@fox-mall/core/workflows`. Subscribe to them to notify stores, sync external systems, or reindex search.
 
 ## Product events
 
@@ -18,7 +18,7 @@ Each event is emitted once per product. Payloads come from the `emitEventStep` c
 | `product.change-requested` | `CHANGE_REQUESTED` | `requestProductChangeWorkflow` asks for a revision | `{ id, message?, actor_id? }` |
 
 <Warning>
-  Mercur's `createProductsWorkflow` runs Medusa's `createProductsWorkflow` as a step, which also emits `product.created` with `{ id }`. Expect 2 `product.created` events per product and make handlers idempotent.
+  fox-mall's `createProductsWorkflow` runs Medusa's `createProductsWorkflow` as a step, which also emits `product.created` with `{ id }`. Expect 2 `product.created` events per product and make handlers idempotent.
 </Warning>
 
 ## Subscribe to an event
@@ -48,10 +48,10 @@ Medusa calls the handler once per rejected product with the payload above.
 
 ## Events from Medusa
 
-Medusa's own product workflows emit their events alongside Mercur's. These matter for the catalog:
+Medusa's own product workflows emit their events alongside fox-mall's. These matter for the catalog:
 
 - **`product.updated`**: from Medusa's `updateProductsWorkflow`, which `assignProductsToCategoryWorkflow` and the admin product update both run
 - **`product.deleted`**: from Medusa's `deleteProductsWorkflow`
-- **`product-variant.created`**: from `createProductVariantsWorkflow`, which Mercur's create workflow runs for `variants`
+- **`product-variant.created`**: from `createProductVariantsWorkflow`, which fox-mall's create workflow runs for `variants`
 
 See the [Medusa events reference](https://docs.medusajs.com/resources/references/events) for the full list. Edits that stores submit through the product edit pipeline emit `product-change.*` events, listed in the [product edit events](/platform/product-edit/reference/events).

@@ -518,7 +518,7 @@ async function resolveCredentials({
 
   logger.break();
   logger.log(
-    `PostgreSQL at ${host}:${port} needs a username and password. Enter the credentials Mercur should use to create the project database.`
+    `PostgreSQL at ${host}:${port} needs a username and password. Enter the credentials fox-mall should use to create the project database.`
   );
   logger.break();
 

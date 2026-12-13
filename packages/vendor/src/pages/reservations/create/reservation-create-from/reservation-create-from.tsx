@@ -40,7 +40,7 @@ const AttributeGridRow = ({
   )
 }
 
-// Inventory is offer-scoped in Mercur, so the product shown as a badge next to
+// Inventory is offer-scoped in fox-mall, so the product shown as a badge next to
 // each variant title is reached through the offer: inventory_item -> offers ->
 // product.
 const getProductTitle = (

@@ -1,7 +1,7 @@
 {
   "name": "@acme/plugin",
   "version": "2.2.0-canary.2",
-  "description": "A starter for Mercur plugins.",
+  "description": "A starter for fox-mall plugins.",
   "author": "Mercur (https://mercurjs.com)",
   "license": "MIT",
   "files": [

@@ -3,9 +3,9 @@ title: "Configuration"
 description: "withMercur() options, environment variables, and provider configuration."
 ---
 
-Mercur is configured through the standard Medusa config file.
+fox-mall is configured through the standard Medusa config file.
 
-`withMercur()` wraps `defineConfig()` and wires the marketplace layer in. You pass it the same shape you would pass to Medusa, plus one Mercur-specific field.
+`withMercur()` wraps `defineConfig()` and wires the marketplace layer in. You pass it the same shape you would pass to Medusa, plus one fox-mall-specific field.
 
 ## withMercur()
 
@@ -22,7 +22,7 @@ module.exports = withMercur({
     http: {
       storeCors: process.env.STORE_CORS!,
       adminCors: process.env.ADMIN_CORS!,
-      vendorCors: process.env.VENDOR_CORS!, // Mercur-specific
+      vendorCors: process.env.VENDOR_CORS!, // fox-mall-specific
       authCors: process.env.AUTH_CORS!,
       jwtSecret: process.env.JWT_SECRET,
       cookieSecret: process.env.COOKIE_SECRET,
@@ -41,7 +41,7 @@ The option surface is Medusa's `InputConfigWithArrayModules` extended with:
 
 | Option | Type | Purpose |
 | --- | --- | --- |
-| `projectConfig.http.vendorCors` | `string` | CORS origins for the Vendor API (`/vendor/*`). The only Mercur-specific option |
+| `projectConfig.http.vendorCors` | `string` | CORS origins for the Vendor API (`/vendor/*`). The only fox-mall-specific option |
 
 ### What withMercur applies
 
@@ -49,8 +49,8 @@ The option surface is Medusa's `InputConfigWithArrayModules` extended with:
 | --- | --- |
 | Registers the core plugin | Appends `@fox-mall/core` to `plugins` unless already present |
 | Registers RBAC | Appends the `@medusajs/medusa/rbac` module and forces `featureFlags.rbac = true`, so vendor role scoping works out of the box |
-| Disables the Medusa admin | `admin.disable` defaults to `true`, since Mercur ships its own dashboards |
-| Adjusts core middlewares | Replaces the Medusa middlewares that Mercur overrides (e.g. collections with media) |
+| Disables the Medusa admin | `admin.disable` defaults to `true`, since fox-mall ships its own dashboards |
+| Adjusts core middlewares | Replaces the Medusa middlewares that fox-mall overrides (e.g. collections with media) |
 
 Everything else you pass is forwarded to `defineConfig()` unchanged, so any valid Medusa configuration stays valid here.
 

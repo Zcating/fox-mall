@@ -1,7 +1,7 @@
 import { providerIdLabel, splitFirstParty } from "../first-party"
 
 describe("splitFirstParty", () => {
-  it("names Mercur and Medusa packages and only counts everything else", () => {
+  it("names fox-mall and Medusa packages and only counts everything else", () => {
     expect(
       splitFirstParty([
         "@fox-mall/core",

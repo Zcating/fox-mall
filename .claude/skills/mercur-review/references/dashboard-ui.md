@@ -1,6 +1,6 @@
 # Dashboard UI patterns (admin, vendor, plugin panels)
 
-`docs/UI-ARCHITECTURE.md` is the contract. This file lists what reviews keep catching. Medusa's own dashboard lives at `~/Desktop/medusa/packages/admin/dashboard/src`; Mercur's canonical pages are `category-list`, `category-detail`, `product-create`, `category-edit`, `payouts/payout-detail` and `payout-accounts/payout-account-detail`.
+`docs/UI-ARCHITECTURE.md` is the contract. This file lists what reviews keep catching. Medusa's own dashboard lives at `~/Desktop/medusa/packages/admin/dashboard/src`; fox-mall's canonical pages are `category-list`, `category-detail`, `product-create`, `category-edit`, `payouts/payout-detail` and `payout-accounts/payout-account-detail`.
 
 ## Page structure
 

@@ -1,11 +1,11 @@
 ---
 title: "Overview"
-description: "Set up Mercur, tour the operator and seller panels, and see how a multi-vendor order flows."
+description: "Set up fox-mall, tour the operator and seller panels, and see how a multi-vendor order flows."
 ---
 
-## What is Mercur
+## What is fox-mall
 
-Mercur is the open-source enterprise marketplace platform. It gives a marketplace
+fox-mall is the open-source enterprise marketplace platform. It gives a marketplace
 operator real governance over sellers and their teams, onboarding, the catalog
 change pipeline, commissions, order splitting, and vendor payouts. Role-based
 access control, an auditable change pipeline, and per-seller settlement back all of
@@ -14,7 +14,7 @@ own infrastructure.
 
 Core commerce runs on the proven Medusa engine, so products, pricing, carts,
 orders, fulfillment, and payments are mature and maintained from day one, and
-Mercur focuses on the marketplace domain on top.
+fox-mall focuses on the marketplace domain on top.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ Mercur focuses on the marketplace domain on top.
   The [October 2026 Node.js security releases](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases)
   fix several high-severity vulnerabilities, including a remote code execution
   bug in the Brotli decoder and TLS certificate hostname bypasses. We recommend
-  running Mercur on **Node.js v24.22.1** or later. If you stay on Node.js 22,
+  running fox-mall on **Node.js v24.22.1** or later. If you stay on Node.js 22,
   use v22.23.4 or later.
 </Warning>
 
@@ -81,9 +81,9 @@ Vendor Panel right away. There is no registration or approval step to go through
 
 | Seller | Email | Password |
 | --- | --- | --- |
-| Sole Society | `seller@mercur.dev` | `supersecret` |
-| Kickz Corner | `kickz@mercur.dev` | `supersecret` |
-| Trailhead Outfitters | `trailhead@mercur.dev` | `supersecret` |
+| Sole Society | `seller@fox-mall.dev` | `supersecret` |
+| Kickz Corner | `kickz@fox-mall.dev` | `supersecret` |
+| Trailhead Outfitters | `trailhead@fox-mall.dev` | `supersecret` |
 
 To add a brand-new store instead, open the Vendor Panel and register at
 `http://localhost:9000/seller/register`, then complete the onboarding wizard. The
@@ -100,7 +100,7 @@ bun dev
 
 ## Tour the platform
 
-A Mercur project ships three role-based surfaces, one per audience. Each is backed
+A fox-mall project ships three role-based surfaces, one per audience. Each is backed
 by the same marketplace modules and governed by role-based access.
 
 ### Admin Panel
@@ -160,7 +160,7 @@ payout. A single customer cart can hold items from several sellers.
     Completing the cart runs the split-order workflow. Items are grouped by seller, and a separate order is created for each, all linked under one order group with a shared display id.
   </Step>
   <Step title="Commissions are calculated">
-    For each order, Mercur resolves the matching commission rule and records the commission lines. All arithmetic uses arbitrary precision, so totals stay exact.
+    For each order, fox-mall resolves the matching commission rule and records the commission lines. All arithmetic uses arbitrary precision, so totals stay exact.
   </Step>
   <Step title="Each seller is settled">
     Payment is split across the per-seller orders, and each seller's earnings settle to their connected account through the payout provider, minus commission.

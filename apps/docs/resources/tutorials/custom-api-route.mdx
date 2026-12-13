@@ -4,12 +4,12 @@ sidebarTitle: "Add a Custom Route"
 description: "Add a backend endpoint, regenerate the route map, and call it from a panel page with full type safety."
 ---
 
-Mercur's typed API client is generated from your actual route files, not hand-maintained. A custom endpoint you add to the API package becomes a first-class, fully typed client call after one codegen run.
+fox-mall's typed API client is generated from your actual route files, not hand-maintained. A custom endpoint you add to the API package becomes a first-class, fully typed client call after one codegen run.
 
 This tutorial walks the whole loop: route, then codegen, then a typed call from a custom panel page.
 
 <Info>
-  The contract is generated, not declared. You never write an interface for your endpoint. `mercurjs codegen` reads the route's handler and validators and emits the `Routes` type the client consumes, so the panel call site breaks at compile time the moment the backend changes. This loop is also what makes Mercur projects reliable targets for AI agents. See [Building with AI](/rc/resources/ai/overview).
+  The contract is generated, not declared. You never write an interface for your endpoint. `mercurjs codegen` reads the route's handler and validators and emits the `Routes` type the client consumes, so the panel call site breaks at compile time the moment the backend changes. This loop is also what makes fox-mall projects reliable targets for AI agents. See [Building with AI](/rc/resources/ai/overview).
 </Info>
 
 ## What you'll build

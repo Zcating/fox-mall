@@ -278,7 +278,7 @@ medusaIntegrationTestRunner({
                 })
             })
 
-            it("routes /hooks/payment/:provider to Mercur, leaving Medusa's webhook event unemitted", async () => {
+            it("routes /hooks/payment/:provider to fox-mall, leaving Medusa's webhook event unemitted", async () => {
                 const eventBus = appContainer.resolve(Modules.EVENT_BUS)
                 const mercurEvents: any[] = []
                 const medusaEvents: any[] = []

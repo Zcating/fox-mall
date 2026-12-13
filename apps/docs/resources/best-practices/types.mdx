@@ -106,10 +106,10 @@ product.brand?.name // ✅ present (via link) and typed (via augmentation)
 | --- | --- |
 | A field your API now returns on an entity | A panel `.d.ts` merging into the framework DTO (`declare module "@medusajs/types"`) |
 | A one-off request/response shape for a custom route | Infer it from the Zod validator (`z.infer<typeof Schema>`) and export it |
-| A brand-new Mercur/domain DTO | The domain folder in `@fox-mall/types`, re-exported from `index.ts` |
+| A brand-new fox-mall/domain DTO | The domain folder in `@fox-mall/types`, re-exported from `index.ts` |
 
 <Warning>
-  DTOs and enums the platform already ships (`ProductDTO`, `SellerStatus`, `MercurModules`, `HttpTypes`) are imported from `@fox-mall/types`, never redeclared. In the dashboards, `HttpTypes` comes from `@fox-mall/types` too, which is what keeps request/response types aligned with Mercur's extended routes.
+  DTOs and enums the platform already ships (`ProductDTO`, `SellerStatus`, `MercurModules`, `HttpTypes`) are imported from `@fox-mall/types`, never redeclared. In the dashboards, `HttpTypes` comes from `@fox-mall/types` too, which is what keeps request/response types aligned with fox-mall's extended routes.
 </Warning>
 
 ## Checklist

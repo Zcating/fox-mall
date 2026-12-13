@@ -1,7 +1,7 @@
 ---
 title: "Medusa Cloud"
 sidebarTitle: "Medusa Cloud"
-description: "Deploy the Mercur backend, admin panel, and vendor panel on Medusa Cloud."
+description: "Deploy the fox-mall backend, admin panel, and vendor panel on Medusa Cloud."
 ---
 
 ## Introduction
@@ -37,7 +37,7 @@ silently point at `http://localhost:9000`. Make sure to set it as described belo
 
 ## Prerequisites
 
-- A Mercur project created with [`@fox-mall/cli`](/learn/introduction) and pushed to a GitHub repository
+- A fox-mall project created with [`@fox-mall/cli`](/learn/introduction) and pushed to a GitHub repository
 - A [Medusa Cloud](https://cloud.medusajs.com) account with the GitHub app authorized
 - API keys for any third-party services you plan to use (Stripe, Resend, Algolia, etc.)
 
@@ -45,11 +45,11 @@ silently point at `http://localhost:9000`. Make sure to set it as described belo
 
 <Steps>
   <Step title="Import your repository">
-    From the Medusa Cloud dashboard, choose **Import your existing repository into the Cloud** (the Mercur project lives in your own GitHub repo, not in the bundled DTC/B2B starters).
+    From the Medusa Cloud dashboard, choose **Import your existing repository into the Cloud** (the fox-mall project lives in your own GitHub repo, not in the bundled DTC/B2B starters).
     ![Medusa Cloud welcome screen](/images/v2/cloud_1.png)
   </Step>
   <Step title="Pick the repository">
-    On the **Repository** step, make sure the Medusa Cloud GitHub app is installed, pick your Mercur repository from the list, and click **Continue**.
+    On the **Repository** step, make sure the Medusa Cloud GitHub app is installed, pick your fox-mall repository from the list, and click **Continue**.
     ![Choose repository](/images/v2/cloud_2.png)
   </Step>
   <Step title="Configure the project">
@@ -60,7 +60,7 @@ silently point at `http://localhost:9000`. Make sure to set it as described belo
     - **Medusa root directory**: `/packages/api`.
     - **Initial user:** the first admin email and password.
 
-    Leave **Storefront root directory** empty. The Mercur basic template doesn't ship a storefront.
+    Leave **Storefront root directory** empty. The fox-mall basic template doesn't ship a storefront.
     ![Configure project: name, region, Medusa root directory](/images/v2/cloud_3.png)
   </Step>
   <Step title="Set environment variables">
@@ -89,7 +89,7 @@ silently point at `http://localhost:9000`. Make sure to set it as described belo
     # Vendor panel URL used in seller emails and onboarding flows
     MERCUR_VENDOR_URL=https://<your-subdomain>.medusajs.app/seller
 
-    # Stripe (customer payments + Mercur payout provider)
+    # Stripe (customer payments + fox-mall payout provider)
     STRIPE_API_KEY=
     STRIPE_WEBHOOK_SECRET=
     STRIPE_PAYOUT_WEBHOOK_SECRET=
@@ -163,6 +163,6 @@ Open the admin panel and sign in with the **Initial user** you configured in the
     Wire payments and payouts on the deployed environment.
   </Card>
   <Card title="Overview" href="/learn/introduction">
-    Set up Mercur and run a marketplace.
+    Set up fox-mall and run a marketplace.
   </Card>
 </CardGroup>

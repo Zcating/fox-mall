@@ -3,9 +3,9 @@
 Adapted for static docs figures from Hairline's ten rules
 (hairline.lucasmarkes.com, MIT) and the Infisical marketing illustrations.
 
-## 01 · real: it is a Mercur screen
+## 01 · real: it is a fox-mall screen
 
-Every panel is a fragment of a real Mercur surface — admin, vendor, a cart, a
+Every panel is a fragment of a real fox-mall surface — admin, vendor, a cart, a
 route table, a file tree — with real names from the codebase. Values may be
 invented but must be plausible and consistent (sums add up, ids look like ids).
 
@@ -37,7 +37,7 @@ Structure is grey. Colour appears only where it means something:
 
 - **status** — `green` done/on, `amber` pending/diff, `red` failing/not done,
   always as a small square marker (chips, header markers) or a toggle track;
-- **the accent** — `violet`, Mercur's colour, marks the one place the figure is
+- **the accent** — `violet`, fox-mall's colour, marks the one place the figure is
   about: one header marker, one accented row, one domain. One idea, one place.
 
 Text is never coloured. `build.mjs` warns when violet is used more than four

@@ -7,7 +7,7 @@
     "directory": "packages/cli"
   },
   "type": "module",
-  "description": "Mercur CLI",
+  "description": "fox-mall CLI",
   "author": "MercurJS (https://github.com/mercurjs)",
   "keywords": [
     "marketplace",

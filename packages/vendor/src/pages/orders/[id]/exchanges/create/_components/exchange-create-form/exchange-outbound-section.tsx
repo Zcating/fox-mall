@@ -72,7 +72,7 @@ let offersToRemove: string[] = []
  *
  * Vendor adaptations vs. admin:
  *  - Offer-based picker. Admin's picker selects **variant IDs** and the
- *    backend resolves a unit price. Mercur picks **offer IDs** so the
+ *    backend resolves a unit price. fox-mall picks **offer IDs** so the
  *    seller controls which offer (and therefore which price) is used.
  *    `AddExchangeOutboundItemsTable` already takes `currencyCode` and
  *    yields `string[]` of offer IDs.

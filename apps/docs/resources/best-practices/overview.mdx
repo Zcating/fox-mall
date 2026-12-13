@@ -1,18 +1,18 @@
 ---
 title: "How-to Guides"
 sidebarTitle: "Overview"
-description: "How to build with Mercur: the layered architecture, the non-negotiable rules, and where each piece of logic belongs."
+description: "How to build with fox-mall: the layered architecture, the non-negotiable rules, and where each piece of logic belongs."
 ---
 
-This section is a practical guide for developing on Mercur, written for both **human developers** and **AI coding agents**. It captures the conventions the codebase already follows so that new code reads as if it belongs, stays testable, and survives upgrades of the underlying Medusa framework.
+This section is a practical guide for developing on fox-mall, written for both **human developers** and **AI coding agents**. It captures the conventions the codebase already follows so that new code reads as if it belongs, stays testable, and survives upgrades of the underlying Medusa framework.
 
 <Note>
-  Mercur is a marketplace platform built on Medusa. Every rule here is either a Medusa requirement or a Mercur convention that keeps the marketplace layer consistent. When Medusa's docs and this guide agree, follow both; when in doubt, mirror an existing module, workflow, or route in `packages/core`.
+  fox-mall is a marketplace platform built on Medusa. Every rule here is either a Medusa requirement or a fox-mall convention that keeps the marketplace layer consistent. When Medusa's docs and this guide agree, follow both; when in doubt, mirror an existing module, workflow, or route in `packages/core`.
 </Note>
 
 ## The layered architecture
 
-Every feature in Mercur flows through the same four layers, top to bottom. Data and requests move **down**; results move back **up**. A layer may only talk to the layer directly beneath it.
+Every feature in fox-mall flows through the same four layers, top to bottom. Data and requests move **down**; results move back **up**. A layer may only talk to the layer directly beneath it.
 
 ```mermaid
 graph TD
@@ -59,7 +59,7 @@ These are hard rules. Breaking one produces code that looks like it works but si
 </Warning>
 
 <Warning>
-  **Only `GET`, `POST`, and `DELETE`.** Mercur (following Medusa) does not use `PUT` or `PATCH`. Updates are modeled as `POST` to the resource. Keep every route to these three verbs.
+  **Only `GET`, `POST`, and `DELETE`.** fox-mall (following Medusa) does not use `PUT` or `PATCH`. Updates are modeled as `POST` to the resource. Keep every route to these three verbs.
 </Warning>
 
 <Warning>
@@ -95,7 +95,7 @@ When you're about to write a piece of logic, find the concern in this table befo
 
 ## Guides
 
-Follow these guides to build each layer the Mercur way.
+Follow these guides to build each layer the fox-mall way.
 
 ### Server
 

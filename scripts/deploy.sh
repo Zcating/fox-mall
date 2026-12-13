@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy Mercur to the VPS.
+# Deploy fox-mall to the VPS.
 # Runs locally; everything inside the heredoc executes on the remote host.
 #
 # Multiple independent instances live side by side on one host. Each has its
@@ -163,7 +163,7 @@ if [ ! -f "$UNIT" ]; then
   log "Bootstrapping systemd unit $UNIT"
   cat > "$UNIT" <<UNITEOF
 [Unit]
-Description=Mercur Medusa API (instance $INSTANCE)
+Description=fox-mall Medusa API (instance $INSTANCE)
 After=network.target postgresql.service redis-server.service
 Requires=postgresql.service redis-server.service
 

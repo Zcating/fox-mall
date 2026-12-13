@@ -1,6 +1,6 @@
-# Mercur Skills
+# fox-mall Skills
 
-This directory contains skills for Mercur development — reusable prompt modules that encode domain knowledge, checklists, and workflows.
+This directory contains skills for fox-mall development — reusable prompt modules that encode domain knowledge, checklists, and workflows.
 
 `.claude/skills/` is the canonical location. It is tracked in git.
 

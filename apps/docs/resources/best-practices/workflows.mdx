@@ -4,7 +4,7 @@ sidebarTitle: "Create a Workflow"
 description: "Coordinate a business operation across modules as workflow steps, each with automatic rollback, reusing built-in steps and reading through the query engine."
 ---
 
-A workflow is the orchestration layer. It coordinates a business operation across one or more modules as a series of **steps**, with automatic rollback (**compensation**) when any step fails. Every mutation in Mercur runs inside a workflow. This is the single most important rule in the [architecture](/rc/resources/best-practices/overview).
+A workflow is the orchestration layer. It coordinates a business operation across one or more modules as a series of **steps**, with automatic rollback (**compensation**) when any step fails. Every mutation in fox-mall runs inside a workflow. This is the single most important rule in the [architecture](/rc/resources/best-practices/overview).
 
 <Warning>
   **All mutations go through a workflow.** API routes, subscribers, and scheduled jobs never write to the database directly. They run a workflow. That is what gives every mutation validation, event emission, and rollback.
@@ -180,6 +180,6 @@ const { data: brands } = await query.graph({
     Register handlers on a workflow's hooks to add behaviour without forking.
   </Card>
   <Card title="Best practices overview" href="/rc/resources/best-practices/overview">
-    See how workflows fit the wider Mercur architecture.
+    See how workflows fit the wider fox-mall architecture.
   </Card>
 </CardGroup>

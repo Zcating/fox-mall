@@ -1,4 +1,4 @@
-// Drawing kit for Mercur docs figures. Figures call into a Figure; they never
+// Drawing kit for fox-mall docs figures. Figures call into a Figure; they never
 // write SVG, colours or font sizes of their own.
 
 export const FONT =

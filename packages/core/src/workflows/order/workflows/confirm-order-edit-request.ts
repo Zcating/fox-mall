@@ -13,7 +13,7 @@ import {
 import { confirmOrderEditRequestWorkflow as baseConfirmOrderEditRequestWorkflow } from "@medusajs/medusa/core-flows"
 
 /**
- * Mercur pins `variant.manage_inventory = false` on every variant, so
+ * fox-mall pins `variant.manage_inventory = false` on every variant, so
  * Medusa's `reserveInventoryStep` is a no-op inside its confirm: added
  * items get no reservation and bumped items keep the stale one Medusa
  * just deleted. This wrapper re-syncs the per-line reservation set from

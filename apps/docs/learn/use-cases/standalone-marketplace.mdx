@@ -1,17 +1,17 @@
 ---
 title: "Run a standalone marketplace"
 sidebarTitle: "Standalone marketplace"
-description: "Launch a multi-vendor marketplace on Mercur: its own storefront, an operator admin, a vendor panel for sellers, and a backend that splits every checkout into one order per seller, computes commissions and pays sellers out."
+description: "Launch a multi-vendor marketplace on fox-mall: its own storefront, an operator admin, a vendor panel for sellers, and a backend that splits every checkout into one order per seller, computes commissions and pays sellers out."
 ---
 
-Mercur runs the whole marketplace. Shoppers buy on a storefront built on the Store API, operators approve sellers and review catalog changes in the admin panel, sellers manage offers, orders and payouts in the vendor panel, and the backend turns one checkout into one order per seller. There is no other commerce system in the picture: products, pricing, carts, orders and payments run on Medusa underneath Mercur.
+fox-mall runs the whole marketplace. Shoppers buy on a storefront built on the Store API, operators approve sellers and review catalog changes in the admin panel, sellers manage offers, orders and payouts in the vendor panel, and the backend turns one checkout into one order per seller. There is no other commerce system in the picture: products, pricing, carts, orders and payments run on Medusa underneath fox-mall.
 
-<Card title="Install Mercur" icon="rocket" href="/learn/introduction">
+<Card title="Install fox-mall" icon="rocket" href="/learn/introduction">
   Create a marketplace project with `create-mercur-app`, seed it and run the API, admin and vendor panel locally.
 </Card>
 
-<img className="block dark:hidden" src="/images/figures/use-case-platform-light.svg" alt="Three Mercur surfaces stacked back to front: the admin Sellers list, the vendor panel's Offers table for ACME, and the storefront product page for the Linen shirt listing the offers a shopper can buy." />
-<img className="hidden dark:block" src="/images/figures/use-case-platform-dark.svg" alt="Three Mercur surfaces stacked back to front: the admin Sellers list, the vendor panel's Offers table for ACME, and the storefront product page for the Linen shirt listing the offers a shopper can buy." />
+<img className="block dark:hidden" src="/images/figures/use-case-platform-light.svg" alt="Three fox-mall surfaces stacked back to front: the admin Sellers list, the vendor panel's Offers table for ACME, and the storefront product page for the Linen shirt listing the offers a shopper can buy." />
+<img className="hidden dark:block" src="/images/figures/use-case-platform-dark.svg" alt="Three fox-mall surfaces stacked back to front: the admin Sellers list, the vendor panel's Offers table for ACME, and the storefront product page for the Linen shirt listing the offers a shopper can buy." />
 
 ## Use cases
 
@@ -34,11 +34,11 @@ Mercur runs the whole marketplace. Shoppers buy on a storefront built on the Sto
 
 A standalone marketplace is a store whose catalog is sold by many sellers rather than by the operator. The operator owns the brand, the storefront and the rules: who may sell, what the catalog looks like, what commission applies. Sellers own their stock, their prices and their fulfillment. The shopper sees one store and pays once; behind it, each seller receives and ships their own part of the order.
 
-## Why run it on Mercur
+## Why run it on fox-mall
 
-Building that on a single-store engine means writing the seller layer yourself: seller accounts and teams, a catalog that is shared rather than owned, a review pipeline for edits, order splitting, commission arithmetic, payouts. Mercur ships those as modules on top of Medusa, so the commerce core is mature from day one and the marketplace layer is yours to extend. You self-host it, you own the source of every block you install, and there is no commission on gross merchandise value.
+Building that on a single-store engine means writing the seller layer yourself: seller accounts and teams, a catalog that is shared rather than owned, a review pipeline for edits, order splitting, commission arithmetic, payouts. fox-mall ships those as modules on top of Medusa, so the commerce core is mature from day one and the marketplace layer is yours to extend. You self-host it, you own the source of every block you install, and there is no commission on gross merchandise value.
 
-## How Mercur does it
+## How fox-mall does it
 
 | Surface | Who uses it | Package |
 | --- | --- | --- |

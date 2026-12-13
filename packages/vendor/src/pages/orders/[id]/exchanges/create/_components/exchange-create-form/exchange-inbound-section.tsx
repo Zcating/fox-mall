@@ -23,7 +23,7 @@ import { ExchangeInboundItem } from "./exchange-inbound-item"
 import { ItemPlaceholder } from "./item-placeholder"
 import { CreateExchangeSchemaType } from "./schema"
 
-// `AdminOrderPreview` isn't exported as a named type from the Mercur
+// `AdminOrderPreview` isn't exported as a named type from the fox-mall
 // `@medusajs/types` build (2.13.4). Inline the shape we read here.
 type ExchangePreview = {
   order_change?: { return_id?: string | null } | null
@@ -88,7 +88,7 @@ let itemsToRemove: string[] = []
  *  - No variant-level inventory map (admin queries
  *    `sdk.admin.productVariant.list` which doesn't exist on the vendor
  *    SDK). The per-item restock preview lives on `ExchangeInboundItem`
- *    via Mercur's offer-aware `getOfferRestockPreview`.
+ *    via fox-mall's offer-aware `getOfferRestockPreview`.
  *  - Currency-aware offer picker: the inbound picker still reuses
  *    `AddExchangeInboundItemsTable` which already takes `currencyCode`.
  */

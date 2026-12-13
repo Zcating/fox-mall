@@ -83,7 +83,7 @@ export enum ProductChangeActionType {
   CHANGE_REQUESTED = "CHANGE_REQUESTED",
 }
 
-// --- Mercur-only DTOs ---
+// --- fox-mall-only DTOs ---
 
 export interface ProductAttributeValueDTO {
   id: string
@@ -117,7 +117,7 @@ export interface ProductAttributeDTO {
   is_active: boolean
   created_by: string | null
   /**
-   * Legacy override-only column on the fused Mercur product module. Optional
+   * Legacy override-only column on the fused fox-mall product module. Optional
    * because the new standalone `product-attribute` module (SPEC-008) drops
    * this field — product-scoped attributes are migrated to stock
    * `ProductOption` / `ProductOptionValue` instead. The legacy fused module
@@ -129,7 +129,7 @@ export interface ProductAttributeDTO {
   metadata: Record<string, unknown> | null
   values?: ProductAttributeValueDTO[]
   /**
-   * Legacy entity-level M:N relations populated by the fused Mercur product
+   * Legacy entity-level M:N relations populated by the fused fox-mall product
    * module. The new `product-attribute` module exposes these via Module
    * Links instead (`product_attribute_category_link`,
    * `product_variant_attribute`) and the link aliases resolve through
@@ -222,10 +222,10 @@ export interface ProductChangeRequestDTO {
   requested_at: string | Date
 }
 
-// --- Mercur-extended DTOs (Omit + intersection over upstream) ---
+// --- fox-mall-extended DTOs (Omit + intersection over upstream) ---
 
 /**
- * Mercur extends `ProductCategoryDTO` with `is_restricted`. Pure addition,
+ * fox-mall extends `ProductCategoryDTO` with `is_restricted`. Pure addition,
  * no field conflicts.
  */
 export type ProductCategoryDTO = UpstreamProductCategoryDTO & {
@@ -234,7 +234,7 @@ export type ProductCategoryDTO = UpstreamProductCategoryDTO & {
 }
 
 /**
- * Mercur extends `ProductVariantDTO` with `attribute_values` and Mercur's
+ * fox-mall extends `ProductVariantDTO` with `attribute_values` and fox-mall's
  * own `images` link. Upstream fields kept intact.
  */
 export type ProductVariantDTO = UpstreamProductVariantDTO & {
@@ -243,7 +243,7 @@ export type ProductVariantDTO = UpstreamProductVariantDTO & {
 }
 
 /**
- * Mercur's `ProductDTO`. Replaces `status` (Mercur enum includes
+ * fox-mall's `ProductDTO`. Replaces `status` (fox-mall enum includes
  * `REQUIRES_ACTION`) and drops `options`. Adds marketplace-only fields.
  */
 export type ProductDTO = UpstreamProductDTO & {

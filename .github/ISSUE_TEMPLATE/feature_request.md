@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an enhancement for Mercur
+about: Suggest an enhancement for fox-mall
 title: "feat: "
 labels: feature
 assignees: ""

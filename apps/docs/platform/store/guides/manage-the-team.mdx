@@ -37,7 +37,7 @@ You need the following in place:
     ```
   </Step>
   <Step title="Send the invite link">
-    The workflow emits `member_invite.created` once per invite, with `id`, `token`, and `expires_at`. Mercur doesn’t email team invites itself, so send the link from a subscriber.
+    The workflow emits `member_invite.created` once per invite, with `id`, `token`, and `expires_at`. fox-mall doesn’t email team invites itself, so send the link from a subscriber.
 
     ```ts title="src/subscribers/member-invite-created.ts"
     import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"

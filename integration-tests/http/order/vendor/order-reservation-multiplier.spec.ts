@@ -25,10 +25,10 @@ jest.setTimeout(180000)
  * reservations after Medusa creates them. Two paths covered:
  *
  *   1. Single-link case with `required_quantity > 1` — Medusa creates
- *      a reservation at `qty × 1`; the Mercur adjustment step updates
+ *      a reservation at `qty × 1`; the fox-mall adjustment step updates
  *      it in place to `qty × required_quantity`.
  *   2. Bundle case (`inventory_item_link.length > 1`) — Medusa
- *      creates a single variant-keyed reservation; the Mercur step
+ *      creates a single variant-keyed reservation; the fox-mall step
  *      deletes it and creates N offer-keyed reservations, one per
  *      linked inventory item with `qty × required_quantity` each.
  *

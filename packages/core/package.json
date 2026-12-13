@@ -6,7 +6,7 @@
     "url": "https://github.com/mercurjs/mercur",
     "directory": "packages/core"
   },
-  "description": "Core plugin for MercurJS.",
+  "description": "Core plugin for fox-mall.",
   "author": "Medusa (https://medusajs.com)",
   "license": "MIT",
   "files": [

@@ -48,8 +48,8 @@ A single typed operation inside a change. Table `product_change_action`, id pref
 | `ordering` | `autoincrement` | Insertion order across all actions |
 | `action` | `text` | A `ProductChangeActionType` value |
 | `details` | `json` | The operation payload. Default `{}` |
-| `reference` | `text`, nullable | Free-form type of a related record. Not set by Mercur |
-| `reference_id` | `text`, nullable | Free-form id of a related record. Not set by Mercur |
+| `reference` | `text`, nullable | Free-form type of a related record. Not set by fox-mall |
+| `reference_id` | `text`, nullable | Free-form id of a related record. Not set by fox-mall |
 | `internal_note` | `text`, nullable | Note for operators |
 | `applied` | `boolean` | `true` once the action is written to the product. Default `false` |
 

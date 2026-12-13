@@ -4,7 +4,7 @@
  * A token store keeps one credential under one key and survives reloads
  * through `localStorage` when it exists, falling back to memory on the server
  * or when storage is blocked. An auth scheme turns stores into the headers a
- * Mercur API expects, resolved freshly on every request.
+ * fox-mall API expects, resolved freshly on every request.
  */
 
 export type TokenStorage = {

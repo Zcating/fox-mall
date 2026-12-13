@@ -1,10 +1,10 @@
 ---
-title: "How Mercur picks a commission rate"
+title: "How fox-mall picks a commission rate"
 sidebarTitle: "Rule matching"
 description: "The five rule dimensions, AND and OR matching, most-specific-wins, the oldest-rate tie-break, and shipping."
 ---
 
-Rule matching decides which single rate commissions each order line. Mercur finds every enabled rate whose rules fit the line’s product and seller, then keeps the one scoped on the most dimensions. Knowing the algorithm lets you predict a seller’s commission before an order exists.
+Rule matching decides which single rate commissions each order line. fox-mall finds every enabled rate whose rules fit the line’s product and seller, then keeps the one scoped on the most dimensions. Knowing the algorithm lets you predict a seller’s commission before an order exists.
 
 <img className="block dark:hidden" src="/images/figures/commission-rule-matching-light.svg" alt="Resolving the rate for a Linen shirt sold by ACME in the Shirts category: four enabled rates match, the acme-shirts rate scopes on two dimensions and wins, lighting does not match, and the default rate ranks last." />
 <img className="hidden dark:block" src="/images/figures/commission-rule-matching-dark.svg" alt="Resolving the rate for a Linen shirt sold by ACME in the Shirts category: four enabled rates match, the acme-shirts rate scopes on two dimensions and wins, lighting does not match, and the default rate ranks last." />
@@ -29,7 +29,7 @@ Products are a shared catalog that no seller owns, which is why the `seller` dim
 
 ## AND across dimensions, OR within one
 
-Mercur groups a rate’s rules by `reference`. The rate matches a line when every group has at least one rule that matches. Rules in the same group are alternatives, and groups narrow each other.
+fox-mall groups a rate’s rules by `reference`. The rate matches a line when every group has at least one rule that matches. Rules in the same group are alternatives, and groups narrow each other.
 
 ```ts
 const rules = [
@@ -43,9 +43,9 @@ A rate with these rules matches lines sold by that seller in either category. It
 
 ## The most specific rate wins
 
-When several rates match, Mercur sorts them by specificity and keeps the first. Specificity is the number of distinct dimensions a rate’s rules use, not the number of rules. The rules above give a specificity of 2.
+When several rates match, fox-mall sorts them by specificity and keeps the first. Specificity is the number of distinct dimensions a rate’s rules use, not the number of rules. The rules above give a specificity of 2.
 
-Mercur resolves each line in this order:
+fox-mall resolves each line in this order:
 
 1. Drop disabled rates and rates whose `currency_code` is set to another currency.
 2. Keep the rates that match the line. A rate without rules always matches.

@@ -6,7 +6,7 @@ type UseCustomerGroupTableQueryProps = {
   pageSize?: number
 }
 
-// `seller_id` (the owning seller) is a Mercur link filter and isn't part of
+// `seller_id` (the owning seller) is a fox-mall link filter and isn't part of
 // Medusa's base customer-group filter type.
 type ExtendedAdminCustomerGroupFilters =
   HttpTypes.AdminGetCustomerGroupsParams & {

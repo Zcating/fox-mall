@@ -1,4 +1,4 @@
-# Medusa backend patterns (what Mercur code must match)
+# Medusa backend patterns (what fox-mall code must match)
 
 Paths below are relative to `~/Desktop/medusa/packages`. When unsure, open the Medusa file and copy its shape. These are the corrections the user has had to make by hand before.
 
@@ -33,7 +33,7 @@ Canonical files: `core/core-flows/src/payment/workflows/refund-payment.ts` and `
   - **No nested `when`:** a `when` inside another `when`'s `.then` breaks the outer one at load. Use sibling `when` blocks that return values, and `transform` over the possibly-undefined result.
   - **Guard empty filters:** wrap a query in `when` if its `id: [...]` or `$or: [...]` filter could be empty.
 - **Validation:** `validate-*` steps throw `MedusaError` with the right type (`NOT_FOUND`, `NOT_ALLOWED`, `INVALID_DATA`, `CONFLICT`) and return `new StepResponse(void 0)`.
-- **Composition:** reuse Medusa steps (`createRemoteLinkStep`, `emitEventStep`, `useQueryGraphStep`) and Mercur steps, nest other workflows with `xWorkflow.runAsStep({ input })`, and expose extension points with `createHook`. Check `~/Desktop/medusa/packages/core/core-flows` for an existing step before writing one.
+- **Composition:** reuse Medusa steps (`createRemoteLinkStep`, `emitEventStep`, `useQueryGraphStep`) and fox-mall steps, nest other workflows with `xWorkflow.runAsStep({ input })`, and expose extension points with `createHook`. Check `~/Desktop/medusa/packages/core/core-flows` for an existing step before writing one.
 - **Helpers:** pure helpers (no container, no IO) go in `workflows/<domain>/utils/` (like `core-flows/src/payment-collection/utils`). A helper that queries or writes is a step, not a util. A ~400-line util doing query + compute + write inside one step is the anti-pattern to flag.
 
 ## Steps
@@ -62,7 +62,7 @@ Canonical files: `modules/payment/src/services/payment-module.ts` and `payment-p
 ## Links, query, events
 
 - Links are created in workflows via `createRemoteLinkStep`, not with `link.create` inside a util.
-- `query.graph` can't filter by a cross-module link relation in every case. Check the existing Mercur usage first.
+- `query.graph` can't filter by a cross-module link relation in every case. Check the existing fox-mall usage first.
 - A link alias that matches a relation name on the same module silently breaks resolution (e.g. `images` on ProductCategory).
 - `fields` params: unprefixed fields replace route defaults; prefix with `+`/`-` to merge.
 - Events: `emitEventStep({ eventName, data })` in the workflow, with names from `@fox-mall/types` constants.

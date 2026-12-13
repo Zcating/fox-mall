@@ -1,6 +1,6 @@
 # Architecture — `@fox-mall/dashboard-shared`
 
-Reusable React UI primitives, hooks, and helpers shared by the two Mercur dashboards (`@fox-mall/admin`, `@fox-mall/vendor`) and by external blocks installed through `@fox-mall/dashboard-sdk` / `@fox-mall/registry`. This package owns no routes and no business logic — it is the design-system layer that every dashboard page composes on top of.
+Reusable React UI primitives, hooks, and helpers shared by the two fox-mall dashboards (`@fox-mall/admin`, `@fox-mall/vendor`) and by external blocks installed through `@fox-mall/dashboard-sdk` / `@fox-mall/registry`. This package owns no routes and no business logic — it is the design-system layer that every dashboard page composes on top of.
 
 ## Layer diagram
 
@@ -370,10 +370,10 @@ Inherited verbatim from `packages/admin/ARCHITECTURE.md` (since the admin and ve
 
 ## Extension model
 
-This package is the seam between Mercur's first-party dashboards and any extension a user writes. The contract is:
+This package is the seam between fox-mall's first-party dashboards and any extension a user writes. The contract is:
 
 1. **Stable named imports from the package root.** Anything in `src/index.ts` is part of the public API. Sub-paths are not.
-2. **No routing or domain logic.** Everything here is presentation + form state + cache plumbing. Block authors are free to compose these primitives without inheriting Mercur's route map or sidebar.
+2. **No routing or domain logic.** Everything here is presentation + form state + cache plumbing. Block authors are free to compose these primitives without inheriting fox-mall's route map or sidebar.
 3. **`@medusajs/ui` as the lowest common denominator.** A block authored against `@fox-mall/dashboard-shared` automatically inherits the same Medusa UI theme as admin and vendor — there is no theming surface to configure.
 4. **Pair with `@fox-mall/dashboard-sdk`.** The SDK provides file-based routing, the virtual route module, and the `blocks.json` resolver; `dashboard-shared` provides the UI building blocks the resulting pages render.
 

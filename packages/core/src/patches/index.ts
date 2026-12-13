@@ -14,7 +14,7 @@ import { PATCHES, type PatchEntry } from "./manifest"
 import { resolvePackageCopies, type PackageCopy } from "./resolve-package-dirs"
 import { isWithinRange } from "./version"
 
-// Mercur has to correct a handful of Medusa internals that expose no hook.
+// fox-mall has to correct a handful of Medusa internals that expose no hook.
 // Shipping those corrections through a package manager is not an option:
 // `templates/basic` supports bun, yarn, pnpm and npm, whose patch mechanisms are
 // mutually incompatible, and none of them reach a marketplace that installed

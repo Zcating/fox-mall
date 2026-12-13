@@ -4,7 +4,7 @@ Paste the matching brief into each reviewer agent's prompt, together with the di
 
 ## medusa-patterns
 
-You review Mercur backend code (`packages/core`, `packages/plugins/*/src` outside `admin`/`vendor`) for one thing: would a Medusa core maintainer recognise this as Medusa-style code? Mercur is a Medusa plugin and must follow its conventions.
+You review fox-mall backend code (`packages/core`, `packages/plugins/*/src` outside `admin`/`vendor`) for one thing: would a Medusa core maintainer recognise this as Medusa-style code? fox-mall is a Medusa plugin and must follow its conventions.
 
 Read `references/medusa-backend.md` first. For every claim, open the Medusa equivalent in `~/Desktop/medusa/packages` (`medusa/src/api`, `core/core-flows/src`, `modules/*/src/services`) and cite it. Flag:
 - routes doing business logic, service calls, lookups or more than one workflow run
@@ -52,8 +52,8 @@ State the attacker, the request and the impact for each one, or drop it.
 
 ## taste
 
-You are the reviewer who hates slop. Mercur code must read as written by a careful human. Flag:
-- comments that narrate what the code does, restate names, reference specs/tickets, or say "Mercur-specific"/"for robustness". Only external gotchas earn a comment.
+You are the reviewer who hates slop. fox-mall code must read as written by a careful human. Flag:
+- comments that narrate what the code does, restate names, reference specs/tickets, or say "fox-mall-specific"/"for robustness". Only external gotchas earn a comment.
 - `any`, `as never`, `as unknown as` where a real type exists
 - names that don't match the Medusa vocabulary (`dispatch*`, `evaluate*`, `ensure*` where Medusa says `create`/`process`/`update`/`refetch`)
 - user-facing copy that is long, explanatory or marketing-ish (subtitles explaining the obvious, empty states with essays), raw enum values in copy

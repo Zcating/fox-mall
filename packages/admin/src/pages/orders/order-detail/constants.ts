@@ -39,7 +39,7 @@ const DEFAULT_RELATIONS = [
   "+items.variant.manage_inventory",
   "*items.variant.inventory_items.inventory",
   "+items.variant.inventory_items.required_quantity",
-  // Mercur offer link — wired through the `order_line_item ↔ offer` module
+  // fox-mall offer link — wired through the `order_line_item ↔ offer` module
   // link on order placement / order-edit / exchange / claim confirms. Drives
   // the offer-aware UI (Item caption SKU, Allocate Items predicate,
   // restock preview in return / exchange / claim create).
@@ -54,7 +54,7 @@ const DEFAULT_RELATIONS = [
   "*shipping_address",
   "*billing_address",
   "*sales_channel",
-  // Mercur seller link — exposes `order.seller` so admin order-action
+  // fox-mall seller link — exposes `order.seller` so admin order-action
   // forms (fulfillment, allocate, return, exchange, claim) can scope
   // stock-location / shipping-option / shipping-profile lookups to the
   // vendor that owns the order via `?seller_id=…`.

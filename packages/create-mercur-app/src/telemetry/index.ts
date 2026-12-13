@@ -64,7 +64,7 @@ export const showTelemetryNoticeIfNeeded = () => {
   console.error(
     [
       "",
-      "Mercur collects anonymous usage data to improve the CLI experience.",
+      "fox-mall collects anonymous usage data to improve the CLI experience.",
       `You can disable this at any time by running: ${highlighter.info("mercurjs telemetry --disable")}`,
       `Or by setting ${highlighter.info("MERCUR_DISABLE_TELEMETRY=true")}`,
       `Learn more: ${highlighter.info(TELEMETRY_DOCS_URL)}`,

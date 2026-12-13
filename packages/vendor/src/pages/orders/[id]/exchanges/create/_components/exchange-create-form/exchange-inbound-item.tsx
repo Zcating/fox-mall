@@ -27,7 +27,7 @@ type ReturnReason = {
 
 // The admin's `AdminOrderLinePreview` is the change-preview shape that
 // carries `return_requested_total` and `adjustments` (applied promotions).
-// Mercur's `@medusajs/types@2.13.4` doesn't expose that as a named export
+// fox-mall's `@medusajs/types@2.13.4` doesn't expose that as a named export
 // so we describe the few fields we actually read locally.
 type ExchangePreviewItem = {
   return_requested_total?: number

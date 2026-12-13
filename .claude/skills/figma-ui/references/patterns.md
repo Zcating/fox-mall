@@ -1,6 +1,6 @@
 # Patterns (how the pieces fit together)
 
-The structural rules for Mercur dashboard pages. These are conventions, not lint rules — follow them so generated code reads like the rest of the codebase. Each pattern says what to do and, where it's a common mistake, what **not** to do.
+The structural rules for fox-mall dashboard pages. These are conventions, not lint rules — follow them so generated code reads like the rest of the codebase. Each pattern says what to do and, where it's a common mistake, what **not** to do.
 
 ## Sections do X
 

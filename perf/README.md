@@ -1,6 +1,6 @@
 # Marketplace load tests
 
-k6 benchmarks for Mercur on Medusa Cloud, modelled on Medusa's
+k6 benchmarks for fox-mall on Medusa Cloud, modelled on Medusa's
 [mid-sized DTC benchmark](https://github.com/medusajs/medusa/blob/623ee92f32fdd6fdaf29ad1b9755f1e0de492390/scripts/load/mid-sized-dtc-checkout.js).
 
 ## Datasets
@@ -53,7 +53,7 @@ The seed writes `perf/fixtures/<preset>.json`. It holds the publishable key,
 the region IDs, the promo code and the final counts. The IDs survive
 `pg_dump`/`pg_restore`, so the k6 scripts read them from this file.
 
-The seed creates everything through Mercur's workflows, so the data has the
+The seed creates everything through fox-mall's workflows, so the data has the
 same shape a real marketplace would. That makes it slow, and the offer step
 slows down as the price and link tables grow. Measured on a laptop: `smoke`
 (200 products, 2.1k offers) took 12 seconds; `large` took 12 hours, of which
@@ -136,12 +136,12 @@ import until `GET /store/offers` reports the full count.
 
 **Without the Index in the dump, rebuild it after every import.** Until then
 `/store/offers` returns an empty list with status 200. Log in as the admin user
-the seed created (`admin@mercur.dev`; the password is `PERF_ADMIN_PASSWORD` or
+the seed created (`admin@fox-mall.dev`; the password is `PERF_ADMIN_PASSWORD` or
 the one printed by the seed) and reset the Index:
 
 ```bash
 TOKEN=$(curl -s -X POST "$ENDPOINT/auth/user/emailpass" -H 'Content-Type: application/json' \
-  -d "{\"email\":\"admin@mercur.dev\",\"password\":\"$PERF_ADMIN_PASSWORD\"}" | jq -r .token)
+  -d "{\"email\":\"admin@fox-mall.dev\",\"password\":\"$PERF_ADMIN_PASSWORD\"}" | jq -r .token)
 curl -X POST "$ENDPOINT/admin/index/sync" -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' -d '{"strategy":"reset"}'
 ```
@@ -158,7 +158,7 @@ pg_restore -d mercur_restore_test --clean --if-exists --no-owner --no-acl \
   --single-transaction --exit-on-error mercur_perf_large.dump
 ```
 
-The Medusa Cloud deployment must run the same Mercur commit the seed ran on,
+The Medusa Cloud deployment must run the same fox-mall commit the seed ran on,
 so the schema matches the dump.
 
 ## Running the tests
@@ -199,7 +199,7 @@ are compared with Medusa's numbers.
 
 ### Vendor and admin scenarios
 
-Medusa's script only covers the storefront. Mercur has two more surfaces, so
+Medusa's script only covers the storefront. fox-mall has two more surfaces, so
 the script adds two scenarios that run next to the storefront ones:
 
 | Scenario      | VUs at full scale | What it does                                                                                   |
@@ -214,7 +214,7 @@ storefront scenarios alone, for a run that matches Medusa's profile exactly.
 Both panel scenarios have a p95 threshold of 700 ms.
 
 ```bash
-DATASET=large SCALE=0.05 ADMIN_EMAIL=admin@mercur.dev ADMIN_PASSWORD=... \
+DATASET=large SCALE=0.05 ADMIN_EMAIL=admin@fox-mall.dev ADMIN_PASSWORD=... \
   k6 run perf/k6/mercur-marketplace.js
 ```
 

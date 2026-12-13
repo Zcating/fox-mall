@@ -5,7 +5,7 @@ loadEnv("test", process.cwd())
 
 module.exports = {
   transform: {
-    // Mercur patches shipped core-flows cart, order and payment files and the
+    // fox-mall patches shipped core-flows cart, order and payment files and the
     // order module's repository utils. Jest never
     // consults Node's module hooks, so without this the patches are inert under
     // test and the suite silently exercises unpatched code.

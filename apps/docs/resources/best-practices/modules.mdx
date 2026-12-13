@@ -9,7 +9,7 @@ A module is the lowest layer of the [architecture](/rc/resources/best-practices/
 Modules are isolated. They never reach into another module, never orchestrate a business operation, and never react to events. All of that lives one layer up, in [workflows](/rc/resources/best-practices/workflows).
 
 <Note>
-  A Mercur module is a standard [Medusa module](https://docs.medusajs.com/learn/fundamentals/modules). The examples below build a small **Brand** module. It is the kind of custom module you add to your own project alongside the built-in ones, so the rules stand on their own rather than relying on Mercur internals.
+  A fox-mall module is a standard [Medusa module](https://docs.medusajs.com/learn/fundamentals/modules). The examples below build a small **Brand** module. It is the kind of custom module you add to your own project alongside the built-in ones, so the rules stand on their own rather than relying on fox-mall internals.
 </Note>
 
 ## Thin CRUD only
@@ -79,7 +79,7 @@ Follow four conventions so the module reads like the built-in ones.
   ```
 
   <Tip>
-    Mercur's own modules follow the same pattern but read their id from the shared `MercurModules` enum in `@fox-mall/types` (e.g. `Module(MercurModules.SELLER, …)`). For a project-local module, a single exported constant such as `BRAND_MODULE` is enough. Just never inline the raw string in more than one place.
+    fox-mall's own modules follow the same pattern but read their id from the shared `MercurModules` enum in `@fox-mall/types` (e.g. `Module(MercurModules.SELLER, …)`). For a project-local module, a single exported constant such as `BRAND_MODULE` is enough. Just never inline the raw string in more than one place.
   </Tip>
 
 - **Methods are `camelCase` and model-suffixed.** Medusa generates `listBrands`, `createBrands`, and `retrieveBrand`. Match that casing and pluralisation when you add or override methods. Private helpers end with a trailing underscore (`computeBrandStats_`).

@@ -164,7 +164,7 @@ export const resolveOfferItems = async ({
       variant_id: offer.variant_id,
       quantity: item.quantity,
       unit_price: customPrice ?? offerPrice ?? null,
-      // In Mercur the shipping profile is owned by the offer (per-seller),
+      // In fox-mall the shipping profile is owned by the offer (per-seller),
       // not the product. Medusa's add-items workflow derives a line item's
       // `requires_shipping` from `product.shipping_profile` /
       // `inventory.requires_shipping`, neither of which reflects the offer —

@@ -4,7 +4,7 @@ sidebarTitle: "The allowlist"
 description: "How the product_seller link opens a product to every store or restricts it to the stores on its list."
 ---
 
-The store allowlist decides which stores can see and sell a published master product. It's a many-to-many link between Medusa's `Product` and Mercur's `Seller`, stored in the `product_seller` table. Use it for exclusive ranges, brand-authorized resellers, or products only certain stores may carry.
+The store allowlist decides which stores can see and sell a published master product. It's a many-to-many link between Medusa's `Product` and fox-mall's `Seller`, stored in the `product_seller` table. Use it for exclusive ranges, brand-authorized resellers, or products only certain stores may carry.
 
 ## Open by default, restricted by rows
 
@@ -33,9 +33,9 @@ const isOpen = (product.sellers ?? []).length === 0
 
 An empty `sellers` array means the product is open to every store. You can also query the link table directly as the `product_seller` entity, with `product_id` and `seller_id` fields.
 
-## Where Mercur enforces it
+## Where fox-mall enforces it
 
-Mercur applies the allowlist when it scopes a store's view of the catalog. These vendor reads hide a published product restricted to other stores:
+fox-mall applies the allowlist when it scopes a store's view of the catalog. These vendor reads hide a published product restricted to other stores:
 
 - **Product list and detail**: the product returns `404` for a store not on its list
 - **Variant list**: variants of restricted products are filtered out
@@ -49,7 +49,7 @@ A store always sees its own `draft` and `proposed` submissions, whatever their a
 
 ## How stores get on the list
 
-Mercur writes `product_seller` rows in two places:
+fox-mall writes `product_seller` rows in two places:
 
 - **On create**: `createProductsWorkflow` links every id in a product's `seller_ids` input
 - **Afterwards**: `linkSellersToProductWorkflow` adds and removes stores in one run
@@ -60,7 +60,7 @@ The vendor API never passes `seller_ids`, so a store's own submission starts ope
 
 Categories have a second link to stores, `category_seller`, between `ProductCategory` and `Seller` with the `sellers` alias on a category. `linkSellersToProductCategoryWorkflow` writes it.
 
-No shipped route or workflow reads the link to filter products. Mercur exports `validateSellerProductPermissionsStep`, which throws `Seller is restricted from categories` when the seller is linked to any of the category ids you pass. Add that step to your own workflow if you treat the link as a category block list.
+No shipped route or workflow reads the link to filter products. fox-mall exports `validateSellerProductPermissionsStep`, which throws `Seller is restricted from categories` when the seller is linked to any of the category ids you pass. Add that step to your own workflow if you treat the link as a category block list.
 
 ## Related
 

@@ -1,10 +1,10 @@
 ---
 title: "Configure the Magento 2 connector"
 sidebarTitle: "Configuration"
-description: "Every setting of the connector on both sides: the Mercur plugin, API keys and their permissions, the webhook endpoint, and each field under Stores → Configuration → Mercur."
+description: "Every setting of the connector on both sides: the fox-mall plugin, API keys and their permissions, the webhook endpoint, and each field under Stores → Configuration → fox-mall."
 ---
 
-The connector is configured in two places. Mercur needs the plugin, a payment provider on the right region and a webhook endpoint. Magento holds everything else under **Stores → Configuration → Mercur → Marketplace**, with the API credentials, sync schedules and storefront behavior.
+The connector is configured in two places. fox-mall needs the plugin, a payment provider on the right region and a webhook endpoint. Magento holds everything else under **Stores → Configuration → fox-mall → Marketplace**, with the API credentials, sync schedules and storefront behavior.
 
 ## Credentials and where they live
 
@@ -12,17 +12,17 @@ Three secrets connect the two systems. Each one is created on one side and store
 
 | Secret | Created in | Stored in | Used for |
 | --- | --- | --- | --- |
-| Admin API key | Mercur, **Settings → Secret API Keys** | Magento, `mercur/general/api_key`, encrypted | Every Admin API call from Magento |
-| Publishable API key | Mercur, **Settings → Publishable API Keys** | Magento, `mercur/general/publishable_key`, encrypted | The Mercur cart behind checkout, offer prices |
-| Webhook signing secret | Mercur, when the endpoint is created | Magento, `mercur/webhook/secret`, encrypted | Verifying the `x-mercur-signature` of every webhook |
+| Admin API key | fox-mall, **Settings → Secret API Keys** | Magento, `mercur/general/api_key`, encrypted | Every Admin API call from Magento |
+| Publishable API key | fox-mall, **Settings → Publishable API Keys** | Magento, `mercur/general/publishable_key`, encrypted | The fox-mall cart behind checkout, offer prices |
+| Webhook signing secret | fox-mall, when the endpoint is created | Magento, `mercur/webhook/secret`, encrypted | Verifying the `x-mercur-signature` of every webhook |
 
 Magento encrypts all three with its own crypt key and masks them in `var/log/mercur.log`, together with cookies and any `password`, `token` or `secret` field in a logged body.
 
 <Warning>
-  Mercur shows the signing secret once, in the response that creates the endpoint. Lists and lookups never return it. If you lose it, create a new endpoint, paste its secret into Magento and delete the old one.
+  fox-mall shows the signing secret once, in the response that creates the endpoint. Lists and lookups never return it. If you lose it, create a new endpoint, paste its secret into Magento and delete the old one.
 </Warning>
 
-## Mercur
+## fox-mall
 
 ### Plugin and payment provider
 
@@ -79,28 +79,28 @@ Create the endpoint under **Settings → Magento → Add endpoint**:
 
 The connector needs the offer, seller and product events to keep the mirror current, and the order, shipment, delivery, return and refund events to keep orders in step. An event Magento has no handler for is acknowledged and ignored, so subscribing to everything is safe.
 
-From the endpoint page you can pause and resume deliveries, read every attempt with its response, and redeliver any of them. You can also manage endpoints through the API: see [Mercur admin routes](/resources/integrations/magento2/reference#mercur-admin-routes).
+From the endpoint page you can pause and resume deliveries, read every attempt with its response, and redeliver any of them. You can also manage endpoints through the API: see [fox-mall admin routes](/resources/integrations/magento2/reference#mercur-admin-routes).
 
 ### Cart channel
 
-Magento sets `metadata.channel` on every Mercur cart it creates, `magento` by default. Mercur copies it onto the order group and each seller order, and **Settings → Magento** counts order groups with `channel: "magento"` as **Orders from Magento (24h)**. Keep the default unless you have a reason to tell several storefronts apart.
+Magento sets `metadata.channel` on every fox-mall cart it creates, `magento` by default. fox-mall copies it onto the order group and each seller order, and **Settings → Magento** counts order groups with `channel: "magento"` as **Orders from Magento (24h)**. Keep the default unless you have a reason to tell several storefronts apart.
 
 ## Magento
 
-Every field lives under **Stores → Configuration → Mercur → Marketplace**. The scope column says where a value can differ: **D** default, **W** website, **S** store view.
+Every field lives under **Stores → Configuration → fox-mall → Marketplace**. The scope column says where a value can differ: **D** default, **W** website, **S** store view.
 
 ### Connection
 
 | Field | Path | Scope | Default | Description |
 | --- | --- | --- | --- | --- |
 | Enabled | `mercur/general/enabled` | D W S | No | Turns the connector on for this scope |
-| Mercur API URL | `mercur/general/api_url` | D W S | `http://localhost:9000` | Base URL of the Mercur API. A trailing `/` is trimmed |
+| fox-mall API URL | `mercur/general/api_url` | D W S | `http://localhost:9000` | Base URL of the fox-mall API. A trailing `/` is trimmed |
 | Admin API key | `mercur/general/api_key` | D W S | | Secret admin API key. Encrypted |
 | Publishable API key | `mercur/general/publishable_key` | D W S | | Publishable key of the sales channel. Encrypted |
-| Mercur sales channel ID | `mercur/general/sales_channel_id` | D W S | | Sales channel of the Mercur carts this scope creates |
-| Mercur region ID | `mercur/general/region_id` | D W S | | The region whose prices this website shows. A website sells offers only when it has one |
-| Channel | `mercur/general/channel` | D W | `magento` | Written to `metadata.channel` of every Mercur cart |
-| Request timeout (seconds) | `mercur/general/timeout` | D W | `15` | Timeout of every Mercur API call |
+| fox-mall sales channel ID | `mercur/general/sales_channel_id` | D W S | | Sales channel of the fox-mall carts this scope creates |
+| fox-mall region ID | `mercur/general/region_id` | D W S | | The region whose prices this website shows. A website sells offers only when it has one |
+| Channel | `mercur/general/channel` | D W | `magento` | Written to `metadata.channel` of every fox-mall cart |
+| Request timeout (seconds) | `mercur/general/timeout` | D W | `15` | Timeout of every fox-mall API call |
 | Retries | `mercur/general/retries` | D W | `2` | Retries on a network error, `429`, `500`, `502`, `503` or `504`. Only reads and deletes are retried |
 | Retry delay (ms) | `mercur/general/retry_delay_ms` | D W | `500` | First retry delay. It doubles on every further attempt, with up to 50% jitter |
 | API log level | `mercur/general/log_level` | D W S | Errors only | `Off`, `Errors only`, `Every request` or `Every request with bodies`. Written to `var/log/mercur.log` |
@@ -133,7 +133,7 @@ The three rules are:
 | Minimum transit days | `mercur/delivery/transit_days_min` | D W | `1` | Default transit time, low end |
 | Maximum transit days | `mercur/delivery/transit_days_max` | D W | `3` | Default transit time, high end |
 
-A Mercur shipping option can override both transit values through `data.transit_days_min` and `data.transit_days_max`. Lead time comes from the offer's `leadtime_to_ship`, or the seller's `default_leadtime_to_ship`.
+A fox-mall shipping option can override both transit values through `data.transit_days_min` and `data.transit_days_max`. Lead time comes from the offer's `leadtime_to_ship`, or the seller's `default_leadtime_to_ship`.
 
 ### Checkout
 
@@ -146,14 +146,14 @@ A Mercur shipping option can override both transit values through `data.transit_
 
 | Field | Path | Scope | Default | Description |
 | --- | --- | --- | --- | --- |
-| Create in Mercur when the order status is | `mercur/order/auto_create_statuses` | D W S | `pending`, `processing` | The order is sent once it's committed in one of these statuses. Leave out `pending` to wait for payment |
-| Leave seller lines to the sellers | `mercur/order/lock_seller_shipping` | D W S | Yes | Keeps seller lines out of shipments created in Magento, from the admin or the REST ship endpoint. The connector records a shipment for each fulfillment Mercur reports |
+| Create in fox-mall when the order status is | `mercur/order/auto_create_statuses` | D W S | `pending`, `processing` | The order is sent once it's committed in one of these statuses. Leave out `pending` to wait for payment |
+| Leave seller lines to the sellers | `mercur/order/lock_seller_shipping` | D W S | Yes | Keeps seller lines out of shipments created in Magento, from the admin or the REST ship endpoint. The connector records a shipment for each fulfillment fox-mall reports |
 
 ### Webhooks
 
 | Field | Path | Scope | Default | Description |
 | --- | --- | --- | --- | --- |
-| Signing secret | `mercur/webhook/secret` | D | | The secret Mercur showed when you created the endpoint. Encrypted |
+| Signing secret | `mercur/webhook/secret` | D | | The secret fox-mall showed when you created the endpoint. Encrypted |
 | Maximum event age (seconds) | `mercur/webhook/max_age_sec` | D | `0` | Events whose `created_at` is older are acknowledged and ignored. `0` turns the check off |
 
 The webhook settings exist at the default scope only, so one Magento installation has one endpoint.
@@ -162,10 +162,10 @@ The webhook settings exist at the default scope only, so one Magento installatio
 
 | Field | Path | Scope | Default | Description |
 | --- | --- | --- | --- | --- |
-| Marketplace attribute group | `mercur/catalog/attribute_group` | D | `Marketplace` | Attributes in this group are pushed to Mercur as global attributes |
+| Marketplace attribute group | `mercur/catalog/attribute_group` | D | `Marketplace` | Attributes in this group are pushed to fox-mall as global attributes |
 | Attribute set for imported products | `mercur/catalog/attribute_set_id` | D | `4` (Default) | Attribute set of imported seller products, and the set whose group is pushed |
-| Import published seller products | `mercur/catalog/import_products` | D | Yes | Creates Magento products for seller products published in Mercur |
-| Push operator products | `mercur/catalog/export_products` | D | No | Pushes your own products to Mercur so sellers can list offers on them. Push the taxonomy first |
+| Import published seller products | `mercur/catalog/import_products` | D | Yes | Creates Magento products for seller products published in fox-mall |
+| Push operator products | `mercur/catalog/export_products` | D | No | Pushes your own products to fox-mall so sellers can list offers on them. Push the taxonomy first |
 | Status of imported products | `mercur/catalog/imported_product_status` | D | Enabled | |
 | Visibility of imported products | `mercur/catalog/imported_product_visibility` | D | Catalog, Search | Children of an imported configurable are always Not Visible Individually |
 | Websites for imported products | `mercur/catalog/website_ids` | D | | Leave empty to use every website with a region |
@@ -198,7 +198,7 @@ All schedules are cron expressions in the server timezone.
 
 ### Marketplace carrier
 
-Under **Stores → Configuration → Sales → Delivery Methods → Mercur marketplace**:
+Under **Stores → Configuration → Sales → Delivery Methods → fox-mall marketplace**:
 
 | Field | Path | Scope | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -210,7 +210,7 @@ The carrier is offered only when every line in the cart comes from a seller, at 
 
 ## Several websites
 
-A website sells offers when the connector is enabled for it and it has a **Mercur region ID**. Each website is priced from its own region, including Mercur price lists, so a store with a US and an EU website needs two regions and two website-scoped region IDs.
+A website sells offers when the connector is enabled for it and it has a **fox-mall region ID**. Each website is priced from its own region, including fox-mall price lists, so a store with a US and an EU website needs two regions and two website-scoped region IDs.
 
 <Warning>
   Each website's base currency must match its region's currency. Offers with no price in that currency are skipped, and the log shows `Offer {id} has no {CURRENCY} price in region {region}`.
@@ -221,9 +221,9 @@ A website sells offers when the connector is enabled for it and it has a **Mercu
 | Message | Cause |
 | --- | --- |
 | Save the API URL and admin API key first. | The scope you're editing has no saved URL or key. Save, then test |
-| Mercur rejected the admin API key (HTTP 401). | The key is wrong, revoked, or not a secret admin key |
-| Mercur rejected the admin API key (HTTP 403). | The key's role misses `integrations:view`. See [API key permissions](#api-key-permissions) |
-| Mercur answered with an error: … | The plugin isn't installed, so `/admin/magento/status` doesn't exist, or the API failed |
+| fox-mall rejected the admin API key (HTTP 401). | The key is wrong, revoked, or not a secret admin key |
+| fox-mall rejected the admin API key (HTTP 403). | The key's role misses `integrations:view`. See [API key permissions](#api-key-permissions) |
+| fox-mall answered with an error: … | The plugin isn't installed, so `/admin/magento/status` doesn't exist, or the API failed |
 | Connection failed: … | Magento can't reach the API URL. Check DNS, TLS and firewalls from the Magento host |
 | Region `reg_...` was not found. | The region ID is wrong for this scope |
 | No region id set for this scope. | Expected at the default scope. Switch to the website and test again |

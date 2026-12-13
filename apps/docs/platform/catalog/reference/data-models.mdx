@@ -1,10 +1,10 @@
 ---
 title: "Catalog data models"
 sidebarTitle: "Data models"
-description: "Every field on the Medusa Product module models the shared catalog is built on, and the relations Mercur adds."
+description: "Every field on the Medusa Product module models the shared catalog is built on, and the relations fox-mall adds."
 ---
 
-The catalog's data models belong to Medusa's Product module, version 2.22. Mercur adds no columns to them. It adds relations through [module links](/platform/catalog/reference/links), listed under each model. Every model also has `created_at`, `updated_at`, and `deleted_at` timestamps that Medusa manages.
+The catalog's data models belong to Medusa's Product module, version 2.22. fox-mall adds no columns to them. It adds relations through [module links](/platform/catalog/reference/links), listed under each model. Every model also has `created_at`, `updated_at`, and `deleted_at` timestamps that Medusa manages.
 
 ## Product
 
@@ -42,7 +42,7 @@ Native relations:
 - **`type`**: `ProductType`, nullable
 - **`tags`**: `ProductTag[]` through `product_tags`
 
-Mercur relations:
+fox-mall relations:
 
 - **`sellers`**: `Seller[]`, the store allowlist in `product_seller`
 - **`product_attribute_values`**: attribute values attached to the product
@@ -63,7 +63,7 @@ One purchasable configuration of a product. Table `product_variant`, id prefix `
 | `ean` | `text`, nullable | EAN, unique |
 | `upc` | `text`, nullable | UPC, unique |
 | `allow_backorder` | `boolean` | Default `false` |
-| `manage_inventory` | `boolean` | Model default `true`; Mercur's create workflow sends `false` |
+| `manage_inventory` | `boolean` | Model default `true`; fox-mall's create workflow sends `false` |
 | `hs_code` | `text`, nullable | Harmonized System code |
 | `origin_country` | `text`, nullable | Country of origin |
 | `mid_code` | `text`, nullable | Manufacturer identification code |
@@ -76,7 +76,7 @@ One purchasable configuration of a product. Table `product_variant`, id prefix `
 | `variant_rank` | `number`, nullable | Sort order. Default `0` |
 | `metadata` | `json`, nullable | Custom key-value data |
 
-Relations: `product` (nullable), `options` (`ProductOptionValue[]` through `product_variant_option`), and `images` (`ProductImage[]`). Mercur links offers to variants through `offer.variant_id`. Each store's price and stock live on the [offer](/platform/offer/reference/data-models), not here.
+Relations: `product` (nullable), `options` (`ProductOptionValue[]` through `product_variant_option`), and `images` (`ProductImage[]`). fox-mall links offers to variants through `offer.variant_id`. Each store's price and stock live on the [offer](/platform/offer/reference/data-models), not here.
 
 ## ProductOption
 
@@ -134,7 +134,7 @@ A node in the category tree. Table `product_category`, id prefix `pcat`.
 | `external_id` | `text`, nullable | Id in an external system |
 | `metadata` | `json`, nullable | Custom key-value data |
 
-Relations: `parent_category` (nullable), `category_children` (deleted with the parent), and `products`. Mercur adds `sellers`, `media_images`, and the product attribute link.
+Relations: `parent_category` (nullable), `category_children` (deleted with the parent), and `products`. fox-mall adds `sellers`, `media_images`, and the product attribute link.
 
 ## ProductCollection
 
@@ -148,7 +148,7 @@ A flat group of products. Table `product_collection`, id prefix `pcol`.
 | `external_id` | `text`, nullable | Id in an external system |
 | `metadata` | `json`, nullable | Custom key-value data |
 
-Relations: `products`. Mercur adds `media_images`.
+Relations: `products`. fox-mall adds `media_images`.
 
 ## ProductTag
 

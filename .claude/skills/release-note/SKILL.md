@@ -1,12 +1,12 @@
 ---
 name: release-note
-description: Write the GitHub release note for a stable Mercur release from the auto-generated changelog and the merged PRs. Use when the user asks to "write / create / polish the release note" for a `vX.Y.Z` tag, pastes the auto-generated "What's Changed" list, or wants a release note in Mercur's voice.
+description: Write the GitHub release note for a stable fox-mall release from the auto-generated changelog and the merged PRs. Use when the user asks to "write / create / polish the release note" for a `vX.Y.Z` tag, pastes the auto-generated "What's Changed" list, or wants a release note in fox-mall's voice.
 argument-hint: "[vX.Y.Z]"
 ---
 
-# release-note — Mercur GitHub release notes
+# release-note — fox-mall GitHub release notes
 
-Turn a release's merged PRs into a curated, human-readable note in Mercur's own voice. The reference is our v2.3.0 note and [`references/example-v2.3.4.md`](references/example-v2.3.4.md). Other projects' notes (e.g. Vendure) are inspiration for *structure* only — never copy their tone, section names, or length 1:1.
+Turn a release's merged PRs into a curated, human-readable note in fox-mall's own voice. The reference is our v2.3.0 note and [`references/example-v2.3.4.md`](references/example-v2.3.4.md). Other projects' notes (e.g. Vendure) are inspiration for *structure* only — never copy their tone, section names, or length 1:1.
 
 Use this skill when:
 - a stable tag (`vX.Y.Z`) was pushed and the auto-generated note needs replacing
@@ -37,7 +37,7 @@ Use this skill when:
 ## Format
 
 ```markdown
-# Mercur vX.Y.Z
+# fox-mall vX.Y.Z
 
 <2–4 sentence intro: the theme of the release, the headline features, the Medusa bump if any, "plus a batch of fixes">
 

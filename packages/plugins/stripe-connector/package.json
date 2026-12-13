@@ -1,13 +1,13 @@
 {
   "name": "@fox-mall/stripe-connector-plugin",
   "version": "2.5.0",
-  "description": "Mercur plugin that connects a marketplace to Stripe: a manual-capture payment provider for the platform account and a Stripe Connect payout provider for seller accounts, transfers, reversals and payouts, with the admin and vendor screens to run them.",
+  "description": "fox-mall plugin that connects a marketplace to Stripe: a manual-capture payment provider for the platform account and a Stripe Connect payout provider for seller accounts, transfers, reversals and payouts, with the admin and vendor screens to run them.",
   "repository": {
     "type": "git",
     "url": "https://github.com/mercurjs/mercur",
     "directory": "packages/plugins/stripe-connector"
   },
-  "author": "Mercur",
+  "author": "fox-mall",
   "license": "MIT",
   "files": [
     ".medusa/server"

@@ -8,7 +8,7 @@ const listeners = (module: string, entity: string) =>
 
 // The index module replaces its default schema with the `schema` option, so the
 // Medusa product types are repeated here (@medusajs/index keeps them private)
-// with the Mercur entities added. Offer -> Seller and Offer -> Product resolve
+// with the fox-mall entities added. Offer -> Seller and Offer -> Product resolve
 // through the `offer_seller` / `offer_product` link tables.
 //
 // Every relation here must resolve through one link table whose foreign key

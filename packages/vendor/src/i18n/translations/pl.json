@@ -3501,7 +3501,7 @@
       "createPublishableHeader": "Utwórz klucz API do publikacji",
       "createPublishableHint": "Utwórz nowy publikowany klucz API, aby ograniczyć zakres żądań do określonych kanałów sprzedaży.",
       "createSecretHeader": "Utwórz tajny klucz API",
-      "createSecretHint": "Utwórz nowy tajny klucz API, aby uzyskać dostęp do API Mercur jako uwierzytelniony użytkownik administracyjny.",
+      "createSecretHint": "Utwórz nowy tajny klucz API, aby uzyskać dostęp do API fox-mall jako uwierzytelniony użytkownik administracyjny.",
       "secretKeyCreatedHeader": "Utworzono tajny klucz",
       "secretKeyCreatedHint": "Twój nowy tajny klucz został wygenerowany. Skopiuj i bezpiecznie przechowuj teraz. Jest to jedyny raz, kiedy zostanie wyświetlony.",
       "copySecretTokenSuccess": "Tajny klucz został skopiowany do schowka.",
@@ -3747,14 +3747,14 @@
         "accountNameRequired": "Wprowadź nazwę właściciela konta"
       },
       "preview": {
-        "title": "Witamy w Mercur",
+        "title": "Witamy w fox-mall",
         "description": "Twój kompleksowy panel sklepu do zarządzania sklepem, produktami, zamówieniami i wypłatami.",
         "placeholder": "Podgląd aplikacji"
       }
     }
   },
   "invite": {
-    "title": "Witamy w Mercur",
+    "title": "Witamy w fox-mall",
     "hint": "Utwórz swoje konto poniżej",
     "backToLogin": "Powrót do logowania",
     "createAccount": "Utwórz konto",
@@ -3762,7 +3762,7 @@
     "emailTooltip": "Nie można zmienić Twojego adresu e-mail. Jeśli chcesz skorzystać z innego adresu e-mail, należy wysłać nowe zaproszenie.",
     "invalidInvite": "Zaproszenie jest nieprawidłowe lub wygasło.",
     "successTitle": "Twoje konto zostało zarejestrowane",
-    "successHint": "Zacznij od razu z Mercur Admin.",
+    "successHint": "Zacznij od razu z fox-mall Admin.",
     "successAction": "Uruchom administratora Meduzy",
     "invalidTokenTitle": "Twój token zaproszenia jest nieprawidłowy",
     "invalidTokenHint": "Spróbuj poprosić o nowy link z zaproszeniem.",
@@ -3799,7 +3799,7 @@
   },
   "workflowExecutions": {
     "domain": "Przepływy pracy",
-    "subtitle": "Przeglądaj i śledź wykonania przepływu pracy w aplikacji Mercur.",
+    "subtitle": "Przeglądaj i śledź wykonania przepływu pracy w aplikacji fox-mall.",
     "transactionIdLabel": "Identyfikator transakcji",
     "workflowIdLabel": "Identyfikator przepływu pracy",
     "progressLabel": "Postęp",
@@ -4191,7 +4191,7 @@
       "manageEntities": "Zarządzaj encjami",
       "manageLocales": "Zarządzaj językami"
     },
-    "subtitle": "Zarządzaj tłumaczeniami swoich danych w Mercur",
+    "subtitle": "Zarządzaj tłumaczeniami swoich danych w fox-mall",
     "list": {
       "metrics": "{{translated}} z {{total}} tłumaczeń"
     },
@@ -4256,7 +4256,7 @@
   "auth": {
     "login": {
       "authenticationFailed": "Uwierzytelnianie nie powiodło się",
-      "cloud": "Zaloguj się przez Mercur"
+      "cloud": "Zaloguj się przez fox-mall"
     }
   }
 }

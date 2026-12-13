@@ -10,7 +10,7 @@ process.on("SIGTERM", () => process.exit(0));
 
 const program = new Command()
   .name("create-mercur-app")
-  .description("create a new Mercur project")
+  .description("create a new fox-mall project")
   .version(
     packageJson.version || "0.0.0",
     "-v, --version",

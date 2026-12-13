@@ -1772,7 +1772,7 @@
       "title": "Crear Reembolso",
       "sendNotificationHint": "Notificar a los clientes sobre el reembolso creado.",
       "systemPayment": "Pago del sistema",
-      "systemPaymentDesc": "Uno o más de tus pagos son pagos del sistema. Ten en cuenta que Mercur no maneja las capturas y reembolsos para dichos pagos.",
+      "systemPaymentDesc": "Uno o más de tus pagos son pagos del sistema. Ten en cuenta que fox-mall no maneja las capturas y reembolsos para dichos pagos.",
       "error": {
         "amountToLarge": "No se puede reembolsar más que el monto original del pedido.",
         "amountNegative": "El monto del reembolso debe ser un número positivo.",
@@ -2843,7 +2843,7 @@
       "header": "Editar Perfil",
       "languageHint": "El idioma que deseas usar en el panel de administración. Esto no cambia el idioma de tu tienda.",
       "languagePlaceholder": "Selecciona idioma",
-      "usageInsightsHint": "Comparte información de uso y ayúdanos a mejorar Mercur. Puedes leer más sobre lo que recopilamos y cómo lo usamos en nuestra <0>documentación</0>."
+      "usageInsightsHint": "Comparte información de uso y ayúdanos a mejorar fox-mall. Puedes leer más sobre lo que recopilamos y cómo lo usamos en nuestra <0>documentación</0>."
     },
     "toast": {
       "edit": "Cambios en el perfil guardados"
@@ -2913,7 +2913,7 @@
       "manageLocales": "Gestionar idiomas"
     },
     "title": "Traducción de dominios",
-    "subtitle": "Gestiona las traducciones de tus datos en Mercur",
+    "subtitle": "Gestiona las traducciones de tus datos en fox-mall",
     "bulk": {
       "header": "Editor de Traducciones en Masa",
       "locale": "Idioma",
@@ -3306,7 +3306,7 @@
       "createPublishableHeader": "Crear Clave API Publicable",
       "createPublishableHint": "Crea una nueva clave API publicable para limitar el alcance de las solicitudes a canales de venta específicos.",
       "createSecretHeader": "Crear Clave API Secreta",
-      "createSecretHint": "Crea una nueva clave API secreta para acceder a la API de Mercur como usuario administrador autenticado.",
+      "createSecretHint": "Crea una nueva clave API secreta para acceder a la API de fox-mall como usuario administrador autenticado.",
       "secretKeyCreatedHeader": "Clave Secreta Creada",
       "secretKeyCreatedHint": "Tu nueva clave secreta ha sido generada. Cópiala y guárdala de manera segura ahora. Esta es la única vez que se mostrará.",
       "copySecretTokenSuccess": "Clave secreta copiada al portapapeles.",
@@ -3403,7 +3403,7 @@
   },
   "login": {
     "forgotPassword": "¿Olvidaste la contraseña? - <0>Restablecer</0>",
-    "title": "Bienvenido a Mercur",
+    "title": "Bienvenido a fox-mall",
     "hint": "Inicia sesión para acceder a la área de cuentas",
     "submit": "Iniciar sesión",
     "sessionExpired": "Sesión caducada",
@@ -3415,7 +3415,7 @@
     }
   },
   "invite": {
-    "title": "Bienvenido a Mercur",
+    "title": "Bienvenido a fox-mall",
     "hint": "Crea tu cuenta a continuación",
     "backToLogin": "Volver al login",
     "createAccount": "Crear cuenta",
@@ -3423,8 +3423,8 @@
     "emailTooltip": "Tu correo electrónico no puede ser cambiado. Si deseas usar otro correo, debe enviarse una nueva invitación.",
     "invalidInvite": "La invitación es inválida o ha expirado.",
     "successTitle": "Tu cuenta ha sido registrada",
-    "successHint": "Comienza a usar Mercur Admin de inmediato.",
-    "successAction": "Iniciar Mercur Admin",
+    "successHint": "Comienza a usar fox-mall Admin de inmediato.",
+    "successAction": "Iniciar fox-mall Admin",
     "invalidTokenTitle": "Tu token de invitación es inválido",
     "invalidTokenHint": "Intenta solicitar un nuevo enlace de invitación.",
     "passwordMismatch": "Las contraseñas no coinciden",
@@ -3460,7 +3460,7 @@
   },
   "workflowExecutions": {
     "domain": "Flujos de trabajo",
-    "subtitle": "Visualiza y realiza un seguimiento de las ejecuciones de flujos de trabajo en tu aplicación Mercur.",
+    "subtitle": "Visualiza y realiza un seguimiento de las ejecuciones de flujos de trabajo en tu aplicación fox-mall.",
     "transactionIdLabel": "ID de Transacción",
     "workflowIdLabel": "ID de Flujo de Trabajo",
     "progressLabel": "Progreso",
@@ -4108,7 +4108,7 @@
         "accountNameRequired": "Introduce un nombre de cuenta"
       },
       "preview": {
-        "title": "Bienvenido a Mercur",
+        "title": "Bienvenido a fox-mall",
         "description": "Tu portal de vendedor todo en uno para gestionar tu tienda, productos, pedidos y pagos.",
         "placeholder": "Vista previa de la aplicación"
       }
@@ -4151,7 +4151,7 @@
   "auth": {
     "login": {
       "authenticationFailed": "Error de autenticación",
-      "cloud": "Iniciar sesión con Mercur"
+      "cloud": "Iniciar sesión con fox-mall"
     }
   }
 }

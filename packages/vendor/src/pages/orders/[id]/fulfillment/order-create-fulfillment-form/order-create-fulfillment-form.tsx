@@ -150,7 +150,7 @@ export function OrderCreateFulfillmentForm({
 
     const itemShippingProfileMap = order.items.reduce(
       (acc, item) => {
-        // In Mercur the shipping profile is owned by the offer
+        // In fox-mall the shipping profile is owned by the offer
         // (per-seller); fall back to the product's shipping profile for
         // legacy / non-offer lines.
         const offerProfileId = (

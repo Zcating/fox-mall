@@ -93,7 +93,7 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
     resolver: zodResolver(AllocateItemsSchema),
   })
 
-  // Mercur seller link — not part of Medusa's AdminOrder type; included via
+  // fox-mall seller link — not part of Medusa's AdminOrder type; included via
   // order-detail/constants.ts DEFAULT_FIELDS (`*seller`). See
   // `packages/core/src/links/order-seller-link.ts`.
   const sellerId = (order as { seller?: { id?: string } | null }).seller?.id

@@ -47,9 +47,9 @@ MEDUSA_FF_PRODUCT_REQUEST=false
 
 With the flag off, every seller edit applies immediately and still leaves a confirmed change in the trail. The same flag also controls product creation: while it’s on, a seller can only create products as `draft` or `proposed`.
 
-## When Mercur forces auto-confirm
+## When fox-mall forces auto-confirm
 
-There’s no risk scoring: Mercur doesn’t classify edits as low or high risk. It forces auto-confirm in three places:
+There’s no risk scoring: fox-mall doesn’t classify edits as low or high risk. It forces auto-confirm in three places:
 
 - **Unpublished edits**: `stageProductChangeWorkflow` confirms changes to a `draft` or `proposed` product, because the product is reviewed as a whole when it goes live
 - **Draft deletes**: `productEditDeleteProductWorkflow` defaults `auto_confirm` to `true` when the product is a `draft`

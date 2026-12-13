@@ -8,7 +8,7 @@ import { GUIDE_ADMIN } from "./credentials"
 // products, offers, categories, attributes) so screenshots show realistic
 // marketplace data. The demo seed does not create an operator, so an admin user
 // is created first for the admin-panel guides; the vendor-panel guides log in as
-// the primary demo seller (seller@mercur.dev), which the demo seed registers.
+// the primary demo seller (seller@fox-mall.dev), which the demo seed registers.
 export async function seedGuides(container: MedusaContainer): Promise<void> {
   await createAdminUser(null, { headers: {} }, container, {
     email: GUIDE_ADMIN.email,

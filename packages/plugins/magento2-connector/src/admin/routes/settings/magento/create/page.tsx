@@ -131,7 +131,7 @@ const CreateMagentoWebhookForm = () => {
                     {...field}
                   />
                 </Form.Control>
-                <Form.Hint>The route the Magento connector exposes for Mercur events.</Form.Hint>
+                <Form.Hint>The route the Magento connector exposes for fox-mall events.</Form.Hint>
                 <Form.ErrorMessage />
               </Form.Item>
             )}
@@ -215,7 +215,7 @@ const CreateMagentoWebhookPage = () => (
           <Heading>Add webhook endpoint</Heading>
         </RouteDrawer.Title>
         <RouteDrawer.Description className="sr-only">
-          Register a Magento endpoint that receives Mercur events.
+          Register a Magento endpoint that receives fox-mall events.
         </RouteDrawer.Description>
       </RouteDrawer.Header>
       <CreateMagentoWebhookForm />

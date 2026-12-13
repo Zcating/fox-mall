@@ -448,7 +448,7 @@ export const useUpdateClaimOutboundShipping = (
 };
 
 // Aliases matching admin's naming for the existing vendor request endpoints.
-// Mercur splits a claim begin (`POST /vendor/claims`) from the request
+// fox-mall splits a claim begin (`POST /vendor/claims`) from the request
 // confirmation (`POST /vendor/claims/:id/request`) and the request cancel
 // (`DELETE /vendor/claims/:id/request`); admin labels these as
 // `claimConfirmRequest` / `cancelClaimRequest`, so the form code can read

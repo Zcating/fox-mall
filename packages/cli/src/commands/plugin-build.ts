@@ -35,7 +35,7 @@ export const pluginBuild = new Command()
       // writes the same `src/admin/index.{mjs,cjs}` that the admin pass below
       // does, and concurrently, so the two race for the file. It also builds
       // from a crawled entry, which discards an authored `src/admin/index.ts`
-      // and drops the Mercur externals — so when it won the race the plugin's
+      // and drops the fox-mall externals — so when it won the race the plugin's
       // real entry vanished.
       const responses = await Promise.all([
         compiler.buildPluginBackend(tsConfig),

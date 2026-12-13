@@ -124,7 +124,7 @@ describe("route permissions", () => {
     expect(missing).toEqual([])
   })
 
-  it("every Mercur admin route declares a permission", () => {
+  it("every fox-mall admin route declares a permission", () => {
     const missing = routeFiles("admin").flatMap((route) =>
       route.methods
         .filter(
@@ -276,7 +276,7 @@ describe("route permissions", () => {
       )
     })
 
-    it("passes Mercur-owned routes to their own guards", () => {
+    it("passes fox-mall-owned routes to their own guards", () => {
       const { next } = run("/admin/sellers", "GET", { sellers: "view" })
 
       expect(next).toHaveBeenCalled()

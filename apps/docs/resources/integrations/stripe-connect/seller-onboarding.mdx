@@ -4,7 +4,7 @@ sidebarTitle: "Seller onboarding"
 description: "How sellers get a Stripe Express account, finish onboarding, and keep their account able to receive payouts, and what operators see and can do on the way."
 ---
 
-Every seller needs a Stripe Express connected account before they can be paid. The plugin creates it, and Stripe hosts the forms where the seller enters their identity and bank details. Mercur mirrors the account as a `payout_account` and keeps it in step through webhooks.
+Every seller needs a Stripe Express connected account before they can be paid. The plugin creates it, and Stripe hosts the forms where the seller enters their identity and bank details. fox-mall mirrors the account as a `payout_account` and keeps it in step through webhooks.
 
 ## Account creation
 
@@ -22,10 +22,10 @@ With `onboarding.prefill: true` on the payout module, new accounts start with th
 
 ## Onboarding links
 
-Stripe's onboarding links expire after a few minutes and can be opened once. Mercur never shows a seller a stale one:
+Stripe's onboarding links expire after a few minutes and can be opened once. fox-mall never shows a seller a stale one:
 
 - The vendor **Payouts** page shows the account's status and a **Continue onboarding** action, which always asks for a fresh link.
-- When a seller opens an expired link, Stripe sends them to `<refreshBaseUrl>/payout/onboarding/refresh?token=...`. Mercur checks the account's onboarding token, creates a new link and redirects the seller to it.
+- When a seller opens an expired link, Stripe sends them to `<refreshBaseUrl>/payout/onboarding/refresh?token=...`. fox-mall checks the account's onboarding token, creates a new link and redirects the seller to it.
 - When onboarding is done, Stripe sends the seller to `onboarding.returnUrl`, usually the vendor Stripe page.
 
 Once the seller has submitted their details, the link becomes a **login link** to their Stripe Express dashboard, where they manage their bank account and see their balance. The vendor Payouts page shows it as **Manage payout details**.
@@ -73,7 +73,7 @@ The payout account's own menu has **Sync from provider**, which re-reads the acc
 
 ### Map an existing account
 
-If a seller already has a connected account on your platform, for example from an earlier setup, attach it instead of creating a new one. In **Settings → Stripe**, choose **Map existing account**, pick the store and enter the `acct_...` id. Mercur creates the payout account, syncs it from Stripe and opens it.
+If a seller already has a connected account on your platform, for example from an earlier setup, attach it instead of creating a new one. In **Settings → Stripe**, choose **Map existing account**, pick the store and enter the `acct_...` id. fox-mall creates the payout account, syncs it from Stripe and opens it.
 
 A store that already has a payout account can't be mapped again.
 

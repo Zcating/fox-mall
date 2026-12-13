@@ -216,7 +216,7 @@ medusaIntegrationTestRunner({
         expect(scoped).toBeTruthy()
         expect(scoped.is_variant_axis).toBe(true)
         // the inline axis values are created on the product-scoped attribute
-        // (the Mercur side of the mirror).
+        // (the fox-mall side of the mirror).
         expect((scoped.values ?? []).map((v: any) => v.name).sort()).toEqual([
           "L",
           "M",

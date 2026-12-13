@@ -1,10 +1,10 @@
 ---
 title: "Master products in a shared catalog"
 sidebarTitle: "Master products"
-description: "Why products belong to the marketplace catalog instead of a store, and how Mercur records who submitted each one."
+description: "Why products belong to the marketplace catalog instead of a store, and how fox-mall records who submitted each one."
 ---
 
-A master product is the one catalog record for an item that any number of stores can sell. Mercur keeps products out of store ownership so that two stores selling the same chair share one title, one set of variants, and one product page, and compete on their offers instead.
+A master product is the one catalog record for an item that any number of stores can sell. fox-mall keeps products out of store ownership so that two stores selling the same chair share one title, one set of variants, and one product page, and compete on their offers instead.
 
 ## One product, sold through offers
 
@@ -19,9 +19,9 @@ A store's stock and price never live on the variant. Offer inventory links to th
 
 ## Attribution instead of ownership
 
-Mercur records who submitted a product without making them its owner. `createProductsWorkflow` takes a required `created_by` and writes a confirmed `ProductChange` with that value as `created_by`, holding one `PRODUCT_ADD` action. The action's `details` store the starting `status` and the ids of the attributes the product began with.
+fox-mall records who submitted a product without making them its owner. `createProductsWorkflow` takes a required `created_by` and writes a confirmed `ProductChange` with that value as `created_by`, holding one `PRODUCT_ADD` action. The action's `details` store the starting `status` and the ids of the attributes the product began with.
 
-The vendor API passes the store's seller id as `created_by`, and the admin API passes the operator's user id. Mercur reads that record back to decide which products a store submitted:
+The vendor API passes the store's seller id as `created_by`, and the admin API passes the operator's user id. fox-mall reads that record back to decide which products a store submitted:
 
 ```ts
 const { data: actions } = await query.graph({
@@ -34,7 +34,7 @@ const { data: actions } = await query.graph({
 })
 ```
 
-The query returns the ids of every product the store submitted. Mercur runs the same lookup to let a store see its own `draft` and `proposed` submissions, which other stores never see.
+The query returns the ids of every product the store submitted. fox-mall runs the same lookup to let a store see its own `draft` and `proposed` submissions, which other stores never see.
 
 <Note>
   Attribution grants visibility, not control of the catalog entry. Every edit a store makes through the vendor API, to its own submission or to a published product, goes through the [product edit pipeline](/platform/product-edit/overview).

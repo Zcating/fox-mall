@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a defect or regression in Mercur
+about: Report a defect or regression in fox-mall
 title: "bug: "
 labels: bug
 assignees: ""

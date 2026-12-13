@@ -2,7 +2,7 @@ export default {
   name: "use-case-platform",
   width: 1040,
   height: 560,
-  alt: "Three Mercur surfaces stacked back to front: the admin Sellers list, the vendor panel's Offers table for ACME, and the storefront product page for the Linen shirt listing the offers a shopper can buy.",
+  alt: "Three fox-mall surfaces stacked back to front: the admin Sellers list, the vendor panel's Offers table for ACME, and the storefront product page for the Linen shirt listing the offers a shopper can buy.",
   draw(f) {
     f.tiles({ seed: 41, density: 0.24 })
     f.cascade({ x: 40, y: 190, w: 860, h: 330, dx: -70, dy: 76 }, [

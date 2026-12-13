@@ -91,9 +91,9 @@ function main() {
   )
 
   const lines = [
-    "# Mercur Documentation",
+    "# fox-mall Documentation",
     "",
-    "Bundled documentation for the Mercur marketplace framework. AI agents:",
+    "Bundled documentation for the fox-mall marketplace framework. AI agents:",
     "read this index, then open the referenced file under `content/` for the",
     "full page before implementing anything. Paths are relative to this",
     "package (`node_modules/@fox-mall/docs/`).",

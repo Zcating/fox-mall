@@ -22,7 +22,7 @@ export const PATCHES: PatchEntry[] = [
     reason:
       "refreshCartShippingMethodsWorkflow deletes any shipping method whose " +
       "profile is not required by a cart item, deriving that set from each " +
-      "item's master product. In Mercur the profile belongs to the offer — the " +
+      "item's master product. In fox-mall the profile belongs to the offer — the " +
       "product link is one-to-one and the first offerer wins it — so in a " +
       "multi-seller cart holding a co-sold product every other seller's method " +
       "is judged orphaned and checkout fails. The patch disables that cleanup. " +

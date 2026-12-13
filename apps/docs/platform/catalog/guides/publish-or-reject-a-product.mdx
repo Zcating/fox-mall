@@ -4,7 +4,7 @@ sidebarTitle: "Publish or reject"
 description: "Review a store's product submission from server code: publish it, reject it, or ask for a revision."
 ---
 
-Run Mercur's review workflows to decide on a `proposed` product from a custom route, a subscriber, or a scheduled job. Each one checks the status, records who reviewed the product, and emits an event.
+Run fox-mall's review workflows to decide on a `proposed` product from a custom route, a subscriber, or a scheduled job. Each one checks the status, records who reviewed the product, and emits an event.
 
 ## Before you begin
 
@@ -112,7 +112,7 @@ export default async function autoPublish({
 export const config: SubscriberConfig = { event: "product.created" }
 ```
 
-The handler reads the `PRODUCT_ADD` record to find the submitter, then publishes. `product.created` fires twice for each product created through Mercur's workflow, so the second run fails the `proposed` check. Catch that error, or check the status first.
+The handler reads the `PRODUCT_ADD` record to find the submitter, then publishes. `product.created` fires twice for each product created through fox-mall's workflow, so the second run fails the `proposed` check. Catch that error, or check the status first.
 
 ## React to the outcome with hooks
 

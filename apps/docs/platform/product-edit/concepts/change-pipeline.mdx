@@ -4,7 +4,7 @@ sidebarTitle: "The change pipeline"
 description: "How an edit becomes a ProductChange, who can have one open, and how the audit trail builds up."
 ---
 
-A product change is one reviewable edit to one product. Because every seller sells against the same shared product, a seller’s edit can’t take effect the moment it’s made. Mercur stores the edit as a `ProductChange` with its actions, holds it for review, and applies it only on confirmation. The same records double as the product’s history.
+A product change is one reviewable edit to one product. Because every seller sells against the same shared product, a seller’s edit can’t take effect the moment it’s made. fox-mall stores the edit as a `ProductChange` with its actions, holds it for review, and applies it only on confirmation. The same records double as the product’s history.
 
 ## The product change record
 
@@ -55,7 +55,7 @@ The conflict surfaces as a `NOT_ALLOWED` error: “There is already an active up
 
 ## Audit changes
 
-Some events change a product without a review, yet still belong in its history. `recordProductAuditChangeWorkflow` stores them as changes created already `confirmed`, with every action marked `applied`, so confirming never replays them. Mercur’s product workflows call it in four places:
+Some events change a product without a review, yet still belong in its history. `recordProductAuditChangeWorkflow` stores them as changes created already `confirmed`, with every action marked `applied`, so confirming never replays them. fox-mall’s product workflows call it in four places:
 
 | Workflow | Action recorded | `details` |
 | --- | --- | --- |

@@ -4,7 +4,7 @@ sidebarTitle: "Team & members"
 description: "Members, memberships, owners, roles, invites, and how a member picks the store they act for."
 ---
 
-A store’s team is the set of people who can sign in to the Vendor panel and act for that store. Mercur models the person and the membership separately, so one person can work for several stores with a different role in each. This matters as soon as an agency, a franchise, or a holding company runs more than one store on your marketplace.
+A store’s team is the set of people who can sign in to the Vendor panel and act for that store. fox-mall models the person and the membership separately, so one person can work for several stores with a different role in each. This matters as soon as an agency, a franchise, or a holding company runs more than one store on your marketplace.
 
 ## Members and memberships
 
@@ -32,7 +32,7 @@ The vendor membership check confirms that a member belongs to the store they’r
 
 ## The owner
 
-Every store has at most one owner membership, flagged with `is_owner`. Mercur sets it in two places:
+Every store has at most one owner membership, flagged with `is_owner`. fox-mall sets it in two places:
 
 - **Self-registration**: `createSellerAccountWorkflow` adds the registering member as owner with `role_seller_administration`
 - **First accepted invite**: `acceptMemberInviteWorkflow` makes the new member owner when the store has none yet

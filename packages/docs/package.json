@@ -13,8 +13,8 @@
     "documentation",
     "llms"
   ],
-  "description": "Bundled Mercur documentation for AI agents — read node_modules/@fox-mall/docs/llms.txt, then open the referenced content/*.mdx.",
-  "author": "Mercur",
+  "description": "Bundled fox-mall documentation for AI agents — read node_modules/@fox-mall/docs/llms.txt, then open the referenced content/*.mdx.",
+  "author": "fox-mall",
   "license": "MIT",
   "files": [
     "content",

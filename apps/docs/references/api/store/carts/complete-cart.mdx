@@ -4,7 +4,7 @@ api: "POST /store/carts/{id}/complete"
 description: "Complete the cart and split it into per-seller orders under an order group."
 ---
 
-Completes the cart with Mercur's split-order workflow: items are grouped by seller, one order is created per seller, and all orders are attached to a single order group returned to the shopper.
+Completes the cart with fox-mall's split-order workflow: items are grouped by seller, one order is created per seller, and all orders are attached to a single order group returned to the shopper.
 
 <Note>
   On payment errors that need customer action (authorization failed or requires more), the route still returns `200` with `type: "cart"`, the refreshed cart, and an `error` object; any other failure is thrown as an error response.

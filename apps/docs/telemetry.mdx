@@ -1,13 +1,13 @@
 ---
 title: "Telemetry"
-description: "What anonymous usage data Mercur collects, why, and how to turn it off"
+description: "What anonymous usage data fox-mall collects, why, and how to turn it off"
 ---
 
 ## Overview
 
-Mercur collects **anonymous usage data** from the CLI tools and from running
-Mercur servers. It tells the maintainers how many installations exist, which
-versions of Mercur, Medusa and Node they run, which first-party plugins they
+fox-mall collects **anonymous usage data** from the CLI tools and from running
+fox-mall servers. It tells the maintainers how many installations exist, which
+versions of fox-mall, Medusa and Node they run, which first-party plugins they
 use, and whether new installations keep running. That is what decides which
 upgrade paths to keep working and which features to invest in.
 
@@ -25,7 +25,7 @@ identifies a company, a person, a shop or a URL ever leaves your machine.
 - **Only first-party names.** Plugin, module and provider names are reported
   only when they start with `@fox-mall/` or `@medusajs/`. Anything else is
   counted (`custom_plugin_count`), never named. Block names are reported only
-  for the official `@mercurjs` registry.
+  for the official `@fox-mall` registry.
 - **Never in the way.** Every request has a 2 s timeout and every failure is
   swallowed. Nothing is sent from CI, from test runs, or from Medusa worker
   processes.
@@ -76,7 +76,7 @@ mercurDashboardPlugin({
 ## Where data goes
 
 Events are sent to `https://telemetry.mercurjs.com`, a service operated by the
-Mercur team. The data is stored securely, used only in aggregate to guide
+fox-mall team. The data is stored securely, used only in aggregate to guide
 development, and never shared with third parties or used to identify an
 installation or a person.
 

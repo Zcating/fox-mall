@@ -5,7 +5,7 @@ export default {
   name: "use-case-hybrid",
   width: 1040,
   height: 540,
-  alt: "A product page in your own store lists your warehouse next to two seller offers from ACME and GLOBEX. A wire leads from the seller rows to a Mercur order group with one order per seller; your own line never leaves your store.",
+  alt: "A product page in your own store lists your warehouse next to two seller offers from ACME and GLOBEX. A wire leads from the seller rows to a fox-mall order group with one order per seller; your own line never leaves your store.",
   draw(f) {
     f.panel({ ...LEFT, name: "your store" }, (p) => {
       p.header({
@@ -43,7 +43,7 @@ export default {
       p.header({
         marker: "violet",
         title: "Order group #G1042",
-        note: "Mercur",
+        note: "fox-mall",
       })
       p.table({
         y: 76,

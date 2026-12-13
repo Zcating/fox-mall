@@ -4,11 +4,11 @@ sidebarTitle: "Status lifecycle"
 description: "How a master product moves from draft or proposed to published or rejected, and which workflow runs each step."
 ---
 
-Every master product has a `status` that decides who can see it and whether it's for sale. Mercur uses that status as a review gate: stores submit products as `proposed`, and an operator decides whether each one joins the published catalog.
+Every master product has a `status` that decides who can see it and whether it's for sale. fox-mall uses that status as a review gate: stores submit products as `proposed`, and an operator decides whether each one joins the published catalog.
 
 ## The four statuses
 
-The status lives in the `status` field of Medusa's `Product` model. Mercur re-exports the values as `ProductStatus` from `@fox-mall/types`. The model default is `draft`.
+The status lives in the `status` field of Medusa's `Product` model. fox-mall re-exports the values as `ProductStatus` from `@fox-mall/types`. The model default is `draft`.
 
 | Status | Meaning | Who sees it |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ The status lives in the `status` field of Medusa's `Product` model. Mercur re-ex
 
 ## Review transitions
 
-Mercur ships one workflow per review step. Each one reads the product, checks its status with `validateProductsStatusStep`, records a confirmed `ProductChange`, and emits an event.
+fox-mall ships one workflow per review step. Each one reads the product, checks its status with `validateProductsStatusStep`, records a confirmed `ProductChange`, and emits an event.
 
 <img className="block dark:hidden" src="/images/figures/catalog-status-lifecycle-light.svg" alt="A Status transitions table: createProductsWorkflow creates a product as proposed, then confirmProductsWorkflow, rejectProductWorkflow, and requestProductChangeWorkflow move it to published, to rejected, or keep it proposed, with a product_change audit table behind." />
 <img className="hidden dark:block" src="/images/figures/catalog-status-lifecycle-dark.svg" alt="A Status transitions table: createProductsWorkflow creates a product as proposed, then confirmProductsWorkflow, rejectProductWorkflow, and requestProductChangeWorkflow move it to published, to rejected, or keep it proposed, with a product_change audit table behind." />
@@ -51,10 +51,10 @@ The same flag controls whether store edits to existing products wait for review.
 
 ## Changes outside the review workflows
 
-Mercur ships no workflow that moves a `draft` to `proposed`, or a `published` product back. Those changes go through a regular product update. The admin API runs Medusa's `updateProductsWorkflow` for that, which accepts any status.
+fox-mall ships no workflow that moves a `draft` to `proposed`, or a `published` product back. Those changes go through a regular product update. The admin API runs Medusa's `updateProductsWorkflow` for that, which accepts any status.
 
 <Warning>
-  A direct status update skips the `proposed` check, writes no `STATUS_CHANGE` record, and emits none of Mercur's product events. Use the review workflows when you need the audit trail.
+  A direct status update skips the `proposed` check, writes no `STATUS_CHANGE` record, and emits none of fox-mall's product events. Use the review workflows when you need the audit trail.
 </Warning>
 
 ## Related

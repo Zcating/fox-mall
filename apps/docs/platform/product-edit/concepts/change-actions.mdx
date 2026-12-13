@@ -4,13 +4,13 @@ sidebarTitle: "Change actions"
 description: "The ProductChangeAction types, the details each one carries, and the order they apply in."
 ---
 
-A change action is one operation inside a product change: set a field, add a variant, detach an attribute, delete the product. Splitting a change into typed actions lets an operator see exactly what a seller asked for, and lets Mercur apply each operation through the right Medusa workflow when the change is confirmed.
+A change action is one operation inside a product change: set a field, add a variant, detach an attribute, delete the product. Splitting a change into typed actions lets an operator see exactly what a seller asked for, and lets fox-mall apply each operation through the right Medusa workflow when the change is confirmed.
 
 ## The action record
 
 A `ProductChangeAction` (id prefix `prodchact`) belongs to a parent change through `product_change_id` and targets a `product_id`. Its `action` field names the operation, and its `details` JSON holds the payload. The `applied` boolean starts `false` and flips to `true` once the action has been written to the product.
 
-Actions also carry an auto-incrementing `ordering`, plus `reference` and `reference_id` columns. Mercur’s workflows don’t set the reference columns, so you can use them to point an action at a record of your own.
+Actions also carry an auto-incrementing `ordering`, plus `reference` and `reference_id` columns. fox-mall’s workflows don’t set the reference columns, so you can use them to point an action at a record of your own.
 
 ```ts
 const action = {
@@ -26,7 +26,7 @@ This is the shape you pass to `stageProductChangeWorkflow` in its `actions` arra
 
 The `action` field takes one of the 11 `ProductChangeActionType` values. The edit workflows also store the previous value in `details`, so a reviewer can see the before and after:
 
-| Action | `details` written by Mercur | Applies |
+| Action | `details` written by fox-mall | Applies |
 | --- | --- | --- |
 | `UPDATE` | `{ field, value, previous_value }` | Sets one product field |
 | `STATUS_CHANGE` | `{ status, previous_status }` | Sets the product status |
@@ -40,7 +40,7 @@ The `action` field takes one of the 11 `ProductChangeActionType` values. The edi
 | `PRODUCT_ADD` | `{ status, attribute_ids }` | Nothing: records the product’s creation |
 | `CHANGE_REQUESTED` | `{ message }` | Nothing: records a revision request |
 
-`PRODUCT_ADD` and `CHANGE_REQUESTED` only appear on audit changes, which Mercur stores with `applied: true`. See [The change pipeline](/platform/product-edit/concepts/change-pipeline#audit-changes).
+`PRODUCT_ADD` and `CHANGE_REQUESTED` only appear on audit changes, which fox-mall stores with `applied: true`. See [The change pipeline](/platform/product-edit/concepts/change-pipeline#audit-changes).
 
 ## What the edit workflows diff
 

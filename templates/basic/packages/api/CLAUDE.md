@@ -36,7 +36,7 @@ If `src/` does not exist yet, create only the folders needed for the feature:
 
 ## `blocks.json` relationship
 
-Blocks installed through Mercur CLI route backend files through the `api` alias:
+Blocks installed through fox-mall CLI route backend files through the `api` alias:
 - `api` -> `packages/api/src`
 
 If a block touches backend code, inspect:

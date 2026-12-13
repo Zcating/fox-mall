@@ -1,6 +1,6 @@
 # create-mercur-app
 
-The fastest way to start a new [Mercur](https://mercurjs.com) marketplace project.
+The fastest way to start a new [fox-mall](https://mercurjs.com) marketplace project.
 
 ## Usage
 

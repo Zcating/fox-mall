@@ -13,7 +13,7 @@
 
 ## Project Overview
 
-Mercur.js is open source marketplace platform repository built using Medusa.js + Typescript + React. It adds a marketplace layer on top of Medusa.js. This repository is designed for long-running coding-agent work. The goal is not to maximize raw code output. The goal is to leave the repo in a state where the next session can continue without guessing.
+fox-mall is open source marketplace platform repository built using Medusa.js + Typescript + React. It adds a marketplace layer on top of Medusa.js. This repository is designed for long-running coding-agent work. The goal is not to maximize raw code output. The goal is to leave the repo in a state where the next session can continue without guessing.
 
 ## Build & Run
 
@@ -28,14 +28,14 @@ bun run test:integration:tests       # Run integration tests
 ## Project Structure
 
 - `packages/core` - Medusa.js plugin with core marketplace logic
-- `packages/cli` - Mercur CLI
-- `packages/client` - Type-safe fetch wrapper for the Mercur API
+- `packages/cli` - fox-mall CLI
+- `packages/client` - Type-safe fetch wrapper for the fox-mall API
 - `packages/types` - Shared TypeScript type definitions
 - `packages/dashboard-sdk` - Vite plugin and types for extending admin/vendor panels
 - `packages/dashboard-shared` - Shared dashboard primitives consumed by admin + vendor
 - `packages/admin` - Admin panel UI package
 - `packages/vendor` - Vendor panel UI package
-- `packages/registry` - Private workspace for the Mercur blocks registry
+- `packages/registry` - Private workspace for the fox-mall blocks registry
 - `packages/plugins/stripe-connector` - Stripe connector plugin: Stripe payment provider, Stripe Connect payout provider, admin and vendor Stripe screens
 - `apps/api` - Starter Medusa server wired to `@fox-mall/core`
 - `apps/admin-test` - Starter admin Vite app (port 7000)

@@ -59,7 +59,7 @@ export const createAdminUser = async (
     // route declaring `policies` (e.g. `/admin/order-edits/*`) calls
     // `checkPermissions` which 403s when `app_metadata.roles` is empty.
     // Always seed a wildcard role for the test admin user so every admin
-    // endpoint — Mercur-owned or Medusa-core — is reachable.
+    // endpoint — fox-mall-owned or Medusa-core — is reachable.
     const rbac: any = appContainer.resolve("rbac")
     const policy = await rbac.createRbacPolicies({
         key: `wildcard_${Date.now()}_${Math.floor(Math.random() * 1e6)}`,

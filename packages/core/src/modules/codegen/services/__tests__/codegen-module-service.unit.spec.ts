@@ -34,7 +34,7 @@ describe("CodegenModuleService", () => {
 
   describe("resolveLocalCli", () => {
     it("resolves installed @fox-mall/cli entry point from cwd", () => {
-      const cliDir = path.join(tempDir, "node_modules", "@mercurjs", "cli")
+      const cliDir = path.join(tempDir, "node_modules", "@fox-mall", "cli")
       fs.mkdirSync(cliDir, { recursive: true })
       const entryFile = path.join(cliDir, "index.js")
       fs.writeFileSync(entryFile, "// entry")
@@ -112,7 +112,7 @@ describe("CodegenModuleService", () => {
 
   describe("runCodegen", () => {
     it("executes local CLI with execFile when resolved", async () => {
-      const cliDir = path.join(tempDir, "node_modules", "@mercurjs", "cli")
+      const cliDir = path.join(tempDir, "node_modules", "@fox-mall", "cli")
       fs.mkdirSync(cliDir, { recursive: true })
       const entryFile = path.join(cliDir, "index.js")
       fs.writeFileSync(entryFile, "// entry")
@@ -140,7 +140,7 @@ describe("CodegenModuleService", () => {
     })
 
     it("rejects with explicit timeout message when execution times out", async () => {
-      const cliDir = path.join(tempDir, "node_modules", "@mercurjs", "cli")
+      const cliDir = path.join(tempDir, "node_modules", "@fox-mall", "cli")
       fs.mkdirSync(cliDir, { recursive: true })
       const entryFile = path.join(cliDir, "index.js")
       fs.writeFileSync(entryFile, "// entry")
@@ -172,7 +172,7 @@ describe("CodegenModuleService", () => {
     })
 
     it("rejects with error message on execution failure", async () => {
-      const cliDir = path.join(tempDir, "node_modules", "@mercurjs", "cli")
+      const cliDir = path.join(tempDir, "node_modules", "@fox-mall", "cli")
       fs.mkdirSync(cliDir, { recursive: true })
       const entryFile = path.join(cliDir, "index.js")
       fs.writeFileSync(entryFile, "// entry")

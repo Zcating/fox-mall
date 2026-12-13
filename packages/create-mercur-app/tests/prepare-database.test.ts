@@ -45,14 +45,14 @@ describe("prepareDatabase without a terminal", () => {
   });
 
   it("scaffolds without a database when the default PostgreSQL is unreachable", async () => {
-    const result = await prepareDatabase({ projectName: "my-mercur", dbHost: "127.0.0.1", dbPort: port });
+    const result = await prepareDatabase({ projectName: "my-fox-mall", dbHost: "127.0.0.1", dbPort: port });
 
     expect(result).toEqual({ status: "skipped", reason: "postgres_unreachable" });
   });
 
   it("fails when the unreachable server was chosen with flags", async () => {
     const result = await prepareDatabase({
-      projectName: "my-mercur",
+      projectName: "my-fox-mall",
       dbHost: "127.0.0.1",
       dbPort: port,
       explicit: true,
@@ -63,7 +63,7 @@ describe("prepareDatabase without a terminal", () => {
 
   it("fails when the given connection string is unreachable", async () => {
     const result = await prepareDatabase({
-      projectName: "my-mercur",
+      projectName: "my-fox-mall",
       dbConnectionString: `postgresql://postgres:postgres@127.0.0.1:${port}/postgres`,
       explicit: true,
     });

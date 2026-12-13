@@ -1,6 +1,6 @@
 # Releasing
 
-All packages are published under the `@mercurjs` scope on npm, except
+All packages are published under the `@fox-mall` scope on npm, except
 `create-mercur-app`, which must stay unscoped so `npm create mercur-app`
 resolves to it.
 

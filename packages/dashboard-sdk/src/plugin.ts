@@ -89,7 +89,7 @@ function normalizeSep(file: string): string {
 const UI_MODULE_KEYS = ["admin_ui", "vendor_ui"];
 
 // `@medusajs/dashboard` declares `virtual:medusa/*` imports that are resolved
-// upstream by `@medusajs/admin-vite-plugin`. Mercur replaces those modules at
+// upstream by `@medusajs/admin-vite-plugin`. fox-mall replaces those modules at
 // bundle time, so the runtime never actually loads them — but esbuild's
 // dependency scanner still walks `@medusajs/dashboard/dist/app.mjs` and fails
 // on the unresolved specifiers. Stubbing them keeps the scan happy.

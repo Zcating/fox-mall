@@ -1697,7 +1697,7 @@
       "title": "İade Oluştur",
       "sendNotificationHint": "Oluşturulan iade hakkında müşterilere bilgi verin.",
       "systemPayment": "Sistem ödemesi",
-      "systemPaymentDesc": "Ödemelerinizden biri bir sistem ödemesidir. Bu tür ödemeler için işlemler Mercur tarafından yönetilmez.",
+      "systemPaymentDesc": "Ödemelerinizden biri bir sistem ödemesidir. Bu tür ödemeler için işlemler fox-mall tarafından yönetilmez.",
       "error": {
         "amountToLarge": "Orijinal sipariş tutarından daha fazlasını iade edemezsiniz.",
         "amountNegative": "İade tutarı pozitif bir sayı olmalıdır.",
@@ -2824,7 +2824,7 @@
       "header": "Profili Düzenle",
       "languageHint": "Yönetim panelinde kullanmak istediğiniz dili seçin. Bu, mağazanızın dilini değiştirmez.",
       "languagePlaceholder": "Dili seçin",
-      "usageInsightsHint": "Kullanım istatistiklerini paylaşarak Mercur'nın iyileştirilmesine yardımcı olun. Topladığımız bilgiler ve nasıl kullandığımız hakkında daha fazla bilgiye <0>dokümantasyonda</0> ulaşabilirsiniz."
+      "usageInsightsHint": "Kullanım istatistiklerini paylaşarak fox-mall'nın iyileştirilmesine yardımcı olun. Topladığımız bilgiler ve nasıl kullandığımız hakkında daha fazla bilgiye <0>dokümantasyonda</0> ulaşabilirsiniz."
     },
     "toast": {
       "edit": "Profil değişiklikleri kaydedildi"
@@ -3247,7 +3247,7 @@
       "createPublishableHeader": "Yayınlanabilir API Anahtarı Oluştur",
       "createPublishableHint": "Belirli satış kanallarına yönelik taleplerin kapsamını sınırlamak için yeni bir yayınlanabilir API anahtarı oluşturun.",
       "createSecretHeader": "Gizli API Anahtarı Oluştur",
-      "createSecretHint": "Doğrulanmış bir yönetici kullanıcısı olarak Mercur API'ye erişmek için yeni bir gizli API anahtarı oluşturun.",
+      "createSecretHint": "Doğrulanmış bir yönetici kullanıcısı olarak fox-mall API'ye erişmek için yeni bir gizli API anahtarı oluşturun.",
       "secretKeyCreatedHeader": "Gizli Anahtar Oluşturuldu",
       "secretKeyCreatedHint": "Yeni gizli anahtarınız oluşturuldu. Şimdi kopyalayın ve güvenli bir şekilde saklayın. Bu anahtar yalnızca bir kez görüntülenecektir.",
       "copySecretTokenSuccess": "Gizli anahtar panoya kopyalandı.",
@@ -3344,7 +3344,7 @@
   },
   "login": {
     "forgotPassword": "Şifrenizi mi unuttunuz? - <0>Sıfırla</0>",
-    "title": "Mercur'ya Hoş Geldiniz",
+    "title": "fox-mall'ya Hoş Geldiniz",
     "hint": "Hesap alanına erişmek için oturum açın",
     "submit": "Giriş yap",
     "sessionExpired": "Oturum süresi doldu",
@@ -3356,7 +3356,7 @@
     }
   },
   "invite": {
-    "title": "Mercur'ya Hoş Geldiniz",
+    "title": "fox-mall'ya Hoş Geldiniz",
     "hint": "Aşağıda hesabınızı oluşturun",
     "backToLogin": "Girişe geri dön",
     "createAccount": "Hesap oluştur",
@@ -3364,8 +3364,8 @@
     "emailTooltip": "E-postanız değiştirilemez. Başka bir e-posta kullanmak istiyorsanız, yeni bir davet gönderilmelidir.",
     "invalidInvite": "Davet geçersiz veya süresi dolmuş.",
     "successTitle": "Hesabınız kaydedildi",
-    "successHint": "Hemen Mercur Yönetici ile başlayın.",
-    "successAction": "Mercur Yöneticiye Başla",
+    "successHint": "Hemen fox-mall Yönetici ile başlayın.",
+    "successAction": "fox-mall Yöneticiye Başla",
     "invalidTokenTitle": "Davet tokeniniz geçersiz",
     "invalidTokenHint": "Yeni bir davet bağlantısı talep etmeyi deneyin.",
     "passwordMismatch": "Şifreler uyuşmuyor",
@@ -3401,7 +3401,7 @@
   },
   "workflowExecutions": {
     "domain": "İş Akışları",
-    "subtitle": "Mercur uygulamanızdaki iş akışı yürütmelerini görüntüleyin ve takip edin.",
+    "subtitle": "fox-mall uygulamanızdaki iş akışı yürütmelerini görüntüleyin ve takip edin.",
     "transactionIdLabel": "İşlem Kimliği",
     "workflowIdLabel": "İş Akışı Kimliği",
     "progressLabel": "İlerleme",
@@ -3894,7 +3894,7 @@
       "manageEntities": "Varlıkları yönet",
       "manageLocales": "Dilleri yönet"
     },
-    "subtitle": "Mercur'daki verilerinizin çevirilerini yönetin",
+    "subtitle": "fox-mall'daki verilerinizin çevirilerini yönetin",
     "list": {
       "metrics": "{{total}} çevirinin {{translated}} tanesi"
     },
@@ -4088,7 +4088,7 @@
         "accountNameRequired": "Lütfen bir hesap adı girin"
       },
       "preview": {
-        "title": "Mercur'a Hoş Geldiniz",
+        "title": "fox-mall'a Hoş Geldiniz",
         "description": "Mağazanızı, ürünlerinizi, siparişlerinizi ve ödemelerinizi yönetmek için hepsi bir arada satıcı portalınız.",
         "placeholder": "Uygulama önizlemesi"
       }
@@ -4153,7 +4153,7 @@
   "auth": {
     "login": {
       "authenticationFailed": "Kimlik doğrulama başarısız oldu",
-      "cloud": "Mercur ile Giriş Yap"
+      "cloud": "fox-mall ile Giriş Yap"
     }
   }
 }

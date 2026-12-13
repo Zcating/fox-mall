@@ -31,7 +31,7 @@ export * from "./payout"
 export * from "./offer"
 export * from "./commission"
 
-// Explicit re-exports to resolve ambiguity with @medusajs/types (Mercur overrides)
+// Explicit re-exports to resolve ambiguity with @medusajs/types (fox-mall overrides)
 export {
   AdminProductResponse,
   AdminProductListResponse,

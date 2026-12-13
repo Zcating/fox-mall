@@ -1,8 +1,8 @@
-# Product Description -- Mercur.js
+# Product Description -- fox-mall
 
 ## What Is This?
 
-Mercur is an open-source, MIT-licensed **marketplace platform** built on top of the [Medusa](https://medusajs.com) commerce framework. Medusa supplies the core commerce engine — products, pricing, carts, orders, fulfillment, promotions, payments, events. Mercur adds the marketplace layer on top: sellers, onboarding, commissions, vendor payouts, order splitting, requests, reviews, and three role-specific surfaces (Admin, Vendor, Store).
+fox-mall is an open-source, MIT-licensed **marketplace platform** built on top of the [Medusa](https://medusajs.com) commerce framework. Medusa supplies the core commerce engine — products, pricing, carts, orders, fulfillment, promotions, payments, events. fox-mall adds the marketplace layer on top: sellers, onboarding, commissions, vendor payouts, order splitting, requests, reviews, and three role-specific surfaces (Admin, Vendor, Store).
 
 The product has three audiences:
 
@@ -139,11 +139,11 @@ The product has three audiences:
 
 ### Templates
 - **basic** — full-stack marketplace monorepo (API, admin, vendor) with Turborepo, ready for production.
-- **plugin** — npm-publishable Mercur plugin scaffold for sharing modules, providers, workflows, and UI.
+- **plugin** — npm-publishable fox-mall plugin scaffold for sharing modules, providers, workflows, and UI.
 
 ### AI Integration
 - `llms.txt` exposes the full documentation to any LLM.
-- MCP server lets editors (Cursor, VS Code, Claude Code) search Mercur docs live.
+- MCP server lets editors (Cursor, VS Code, Claude Code) search fox-mall docs live.
 - A `mercur` **skill**, published in [mercurjs/skills](https://github.com/mercurjs/skills) and installed with `bunx skills add mercurjs/skills`: the marketplace rules that differ from plain Medusa, the common pitfalls, and reference files for routes, workflows, the typed client and panel extensions.
 - The typed client, monorepo layout, exposed workflows, dashboard SDK, and pluggable payout providers give AI agents structured contracts to extend rather than guess at.
 
@@ -156,7 +156,7 @@ The product has three audiences:
 | Vendor Portal  (port 7001)        ─ Vendor API (/vendor/*)    |
 | Admin Panel    (port 7000)        ─ Admin API  (/admin/*)     |
 +---------------------------------------------------------------+
-|                  Mercur Core Plugin (@fox-mall/core)          |
+|                  fox-mall Core Plugin (@fox-mall/core)          |
 |  Modules: Seller · Commission · Offer · Payout ·              |
 |           Product Attribute · Product Edit (change pipeline) · |
 |           Order Group · Media · Custom Fields ·               |

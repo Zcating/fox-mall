@@ -8,6 +8,6 @@ export const GUIDE_ADMIN = {
 }
 
 export const GUIDE_SELLER = {
-  email: "seller@mercur.dev",
+  email: "seller@fox-mall.dev",
   password: "supersecret",
 }

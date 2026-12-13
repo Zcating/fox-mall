@@ -9,7 +9,7 @@ export type NameSplit = {
 }
 
 /**
- * Keeps only package names Mercur or Medusa publish. Anything else is counted,
+ * Keeps only package names fox-mall or Medusa publish. Anything else is counted,
  * never named, because a custom plugin or provider name can identify a company.
  */
 export function splitFirstParty(names: Array<string | undefined | null>): NameSplit {

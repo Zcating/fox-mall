@@ -35,7 +35,7 @@ export const OrderEditItemsSection = ({
 
   const { mutateAsync: addItems, isPending } = useAddOrderEditItems(order.id);
 
-  // `seller` is the Mercur order↔seller link loaded via DEFAULT_FIELDS
+  // `seller` is the fox-mall order↔seller link loaded via DEFAULT_FIELDS
   // (`*seller`); Medusa's AdminOrder type doesn't know about it.
   const sellerId = (order as { seller?: { id?: string } | null }).seller?.id;
 

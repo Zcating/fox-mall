@@ -500,7 +500,7 @@ medusaIntegrationTestRunner({
                     // added item must too. Before the fix the added line item
                     // defaulted to requires_shipping=false (Medusa derives it
                     // from the product's shipping profile / inventory, neither
-                    // of which reflects Mercur's offer-owned shipping profile).
+                    // of which reflects fox-mall's offer-owned shipping profile).
                     expect(items.length).toBeGreaterThanOrEqual(1)
                     for (const item of items) {
                         expect(item.requires_shipping).toBe(true)

@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom"
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { useDeleteCustomerGroup } from "../../../../../hooks/api/customer-groups"
 
-// The owning seller is exposed through the Mercur `customer_group_seller` link
+// The owning seller is exposed through the fox-mall `customer_group_seller` link
 // and requested via `+seller.id,+seller.name`; it is not part of Medusa's base
 // customer-group type.
 type CustomerGroupWithOwner = HttpTypes.AdminCustomerGroup & {

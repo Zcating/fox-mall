@@ -12,7 +12,7 @@ By the end of this guide a test customer pays for a cart with products from two 
 
 Before you start, make sure you have:
 
-- A running Mercur project on 2.3.9 or later ([installation guide](/learn/introduction))
+- A running fox-mall project on 2.3.9 or later ([installation guide](/learn/introduction))
 - A Stripe account with **Connect** enabled under **Settings → Connect**
 - The [Stripe CLI](https://docs.stripe.com/stripe-cli), logged in to that account
 - Two approved sellers with products in a region
@@ -119,7 +119,7 @@ Stripe sends the seller back to the vendor **Stripe** page, under **Integrations
 
 ## Step 6: Place a two-seller order
 
-From your storefront, add one product from each seller to a cart and pay with the test card `4242 4242 4242 4242`. Mercur splits the cart into two seller orders. The payment stays authorized, not captured.
+From your storefront, add one product from each seller to a cart and pay with the test card `4242 4242 4242 4242`. fox-mall splits the cart into two seller orders. The payment stays authorized, not captured.
 
 Open **Integrations → Stripe → Captures** in the admin. The order group shows **Awaiting orders**, with 0 of 2 orders decided.
 

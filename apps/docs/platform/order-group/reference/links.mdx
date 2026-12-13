@@ -4,7 +4,7 @@ sidebarTitle: "Links"
 description: "The module links that connect an order group to its cart and child orders, and its orders to sellers and offers."
 ---
 
-Mercur modules never reference each other directly, so an order group reaches carts and orders through module links. Two links start at the group. Two more, on the child orders, connect each order to its seller and each order line item to its offer. All four are defined in `packages/core/src/links/`, and checkout creates their rows when it splits a cart.
+fox-mall modules never reference each other directly, so an order group reaches carts and orders through module links. Two links start at the group. Two more, on the child orders, connect each order to its seller and each order line item to its offer. All four are defined in `packages/core/src/links/`, and checkout creates their rows when it splits a cart.
 
 ## Order group to order
 
@@ -54,7 +54,7 @@ const { data: [group] } = await query.graph({
 })
 ```
 
-You can’t create or dismiss this link with `link.create` or `link.dismiss`. It changes only if `cart_id` changes, and Mercur never updates it.
+You can’t create or dismiss this link with `link.create` or `link.dismiss`. It changes only if `cart_id` changes, and fox-mall never updates it.
 
 ## Order to seller
 

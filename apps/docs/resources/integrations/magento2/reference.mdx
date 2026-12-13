@@ -1,7 +1,7 @@
 ---
 title: "Magento 2 reference"
 sidebarTitle: "Reference"
-description: "Scheduled jobs, background tasks, CLI commands, webhook events and signatures, Mercur admin routes, Magento events, the GraphQL schema and the database tables the connector adds."
+description: "Scheduled jobs, background tasks, CLI commands, webhook events and signatures, fox-mall admin routes, Magento events, the GraphQL schema and the database tables the connector adds."
 ---
 
 ## Scheduled jobs
@@ -22,9 +22,9 @@ All jobs run in Magento's `default` cron group. Each one queues a [process](#tas
 | `mercur_sync_full` | `0 2 * * *` | `mercur/sync/full_cron` | `full` | Daily, off-peak |
 | `mercur_process_clear_history` | `0 3 * * *` | | Deletes finished processes older than **Keep history** | Leave as is |
 
-### Mercur
+### fox-mall
 
-The plugin adds two scheduled jobs to your Mercur API:
+The plugin adds two scheduled jobs to your fox-mall API:
 
 | Job | Schedule | Does |
 | --- | --- | --- |
@@ -33,20 +33,20 @@ The plugin adds two scheduled jobs to your Mercur API:
 
 ## Tasks
 
-Every unit of background work in Magento is a process running one task. Run any task with `bin/magento mercur:sync <task>`, or from **Mercur → Processes → Run task**.
+Every unit of background work in Magento is a process running one task. Run any task with `bin/magento mercur:sync <task>`, or from **fox-mall → Processes → Run task**.
 
 | Task | Name | Does | Parameters |
 | --- | --- | --- | --- |
 | `sellers` | Import sellers | Mirrors sellers changed since the last run, and turns their offers on or off | `full` |
 | `offers` | Import offers | Mirrors offers changed since the last run and prices them for every selling website | `full` |
 | `products` | Import published seller products | Creates and updates Magento products for published seller products | `full` |
-| `taxonomy` | Push categories and attributes | Pushes categories and marketplace attributes to Mercur | |
-| `product_push` | Push operator products | Pushes your own products to Mercur | `full`, `skus`, `archive` |
+| `taxonomy` | Push categories and attributes | Pushes categories and marketplace attributes to fox-mall | |
+| `product_push` | Push operator products | Pushes your own products to fox-mall | `full`, `skus`, `archive` |
 | `full` | Full resync | Queues `sellers`, `offers`, `taxonomy`, `product_push` and `products` with `full`, as child processes in that order | |
-| `order_retry` | Retry marketplace order creation and payment capture | Sends orders that aren't in Mercur yet and confirms captures that failed, 50 of each per run | |
-| `refunds` | Execute refunds started in Mercur | Executes Mercur refunds whose webhook didn't arrive | |
+| `order_retry` | Retry marketplace order creation and payment capture | Sends orders that aren't in fox-mall yet and confirms captures that failed, 50 of each per run | |
+| `refunds` | Execute refunds started in fox-mall | Executes fox-mall refunds whose webhook didn't arrive | |
 
-`full` ignores the delta cursor and, for offers, removes anything Mercur no longer returns. If Mercur returns no offers at all, nothing is removed.
+`full` ignores the delta cursor and, for offers, removes anything fox-mall no longer returns. If fox-mall returns no offers at all, nothing is removed.
 
 ### Process statuses
 
@@ -75,7 +75,7 @@ A process queued while an identical one is `pending`, `pending_retry` or `proces
 
 ### Delivery
 
-Mercur posts every event to each active endpoint subscribed to it, with a 10-second timeout:
+fox-mall posts every event to each active endpoint subscribed to it, with a 10-second timeout:
 
 ```http
 POST /mercur/webhook HTTP/1.1
@@ -140,7 +140,7 @@ const valid =
 | `200 {"received":true,"event":"…","stale":true}` | Older than **Maximum event age** |
 | `400 {"error":"invalid json"}` | The body isn't JSON |
 | `401 {"error":"invalid signature"}` | No signature, no secret configured, or a mismatch |
-| `500 {"error":"handler failed"}` | A handler threw. The id is forgotten, so Mercur's retry runs again |
+| `500 {"error":"handler failed"}` | A handler threw. The id is forgotten, so fox-mall's retry runs again |
 
 Processed delivery ids are kept in `mercur_webhook_event` for 30 days.
 
@@ -168,9 +168,9 @@ Payloads of the events the plugin emits:
 
 `order.refund_requested` is only emitted for payments on `pp_external_external`, and never for refunds Magento recorded itself.
 
-## Mercur admin routes
+## fox-mall admin routes
 
-The plugin adds these routes to your Mercur API. All need an admin session or secret API key, and the `integrations` permission at the right shown.
+The plugin adds these routes to your fox-mall API. All need an admin session or secret API key, and the `integrations` permission at the right shown.
 
 | Method | Path | Right | Does |
 | --- | --- | --- | --- |
@@ -234,7 +234,7 @@ The `data` Magento sends with the `pp_external_external` payment session. Anothe
 | Field | Description |
 | --- | --- |
 | `reference` | The Magento order number |
-| `amount`, `currency_code` | The Mercur cart total, seller lines and seller shipping, in the website's base currency |
+| `amount`, `currency_code` | The fox-mall cart total, seller lines and seller shipping, in the website's base currency |
 | `authorized_at` | When Magento sent the order |
 | `channel` | The cart channel, `magento` by default |
 | `payment_method` | Magento's payment method code |
@@ -258,7 +258,7 @@ Observe these from your own module to extend the connector:
 | `mercur_fulfillment_synced` | `order`, `seller_order_id`, `shipments_created` |
 | `mercur_refund_reported` | `order`, `creditmemo`, `seller_order_id`, `refund_id`, `amount` |
 
-Webhook handlers are registered in `di.xml` on `Mercur\Connector\Model\Webhook\Dispatcher`, keyed by event name. A handler under `*` runs for every event.
+Webhook handlers are registered in `di.xml` on `fox-mall\Connector\Model\Webhook\Dispatcher`, keyed by event name. A handler under `*` runs for every event.
 
 ## GraphQL
 
@@ -309,20 +309,20 @@ In the **Marketplace** attribute group:
 
 | Code | Label |
 | --- | --- |
-| `mercur_product` | Imported from Mercur |
-| `mercur_product_id` | The Mercur product id |
-| `mercur_variant_id` | The Mercur variant id |
-| `mercur_thumbnail` | Mercur thumbnail URL |
+| `mercur_product` | Imported from fox-mall |
+| `mercur_product_id` | The fox-mall product id |
+| `mercur_variant_id` | The fox-mall variant id |
+| `mercur_thumbnail` | fox-mall thumbnail URL |
 | `mercur_scoped_attributes` | Seller attributes, as JSON |
 
 ## Magento admin
 
 | Menu | ACL resource |
 | --- | --- |
-| **Mercur → Sellers** | `Mercur_Core::sellers` |
-| **Mercur → Offers** | `Mercur_Core::offers` |
-| **Mercur → Processes** | `Mercur_Core::process`. Running and stopping need `Mercur_Core::process_run`, deleting needs `Mercur_Core::process_delete` |
-| **Mercur → Configuration** | `Mercur_Core::config` |
+| **fox-mall → Sellers** | `Mercur_Core::sellers` |
+| **fox-mall → Offers** | `Mercur_Core::offers` |
+| **fox-mall → Processes** | `Mercur_Core::process`. Running and stopping need `Mercur_Core::process_run`, deleting needs `Mercur_Core::process_delete` |
+| **fox-mall → Configuration** | `Mercur_Core::config` |
 | Order view buttons | `Mercur_Core::orders` |
 
 The product edit form also gets a **Marketplace offers** section listing every offer for the product's SKU.

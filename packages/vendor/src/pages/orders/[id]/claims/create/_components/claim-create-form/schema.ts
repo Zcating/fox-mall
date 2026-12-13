@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 // Mirrors admin's ClaimCreateSchema with one architectural divergence:
-// vendor's `outbound_items` carries `offer_id` (Mercur uses sellers'
+// vendor's `outbound_items` carries `offer_id` (fox-mall uses sellers'
 // offers to drive replacement shipments, not raw `variant_id`). The
 // remaining fields match admin shape-for-shape so the rest of the form
 // can stay aligned 1:1.

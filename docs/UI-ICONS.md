@@ -1,4 +1,4 @@
-# UI Icons — Mercur.js
+# UI Icons — fox-mall
 
 ## Rule
 

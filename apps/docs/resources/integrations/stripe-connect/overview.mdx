@@ -1,16 +1,16 @@
 ---
 title: "Stripe Connect"
 sidebarTitle: "Overview"
-description: "Charge customers once on your platform Stripe account, pay each seller their share of every order, and settle it to their bank, with one Mercur plugin."
+description: "Charge customers once on your platform Stripe account, pay each seller their share of every order, and settle it to their bank, with one fox-mall plugin."
 ---
 
 The Stripe connector plugin runs a marketplace's money on Stripe. The customer pays once for a cart that spans several sellers. Each seller gets their share of every order they fulfill, minus your commission, in a Stripe Connect account. Their earnings reach their bank on a schedule you control.
 
-You install one package, `@fox-mall/stripe-connector-plugin`, in your Mercur API. It registers a payment provider for checkout, a payout provider for seller accounts, the scheduled jobs that decide when money moves, and the admin and vendor screens to watch it.
+You install one package, `@fox-mall/stripe-connector-plugin`, in your fox-mall API. It registers a payment provider for checkout, a payout provider for seller accounts, the scheduled jobs that decide when money moves, and the admin and vendor screens to watch it.
 
 ## Who owns what
 
-| | Stripe | Mercur core | Stripe connector plugin |
+| | Stripe | fox-mall core | Stripe connector plugin |
 | --- | --- | --- | --- |
 | Card payment, authorization, capture | ✓ | | Decides when to capture |
 | Connected accounts, KYC, onboarding forms | ✓ | Mirrors the account as a `payout_account` | Creates accounts and links |
@@ -47,7 +47,7 @@ The per-order layer lets sellers and operators trace every order to the cent. Th
 
 | Requirement | Version |
 | --- | --- |
-| Mercur | 2.3.9 and later, with `@fox-mall/stripe-connector-plugin` |
+| fox-mall | 2.3.9 and later, with `@fox-mall/stripe-connector-plugin` |
 | Node.js | 22.22 and later |
 | Stripe | An account with Connect enabled, using Express connected accounts |
 

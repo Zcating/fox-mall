@@ -1,8 +1,8 @@
-# Architecture — Mercur.js Marketplace Platform
+# Architecture — fox-mall Marketplace Platform
 
 ## System Overview
 
-Mercur.js is an open-source multi-vendor marketplace platform built on top of [Medusa.js](https://medusajs.com). It adds a marketplace layer (sellers, members, commissions, payouts, multi-vendor orders) to a standard Medusa commerce backend, plus two dashboard surfaces (Admin and Vendor) built with React + Vite, and a CLI + blocks registry for scaffolding and extending projects.
+fox-mall is an open-source multi-vendor marketplace platform built on top of [Medusa.js](https://medusajs.com). It adds a marketplace layer (sellers, members, commissions, payouts, multi-vendor orders) to a standard Medusa commerce backend, plus two dashboard surfaces (Admin and Vendor) built with React + Vite, and a CLI + blocks registry for scaffolding and extending projects.
 
 The repository is a Turborepo monorepo managed with Bun. It contains the framework packages (`packages/`), starter apps (`apps/`) wired to those packages, and starter templates (`templates/`) used by the CLI to scaffold new projects.
 
@@ -61,7 +61,7 @@ The Medusa plugin that holds all marketplace business logic. Wired into the API 
 - **Modules** (`src/modules/`): `seller` (registration, profiles, members, order groups), `commission` (rates, rules, calculation), `offer` (seller listings against master products), `payout` (accounts, onboarding, payouts), `product-attribute` (typed attribute catalog), `product-edit` (product change-request pipeline), `order-group`, `media`, `custom-fields`, `inventory-item`, `stock-location`, `shipping-profile`, `shipping-option`, `price-list`, `promotion`, `campaign`.
 - **Workflows** (`src/workflows/`): 22+ workflow groups for seller lifecycle (create / approve / suspend), member invites, commissions, payouts, multi-vendor cart and order split, offers, product change-requests, fulfilment. Workflows support compensation (automatic rollback on failure) and expose hooks as extension points; steps return `StepResponse` and compose into a `WorkflowResponse`.
 - **Modules never reference each other directly** — cross-module communication happens only through **links** and **workflows**. Links are relationships defined separately (e.g. `product-seller-link`, `offer-product-link`, `offer-variant-link`, `order-group-order-link`); dozens of them wire the marketplace layer into the commerce layer.
-- **Subscribers** (`src/subscribers/`): react to Medusa and Mercur events (order split, payment capture split, payout webhooks). Core ships no scheduled jobs; integrations such as the Stripe connector plugin bring their own.
+- **Subscribers** (`src/subscribers/`): react to Medusa and fox-mall events (order split, payment capture split, payout webhooks). Core ships no scheduled jobs; integrations such as the Stripe connector plugin bring their own.
 - **API routes** (`src/api/`): `admin/*` (marketplace operator), `vendor/*` (seller-scoped), plus hooks, middlewares, query configs, and validators.
 - **Auth/RBAC**: `withMercur()` auto-registers a roles module so vendor scoping works out of the box.
 
@@ -77,7 +77,7 @@ Scaffolds and operates projects. Key commands:
 `createClient(...)` returns a recursive `Proxy`. Accessing `sdk.admin.products.$id.query({ $id })` resolves to a `GET /admin/products/:id`; `.mutate(...)` is POST, `.delete(...)` is DELETE. Types come from the generated route map. This is the only HTTP layer used by the dashboards.
 
 ### `packages/types`
-Shared TypeScript types: re-exports Medusa framework types and adds Mercur entities (seller, member, commission, payout, order-group, etc.). Every other package depends on this.
+Shared TypeScript types: re-exports Medusa framework types and adds fox-mall entities (seller, member, commission, payout, order-group, etc.). Every other package depends on this.
 
 ### `packages/dashboard-sdk` — extension Vite plugin
 The mechanism that lets users add their own pages and blocks into Admin/Vendor without forking. It:
@@ -100,7 +100,7 @@ React primitives shared by Admin and Vendor: `TabbedForm`, `DataTable`, `Form`, 
 Private workspace holding the canonical block catalogue (team management, reviews, notifications, search integrations, chat, etc.). Backs `mercurjs search` / `mercurjs view` / `mercurjs add`.
 
 ### `packages/plugins/stripe-connector`
-`@fox-mall/stripe-connector-plugin`: a Medusa payment provider (`pp_stripe-connector_*`, manual capture on the platform account) and a Mercur payout provider (`pop_stripe-connect_*`: Express accounts, onboarding and login links, payouts as Connect transfers, reversals, Connect webhooks). On top of core's payout module it owns the payout operations: the scheduled jobs (onboarding sync, capture validation, payouts, reversals, settlements, failed-operation alerts, KYC monitoring), its own `stripe-connector` module (job runs, checkpoints, notification log, settlements with their bank payout, operator adjustments), the `/admin/stripe/*` and `/vendor/stripe/*` routes, the admin Integrations → Stripe area (Settlements, with Adjustments, Captures and Jobs nested under it), Settings → Stripe (webhooks, notifications, account mapping), widgets on the seller, order and payout-account pages, and the vendor Settings → Stripe page.
+`@fox-mall/stripe-connector-plugin`: a Medusa payment provider (`pp_stripe-connector_*`, manual capture on the platform account) and a fox-mall payout provider (`pop_stripe-connect_*`: Express accounts, onboarding and login links, payouts as Connect transfers, reversals, Connect webhooks). On top of core's payout module it owns the payout operations: the scheduled jobs (onboarding sync, capture validation, payouts, reversals, settlements, failed-operation alerts, KYC monitoring), its own `stripe-connector` module (job runs, checkpoints, notification log, settlements with their bank payout, operator adjustments), the `/admin/stripe/*` and `/vendor/stripe/*` routes, the admin Integrations → Stripe area (Settlements, with Adjustments, Captures and Jobs nested under it), Settings → Stripe (webhooks, notifications, account mapping), widgets on the seller, order and payout-account pages, and the vendor Settings → Stripe page.
 
 ## Apps (starters wired to the packages)
 
@@ -112,7 +112,7 @@ Private workspace holding the canonical block catalogue (team management, review
 ## Templates (consumed by the CLI)
 
 - **`templates/basic`** — full marketplace starter (API + Admin + Vendor + workspace tooling). What `create-mercur-app` produces.
-- **`templates/plugin`** — scaffold for building a reusable Medusa/Mercur plugin that can be installed as a block into projects.
+- **`templates/plugin`** — scaffold for building a reusable Medusa/fox-mall plugin that can be installed as a block into projects.
 - **`templates/registry`** — scaffold for hosting a custom block registry (alternative to the default `@fox-mall/registry`).
 
 ## Core Domain Concepts
@@ -156,7 +156,7 @@ Admin UI (apps/admin-test) action
 ### Customer places a multi-vendor order
 ```
 Storefront cart contains offers from sellers A and B
-  -> completeCartWorkflow (Medusa) + Mercur order-group steps
+  -> completeCartWorkflow (Medusa) + fox-mall order-group steps
     -> create parent OrderGroup
     -> split items by seller -> create Order per seller
     -> calculate commission lines per seller (rule matching + specificity)
@@ -172,7 +172,7 @@ Storefront cart contains offers from sellers A and B
 
 1. **Custom pages** — drop `page.tsx` files under `apps/admin-test/src/routes` or `apps/vendor/src/routes`; `@fox-mall/dashboard-sdk` picks them up at build time.
 2. **Blocks** — install with `mercurjs add <block>`; declared in `blocks.json`. Blocks can ship API routes, modules, workflows, and dashboard pages.
-3. **Workflows** — Medusa's workflow system lets you wrap or re-compose Mercur workflows in your own API routes.
+3. **Workflows** — Medusa's workflow system lets you wrap or re-compose fox-mall workflows in your own API routes.
 4. **Modules** — add new Medusa modules in `apps/api` alongside the core plugin.
 5. **Providers** — swap or add new providers (e.g. an alternative payout provider) by following the Stripe Connect package as a reference.
 

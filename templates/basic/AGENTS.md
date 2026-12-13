@@ -1,10 +1,10 @@
-# Mercur Marketplace Project
+# fox-mall Marketplace Project
 
-**This is a Mercur marketplace project — an open-source AI-native multi-vendor marketplace built on MedusaJS v2.**
+**This is a fox-mall marketplace project — an open-source AI-native multi-vendor marketplace built on MedusaJS v2.**
 
 ## Look things up in the docs
 
-For any Mercur-related work, look things up in the Mercur documentation instead of relying on training data:
+For any fox-mall-related work, look things up in the fox-mall documentation instead of relying on training data:
 
 1. Index: https://docs.mercurjs.com/llms.txt
 2. Any page as Markdown: append `.md` to its URL

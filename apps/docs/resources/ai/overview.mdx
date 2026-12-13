@@ -4,7 +4,7 @@ sidebarTitle: "Overview"
 description: "Connect AI coding agents to the documentation over MCP, so they build from accurate APIs instead of stale training data."
 ---
 
-Mercur is built so AI coding agents work from **the actual documentation** instead of their training data. Training data is almost always out of date for a fast-moving platform. Connect your agent to the docs [MCP server](/resources/ai/mcp) and tell it to look things up before writing any code.
+fox-mall is built so AI coding agents work from **the actual documentation** instead of their training data. Training data is almost always out of date for a fast-moving platform. Connect your agent to the docs [MCP server](/resources/ai/mcp) and tell it to look things up before writing any code.
 
 <Info>
   **Why agents do well here.** Every extension surface an agent touches has a machine-checkable contract: routes generate a typed client (wrong calls fail to compile), pages follow [file conventions](/resources/customization/extending-panels) the SDK validates at build time, and blocks are diffable source. An agent doesn't need to guess whether its change works. The toolchain tells it.
@@ -19,9 +19,9 @@ The documentation is served by a hosted MCP server at `https://docs.mercurjs.com
 Connect your agent by following [MCP Server](/resources/ai/mcp#connect-your-agent), then create an `AGENTS.md` at the project root with a single, focused instruction:
 
 ```md AGENTS.md
-# Mercur: read the docs before coding
+# fox-mall: read the docs before coding
 
-Before any non-trivial change, search the Mercur documentation through the
+Before any non-trivial change, search the fox-mall documentation through the
 `mercur` MCP server (https://docs.mercurjs.com/mcp) and read the relevant page.
 It is far more accurate than training data.
 
@@ -43,7 +43,7 @@ An agent searches for the task at hand, then reads the one or two pages that mat
 
 ## Verify its work
 
-Mercur gives an agent a fast, machine-checkable way to know whether a change is correct. It is the equivalent of a grading loop the agent can run itself:
+fox-mall gives an agent a fast, machine-checkable way to know whether a change is correct. It is the equivalent of a grading loop the agent can run itself:
 
 | Check | What it proves |
 |-------|----------------|
@@ -65,7 +65,7 @@ Because these are objective, an agent can define what "done" looks like, run the
   </Card>
 </CardGroup>
 
-For chat assistants like Claude or ChatGPT, Mercur also publishes a hosted
+For chat assistants like Claude or ChatGPT, fox-mall also publishes a hosted
 [`llms.txt`](https://docs.mercurjs.com/llms.txt) index and a full
 [`llms-full.txt`](https://docs.mercurjs.com/llms-full.txt) you can load as context.
 

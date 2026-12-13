@@ -23,8 +23,8 @@ export const search = new Command()
   .option("-q, --query <query>", "query string")
   .option(
     "-r, --registry <registry>",
-    "the registry to search from (default: @mercurjs)",
-    "@mercurjs"
+    "the registry to search from (default: @fox-mall)",
+    "@fox-mall"
   )
   .action(async (opts) => {
     try {
@@ -44,7 +44,7 @@ export const search = new Command()
         });
       }
 
-      const registry = await getRegistry(options.registry ?? "@mercurjs", {
+      const registry = await getRegistry(options.registry ?? "@fox-mall", {
         config,
       });
 

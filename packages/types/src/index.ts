@@ -25,7 +25,7 @@ export * from "./promotion-cost"
 export * from "./review"
 
 // Product types — explicit re-export overrides Medusa's product surface.
-// Mercur's runtime enums and Mercur-extended DTOs (Omit + intersection over
+// fox-mall's runtime enums and fox-mall-extended DTOs (Omit + intersection over
 // upstream) win over the wholesale `export * from "@medusajs/types"` above.
 // Types upstream declares verbatim (ProductImageDTO, ProductTypeDTO,
 // ProductTagDTO, ProductCollectionDTO, etc.) come through the wholesale

@@ -1,10 +1,10 @@
 ---
 title: "Skills"
-description: "Agent skills for building on Mercur: the mercur skill from mercurjs/skills, plus the official Medusa agent skills."
+description: "Agent skills for building on fox-mall: the mercur skill from mercurjs/skills, plus the official Medusa agent skills."
 ---
 
 Agent skills are packaged instructions that teach an AI coding agent how to perform
-a specific kind of task the right way for your stack. A Mercur project uses two:
+a specific kind of task the right way for your stack. A fox-mall project uses two:
 the **`mercur` skill** for the marketplace layer, and the **official Medusa agent
 skills** for the framework underneath.
 
@@ -18,7 +18,7 @@ bunx skills add mercurjs/skills
 ```
 
 It lands in `.claude/skills/mercur/`. Claude Code loads it on its own when a
-task touches Mercur code. Re-run the command to pull updates.
+task touches fox-mall code. Re-run the command to pull updates.
 
 The skill covers what is different from plain Medusa, which is where agents go
 wrong: products are shared and sellers sell through offers, a vendor route's
@@ -33,7 +33,7 @@ links to reference files the agent opens only when the task needs them:
 | --- | --- |
 | `MARKETPLACE-MODEL.md` | Sellers, members, master products, offers, product changes, order groups, commissions, payouts |
 | `VENDOR-API.md` | Custom `/vendor`, `/admin` and `/store` routes, the middleware chain, seller scoping, permissions |
-| `WORKFLOWS-AND-MODULES.md` | Reusing Mercur workflows, hooks, module services, events, links |
+| `WORKFLOWS-AND-MODULES.md` | Reusing fox-mall workflows, hooks, module services, events, links |
 | `TYPED-CLIENT.md` | Codegen, calling routes, types, errors, uploads |
 | `PANEL-EXTENSIONS.md` | Pages, route paths, sidebar, widgets, layout preferences, overriding built-in pages |
 | `PANEL-UI.md` | List, detail, create and edit pages, forms, tables, i18n |
@@ -42,7 +42,7 @@ links to reference files the agent opens only when the task needs them:
 
 Once installed, the skill is plain files in your project, so you can edit it:
 add your own conventions, or a reference file for a module you built.
-Improvements that help every Mercur project are welcome as pull requests to
+Improvements that help every fox-mall project are welcome as pull requests to
 [mercurjs/skills](https://github.com/mercurjs/skills).
 
 ### Agents other than Claude Code
@@ -50,7 +50,7 @@ Improvements that help every Mercur project are welcome as pull requests to
 Add one line to your `AGENTS.md` so other agents find it:
 
 ```md AGENTS.md
-For any Mercur-related work, read `.claude/skills/mercur/SKILL.md` before writing code.
+For any fox-mall-related work, read `.claude/skills/mercur/SKILL.md` before writing code.
 ```
 
 The skill carries rules and patterns. For reference detail, such as a module's
@@ -58,7 +58,7 @@ data models or an endpoint's shape, agents use the [docs MCP server](/resources/
 
 ## Official Medusa agent skills
 
-Mercur is built on Medusa, so the [official Medusa agent skills](https://docs.medusajs.com/learn/introduction/build-with-llms-ai/agentic-skills)
+fox-mall is built on Medusa, so the [official Medusa agent skills](https://docs.medusajs.com/learn/introduction/build-with-llms-ai/agentic-skills)
 apply directly to the Medusa layer under your marketplace: modules, workflows,
 API routes, migrations, admin widgets, and storefronts. Install them as plugins
 in Claude Code, or copy them into any AI tool that supports custom skills.
@@ -96,6 +96,6 @@ claude
 For the framework layer, such as a custom module, a workflow, or an API route,
 lean on the Medusa skills. For anything marketplace-specific, such as sellers,
 offers, commissions, payouts, order groups, or the panels, the `mercur` skill
-supplies the rules and the Mercur docs supply the detail. The [Platform](/platform/store/overview) reference is written to be
+supplies the rules and the fox-mall docs supply the detail. The [Platform](/platform/store/overview) reference is written to be
 read by agents: each domain's data models, workflows, service, and events are
 documented exactly where an agent looks for them.

@@ -54,7 +54,7 @@ export const paths = {
   flowsDir: process.env.FACTORY_FLOWS_DIR ?? "/srv/worktrees/e2e-flows",
 }
 
-// Medusa's source at the version Mercur pins; ~/Desktop/medusa is what the repo's skills cite.
+// Medusa's source at the version fox-mall pins; ~/Desktop/medusa is what the repo's skills cite.
 export const MEDUSA_DIRS = [config.medusaSource, "/home/paseo/Desktop/medusa"]
 
 export function readClaudeToken(): string {

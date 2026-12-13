@@ -4,9 +4,9 @@ sidebarTitle: "Overview"
 description: "Set the share of each sale the marketplace keeps, scope it to sellers and parts of the catalog, and record it per order line."
 ---
 
-Use Mercur to decide what share of each sale the marketplace keeps and what each seller earns.
+Use fox-mall to decide what share of each sale the marketplace keeps and what each seller earns.
 
-Commission is the marketplace’s cut of a seller order. You define rates as a percentage or a fixed amount and scope them with rules to sellers, products, types, collections, or categories. When an order is placed, Mercur picks the most specific matching rate for every line item and writes a commission line with the amount. The payout for that order is the order total minus the sum of its commission lines.
+Commission is the marketplace’s cut of a seller order. You define rates as a percentage or a fixed amount and scope them with rules to sellers, products, types, collections, or categories. When an order is placed, fox-mall picks the most specific matching rate for every line item and writes a commission line with the amount. The payout for that order is the order total minus the sum of its commission lines.
 
 <img className="block dark:hidden" src="/images/figures/commission-overview-light.svg" alt="Commission rates behind the commission lines of order #100: the Linen shirt line matches the 12% acme-apparel rate for € 5.64, while the Desk lamp line and the shipping method fall back to the 10% default rate." />
 <img className="hidden dark:block" src="/images/figures/commission-overview-dark.svg" alt="Commission rates behind the commission lines of order #100: the Linen shirt line matches the 12% acme-apparel rate for € 5.64, while the Desk lamp line and the shipping method fall back to the 10% default rate." />
@@ -37,7 +37,7 @@ Commission runs as part of checkout and again whenever the order changes:
 3. The workflow builds one calculation context per order and passes them to the active provider in one batch.
 4. The `system` provider loads the enabled rates once and picks the winning rate for each item.
 5. The module replaces the order’s commission lines with the new set.
-6. When a payout is created, Mercur subtracts the sum of the order’s commission lines from the order total.
+6. When a payout is created, fox-mall subtracts the sum of the order’s commission lines from the order total.
 
 ## Get started
 
@@ -48,7 +48,7 @@ Learn how rates, rules, and commission lines fit together.
     Percentage and fixed rates, per-currency amounts, and the global commission.
   </Card>
   <Card title="Rule matching" icon="sliders" href="/platform/commission/concepts/rule-matching">
-    How Mercur picks one rate for each line, and how shipping is handled.
+    How fox-mall picks one rate for each line, and how shipping is handled.
   </Card>
   <Card title="Order commission lines" icon="receipt" href="/platform/commission/concepts/order-commission-lines">
     What a commission line records and when it’s recomputed.

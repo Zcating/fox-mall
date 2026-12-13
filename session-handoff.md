@@ -1,4 +1,4 @@
-# Session Handoff -- Mercur.js
+# Session Handoff -- fox-mall
 
 ## Last Session: 2026-05-15
 

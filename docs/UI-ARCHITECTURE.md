@@ -1,6 +1,6 @@
 # UI Architecture — `@fox-mall/admin`, `@fox-mall/vendor`, `@fox-mall/dashboard-shared`
 
-This document is the contract for every UI surface in the Mercur monorepo. It covers three packages that ship one consistent dashboard experience:
+This document is the contract for every UI surface in the fox-mall monorepo. It covers three packages that ship one consistent dashboard experience:
 
 - **`@fox-mall/dashboard-shared`** — the design-system layer. React primitives, hooks, and helpers (forms, modals, tables, layout shells, action menus, query-key factory) consumed by both dashboards.
 - **`@fox-mall/admin`** — the marketplace **operator** dashboard. Mounted by `apps/admin-test` on port `7000`. Hits `/admin/*` via `sdk.admin.*`.

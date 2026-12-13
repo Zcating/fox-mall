@@ -42,7 +42,7 @@ The example creates a 10% rate with no rules, which matches every line until a m
 
 ## Per-currency amounts for fixed rates
 
-A fixed rate holds one amount per currency in `CommissionRateValue` records (id prefix `comval`). During resolution, Mercur picks the value whose `currency_code` equals the order’s currency. When none matches, it uses the rate’s own `value`.
+A fixed rate holds one amount per currency in `CommissionRateValue` records (id prefix `comval`). During resolution, fox-mall picks the value whose `currency_code` equals the order’s currency. When none matches, it uses the rate’s own `value`.
 
 Percentage rates ignore `values`, because a percent is the same in every currency. A rate’s own `currency_code` field is separate: when it’s set, the rate only applies to orders in that currency.
 
@@ -81,6 +81,6 @@ The global rate has rules that set it apart:
 
 ## Related
 
-- [How Mercur picks one rate for each line](/platform/commission/concepts/rule-matching)
+- [How fox-mall picks one rate for each line](/platform/commission/concepts/rule-matching)
 - [Create a rate from your server code](/platform/commission/guides/create-a-rate)
 - [All `CommissionRate` fields](/platform/commission/reference/data-models)

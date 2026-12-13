@@ -26,9 +26,9 @@ jest.setTimeout(180000)
  * reservations matching `(quantity - fulfilled_quantity) ×
  * required_quantity` per linked inventory item.
  *
- * Mercur pins `variant.manage_inventory = false`, so Medusa's
+ * fox-mall pins `variant.manage_inventory = false`, so Medusa's
  * `prepareConfirmInventoryInput` skips every cart item and Medusa
- * itself creates zero reservations during confirm. The Mercur
+ * itself creates zero reservations during confirm. The fox-mall
  * wrapper is the sole place reservations get re-synced.
  *
  * Coverage:

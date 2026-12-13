@@ -61,7 +61,7 @@ export const PaymentWebhookEvents = {
   /**
    * Emitted when a payment provider webhook reaches `/hooks/payment/:provider`.
    *
-   * Mercur-specific on purpose: Medusa's `payment.webhook_received` would also
+   * fox-mall-specific on purpose: Medusa's `payment.webhook_received` would also
    * wake its own subscriber, which completes carts with the stock complete-cart
    * workflow instead of the marketplace split-order one.
    */

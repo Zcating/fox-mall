@@ -57,7 +57,7 @@ export default {
   name: "architecture-layers",
   width: 1040,
   height: 1090,
-  alt: "Mercur's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers.",
+  alt: "fox-mall's architecture: the admin and vendor panels, a storefront, and your services call the backend through @fox-mall/client. The backend exposes /admin, /vendor, and /store and runs marketplace modules from @fox-mall/core beside Medusa's commerce modules and your own code, over PostgreSQL, Redis, and providers.",
   draw(f) {
     const cw = (W - 3 * 24) / 4
     const cx = (i) => X + i * (cw + 24) + cw / 2

@@ -1,8 +1,8 @@
-# Meilisearch Search Block for Mercur
+# Meilisearch Search Block for fox-mall
 
 ## What It Does
 
-The Meilisearch Search block adds fast, full-text product search to your Mercur marketplace. Shoppers can find products instantly by typing keywords, filtering by category, price range, or seller — all with results appearing in milliseconds.
+The Meilisearch Search block adds fast, full-text product search to your fox-mall marketplace. Shoppers can find products instantly by typing keywords, filtering by category, price range, or seller — all with results appearing in milliseconds.
 
 This is an **opt-in block**: it only activates when you install it and connect a Meilisearch instance. Your marketplace works normally without it.
 
@@ -45,7 +45,7 @@ Marketplace administrators get two tools:
 ## What You Need
 
 ### Meilisearch Instance
-Meilisearch is an open-source search engine. You need a running instance accessible from your Mercur server.
+Meilisearch is an open-source search engine. You need a running instance accessible from your fox-mall server.
 
 **Options:**
 - **Meilisearch Cloud** (meilisearch.com) — managed hosting, easiest setup
@@ -55,8 +55,8 @@ You will need:
 - The Meilisearch **host URL** (e.g., `https://search.yourmarketplace.com`)
 - A Meilisearch **API key** (the master key or an admin key)
 
-### Mercur Marketplace
-A running Mercur marketplace with products and sellers already configured.
+### fox-mall Marketplace
+A running fox-mall marketplace with products and sellers already configured.
 
 ---
 
@@ -64,7 +64,7 @@ A running Mercur marketplace with products and sellers already configured.
 
 ### Step 1: Install the Block
 
-From your Mercur project root, run:
+From your fox-mall project root, run:
 
 ```bash
 npx @fox-mall/cli add meilisearch
@@ -308,4 +308,4 @@ Product titles, descriptions, handles, categories, tags, variant details, prices
 The block configures sensible defaults (title, description, handle, categories, tags, seller name are searchable; price and category ID are filterable). You can adjust the settings in `src/modules/meilisearch/service.ts` in the `ensureSettings()` method.
 
 **Is there a cost?**
-Meilisearch itself is open source and free to self-host. Meilisearch Cloud offers managed hosting with paid plans. The Mercur block is free.
+Meilisearch itself is open source and free to self-host. Meilisearch Cloud offers managed hosting with paid plans. The fox-mall block is free.

@@ -362,7 +362,7 @@ const Item = ({
 }) => {
   const { t } = useTranslation();
 
-  // `offer` is wired through Mercur's order-line-item-offer link but
+  // `offer` is wired through fox-mall's order-line-item-offer link but
   // isn't part of Medusa's public AdminOrderLineItem type — pull it off
   // the runtime shape.
   const offerInventoryLinks =

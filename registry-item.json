@@ -39,7 +39,7 @@
     },
     "registryDependencies": {
       "type": "array",
-      "description": "An array of registry items that this item depends on. Use the name of the item to reference @mercurjs components and urls to reference other registries.",
+      "description": "An array of registry items that this item depends on. Use the name of the item to reference @fox-mall components and urls to reference other registries.",
       "items": {
         "type": "string"
       }

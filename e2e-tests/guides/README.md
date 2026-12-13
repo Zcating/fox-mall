@@ -44,7 +44,7 @@ Commit the generated `.mdx` and `.png` files under `apps/docs`.
 Driven by `credentials.ts`, matching what the seed creates:
 
 - **admin** panel — `admin@medusa.js` / `somepassword` (created by `guide-seed.ts`)
-- **vendor** panel — `seller@mercur.dev` / `supersecret` (primary demo seller)
+- **vendor** panel — `seller@fox-mall.dev` / `supersecret` (primary demo seller)
 
 ## Add a guide
 

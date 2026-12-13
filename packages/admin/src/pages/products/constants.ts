@@ -2,7 +2,7 @@
  * Fields appended to Medusa defaults for product detail queries.
  * Uses `*` prefix to add relations without replacing Medusa's built-in defaults.
  *
- * Mercur links surfaced here:
+ * fox-mall links surfaced here:
  *   - `sellers`         — product_seller link
  *   - `scoped_attributes` — product-scoped inline attributes (read-only link)
  *   - `product_attribute_values` — product-level linked attribute values (the

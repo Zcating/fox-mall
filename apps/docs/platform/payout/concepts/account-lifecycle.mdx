@@ -4,7 +4,7 @@ sidebarTitle: "Account lifecycle"
 description: "The statuses a payout account, a payout, and a reversal move through, and the provider webhooks that move them."
 ---
 
-A payout account’s status says whether the seller can receive money, and a payout’s status says where one order’s payout stands. Neither is set by an operator. The provider decides, sends a webhook, and Mercur re-reads the provider’s view. Read this page to know when `createOrderPayoutsWorkflow` will pay an account, and what each webhook does.
+A payout account’s status says whether the seller can receive money, and a payout’s status says where one order’s payout stands. Neither is set by an operator. The provider decides, sends a webhook, and fox-mall re-reads the provider’s view. Read this page to know when `createOrderPayoutsWorkflow` will pay an account, and what each webhook does.
 
 ## Account statuses
 
@@ -21,7 +21,7 @@ The account also mirrors the provider’s flags: `payouts_enabled`, `charges_ena
 
 ## How the status is derived
 
-Mercur doesn’t take a status from the webhook body. It asks the provider for the account with `retrieveAccount` and derives the status from what comes back:
+fox-mall doesn’t take a status from the webhook body. It asks the provider for the account with `retrieveAccount` and derives the status from what comes back:
 
 1. `rejected` when the provider says so, or `disabled_reason` starts with `rejected`
 2. `pending` while `details_submitted` is `false`

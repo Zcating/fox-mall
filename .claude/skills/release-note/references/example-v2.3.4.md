@@ -1,4 +1,4 @@
-# Mercur v2.3.4
+# fox-mall v2.3.4
 
 This release is all about extensibility. Commissions get pluggable providers,
 split orders and product edits get new workflow hooks, and offers learn about

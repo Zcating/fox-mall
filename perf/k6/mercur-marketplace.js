@@ -6,7 +6,7 @@ import { Counter, Trend } from "k6/metrics"
  * Marketplace version of Medusa's mid-sized DTC benchmark:
  * https://github.com/medusajs/medusa/blob/623ee92f32fdd6fdaf29ad1b9755f1e0de492390/scripts/load/mid-sized-dtc-checkout.js
  *
- * Same scenarios, VU split, ramp and think time. Mercur differences:
+ * Same scenarios, VU split, ramp and think time. fox-mall differences:
  * - carts take `offer_id`; the product list returns the cheapest offer per variant
  * - browsing also lists a product's offers (GET /store/offers)
  * - shipping options come back grouped by seller; all sellers' methods are set
@@ -123,7 +123,7 @@ export const options = {
     ? {
         cloud: {
           projectID: Number(__ENV.K6_PROJECT_ID),
-          name: `Mercur ${DATASET} x${SCALE}`,
+          name: `fox-mall ${DATASET} x${SCALE}`,
           distribution: {
             main: { loadZone: __ENV.LOAD_ZONE || "amazon:de:frankfurt", percent: 100 },
           },
@@ -381,7 +381,7 @@ function checkout(cartId, region) {
   check(update, { "update cart ok": (r) => r.status === 200 })
   think(0, 3)
 
-  // Mercur groups options by seller and each seller needs a method. One call
+  // fox-mall groups options by seller and each seller needs a method. One call
   // with every option means one lock and one cart refresh instead of N.
   const optionsBySeller = json(optionsRes, "shipping_options") || {}
   const sellerIds = Object.keys(optionsBySeller)
@@ -536,7 +536,7 @@ let vendorSession
 
 function loginSeller() {
   const index = (__VU % sellerCount) + 1
-  const email = `perf-seller-${String(index).padStart(4, "0")}@mercur.dev`
+  const email = `perf-seller-${String(index).padStart(4, "0")}@fox-mall.dev`
   const res = http.post(
     `${endpoint}/auth/member/emailpass`,
     JSON.stringify({ email, password: SELLER_PASSWORD }),

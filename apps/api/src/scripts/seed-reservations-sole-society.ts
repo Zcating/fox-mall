@@ -7,7 +7,7 @@ import {
 
 /**
  * Seeds reservations for a specific seller (default: Sole Society /
- * seller@mercur.dev). Ensures each offer-backed inventory item has a stock
+ * seller@fox-mall.dev). Ensures each offer-backed inventory item has a stock
  * level, then creates a few reservations per item so the vendor Reservations
  * panel is populated with Title / SKU / Product data for that seller.
  *

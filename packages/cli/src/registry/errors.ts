@@ -230,7 +230,7 @@ export class RegistryMissingEnvironmentVariablesError extends RegistryError {
 
 export class RegistryInvalidNamespaceError extends RegistryError {
   constructor(public override readonly name: string) {
-    const message = `Invalid registry namespace: "${name}". Registry names must start with @ (e.g., @mercurjs).`;
+    const message = `Invalid registry namespace: "${name}". Registry names must start with @ (e.g., @fox-mall).`;
 
     super(message, {
       code: RegistryErrorCode.VALIDATION_ERROR,

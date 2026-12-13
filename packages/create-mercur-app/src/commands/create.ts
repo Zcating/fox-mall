@@ -62,7 +62,7 @@ const CREATE_TEMPLATES = {
 
 export const create = new Command()
   .name("create")
-  .description("create a new Mercur project")
+  .description("create a new fox-mall project")
   .argument("[name]", "the name of your project")
   .option(
     "-t, --template <template>",
@@ -97,7 +97,7 @@ export const create = new Command()
           type: "text",
           name: "enteredName",
           message: "What is your project named?",
-          initial: opts.template ? `${opts.template}-app` : "my-mercur",
+          initial: opts.template ? `${opts.template}-app` : "my-fox-mall",
           format: (value: string) => value.trim(),
           validate: (name) => {
             const validation = validateProjectName(
@@ -215,11 +215,11 @@ export const create = new Command()
 
       if (channel !== "latest") {
         const channelSpinner = spinner(
-          `Pinning Mercur packages to the ${channel} release...`
+          `Pinning fox-mall packages to the ${channel} release...`
         ).start();
         const pinned = await applyReleaseChannel({ projectDir, channel });
         if (pinned) {
-          channelSpinner.succeed(`Mercur packages pinned to ${pinned}.`);
+          channelSpinner.succeed(`fox-mall packages pinned to ${pinned}.`);
         } else {
           channelSpinner.warn(
             `No ${channel} release found — keeping the template's pinned versions.`
@@ -302,7 +302,7 @@ export const create = new Command()
       );
 
       const totalDuration = ((Date.now() - createStart) / 1000).toFixed(1);
-      spinner(`Mercur project successfully created! (${totalDuration}s)`).succeed();
+      spinner(`fox-mall project successfully created! (${totalDuration}s)`).succeed();
 
       if (dbResult?.success) {
         spinner("Starting development server...").info();
@@ -439,7 +439,7 @@ async function downloadRepoTarball(
     return { tarballPath, ref };
   }
 
-  throw new Error("Failed to download the Mercur template.");
+  throw new Error("Failed to download the fox-mall template.");
 }
 
 // Extracts a single directory out of the local tarball. `strip` controls how many
@@ -672,7 +672,7 @@ function validateNodeVersion(): void {
   const nodeVersion = getNodeVersion();
   if (nodeVersion < MIN_SUPPORTED_NODE_VERSION) {
     throw new Error(
-      `Mercur requires at least v${MIN_SUPPORTED_NODE_VERSION} of Node.js. You're using v${nodeVersion}. Please install at least v${MIN_SUPPORTED_NODE_VERSION} and try again: https://nodejs.org/en/download`
+      `fox-mall requires at least v${MIN_SUPPORTED_NODE_VERSION} of Node.js. You're using v${nodeVersion}. Please install at least v${MIN_SUPPORTED_NODE_VERSION} and try again: https://nodejs.org/en/download`
     );
   }
 }

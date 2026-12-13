@@ -5,7 +5,7 @@ const INDEXES_TO_DROP = [
   "IDX_fulfillment_set_name_unique",
   "IDX_shipping_profile_name_unique",
   "IDX_service_zone_name_unique",
-  // Customer groups are seller-scoped in Mercur, so two sellers may each have a
+  // Customer groups are seller-scoped in fox-mall, so two sellers may each have a
   // group with the same name. Drop the global unique index on customer_group.name
   // (both historical names Medusa has used across versions).
   "IDX_customer_group_name",

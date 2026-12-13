@@ -1,16 +1,16 @@
 ---
 title: "Variants, categories, and collections"
 sidebarTitle: "Variants & categories"
-description: "The Medusa Product module models that structure the shared catalog, and the places Mercur extends them."
+description: "The Medusa Product module models that structure the shared catalog, and the places fox-mall extends them."
 ---
 
-The shared catalog is built from Medusa's Product module models. Variants describe what a customer can buy, and categories, collections, tags, and types organize products for browsing. Mercur keeps these models as they are and changes how variants get their options and where a variant's price and stock come from.
+The shared catalog is built from Medusa's Product module models. Variants describe what a customer can buy, and categories, collections, tags, and types organize products for browsing. fox-mall keeps these models as they are and changes how variants get their options and where a variant's price and stock come from.
 
 ## Variants come from attributes
 
 A variant is one purchasable configuration of a master product: Medusa's `ProductVariant` model (id prefix `variant`). Each variant binds to one value of every product option, such as Size `M`.
 
-When you create a product through Mercur's `createProductsWorkflow`, you don't pass native `options`. You pass Mercur `attributes`, and every `multi_select` attribute marked `is_variant_axis` becomes a native `ProductOption`. Each variant then names its option values by title:
+When you create a product through fox-mall's `createProductsWorkflow`, you don't pass native `options`. You pass fox-mall `attributes`, and every `multi_select` attribute marked `is_variant_axis` becomes a native `ProductOption`. Each variant then names its option values by title:
 
 ```ts
 const product = {
@@ -25,11 +25,11 @@ const product = {
 }
 ```
 
-Medusa requires every product to have at least one option. Mercur creates each product with an internal `__default__` option and removes it once a variant-axis attribute attaches a real one. Products without an axis keep it.
+Medusa requires every product to have at least one option. fox-mall creates each product with an internal `__default__` option and removes it once a variant-axis attribute attaches a real one. Products without an axis keep it.
 
 ## Price and stock live on offers
 
-A variant holds catalog data such as `title`, `sku`, `ean`, and dimensions. It doesn't hold a store's price or stock. Mercur's create workflow sets `manage_inventory` to `false` on new variants unless you pass it, because each store's stock lives on its [offer](/platform/offer/overview).
+A variant holds catalog data such as `title`, `sku`, `ean`, and dimensions. It doesn't hold a store's price or stock. fox-mall's create workflow sets `manage_inventory` to `false` on new variants unless you pass it, because each store's stock lives on its [offer](/platform/offer/overview).
 
 - **Price**: an offer-scoped price on the variant's price set, matched by an `offer_id` rule
 - **Stock**: inventory items linked to the offer, not the variant
@@ -39,18 +39,18 @@ A variant holds catalog data such as `title`, `sku`, `ean`, and dimensions. It d
 
 Products are organized with Medusa's native grouping models:
 
-| Model | Id prefix | Shape | Mercur extension |
+| Model | Id prefix | Shape | fox-mall extension |
 | --- | --- | --- | --- |
 | `ProductCategory` | `pcat` | Nested tree through `parent_category` | `media_images`, `sellers`, attribute link |
 | `ProductCollection` | `pcol` | Flat group, one per product | `media_images` |
 | `ProductTag` | `ptag` | Free-form labels, many per product | None |
 | `ProductType` | `ptyp` | One type per product | None |
 
-Categories and collections link to Mercur's media module through `media_images` for gallery and icon images. A category also links to stores through `category_seller` and to product attributes through `product_category_attribute`. See the [links reference](/platform/catalog/reference/links).
+Categories and collections link to fox-mall's media module through `media_images` for gallery and icon images. A category also links to stores through `category_seller` and to product attributes through `product_category_attribute`. See the [links reference](/platform/catalog/reference/links).
 
 ## One category per product
 
-Medusa lets a product belong to several categories. Mercur's `assignProductsToCategoryWorkflow` keeps one category per product: adding a product to a category replaces the categories it had.
+Medusa lets a product belong to several categories. fox-mall's `assignProductsToCategoryWorkflow` keeps one category per product: adding a product to a category replaces the categories it had.
 
 ```ts
 import { assignProductsToCategoryWorkflow } from "@fox-mall/core/workflows"

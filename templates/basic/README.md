@@ -1,6 +1,6 @@
-# Mercur Basic Template
+# fox-mall Basic Template
 
-This template comes configured with the bare minimum to get started building your marketplace with Mercur.
+This template comes configured with the bare minimum to get started building your marketplace with fox-mall.
 
 ## Quick Start
 
@@ -70,7 +70,7 @@ This monorepo includes the following packages and apps:
 │       │   ├── subscribers/ # Event subscribers
 │       │   └── workflows/   # Business workflows
 │       └── medusa-config.ts
-├── blocks.json         # Mercur blocks configuration
+├── blocks.json         # fox-mall blocks configuration
 ├── package.json
 └── turbo.json
 ```
@@ -85,7 +85,7 @@ This project has some additional tools already setup for you:
 
 ## How It Works
 
-The Mercur basic template is built on top of [Medusa](https://medusajs.com) and is pre-configured for marketplace functionality.
+The fox-mall basic template is built on top of [Medusa](https://medusajs.com) and is pre-configured for marketplace functionality.
 
 ### Modules
 
@@ -105,7 +105,7 @@ Links define relationships between modules. See the [Links](https://docs.medusaj
 
 ## Adding Blocks
 
-You can extend your project with pre-built blocks using the Mercur CLI:
+You can extend your project with pre-built blocks using the fox-mall CLI:
 
 ```bash
 bunx @fox-mall/cli add block-name

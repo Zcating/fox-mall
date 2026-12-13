@@ -56,7 +56,7 @@ const containerExists = (name: string) =>
  */
 export async function startDockerPostgres(preferredPort: number): Promise<DockerPostgres> {
   const port = (await isPortFree(preferredPort)) ? preferredPort : await findFreePort();
-  const containerName = `mercur-postgres-${port}`;
+  const containerName = `fox-mall-postgres-${port}`;
 
   if (await containerExists(containerName)) {
     await execa("docker", ["start", containerName]);

@@ -76,7 +76,7 @@ export interface CreateOfferDTO {
  * Persisted offer-row input — the projection that
  * `createOffersWorkflow` hands to `createOffersStep`. The offer's price
  * ladder lives on the master variant's shared `PriceSet`, scoped by the
- * `offer_id` `PriceRule` Mercur stamps on every offer-owned row, so the
+ * `offer_id` `PriceRule` fox-mall stamps on every offer-owned row, so the
  * offer row itself no longer carries a `price_set_id`. `ean` / `upc` are
  * snapshotted off the linked `ProductVariant`.
  */

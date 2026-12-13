@@ -3243,7 +3243,7 @@
       "createPublishableHeader": "Vytvořit publikovatelný API klíč",
       "createPublishableHint": "Vytvořte nový publikovatelný API klíč pro omezení rozsahu požadavků na specifické prodejní kanály.",
       "createSecretHeader": "Vytvořit tajný API klíč",
-      "createSecretHint": "Vytvořte nový tajný API klíč pro přístup k Mercur API jako autentizovaný administrativní uživatel.",
+      "createSecretHint": "Vytvořte nový tajný API klíč pro přístup k fox-mall API jako autentizovaný administrativní uživatel.",
       "secretKeyCreatedHeader": "Tajný klíč byl vytvořen",
       "secretKeyCreatedHint": "Váš nový tajný klíč byl vygenerován. Zkopírujte a bezpečně uložte nyní. Toto je jediný čas, kdy bude zobrazen.",
       "copySecretTokenSuccess": "Tajný klíč byl zkopírován do schránky.",
@@ -3360,8 +3360,8 @@
     "emailTooltip": "Váš e-mail nelze změnit. Pokud byste chtěli použít jiný e-mail, musí být odeslána nová pozvánka.",
     "invalidInvite": "Pozvánka je neplatná nebo vypršela.",
     "successTitle": "Váš účet byl zaregistrován",
-    "successHint": "Začněte s Mercur Admin hned teď.",
-    "successAction": "Začít Mercur Admin",
+    "successHint": "Začněte s fox-mall Admin hned teď.",
+    "successAction": "Začít fox-mall Admin",
     "invalidTokenTitle": "Váš pozvánkový token je neplatný",
     "invalidTokenHint": "Zkuste požádat o nový odkaz na pozvánku.",
     "passwordMismatch": "Hesla se neshodují",
@@ -3397,7 +3397,7 @@
   },
   "workflowExecutions": {
     "domain": "Pracovní postupy",
-    "subtitle": "Zobrazit a sledovat provádění pracovních postupů ve vaší aplikaci Mercur.",
+    "subtitle": "Zobrazit a sledovat provádění pracovních postupů ve vaší aplikaci fox-mall.",
     "transactionIdLabel": "ID transakce",
     "workflowIdLabel": "ID pracovního postupu",
     "progressLabel": "Pokrok",
@@ -3890,7 +3890,7 @@
       "manageEntities": "Spravovat entity",
       "manageLocales": "Spravovat jazykové mutace"
     },
-    "subtitle": "Spravujte překlady svých dat v Mercur",
+    "subtitle": "Spravujte překlady svých dat v fox-mall",
     "list": {
       "metrics": "{{translated}} z {{total}} překladů"
     },
@@ -4084,7 +4084,7 @@
         "accountNameRequired": "Zadejte prosím název účtu"
       },
       "preview": {
-        "title": "Vítejte v Mercur",
+        "title": "Vítejte v fox-mall",
         "description": "Váš univerzální prodejní portál pro správu obchodu, produktů, objednávek a výplat.",
         "placeholder": "Náhled aplikace"
       }
@@ -4149,7 +4149,7 @@
   "auth": {
     "login": {
       "authenticationFailed": "Ověření se nezdařilo",
-      "cloud": "Přihlásit se přes Mercur"
+      "cloud": "Přihlásit se přes fox-mall"
     }
   }
 }

@@ -15,7 +15,7 @@ function cacheFilePath(url: string): string {
 }
 
 /**
- * Resolve the baseline Medusa + Mercur core route map. By default this is the
+ * Resolve the baseline Medusa + fox-mall core route map. By default this is the
  * manifest bundled with the installed CLI, so the generated types match the
  * installed versions. `MERCUR_ROUTES_MANIFEST_URL` points it at a hosted
  * manifest instead; each successful fetch is cached to a temp file and the last

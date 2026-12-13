@@ -37,7 +37,7 @@ A payment captured at checkout opens its capture already `captured`, and the cap
 With `capture: true`, a seller order canceled after checkout is no longer left out of a capture: the customer was already charged, so it has to be refunded the usual way, and Stripe keeps its processing fee.
 </Warning>
 
-When the cart completes, Mercur splits it into an order group with one order per seller and writes each order's commission lines. The plugin opens a **capture** for the order group. It tracks the authorized amount, the expiry of the authorization and how many orders are decided.
+When the cart completes, fox-mall splits it into an order group with one order per seller and writes each order's commission lines. The plugin opens a **capture** for the order group. It tracks the authorized amount, the expiry of the authorization and how many orders are decided.
 
 ## When an order is decided
 

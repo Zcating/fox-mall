@@ -52,7 +52,7 @@ describe("telemetryDisabledReason", () => {
 })
 
 describe("telemetryHost", () => {
-  it("defaults to the Mercur proxy and strips trailing slashes", () => {
+  it("defaults to the fox-mall proxy and strips trailing slashes", () => {
     expect(telemetryHost({})).toBe("https://telemetry.mercurjs.com")
     expect(telemetryHost({ MERCUR_TELEMETRY_PROXY_URL: "http://localhost:4000/" })).toBe("http://localhost:4000")
   })

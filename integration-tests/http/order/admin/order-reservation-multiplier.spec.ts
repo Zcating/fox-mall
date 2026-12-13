@@ -24,7 +24,7 @@ jest.setTimeout(180000)
  *
  * Confirms that the admin route overrides under
  * `packages/core/src/api/admin/{exchanges,claims}/[id]/request` invoke
- * the Mercur workflow wrappers (`mercurConfirmExchangeRequestWorkflow`
+ * the fox-mall workflow wrappers (`mercurConfirmExchangeRequestWorkflow`
  * / `mercurConfirmClaimRequestWorkflow`) so outbound reservations get
  * adjusted by `offer.inventory_item_link.required_quantity`. The
  * vendor side covers the same behavior — these tests are the admin

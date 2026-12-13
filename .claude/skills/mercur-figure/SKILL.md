@@ -1,18 +1,18 @@
 ---
 name: mercur-figure
-description: Draw a Mercur docs illustration — a hairline, monospace fragment of Mercur's own UI (stacked panels, tabs, tables, square status markers, quiet tiled background) rendered as a light and a dark SVG for apps/docs. Use when the user asks for an illustration, figure, diagram, or hero image for a docs page (e.g. "illustrate the architecture page", "replace this mermaid diagram", "make a figure like Infisical's / Hairline's"), or wants an existing figure in apps/docs/figures changed.
+description: Draw a fox-mall docs illustration — a hairline, monospace fragment of fox-mall's own UI (stacked panels, tabs, tables, square status markers, quiet tiled background) rendered as a light and a dark SVG for apps/docs. Use when the user asks for an illustration, figure, diagram, or hero image for a docs page (e.g. "illustrate the architecture page", "replace this mermaid diagram", "make a figure like Infisical's / Hairline's"), or wants an existing figure in apps/docs/figures changed.
 argument-hint: "[page or idea]"
 ---
 
 # mercur-figure — docs illustrations
 
-A Mercur figure is a fragment of a real Mercur screen, drawn with 1px lines in one
+A fox-mall figure is a fragment of a real fox-mall screen, drawn with 1px lines in one
 monospace face: panels stacked like paper, tabs, a table with real data, square
 status markers, and a few quiet tiles behind it. It explains one idea by
 *showing the product doing it*, not by drawing boxes and arrows.
 
 Lineage: the cascading panels of infisical.com, the mono order-group table of
-the Mercur admin, and the discipline of [Hairline](https://hairline.lucasmarkes.com)
+the fox-mall admin, and the discipline of [Hairline](https://hairline.lucasmarkes.com)
 (one stroke weight, colour as information, a designed still frame, no
 decoration). The figures are static SVG — no motion — so they work as `<img>`
 in Mintlify and in both themes.
@@ -34,7 +34,7 @@ in Mintlify and in both themes.
    mermaid block to replace). One figure, one idea.
 2. **Concept.** Offer two or three one-liners, then wait for a pick (if nobody
    can answer, take the one with the strongest still frame and say so):
-   > **Name.** Which Mercur surface it shows · what data is on it · what the eye lands on first (the accent).
+   > **Name.** Which fox-mall surface it shows · what data is on it · what the eye lands on first (the accent).
 
    Prefer a *screen* over a diagram: "the Orders list showing group #G98 split
    into two seller orders" beats "cart → arrow → orders". Use a diagram layout

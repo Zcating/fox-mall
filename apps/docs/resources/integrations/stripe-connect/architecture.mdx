@@ -1,10 +1,10 @@
 ---
 title: "Stripe Connect architecture"
 sidebarTitle: "Architecture"
-description: "What Mercur core owns, what the Stripe connector plugin adds on top, which Stripe objects each step creates, and how one order's money travels from the customer's card to the seller's bank."
+description: "What fox-mall core owns, what the Stripe connector plugin adds on top, which Stripe objects each step creates, and how one order's money travels from the customer's card to the seller's bank."
 ---
 
-The integration has three layers. Stripe holds the money and the connected accounts. Mercur core's payout module records what each seller is owed per order. The Stripe connector plugin decides when each step runs and adds everything that is Stripe-specific.
+The integration has three layers. Stripe holds the money and the connected accounts. fox-mall core's payout module records what each seller is owed per order. The Stripe connector plugin decides when each step runs and adds everything that is Stripe-specific.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ Core ships no schedule. Its workflows, `createOrderPayoutsWorkflow` and `createP
 
 ## Stripe objects
 
-| Mercur record | Stripe object | Created by | On |
+| fox-mall record | Stripe object | Created by | On |
 | --- | --- | --- | --- |
 | Payment on the order group | PaymentIntent with `capture_method: manual`, or `automatic` with `capture: true` | Payment provider | The platform account |
 | `payout_account` | Express Account | Payout provider | The platform account |
@@ -41,7 +41,7 @@ Core ships no schedule. Its workflows, `createOrderPayoutsWorkflow` and `createP
 | Adjustment debit | Transfer from the connected account | Plugin | The connected account, to the platform |
 | Settlement | Payout | Plugin | The connected account, to its bank |
 
-Every call that moves money carries an idempotency key built from the Mercur record id and its attempt number, so a job that resends the same attempt never moves money twice.
+Every call that moves money carries an idempotency key built from the fox-mall record id and its attempt number, so a job that resends the same attempt never moves money twice.
 
 Transfers use `source_transaction`, so a payout can be sent as soon as the charge is captured, even while the funds are still pending on the platform balance.
 
@@ -49,7 +49,7 @@ Transfers use `source_transaction`, so a payout can be sent as soon as the charg
 
 A customer buys from two sellers in one cart, and pays once.
 
-1. **Checkout.** The payment provider creates one PaymentIntent for the cart with manual capture. The card is authorized, not charged. Mercur splits the cart into an order group with one order per seller and writes commission lines. The plugin opens a **capture** for the order group.
+1. **Checkout.** The payment provider creates one PaymentIntent for the cart with manual capture. The card is authorized, not charged. fox-mall splits the cart into an order group with one order per seller and writes commission lines. The plugin opens a **capture** for the order group.
 2. **Orders are decided.** Each seller fulfills or cancels their order. Every fulfillment and cancellation refreshes the capture.
 3. **Capture.** Once every order is decided, the capture job captures the authorized amount minus canceled orders. If every order was canceled, it cancels the authorization instead. Medusa then gives each seller order its own captured payment on the same charge.
 

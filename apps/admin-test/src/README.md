@@ -2,7 +2,7 @@
 
 A custom page lets you add new views to the vendor portal. Pages are automatically discovered using file-based routing powered by the `@fox-mall/dashboard-sdk` Vite plugin.
 
-> Learn more about the dashboard SDK in the [Mercur documentation](https://docs.mercurjs.com).
+> Learn more about the dashboard SDK in the [fox-mall documentation](https://docs.mercurjs.com).
 
 To create a custom page:
 

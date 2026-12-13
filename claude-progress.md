@@ -1,4 +1,4 @@
-# Claude Progress -- Mercur.js
+# Claude Progress -- fox-mall
 
 This is the session log and current-state tracker. Keep it short: prune old
 session detail aggressively. The per-spec source of truth lives in
@@ -24,7 +24,7 @@ refreshed. Release notes 2.22.1–2.22.3 absorbed: 2.22.1 upstreamed the order c
 target files are byte-identical in 2.22.3). 2.22.2 dependency round: `BigNumber`/`MathBN` now throw on
 invalid input instead of `NaN`, `bodyParser.sizeLimit` typos throw, `@tailwindcss/forms` dropped from
 `ui-preset` (nothing here loads it), Medusa admin on vite 7 (our panels run their own vite). 2.22.3 ships
-Medusa's own RBAC module behind `Modules.RBAC` with `/admin/users/:id/roles` routes; Mercur keeps its own
+Medusa's own RBAC module behind `Modules.RBAC` with `/admin/users/:id/roles` routes; fox-mall keeps its own
 roles module and never registers Medusa's, so those two stock routes 500 if called, nothing in our panels
 calls them. Gotcha: `bun test src/patches` fails the load-order fixtures with bun+tsx ("Cannot find module
 './cjs/index.cjs'", the nested `@tanstack/react-virtual` the dashboard now pulls); Jest under node (the
@@ -179,8 +179,8 @@ rebuild core and `jest --clearCache`, or the transformer replays the old manifes
 ## Session — Magento 2 connector, Part A (2026-10-21), branch `feat/magento2-connector`
 
 Spec: `docs/specs/SPEC-003-magento2-connector.md` (local, `in_progress`). Design: Magento keeps
-storefront, checkout, payment capture and 1P products; Mercur owns sellers, 3P offers, split orders,
-commissions, payouts. Checkout drives a shadow Mercur cart (line items by `offer_id`, per-seller
+storefront, checkout, payment capture and 1P products; fox-mall owns sellers, 3P offers, split orders,
+commissions, payouts. Checkout drives a shadow fox-mall cart (line items by `offer_id`, per-seller
 shipping, `pp_external_external` session, complete).
 - New plugin `packages/plugins/magento2-connector` (`@fox-mall/magento2-connector-plugin`):
   `magento_webhook` module (endpoints + signed, retried deliveries), `external` payment provider,

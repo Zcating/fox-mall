@@ -17,7 +17,7 @@ import {
 jest.setTimeout(180000)
 
 /**
- * Covers the Mercur admin `/admin/reservations` override
+ * Covers the fox-mall admin `/admin/reservations` override
  * (`packages/core/src/api/admin/reservations`): it extends the native route so
  * the list exposes the owning store and the product behind each reservation's
  * inventory item, and adds the `sku` + `seller_id` filters the Figma list uses.

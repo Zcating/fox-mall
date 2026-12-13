@@ -1,6 +1,6 @@
-# Mercur CLI
+# fox-mall CLI
 
-Add blocks (admin UI pages, vendor UI pages, workflows, modules, and more) from the Mercur registry to your project.
+Add blocks (admin UI pages, vendor UI pages, workflows, modules, and more) from the fox-mall registry to your project.
 
 ## Prerequisites
 
@@ -39,11 +39,11 @@ npm install -D @fox-mall/cli@canary
 **Create a new project:**
 
 ```bash
-# Create a new Mercur project
+# Create a new fox-mall project
 npx @fox-mall/cli@canary create
 
 # Create with a specific template
-npx @fox-mall/cli@canary create my-mercur --template basic
+npx @fox-mall/cli@canary create my-fox-mall --template basic
 ```
 
 **Or add blocks to an existing project:**
@@ -65,7 +65,7 @@ npx @fox-mall/cli@canary search --query product
 
 ### `create`
 
-Create a new Mercur project with the selected template.
+Create a new fox-mall project with the selected template.
 
 ```bash
 npx @fox-mall/cli@canary create [name] [options]
@@ -98,10 +98,10 @@ npx @fox-mall/cli@canary create
 npx @fox-mall/cli@canary create my-marketplace --template basic
 
 # Create without database setup
-npx @fox-mall/cli@canary create my-mercur --skip-db
+npx @fox-mall/cli@canary create my-fox-mall --skip-db
 
 # Create with a specific database connection
-npx @fox-mall/cli@canary create my-mercur --db-connection-string "postgresql://user:pass@localhost:5432/mydb"
+npx @fox-mall/cli@canary create my-fox-mall --db-connection-string "postgresql://user:pass@localhost:5432/mydb"
 ```
 
 ---
@@ -192,7 +192,7 @@ npx @fox-mall/cli@canary search [options]
 | Option                      | Description             | Default           |
 | --------------------------- | ----------------------- | ----------------- |
 | `-q, --query <query>`       | Search query string     | -                 |
-| `-r, --registry <registry>` | Registry to search from | `@mercurjs`       |
+| `-r, --registry <registry>` | Registry to search from | `@fox-mall`       |
 | `-c, --cwd <path>`          | Working directory       | Current directory |
 
 **Examples:**
@@ -400,7 +400,7 @@ You can add custom registries to your `blocks.json`:
 
 ## Features
 
-- **Project Scaffolding**: Create new Mercur projects with templates
+- **Project Scaffolding**: Create new fox-mall projects with templates
 - **Automatic Dependency Resolution**: When adding a block, the CLI automatically downloads any dependencies it requires
 - **Import Transformation**: Automatically transforms imports to use your configured path aliases
 - **Package Manager Detection**: Detects your package manager (npm, pnpm, yarn, bun) and installs dependencies automatically

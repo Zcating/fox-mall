@@ -23,7 +23,7 @@ const TruncatedTextCell = ({ value }: { value?: string | null }) => {
 
 // Product + Store come from links that may not be populated on every payload;
 // read them defensively and fall back to a placeholder. Inventory is
-// offer-scoped in Mercur, so the product is reached through the offer:
+// offer-scoped in fox-mall, so the product is reached through the offer:
 // inventory_item -> offers -> product.
 const getProductTitle = (reservation: ExtendedReservationItem) => {
   const item = reservation.inventory_item as

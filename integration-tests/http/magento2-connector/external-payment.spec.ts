@@ -182,7 +182,7 @@ medusaIntegrationTestRunner({
         }
       })
 
-      it("announces a refund started in Mercur as order.refund_requested, but not one recorded from Magento", async () => {
+      it("announces a refund started in fox-mall as order.refund_requested, but not one recorded from Magento", async () => {
         const receiver: WebhookReceiver = await startWebhookReceiver()
         try {
           await api.post(

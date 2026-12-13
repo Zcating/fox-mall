@@ -81,7 +81,7 @@ This is the part that varies by ticket. Anchor on:
 - **`CLAUDE.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/UI-ARCHITECTURE.md`** — already in your context. The team's conventions live there; follow them.
 - **Existing skills** — if the ticket touches admin pages, forms, or tabs, the `admin-page-ui` / `admin-form-ui` / `admin-tab-ui` / `medusa-ui-conformance` skills already encode the rules. Use them; don't re-derive.
 - **Tests** — per `CLAUDE.md`: bug fixes and new features must include tests. For a reproducible bug, write the failing test first.
-- **Conventional Commits & branch conventions** — follow the rules in `@CLAUDE.md` (Conventional Commits: `feat(scope):`, `fix(scope):`, `docs:`, `chore:`, `refactor(scope):`; `!` for breaking changes; PRs target `main`). The scope usually matches the Mercur area (e.g. `orders`, `admin`, `vendor`, `core`). For the branch name itself, use Linear's `gitBranchName` verbatim (see step 4).
+- **Conventional Commits & branch conventions** — follow the rules in `@CLAUDE.md` (Conventional Commits: `feat(scope):`, `fix(scope):`, `docs:`, `chore:`, `refactor(scope):`; `!` for breaking changes; PRs target `main`). The scope usually matches the fox-mall area (e.g. `orders`, `admin`, `vendor`, `core`). For the branch name itself, use Linear's `gitBranchName` verbatim (see step 4).
 
 If during implementation you hit something you can't resolve without input — credentials you don't have, an ambiguous spec where two valid interpretations would produce different UX, a dependency on work in another repo — that's a real blocker. Go to step 7b.
 
@@ -181,7 +181,7 @@ Auto mode is fine for the happy path, but these warrant a confirmation:
 - You're about to force-push, amend a pushed commit, or skip a hook (never; always ask).
 - The diff is much larger than the ticket implies — possible scope creep.
 
-## Mercur-specific defaults
+## fox-mall-specific defaults
 
 - **Base branch:** `main`. All PRs from this skill target `main`.
 - **Repo:** `mercurjs/mercur`.

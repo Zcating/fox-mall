@@ -67,7 +67,7 @@ export const registryConfigItemSchema = z.union([
 
 export const registryConfigSchema = z.record(
   z.string().refine((key) => key.startsWith("@"), {
-    message: "Registry names must start with @ (e.g., @mercurjs)",
+    message: "Registry names must start with @ (e.g., @fox-mall)",
   }),
   registryConfigItemSchema
 );

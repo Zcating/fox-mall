@@ -47,7 +47,7 @@ export const useStockLocation = (
 
 export const useStockLocations = (
   query?: InferClientInput<typeof sdk.admin.stockLocations.query> & {
-    // Mercur seller link — when set, `/admin/stock-locations` filters via
+    // fox-mall seller link — when set, `/admin/stock-locations` filters via
     // the `stock_location_seller` link table. Server-side handler lives in
     // `packages/core/src/api/admin/stock-locations/middlewares.ts`.
     seller_id?: string | string[]

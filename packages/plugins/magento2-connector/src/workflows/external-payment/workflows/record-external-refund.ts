@@ -59,7 +59,7 @@ export const recordExternalRefundWorkflow = createWorkflow(
         : input.note,
       created_by: input.created_by,
       // Lets the refund-requested subscriber tell this refund apart from one
-      // a seller or operator starts in Mercur, which Magento must execute.
+      // a seller or operator starts in fox-mall, which Magento must execute.
       metadata: { source: EXTERNAL_REFUND_SOURCE, reference: input.reference ?? null },
     }))
 

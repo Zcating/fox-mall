@@ -7,7 +7,7 @@
     "directory": "packages/create-mercur-app"
   },
   "type": "module",
-  "description": "Create a new Mercur marketplace project",
+  "description": "Create a new fox-mall marketplace project",
   "author": "MercurJS (https://github.com/mercurjs)",
   "keywords": [
     "marketplace",

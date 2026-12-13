@@ -1,6 +1,6 @@
 ---
 name: mercur-review
-description: Review a Mercur change (current diff, branch or PR) with a swarm of independent reviewer agents, triage their findings into actionable / nit / ambiguous, fix the actionable ones and loop until clean. Use when the user asks to review, QA, check or "make this match Medusa" before a PR, or says the code looks AI-generated or off-pattern.
+description: Review a fox-mall change (current diff, branch or PR) with a swarm of independent reviewer agents, triage their findings into actionable / nit / ambiguous, fix the actionable ones and loop until clean. Use when the user asks to review, QA, check or "make this match Medusa" before a PR, or says the code looks AI-generated or off-pattern.
 argument-hint: "[PR number | branch | path] [--no-fix]"
 ---
 
@@ -38,12 +38,12 @@ Every finding uses this shape:
 
 ```
 - file:line — what is wrong (one sentence)
-  evidence: the Medusa/Mercur file that does it right, or the concrete failure
+  evidence: the Medusa/fox-mall file that does it right, or the concrete failure
   fix: the smallest change that resolves it
   class: actionable | nit | ambiguous
 ```
 
-A finding with no evidence is dropped. "Medusa does X" needs a path in `~/Desktop/medusa` or an existing Mercur file.
+A finding with no evidence is dropped. "Medusa does X" needs a path in `~/Desktop/medusa` or an existing fox-mall file.
 
 ## 3. Triage
 

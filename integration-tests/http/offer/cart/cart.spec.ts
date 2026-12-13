@@ -232,7 +232,7 @@ medusaIntegrationTestRunner({
                     const line = addResp.data.cart.items[0]
                     expect(line.variant_id).toEqual(seed.variant.id)
                     expect(line.unit_price).toEqual(4200)
-                    // SPEC-007: Mercur no longer writes a custom unit_price.
+                    // SPEC-007: fox-mall no longer writes a custom unit_price.
                     // The price comes from Medusa's native calculated-price
                     // column, with the shared PriceSet's row resolution
                     // narrowed via the `offer_id` PriceRule that

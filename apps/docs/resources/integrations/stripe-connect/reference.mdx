@@ -52,7 +52,7 @@ The jobs are staggered by a minute so captures land before the payout run that p
 
 | Event | Effect |
 | --- | --- |
-| `account.updated` | Syncs the payout account. Mercur records it as `account.activated`, `account.restricted`, `account.rejected` or `account.updated` |
+| `account.updated` | Syncs the payout account. fox-mall records it as `account.activated`, `account.restricted`, `account.rejected` or `account.updated` |
 | `payout.paid` | The settlement's bank payout is paid. The settlement becomes `paid_out` |
 | `payout.failed`, `payout.canceled` | The bank payout failed. The settlement becomes `failed` and is retried on the next run |
 | `payout.updated` | Updates the bank payout's status |

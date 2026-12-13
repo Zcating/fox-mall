@@ -1,9 +1,9 @@
 ---
 name: figma-ui
-description: Convert a Figma design into Mercur dashboard UI code (admin or vendor panel) that matches the project's design-system conventions. Trigger whenever the user shares a figma.com URL, selects a Figma node/frame, or asks to "convert this design", "implement this design", "build this screen", "turn this mockup into code", or otherwise do design-to-code work in packages/admin or packages/vendor. Also trigger when the user describes the flow in their own words ("here's the Figma, make the page"). Use the Figma MCP to read the design, then map it onto the component inventory and patterns in this skill's references before writing any JSX.
+description: Convert a Figma design into fox-mall dashboard UI code (admin or vendor panel) that matches the project's design-system conventions. Trigger whenever the user shares a figma.com URL, selects a Figma node/frame, or asks to "convert this design", "implement this design", "build this screen", "turn this mockup into code", or otherwise do design-to-code work in packages/admin or packages/vendor. Also trigger when the user describes the flow in their own words ("here's the Figma, make the page"). Use the Figma MCP to read the design, then map it onto the component inventory and patterns in this skill's references before writing any JSX.
 ---
 
-# figma-ui — Figma design → Mercur dashboard code
+# figma-ui — Figma design → fox-mall dashboard code
 
 Turn a Figma design into React code for the **admin** (`packages/admin`) or **vendor** (`packages/vendor`) dashboard, using the shared design system (`@fox-mall/dashboard-shared` + `@medusajs/ui`). The goal is code that looks like the surrounding pages: same primitives, same section shells, same spacing, same tokens.
 

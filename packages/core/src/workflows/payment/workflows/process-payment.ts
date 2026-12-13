@@ -29,7 +29,7 @@ const TWO_MINUTES = 60 * 2
 export const processPaymentWorkflowId = "mercur-process-payment"
 
 /**
- * Mercur's counterpart to Medusa's `processPaymentWorkflow`. The capture and
+ * fox-mall's counterpart to Medusa's `processPaymentWorkflow`. The capture and
  * authorization branches mirror the stock workflow; the difference is the
  * completion branch, which runs `completeCartWithSplitOrdersWorkflow` so a
  * webhook-driven checkout produces per-seller orders under an order group

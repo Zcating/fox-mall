@@ -6,7 +6,7 @@ import { OfferStockShape } from "./utils"
 /**
  * A product variant carrying the active seller's offers, as returned by
  * the vendor product endpoint's `withOffers` wrap (SPEC-009). Composed
- * from the Medusa `AdminProductVariant` DTO + the Mercur `OfferDTO`.
+ * from the Medusa `AdminProductVariant` DTO + the fox-mall `OfferDTO`.
  */
 export type OfferProductVariant = HttpTypes.AdminProductVariant & {
   offers?: OfferDTO[] | null

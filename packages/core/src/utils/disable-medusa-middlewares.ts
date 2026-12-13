@@ -6,7 +6,7 @@ import type { MiddlewareRoute } from "@medusajs/framework/http"
 
 // Medusa's `dist/api/middlewares.js` is a single aggregator that statically
 // requires every sub-middleware file (e.g. `./store/carts/middlewares`) and
-// spreads each one's exported array into a flat list. Mercur overrides a
+// spreads each one's exported array into a flat list. fox-mall overrides a
 // subset of the routes in each of those modules. Overriding route handlers is trivial in Medusa (file-based,
 // plugin scanned after core), but middlewares can't be overridden the same
 // way — hence this patch.
@@ -14,7 +14,7 @@ import type { MiddlewareRoute } from "@medusajs/framework/http"
 // We preload each listed sub-middleware module and empty its exported array
 // in place BEFORE Medusa's aggregator runs. The aggregator then spreads an
 // empty array. The original entries are captured into `ORIGINAL_MIDDLEWARES`
-// first so Mercur's own middlewares.ts can re-spread the non-overridden
+// first so fox-mall's own middlewares.ts can re-spread the non-overridden
 // ones (see `withOriginalMiddlewares`).
 //
 // Bun deduplicates each transitive copy of `@medusajs/medusa` under
@@ -115,9 +115,9 @@ const collides = (original: MiddlewareRoute, override: MiddlewareRoute) => {
   return a.some((method) => b.includes(method))
 }
 
-// Medusa's handlers for routes Mercur doesn't override still load and expect
+// Medusa's handlers for routes fox-mall doesn't override still load and expect
 // Medusa's validators/query config, so every original entry must be kept
-// unless Mercur registers the same matcher + method itself.
+// unless fox-mall registers the same matcher + method itself.
 export function withOriginalMiddlewares(
   file: string,
   overrides: MiddlewareRoute[]
