@@ -9,7 +9,7 @@ index 74e27fb..016edc9 100644
 -            const shouldCleanupOrphanProfiles = shippingMethods.length > 1;
 +            // MERCUR: upstream drops a shipping method whose profile is not
 +            // required by any cart item, deriving that set from each item's
-+            // master product. fox-mall's shipping profile belongs to the offer:
++            // master product. Mercur's shipping profile belongs to the offer:
 +            // the product link is one-to-one and the first offerer wins it, so
 +            // in a multi-seller cart holding a co-sold product every other
 +            // seller's method is judged orphaned and checkout fails. The
