@@ -1,0 +1,600 @@
+{
+  "generatedFrom": "apps/storefront/src/app (Next 16.4.5 App Router)",
+  "localeStrategy": "old: /{countryCode}/... resolved by src/proxy.ts; new: decided in D1 (candidate: /$locale/... real param)",
+  "routes": [
+    {
+      "id": "layout:/",
+      "kind": "layout",
+      "groups": [],
+      "nextFile": "src/app/layout.tsx",
+      "oldUrl": "/",
+      "newUrl": "/",
+      "feature": "layout",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": false,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/forgot-password",
+      "kind": "page",
+      "groups": [
+        "auth"
+      ],
+      "nextFile": "src/app/[locale]/(auth)/forgot-password/page.tsx",
+      "oldUrl": "/dk/forgot-password",
+      "newUrl": "/dk/forgot-password",
+      "feature": "auth",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "layout:/",
+      "kind": "layout",
+      "groups": [
+        "auth"
+      ],
+      "nextFile": "src/app/[locale]/(auth)/layout.tsx",
+      "oldUrl": "/",
+      "newUrl": "/",
+      "feature": "layout",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": false,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/login",
+      "kind": "page",
+      "groups": [
+        "auth"
+      ],
+      "nextFile": "src/app/[locale]/(auth)/login/page.tsx",
+      "oldUrl": "/dk/login",
+      "newUrl": "/dk/login",
+      "feature": "auth",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/register",
+      "kind": "page",
+      "groups": [
+        "auth"
+      ],
+      "nextFile": "src/app/[locale]/(auth)/register/page.tsx",
+      "oldUrl": "/dk/register",
+      "newUrl": "/dk/register",
+      "feature": "auth",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/checkout",
+      "kind": "page",
+      "groups": [
+        "checkout"
+      ],
+      "nextFile": "src/app/[locale]/(checkout)/checkout/page.tsx",
+      "oldUrl": "/dk/checkout",
+      "newUrl": "/dk/checkout",
+      "feature": "cart",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.carts.mutate",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate",
+        "sdk.store.paymentCollections",
+        "sdk.store.paymentCollections.mutate",
+        "sdk.store.paymentProviders",
+        "sdk.store.shippingOptions",
+        "sdk.store.shippingOptions.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "layout:/",
+      "kind": "layout",
+      "groups": [
+        "checkout"
+      ],
+      "nextFile": "src/app/[locale]/(checkout)/layout.tsx",
+      "oldUrl": "/",
+      "newUrl": "/",
+      "feature": "layout",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": false,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/cart",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/cart/page.tsx",
+      "oldUrl": "/dk/cart",
+      "newUrl": "/dk/cart",
+      "feature": "cart",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/categories",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/categories/page.tsx",
+      "oldUrl": "/dk/categories",
+      "newUrl": "/dk/categories",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.productAttributes.query",
+        "sdk.store.products.query",
+        "sdk.store.regions"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/categories/[category]",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/categories/[category]/page.tsx",
+      "oldUrl": "/dk/categories/{category}",
+      "newUrl": "/dk/categories/{category}",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.productAttributes.query",
+        "sdk.store.productCategories",
+        "sdk.store.products.query",
+        "sdk.store.regions"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/collections/[handle]",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/collections/[handle]/page.tsx",
+      "oldUrl": "/dk/collections/{handle}",
+      "newUrl": "/dk/collections/{handle}",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.collections",
+        "sdk.store.regions"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "layout:/",
+      "kind": "layout",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/layout.tsx",
+      "oldUrl": "/",
+      "newUrl": "/",
+      "feature": "layout",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": false,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/order/[id]/confirmed",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/order/[id]/confirmed/page.tsx",
+      "oldUrl": "/dk/order/{id}/confirmed",
+      "newUrl": "/dk/order/{id}/confirmed",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.orderGroups",
+        "sdk.store.orders",
+        "sdk.store.orders.query",
+        "sdk.store.returnReasons.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/order-group/[id]/confirmed",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/order-group/[id]/confirmed/page.tsx",
+      "oldUrl": "/dk/order-group/{id}/confirmed",
+      "newUrl": "/dk/order-group/{id}/confirmed",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.orderGroups",
+        "sdk.store.orders",
+        "sdk.store.orders.query",
+        "sdk.store.returnReasons.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/page.tsx",
+      "oldUrl": "/dk",
+      "newUrl": "/dk",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.regions"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": "spike route $locale/index"
+    },
+    {
+      "id": "page:/products/[handle]",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/products/[handle]/page.tsx",
+      "oldUrl": "/dk/products/cloudpeak-starlet-sandal",
+      "newUrl": "/dk/products/cloudpeak-starlet-sandal",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.productAttributes.query",
+        "sdk.store.products.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": "spike route $locale/products/$handle",
+      "sample": "cloudpeak-starlet-sandal"
+    },
+    {
+      "id": "page:/sellers/[handle]",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/sellers/[handle]/page.tsx",
+      "oldUrl": "/dk/sellers/{handle}",
+      "newUrl": "/dk/sellers/{handle}",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate",
+        "sdk.store.regions",
+        "sdk.store.sellers.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/addresses",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/addresses/page.tsx",
+      "oldUrl": "/dk/user/addresses",
+      "newUrl": "/dk/user/addresses",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate",
+        "sdk.store.regions"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "layout:/user",
+      "kind": "layout",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/layout.tsx",
+      "oldUrl": "/user",
+      "newUrl": "/user",
+      "feature": "layout",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": false,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/messages",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/messages/page.tsx",
+      "oldUrl": "/dk/user/messages",
+      "newUrl": "/dk/user/messages",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/orders",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/orders/page.tsx",
+      "oldUrl": "/dk/user/orders",
+      "newUrl": "/dk/user/orders",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate",
+        "sdk.store.orderGroups",
+        "sdk.store.orders",
+        "sdk.store.orders.query",
+        "sdk.store.returnReasons.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/orders/[id]",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/orders/[id]/page.tsx",
+      "oldUrl": "/dk/user/orders/{id}",
+      "newUrl": "/dk/user/orders/{id}",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate",
+        "sdk.store.orderGroups",
+        "sdk.store.orders",
+        "sdk.store.orders.query",
+        "sdk.store.returnReasons.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/orders/[id]/request-success",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/orders/[id]/request-success/page.tsx",
+      "oldUrl": "/dk/user/orders/{id}/request-success",
+      "newUrl": "/dk/user/orders/{id}/request-success",
+      "feature": "catalog",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/orders/[id]/return",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/orders/[id]/return/page.tsx",
+      "oldUrl": "/dk/user/orders/{id}/return",
+      "newUrl": "/dk/user/orders/{id}/return",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.orderGroups",
+        "sdk.store.orders",
+        "sdk.store.orders.query",
+        "sdk.store.returnReasons.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/page.tsx",
+      "oldUrl": "/dk/user",
+      "newUrl": "/dk/user",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/register",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/register/page.tsx",
+      "oldUrl": "/dk/user/register",
+      "newUrl": "/dk/user/register",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/returns",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/returns/page.tsx",
+      "oldUrl": "/dk/user/returns",
+      "newUrl": "/dk/user/returns",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate",
+        "sdk.store.orderGroups",
+        "sdk.store.orders",
+        "sdk.store.orders.query",
+        "sdk.store.returnReasons.query"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/user/settings",
+      "kind": "page",
+      "groups": [
+        "main"
+      ],
+      "nextFile": "src/app/[locale]/(main)/user/settings/page.tsx",
+      "oldUrl": "/dk/user/settings",
+      "newUrl": "/dk/user/settings",
+      "feature": "catalog",
+      "ssrData": [
+        "sdk.store.carts",
+        "sdk.store.customers.me",
+        "sdk.store.customers.mutate"
+      ],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "layout:/",
+      "kind": "layout",
+      "groups": [
+        "reset-password"
+      ],
+      "nextFile": "src/app/[locale]/(reset-password)/layout.tsx",
+      "oldUrl": "/",
+      "newUrl": "/",
+      "feature": "layout",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": false,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "page:/reset-password",
+      "kind": "page",
+      "groups": [
+        "reset-password"
+      ],
+      "nextFile": "src/app/[locale]/(reset-password)/reset-password/page.tsx",
+      "oldUrl": "/dk/reset-password",
+      "newUrl": "/dk/reset-password",
+      "feature": "auth",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": true,
+      "status": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "layout:/",
+      "kind": "layout",
+      "groups": [],
+      "nextFile": "src/app/[locale]/layout.tsx",
+      "oldUrl": "/",
+      "newUrl": "/",
+      "feature": "layout",
+      "ssrData": [],
+      "clientInteractions": [],
+      "compare": false,
+      "status": "not_started",
+      "evidence": ""
+    }
+  ]
+}

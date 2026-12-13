@@ -1,0 +1,7 @@
+route: page:/user/register
+old: /dk/user/register (status 307)
+new: /dk/user/register (status 404)
+
+- /dk/login?sessionRequired=true
++ fox-mall
++ Not Found

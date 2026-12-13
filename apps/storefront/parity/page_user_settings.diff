@@ -1,0 +1,7 @@
+route: page:/user/settings
+old: /dk/user/settings (status 307)
+new: /dk/user/settings (status 404)
+
+- /dk/login?sessionRequired=true
++ fox-mall
++ Not Found

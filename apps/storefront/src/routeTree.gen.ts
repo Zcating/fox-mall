@@ -10,13 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as SdkProbeRouteImport } from './routes/sdk-probe'
+import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
 import { Route as ApiSpikePostRouteImport } from './routes/api.spike-post'
-import { Route as ProductsHandleRouteImport } from './routes/products.$handle'
+import { Route as LocaleProductsHandleRouteImport } from './routes/$locale/products.$handle'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleRoute = LocaleRouteImport.update({
+  id: '/$locale',
+  path: '/$locale',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SdkProbeRoute = SdkProbeRouteImport.update({
@@ -24,49 +31,77 @@ const SdkProbeRoute = SdkProbeRouteImport.update({
   path: '/sdk-probe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleIndexRoute = LocaleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LocaleRoute,
+} as any)
 const ApiSpikePostRoute = ApiSpikePostRouteImport.update({
   id: '/api/spike-post',
   path: '/api/spike-post',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductsHandleRoute = ProductsHandleRouteImport.update({
+const LocaleProductsHandleRoute = LocaleProductsHandleRouteImport.update({
   id: '/products/$handle',
   path: '/products/$handle',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LocaleRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleRouteWithChildren
   '/sdk-probe': typeof SdkProbeRoute
   '/api/spike-post': typeof ApiSpikePostRoute
-  '/products/$handle': typeof ProductsHandleRoute
+  '/$locale/': typeof LocaleIndexRoute
+  '/$locale/products/$handle': typeof LocaleProductsHandleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sdk-probe': typeof SdkProbeRoute
   '/api/spike-post': typeof ApiSpikePostRoute
-  '/products/$handle': typeof ProductsHandleRoute
+  '/$locale': typeof LocaleIndexRoute
+  '/$locale/products/$handle': typeof LocaleProductsHandleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleRouteWithChildren
   '/sdk-probe': typeof SdkProbeRoute
   '/api/spike-post': typeof ApiSpikePostRoute
-  '/products/$handle': typeof ProductsHandleRoute
+  '/$locale/': typeof LocaleIndexRoute
+  '/$locale/products/$handle': typeof LocaleProductsHandleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sdk-probe' | '/api/spike-post' | '/products/$handle'
+  fullPaths:
+    | '/'
+    | '/$locale'
+    | '/sdk-probe'
+    | '/api/spike-post'
+    | '/$locale/'
+    | '/$locale/products/$handle'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sdk-probe' | '/api/spike-post' | '/products/$handle'
-  id: '__root__' | '/' | '/sdk-probe' | '/api/spike-post' | '/products/$handle'
+  to:
+    | '/'
+    | '/sdk-probe'
+    | '/api/spike-post'
+    | '/$locale'
+    | '/$locale/products/$handle'
+  id:
+    | '__root__'
+    | '/'
+    | '/$locale'
+    | '/sdk-probe'
+    | '/api/spike-post'
+    | '/$locale/'
+    | '/$locale/products/$handle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LocaleRoute: typeof LocaleRouteWithChildren
   SdkProbeRoute: typeof SdkProbeRoute
   ApiSpikePostRoute: typeof ApiSpikePostRoute
-  ProductsHandleRoute: typeof ProductsHandleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,12 +113,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale': {
+      id: '/$locale'
+      path: '/$locale'
+      fullPath: '/$locale'
+      preLoaderRoute: typeof LocaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sdk-probe': {
       id: '/sdk-probe'
       path: '/sdk-probe'
       fullPath: '/sdk-probe'
       preLoaderRoute: typeof SdkProbeRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$locale/': {
+      id: '/$locale/'
+      path: '/'
+      fullPath: '/$locale/'
+      preLoaderRoute: typeof LocaleIndexRouteImport
+      parentRoute: typeof LocaleRoute
     }
     '/api/spike-post': {
       id: '/api/spike-post'
@@ -92,21 +141,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSpikePostRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/products/$handle': {
-      id: '/products/$handle'
+    '/$locale/products/$handle': {
+      id: '/$locale/products/$handle'
       path: '/products/$handle'
-      fullPath: '/products/$handle'
-      preLoaderRoute: typeof ProductsHandleRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/$locale/products/$handle'
+      preLoaderRoute: typeof LocaleProductsHandleRouteImport
+      parentRoute: typeof LocaleRoute
     }
   }
 }
 
+interface LocaleRouteChildren {
+  LocaleIndexRoute: typeof LocaleIndexRoute
+  LocaleProductsHandleRoute: typeof LocaleProductsHandleRoute
+}
+
+const LocaleRouteChildren: LocaleRouteChildren = {
+  LocaleIndexRoute: LocaleIndexRoute,
+  LocaleProductsHandleRoute: LocaleProductsHandleRoute,
+}
+
+const LocaleRouteWithChildren =
+  LocaleRoute._addFileChildren(LocaleRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LocaleRoute: LocaleRouteWithChildren,
   SdkProbeRoute: SdkProbeRoute,
   ApiSpikePostRoute: ApiSpikePostRoute,
-  ProductsHandleRoute: ProductsHandleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,9 @@
+route: page:/checkout
+old: /dk/checkout (status 200)
+new: /dk/checkout (status 404)
+
+- Checkout | fox-mall B2C Demo - Marketplace Storefront
+- Back to cart
+- Loading...
++ fox-mall
++ Not Found

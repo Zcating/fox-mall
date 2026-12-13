@@ -1,0 +1,7 @@
+route: page:/user/orders/[id]/request-success
+old: /dk/user/orders/{id}/request-success (status 307)
+new: /dk/user/orders/{id}/request-success (status 404)
+
+- /dk/login?sessionRequired=true
++ fox-mall
++ Not Found

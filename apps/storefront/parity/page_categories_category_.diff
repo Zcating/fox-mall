@@ -1,0 +1,30 @@
+route: page:/categories/[category]
+old: /dk/categories/{category} (status 200)
+new: /dk/categories/{category} (status 404)
+
+- Sandals
+- Sneakers
+- Boots
+- Sport
+- Accessories
+- Shipping to
+- All Products
+- Customer services
+- FAQs
+- Track Order
+- Returns
+- Delivery
+- Payment
+- About
+- About us
+- Blog
+- Privacy Policy
+- Terms & Conditions
+- connect
+- Facebook
+- Instagram
+- LinekdIn
+- © 2026 Fleek
+- fox-mall B2C Demo - Marketplace Storefront
++ fox-mall
++ Not Found
