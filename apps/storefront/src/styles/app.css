@@ -1,0 +1,15 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.spike-page {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 2rem 1rem;
+}

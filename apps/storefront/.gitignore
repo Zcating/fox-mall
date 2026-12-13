@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tanstack start / nitro
+/.output/
+/.tanstack/
+
