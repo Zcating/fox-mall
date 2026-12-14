@@ -1,4 +1,5 @@
 import { useLocale } from "@/components/providers/Locale/LocaleProvider"
+import { localizeHref } from "@/lib/navigation"
 import React, { MouseEventHandler } from "react"
 
 type LocalizedClientLinkProps = {
@@ -29,7 +30,7 @@ const LocalizedClientLink = ({
   const locale = useLocale()
 
   return (
-    <a href={`/${locale}${href}`} {...props}>
+    <a href={localizeHref(href, locale)} {...props}>
       {children}
     </a>
   )

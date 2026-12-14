@@ -40,3 +40,6 @@ yarn-error.log*
 /.output/
 /.tanstack/
 
+
+# storybook
+/storybook-static/

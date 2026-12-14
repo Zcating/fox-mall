@@ -5,7 +5,7 @@ import { listCountryCodes } from '@/features/regions';
 export const Route = createFileRoute('/')({
   beforeLoad: async () => {
     const countryCodes = await listCountryCodes();
-    const fallback = process.env.DEFAULT_REGION;
+    const fallback = process.env.NEXT_PUBLIC_DEFAULT_REGION || process.env.DEFAULT_REGION;
 
     throw redirect({
       to: '/$locale',

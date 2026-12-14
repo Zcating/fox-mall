@@ -8,6 +8,7 @@
     "start": "node .output/server/index.mjs",
     "lint": "oxlint .",
     "typecheck": "tsc --noEmit",
+    "build-storybook": "storybook build",
     "guard:routes": "node scripts/check-route-thinness.mjs",
     "guard:boundaries": "node scripts/check-feature-boundary.mjs",
     "guard:next": "node scripts/check-next-residue.mjs",
