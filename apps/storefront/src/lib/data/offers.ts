@@ -3,14 +3,14 @@ import { queryOptions } from '@tanstack/react-query';
 import { listOffersImpl, retrieveOfferImpl } from './offers.server';
 
 const listOffersServer = createServerFn({ method: 'POST' })
-  .validator((input: unknown[]) => input)
-  .handler(({ data }: { data?: unknown[] }) => listOffersImpl(...((data ?? []) as Parameters<typeof listOffersImpl>)));
+  .validator((input: unknown) => input)
+  .handler(({ data }) => listOffersImpl(...(data as Parameters<typeof listOffersImpl>)));
 
 export const listOffers = (...args: Parameters<typeof listOffersImpl>) =>
   listOffersServer({ data: args as unknown[] }) as ReturnType<typeof listOffersImpl>;
 
 const retrieveOfferServer = createServerFn({ method: 'POST' })
-  .validator((input: unknown[]) => input)
+  .validator((input: unknown) => input)
   .handler(({ data }) => retrieveOfferImpl(...(data as Parameters<typeof retrieveOfferImpl>)));
 
 export const retrieveOffer = (...args: Parameters<typeof retrieveOfferImpl>) =>

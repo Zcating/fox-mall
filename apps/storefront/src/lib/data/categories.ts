@@ -4,14 +4,14 @@ import { queryOptions } from '@tanstack/react-query';
 import { listCategoriesImpl, getCategoryByHandleImpl } from './categories.server';
 
 const listCategoriesServer = createServerFn({ method: 'POST' })
-  .validator((input: unknown[]) => input)
-  .handler(({ data }: { data?: unknown[] }) => listCategoriesImpl(...((data ?? []) as Parameters<typeof listCategoriesImpl>)));
+  .validator((input: unknown) => input)
+  .handler(({ data }) => listCategoriesImpl(...(data as Parameters<typeof listCategoriesImpl>)));
 
 export const listCategories = (...args: Parameters<typeof listCategoriesImpl>) =>
   listCategoriesServer({ data: args as unknown[] }) as ReturnType<typeof listCategoriesImpl>;
 
 const getCategoryByHandleServer = createServerFn({ method: 'POST' })
-  .validator((input: unknown[]) => input)
+  .validator((input: unknown) => input)
   .handler(({ data }) => getCategoryByHandleImpl(...(data as Parameters<typeof getCategoryByHandleImpl>)));
 
 export const getCategoryByHandle = (...args: Parameters<typeof getCategoryByHandleImpl>) =>

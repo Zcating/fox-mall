@@ -4,21 +4,21 @@ import type { ProductSearchParams } from './products.server';
 import { getSearchFacetsImpl, listProductsImpl, searchProductsImpl } from './products.server';
 
 const getSearchFacetsServer = createServerFn({ method: 'POST' })
-  .validator((input: unknown[]) => input)
-  .handler(({ data }: { data?: unknown[] }) => getSearchFacetsImpl(...((data ?? []) as Parameters<typeof getSearchFacetsImpl>)));
+  .validator((input: unknown) => input)
+  .handler(({ data }) => getSearchFacetsImpl(...(data as Parameters<typeof getSearchFacetsImpl>)));
 
 export const getSearchFacets = (...args: Parameters<typeof getSearchFacetsImpl>) =>
   getSearchFacetsServer({ data: args as unknown[] }) as ReturnType<typeof getSearchFacetsImpl>;
 
 const listProductsServer = createServerFn({ method: 'POST' })
-  .validator((input: unknown[]) => input)
+  .validator((input: unknown) => input)
   .handler(({ data }) => listProductsImpl(...(data as Parameters<typeof listProductsImpl>)));
 
 export const listProducts = (...args: Parameters<typeof listProductsImpl>) =>
   listProductsServer({ data: args as unknown[] }) as ReturnType<typeof listProductsImpl>;
 
 const searchProductsServer = createServerFn({ method: 'POST' })
-  .validator((input: unknown[]) => input)
+  .validator((input: unknown) => input)
   .handler(({ data }) => searchProductsImpl(...(data as Parameters<typeof searchProductsImpl>)));
 
 export const searchProducts = (...args: Parameters<typeof searchProductsImpl>) =>
