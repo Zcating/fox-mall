@@ -29,6 +29,7 @@ type CartItem = {
 export type StoreCardShippingMethod = HttpTypes.StoreCartShippingOption & {
   seller_id?: string;
   seller_name?: string;
+  rules?: { attribute: string; value: string }[];
   service_zone?: {
     fulfillment_set: {
       type: string;
@@ -40,16 +41,7 @@ type ShippingProps = {
   cart: Omit<HttpTypes.StoreCart, 'items'> & {
     items?: CartItem[];
   };
-  availableShippingMethods:
-    | (StoreCardShippingMethod &
-        {
-          rules: any;
-          seller_id: string;
-          price_type: string;
-          id: string;
-          amount?: number;
-        }[])
-    | null;
+  availableShippingMethods: StoreCardShippingMethod[] | null;
 };
 
 const CartShippingMethodsSection: FC<ShippingProps> = ({ cart, availableShippingMethods }) => {
@@ -65,7 +57,7 @@ const CartShippingMethodsSection: FC<ShippingProps> = ({ cart, availableShipping
   const isOpen = searchParams.get('step') === 'delivery';
 
   const _shippingMethods = availableShippingMethods?.filter(
-    sm => sm.rules?.find((rule: any) => rule.attribute === 'is_return')?.value !== 'true'
+    sm => sm.rules?.find((rule) => rule.attribute === 'is_return')?.value !== 'true'
   );
 
   useEffect(() => {

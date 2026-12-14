@@ -2,17 +2,18 @@ import type { HttpTypes } from '@medusajs/types';
 import { createServerFn } from '@tanstack/react-start';
 import { queryOptions } from '@tanstack/react-query';
 import { listCategoriesImpl, getCategoryByHandleImpl } from './categories.server';
+import { asServerResult } from './server-result';
 
 const listCategoriesServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => listCategoriesImpl(...(data as Parameters<typeof listCategoriesImpl>)));
+  .handler(({ data }) => asServerResult(listCategoriesImpl(...(data as Parameters<typeof listCategoriesImpl>))));
 
 export const listCategories = (...args: Parameters<typeof listCategoriesImpl>) =>
   listCategoriesServer({ data: args as unknown[] }) as ReturnType<typeof listCategoriesImpl>;
 
 const getCategoryByHandleServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => getCategoryByHandleImpl(...(data as Parameters<typeof getCategoryByHandleImpl>)));
+  .handler(({ data }) => asServerResult(getCategoryByHandleImpl(...(data as Parameters<typeof getCategoryByHandleImpl>))));
 
 export const getCategoryByHandle = (...args: Parameters<typeof getCategoryByHandleImpl>) =>
   getCategoryByHandleServer({ data: args as unknown[] }) as ReturnType<typeof getCategoryByHandleImpl>;

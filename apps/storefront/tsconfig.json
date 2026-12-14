@@ -12,9 +12,11 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
+    "types": ["bun"],
     "incremental": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@acme/api/_generated": ["../../apps/api/.mercur/routes.d.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"],

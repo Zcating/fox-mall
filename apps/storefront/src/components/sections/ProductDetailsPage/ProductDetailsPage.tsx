@@ -18,7 +18,9 @@ type ProductWithSeller = HttpTypes.StoreProduct & {
 };
 
 export const ProductDetailsPage = ({ handle, locale }: { handle: string; locale: string }) => {
-  const { data: product } = useSuspenseQuery(productDetailQueryOptions(handle, locale));
+  const { data } = useSuspenseQuery(productDetailQueryOptions(handle, locale));
+
+  const product = data as ProductWithSeller | null;
 
   if (!product) return null;
 

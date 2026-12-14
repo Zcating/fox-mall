@@ -91,3 +91,9 @@ export interface SingleProduct {
   tags: string[]
   postedDate: string
 }
+
+export type SearchFacetBucket = { value: string; count: number }
+
+export type SearchFacets = {
+  attributes: Record<string, SearchFacetBucket[]>
+}

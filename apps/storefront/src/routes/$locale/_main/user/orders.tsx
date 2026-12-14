@@ -5,7 +5,7 @@ import { OrdersPage, customerQueryOptions, ordersQueryOptions } from '@/features
 export const Route = createFileRoute('/$locale/_main/user/orders')({
   beforeLoad: async ({ context, params }) => {
     const customer = await context.queryClient.ensureQueryData(customerQueryOptions())
-    if (!customer) throw redirect({ to: '/$locale/_main/login', params })
+    if (!customer) throw redirect({ to: '/$locale/login', params })
   },
   loader: ({ context }) => context.queryClient.ensureQueryData(ordersQueryOptions()),
   component: OrdersPage,

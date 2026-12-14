@@ -39,7 +39,10 @@ export const CartAddressSection = ({
       : true
   )
 
-  const [message, formAction] = useActionState(setAddresses, sameAsBilling)
+  const [message, formAction] = useActionState<string | undefined, FormData>(
+    (_currentState, formData) => setAddresses(formData),
+    undefined,
+  );
 
   useEffect(() => {
     if (!isAddress) {
@@ -91,7 +94,7 @@ export const CartAddressSection = ({
               Save
             </Button>
             <ErrorMessage
-              error={message !== "success" && message}
+              error={message !== "success" ? message : undefined}
               data-testid="address-error-message"
             />
           </div>

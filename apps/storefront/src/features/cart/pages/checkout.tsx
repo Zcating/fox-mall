@@ -12,7 +12,6 @@ import { cartQueryOptions, retrieveCart } from '@/lib/data/cart';
 import { customerQueryOptions, retrieveCustomer } from '@/lib/data/customer';
 import { shippingMethodsQueryOptions } from '@/lib/data/fulfillment';
 import { paymentMethodsQueryOptions } from '@/lib/data/payment';
-import type { StoreCardShippingMethod } from '@/components/sections/CartShippingMethodsSection/CartShippingMethodsSection';
 
 type Cart = NonNullable<Awaited<ReturnType<typeof retrieveCart>>>;
 type Customer = Awaited<ReturnType<typeof retrieveCustomer>>;
@@ -62,7 +61,7 @@ function CheckoutBody({ cart, customer }: { cart: Cart; customer: Customer }) {
             <CartAddressSection cart={cart} customer={customer} />
             <CartShippingMethodsSection
               cart={cart}
-              availableShippingMethods={(shippingMethods ?? []) as StoreCardShippingMethod[]}
+              availableShippingMethods={shippingMethods ?? []}
             />
             <CartPaymentSection cart={cart} availablePaymentMethods={paymentMethods} />
           </div>

@@ -1,6 +1,5 @@
 import { createClient, InferClient } from '@fox-mall/client';
-
-type Routes = Record<string, unknown>;
+import type { Routes } from '@acme/api/_generated';
 
 const MEDUSA_BACKEND_URL = process.env.MEDUSA_BACKEND_URL || 'http://localhost:9000';
 

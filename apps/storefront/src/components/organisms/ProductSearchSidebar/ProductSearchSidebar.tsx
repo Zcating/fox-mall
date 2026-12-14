@@ -11,7 +11,7 @@ import { useSearchParams } from "@/lib/navigation"
 import React, { useEffect, useState } from "react"
 import { ProductListingActiveFilters } from "../ProductListingActiveFilters/ProductListingActiveFilters"
 import useGetAllSearchParams from "@/hooks/useGetAllSearchParams"
-import type { SearchFacets } from "@/lib/data/products"
+import type { SearchFacets } from "@/types/product"
 
 export type FacetModel = {
   value: string
