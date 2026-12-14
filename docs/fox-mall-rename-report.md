@@ -252,7 +252,7 @@ templates/basic/apps/vendor/src/extension-targets.d.ts
    ```
 
    之后三个补丁文件 CRLF 计数为 0；`git checkout` 不改变仓库内容（blob 一直是 LF）。**这不是代码改动**，只是检出产物。
-4. 冒烟用的容器：本机没有 `medusa-postgres` / `medusa-redis`，且 5432 被其他项目占用，因此新建了同名容器并映射 `5433` / `6380`（`postgres:16.13-alpine`、`redis:7-alpine`），`apps/api/.env` 是临时文件（gitignored），冒烟后已删除。
+4. 冒烟用的容器：本机没有 `medusa-postgres` / `medusa-redis`，且 5432 被其他项目占用，因此新建了同名容器并映射 `5433` / `6380`（`postgres:16.13-alpine`、`redis:7-alpine`），`apps/api/.env` 是临时文件（gitignored），冒烟后已删除。这两个映射是当时的临时值，现行约定已改为 PG `9100` / Redis `9110`，见 §9。
 
 ## 6. 提交
 
@@ -301,9 +301,21 @@ a3a755c chore(rename): keep upstream patch bytes untouched
 
 ```
 docker start medusa-postgres medusa-redis
+# 下面是冒烟当时的临时端口（5433 / 6380），现已改为 PG 9100 / Redis 9110，见 §9
 # 本机端口为 5433 / 6380，写入 apps/api/.env：
 #   DATABASE_URL=postgresql://postgres:postgres@localhost:5433/medusa-v2
 #   REDIS_URL=redis://localhost:6380
 cd apps/api && bunx medusa db:migrate && bun run seed
 bun run dev            # api 9000；admin-test 7001；vendor 7002
 ```
+
+## 9. 端口约定现状
+
+§5 第 4 条与 §8 里的 `5433` / `6380` 都是冒烟当时的临时映射，保留原文是为了不改变当时的事实记录。仓库现行的本机开发端口约定是：
+
+| 服务 | 本机端口 | 容器内端口 | 说明 |
+| ---- | -------- | ---------- | ---- |
+| Postgres | `9100` | `5432` | `medusa-postgres`（`postgres:16.13-alpine`）。本机 `5432` 已被别的项目占用，不要改回 `5432`。 |
+| Redis | `9110` | `6379` | 另起的 Redis。旧的 `medusa-redis`（映射 `6380`）只停不删。 |
+
+仓库内引用这两个端口的地方已按上表更新：`integration-tests/.env.test`（`DATABASE_URL` 与 `DB_PORT`）、`e2e-tests/.env.test`（`DB_PORT`）、`perf/README.md`（`DATABASE_URL`、`psql -p`、`PGPORT`）。`packages/create-mercur-app` 之类生成新项目的默认值仍是 `5432`，那是通用默认，不是本机约定。
