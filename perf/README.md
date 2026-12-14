@@ -112,7 +112,7 @@ So build it locally and ship it inside the dump:
 
 ```bash
 cd apps/api
-PORT=9200 REDIS_URL=redis://localhost:9110/5 \
+PORT=9400 REDIS_URL=redis://localhost:9110/5 \
   DATABASE_URL=postgres://localhost:9100/mercur_perf_large bunx medusa develop
 # wait for "[Index engine] syncing entity '...' done" for every entity,
 # or poll GET /admin/index/details until all are "done", then stop the server
