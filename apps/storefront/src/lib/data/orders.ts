@@ -4,7 +4,7 @@ import { retrieveOrderGroupImpl, retrieveOrderImpl, createReturnRequestImpl, get
 
 const retrieveOrderGroupServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }: { data: unknown[] }) => retrieveOrderGroupImpl(...(data as Parameters<typeof retrieveOrderGroupImpl>)));
+  .handler(({ data }: { data?: unknown[] }) => retrieveOrderGroupImpl(...((data ?? []) as Parameters<typeof retrieveOrderGroupImpl>)));
 
 export const retrieveOrderGroup = (...args: Parameters<typeof retrieveOrderGroupImpl>) =>
   retrieveOrderGroupServer({ data: args as unknown[] }) as ReturnType<typeof retrieveOrderGroupImpl>;
@@ -66,7 +66,7 @@ export const retrieveReturnReasons = (...args: Parameters<typeof retrieveReturnR
   retrieveReturnReasonsServer({ data: args as unknown[] }) as ReturnType<typeof retrieveReturnReasonsImpl>;
 
 const createTransferRequestServer = createServerFn({ method: 'POST' })
-  .handler(({ data }: { data: FormData }) => $1Impl(data));
+  .handler(({ data }: { data: FormData }) => createTransferRequestImpl(data));
 
 export const createTransferRequest = (formData: FormData) => createTransferRequestServer({ data: formData });
 

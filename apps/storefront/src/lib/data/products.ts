@@ -5,7 +5,7 @@ import { getSearchFacetsImpl, listProductsImpl, searchProductsImpl } from './pro
 
 const getSearchFacetsServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }: { data: unknown[] }) => getSearchFacetsImpl(...(data as Parameters<typeof getSearchFacetsImpl>)));
+  .handler(({ data }: { data?: unknown[] }) => getSearchFacetsImpl(...((data ?? []) as Parameters<typeof getSearchFacetsImpl>)));
 
 export const getSearchFacets = (...args: Parameters<typeof getSearchFacetsImpl>) =>
   getSearchFacetsServer({ data: args as unknown[] }) as ReturnType<typeof getSearchFacetsImpl>;

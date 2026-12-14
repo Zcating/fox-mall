@@ -4,7 +4,7 @@ import { listCartShippingMethodsImpl, calculatePriceForShippingOptionImpl } from
 
 const listCartShippingMethodsServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }: { data: unknown[] }) => listCartShippingMethodsImpl(...(data as Parameters<typeof listCartShippingMethodsImpl>)));
+  .handler(({ data }: { data?: unknown[] }) => listCartShippingMethodsImpl(...((data ?? []) as Parameters<typeof listCartShippingMethodsImpl>)));
 
 export const listCartShippingMethods = (...args: Parameters<typeof listCartShippingMethodsImpl>) =>
   listCartShippingMethodsServer({ data: args as unknown[] }) as ReturnType<typeof listCartShippingMethodsImpl>;

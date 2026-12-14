@@ -5,7 +5,7 @@ import { listCategoriesImpl, getCategoryByHandleImpl } from './categories.server
 
 const listCategoriesServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }: { data: unknown[] }) => listCategoriesImpl(...(data as Parameters<typeof listCategoriesImpl>)));
+  .handler(({ data }: { data?: unknown[] }) => listCategoriesImpl(...((data ?? []) as Parameters<typeof listCategoriesImpl>)));
 
 export const listCategories = (...args: Parameters<typeof listCategoriesImpl>) =>
   listCategoriesServer({ data: args as unknown[] }) as ReturnType<typeof listCategoriesImpl>;

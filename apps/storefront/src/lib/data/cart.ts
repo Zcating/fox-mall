@@ -4,7 +4,7 @@ import { retrieveCartImpl, getOrSetCartImpl, updateCartImpl, addToCartImpl, upda
 
 const retrieveCartServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }: { data: unknown[] }) => retrieveCartImpl(...(data as Parameters<typeof retrieveCartImpl>)));
+  .handler(({ data }: { data?: unknown[] }) => retrieveCartImpl(...((data ?? []) as Parameters<typeof retrieveCartImpl>)));
 
 export const retrieveCart = (...args: Parameters<typeof retrieveCartImpl>) =>
   retrieveCartServer({ data: args as unknown[] }) as ReturnType<typeof retrieveCartImpl>;
@@ -108,7 +108,7 @@ export const listCartOptions = (...args: Parameters<typeof listCartOptionsImpl>)
   listCartOptionsServer({ data: args as unknown[] }) as ReturnType<typeof listCartOptionsImpl>;
 
 const setAddressesServer = createServerFn({ method: 'POST' })
-  .handler(({ data }: { data: FormData }) => $1Impl(data));
+  .handler(({ data }: { data: FormData }) => setAddressesImpl(data));
 
 export const setAddresses = (formData: FormData) => setAddressesServer({ data: formData });
 

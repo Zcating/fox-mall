@@ -4,7 +4,7 @@ import { retrieveCollectionImpl, listCollectionsImpl, getCollectionByHandleImpl 
 
 const retrieveCollectionServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }: { data: unknown[] }) => retrieveCollectionImpl(...(data as Parameters<typeof retrieveCollectionImpl>)));
+  .handler(({ data }: { data?: unknown[] }) => retrieveCollectionImpl(...((data ?? []) as Parameters<typeof retrieveCollectionImpl>)));
 
 export const retrieveCollection = (...args: Parameters<typeof retrieveCollectionImpl>) =>
   retrieveCollectionServer({ data: args as unknown[] }) as ReturnType<typeof retrieveCollectionImpl>;
