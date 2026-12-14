@@ -6,7 +6,7 @@ status: accepted
 
 Mercur 的买家前台 `apps/storefront` 现在跑在 Next.js 16.4.5 的 RSC + server actions 之上；我们决定把它迁到 TanStack Start（SSR + server functions 直连 Medusa Store API），动机是 TanStack Router/Query 的端到端类型安全与生态，而不是 SSR 本身。落地方式是**在 fork 内新增一个 TanStack Start 应用、Next 版原样保留**的并存灰度替换；UI 层保持 `@medusajs/ui` 不动，locale 仍走现有 `[locale]` URL 段，缓存 tag 失效改为 server fn + Query `staleTime` 的近似方案。
 
-落点：只改本 fork（`Zcating/mercur`），**不推上游 `mercurjs/mercur`**；部署维持自托管 Node/Docker。可行性调研已完成，报告维护在业主侧、不随本仓库入库；报告结论为「可行，但性质是重写数据流 + 逐页对照回归」。实施尚未开始。
+落点：只改本 fork（`Zcating/fox-mall`，本 fork 已由 `mercur` 改名），**不推上游 `mercurjs/mercur`**；部署维持自托管 Node/Docker。可行性调研已完成，报告维护在业主侧、不随本仓库入库；报告结论为「可行，但性质是重写数据流 + 逐页对照回归」。实施刚起头：TanStack 脚手架、四个守卫与迁移蓝图已入库 `main`，**逐页 1:1 移植尚未开始**（`apps/storefront/scripts/parity/routes.json` 里 24 page + 7 layout 全为 `not_started`，`guard:next` 必红是文档声明的预期态）。
 
 ## Considered Options
 
