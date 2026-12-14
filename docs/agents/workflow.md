@@ -70,7 +70,7 @@ API 与 web 端口另计：`scripts/dev.sh` 固定 api/admin/vendor 为 9000/700
 | 端口 | 属于 |
 | --- | --- |
 | 5432 | 共享的 erp-project 活库 `erp-project-postgres-1` |
-| 9000 | fox-enterprise 的 API 与 PG |
+| 5434 | fox-enterprise 的 PG |
 | 9200 | erp-project 的 scratch 约定 |
 
 测试 / scratch 库的规矩：
