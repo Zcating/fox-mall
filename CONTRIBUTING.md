@@ -17,7 +17,8 @@ We’re excited to collaborate with folks building on top of fox-mall. This guid
 
 - Open PRs against `main`.
 - Describe the user impact, architectural notes, and testing performed (lint, unit, integration, CLI).
-- Ensure the branch merges cleanly and CI is green before requesting review.
+- Follow the issue-contract workflow: [`docs/agents/workflow.md`](docs/agents/workflow.md).
+- Merge as soon as CI is green: a fully green gate (`Lint` + `Build & Integration Test`) is enough to merge — we don't do line-by-line manual review.
 - Reference related issues or discussions; add screenshots or recordings for UI tweaks.
 - Tag maintainers early if you need design or architectural guidance.
 
