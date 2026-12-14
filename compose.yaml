@@ -1,0 +1,42 @@
+name: fox-mall
+
+services:
+  postgres:
+    image: postgres:16.13-alpine
+    container_name: fox-mall-postgres
+    ports:
+      - "9100:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: medusa-v2
+    volumes:
+      - fox-mall-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d medusa-v2"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: fox-mall-redis
+    ports:
+      - "9110:6379"
+    volumes:
+      - fox-mall-redisdata:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+
+volumes:
+  fox-mall-pgdata:
+    name: fox-mall-pgdata
+  fox-mall-redisdata:
+    name: fox-mall-redisdata
