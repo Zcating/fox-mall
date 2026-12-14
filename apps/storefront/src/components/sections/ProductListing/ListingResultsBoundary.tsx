@@ -1,6 +1,4 @@
-"use client"
-
-import { useSearchParams } from "next/navigation"
+import { useSearchParams } from "@/lib/navigation"
 import { ReactNode, Suspense } from "react"
 
 // Keyed by the search string so a filter, sort or page change shows the results

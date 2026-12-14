@@ -1,12 +1,13 @@
+import { useQuery } from '@tanstack/react-query';
 import { ReactNode } from 'react';
 
-import { retrieveCustomer } from '@/lib/data/customer';
+import { customerQueryOptions } from '@/lib/data/customer';
 
 import { TalkJsProvider } from './TalkJsProvider';
 
-export async function CustomerTalkJsProvider({ children }: { children: ReactNode }) {
+export function CustomerTalkJsProvider({ children }: { children: ReactNode }) {
   const appId = process.env.NEXT_PUBLIC_TALKJS_APP_ID;
-  const user = await retrieveCustomer();
+  const { data: user } = useQuery(customerQueryOptions());
 
   if (!appId || !user?.id || !user.email) {
     return <>{children}</>;

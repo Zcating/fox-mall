@@ -1,5 +1,5 @@
 import { SingleProductImage } from "@/types/product"
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 
 export const GalleryCarouselItem = ({
   image,

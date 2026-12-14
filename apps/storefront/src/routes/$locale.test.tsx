@@ -1,9 +1,11 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'bun:test';
 
-import { LocaleLayout, Route } from './$locale'
+import { LocaleShell } from '@/features/shell';
 
-describe('$locale layout route', () => {
-  it('mounts LocaleLayout', () => {
-    expect(Route.options.component).toBe(LocaleLayout)
-  })
-})
+import { Route } from './$locale';
+
+describe('/$locale route', () => {
+  it('mounts LocaleShell', () => {
+    expect(Route.options.component).toBe(LocaleShell);
+  });
+});

@@ -1,6 +1,4 @@
-"use client"
-
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 import { Button } from '@/components/atoms/Button/Button';
 import { HttpTypes } from "@medusajs/types"
 import { cn } from "@/lib/utils"

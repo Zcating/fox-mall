@@ -29,7 +29,7 @@ export const categories: { id: number; name: string; handle: string }[] = [
   },
 ]
 
-export const HomeCategories = async ({ heading }: { heading: string }) => {
+export const HomeCategories = ({ heading }: { heading: string }) => {
   return (
     <section className="bg-primary py-8 w-full">
       <div className="mb-6">

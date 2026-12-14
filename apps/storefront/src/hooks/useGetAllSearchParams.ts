@@ -1,4 +1,4 @@
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams } from "@/lib/navigation";
 
 function useGetAllSearchParams() {
   const searchParams = useSearchParams();

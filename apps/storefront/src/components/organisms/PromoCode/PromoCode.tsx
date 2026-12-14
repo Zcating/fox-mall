@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useRef, useState, useTransition } from 'react';
 
 import { Button } from '@/components/atoms/Button/Button';

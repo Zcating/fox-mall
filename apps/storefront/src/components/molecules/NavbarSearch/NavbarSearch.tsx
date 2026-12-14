@@ -1,45 +1,42 @@
-"use client"
+import clsx from 'clsx';
+import { Suspense, useState } from 'react';
 
 import { Input } from '@/components/atoms/Input/Input';
-import { SearchIcon } from "@/icons"
-import { useSearchParams } from "next/navigation"
-import { Suspense, useState } from "react"
-import { redirect } from "next/navigation"
-import clsx from "clsx"
+import { useLocale } from '@/components/providers/Locale/LocaleProvider';
+import { SearchIcon } from '@/icons';
+import { useRouter, useSearchParams } from '@/lib/navigation';
 
 interface Props {
-  className?: string
+  className?: string;
 }
 
 export const NavbarSearch = ({ className }: Props) => (
   <Suspense fallback={<NavbarSearchForm className={className} initialQuery="" />}>
     <NavbarSearchWithQuery className={className} />
   </Suspense>
-)
+);
 
 const NavbarSearchWithQuery = ({ className }: Props) => {
-  const searchParams = useSearchParams()
-  return <NavbarSearchForm className={className} initialQuery={searchParams.get("query") || ""} />
-}
+  const searchParams = useSearchParams();
+  return <NavbarSearchForm className={className} initialQuery={searchParams.get('query') || ''} />;
+};
 
 const NavbarSearchForm = ({ className, initialQuery }: Props & { initialQuery: string }) => {
-  const [search, setSearch] = useState(initialQuery)
+  const [search, setSearch] = useState(initialQuery);
+  const locale = useLocale();
+  const router = useRouter();
 
   const handleSearch = () => {
-    if (search) {
-      redirect(`/categories?query=${search}`)
-    } else {
-      redirect(`/categories`)
-    }
-  }
+    router.push(search ? `/${locale}/categories?query=${search}` : `/${locale}/categories`);
+  };
 
   const submitHandler = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    handleSearch()
-  }
+    e.preventDefault();
+    handleSearch();
+  };
 
   return (
-    <form className={clsx("w-full", className)} method="POST" onSubmit={submitHandler}>
+    <form className={clsx('w-full', className)} method="POST" onSubmit={submitHandler}>
       <Input
         icon={<SearchIcon />}
         onIconClick={handleSearch}
@@ -51,5 +48,5 @@ const NavbarSearchForm = ({ className, initialQuery }: Props & { initialQuery: s
       />
       <input type="submit" className="hidden" />
     </form>
-  )
-}
+  );
+};

@@ -1,5 +1,3 @@
-"use client"
-
 import { Badge } from '@/components/atoms/Badge/Badge';
 import { Button } from '@/components/atoms/Button/Button';
 import { SellerAvatar } from "@/components/cells/SellerAvatar/SellerAvatar"

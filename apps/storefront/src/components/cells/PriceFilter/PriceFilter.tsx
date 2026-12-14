@@ -1,6 +1,5 @@
-"use client"
 import { useEffect, useState } from "react"
-import { useSearchParams } from "next/navigation"
+import { useSearchParams } from "@/lib/navigation"
 
 import { Input } from '@/components/atoms/Input/Input';
 import { Accordion } from '@/components/molecules/Accordion/Accordion';

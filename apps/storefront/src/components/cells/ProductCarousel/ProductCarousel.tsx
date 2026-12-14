@@ -1,8 +1,6 @@
-"use client"
-
 import useEmblaCarousel from "embla-carousel-react"
 import { HttpTypes } from "@medusajs/types"
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 import { ProductCarouselIndicator } from '@/components/molecules/ProductCarouselIndicator/ProductCarouselIndicator';
 import { useScreenSize } from "@/hooks/useScreenSize"
 

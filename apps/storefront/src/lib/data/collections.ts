@@ -1,63 +1,31 @@
-import { HttpTypes } from "@medusajs/types"
-import { cacheLife, cacheTag } from "next/cache"
+import { createServerFn } from '@tanstack/react-start';
+import { queryOptions } from '@tanstack/react-query';
+import { retrieveCollectionImpl, listCollectionsImpl, getCollectionByHandleImpl } from './collections.server';
 
-import { sdk } from "../client"
-import { CACHE_TAGS, cacheFailedRead } from "./cache-tags"
+const retrieveCollectionServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown[]) => input)
+  .handler(({ data }) => retrieveCollectionImpl(...(data as Parameters<typeof retrieveCollectionImpl>)));
 
-export const retrieveCollection = async (id: string) => {
-  "use cache"
-  cacheLife("hours")
-  cacheTag(CACHE_TAGS.collections, CACHE_TAGS.collection(id))
+export const retrieveCollection = (...args: Parameters<typeof retrieveCollectionImpl>) =>
+  retrieveCollectionServer({ data: args as unknown[] }) as ReturnType<typeof retrieveCollectionImpl>;
 
-  return (sdk.store.collections.$id
-    .query({
-      $id: id,
-      fetchOptions: { cache: "no-store" },
-    } as never) as unknown as Promise<{ collection: HttpTypes.StoreCollection }>)
-    .then(({ collection }) => collection)
-    .catch(() => {
-      cacheFailedRead()
-      return null
-    })
-}
+const listCollectionsServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown[]) => input)
+  .handler(({ data }) => listCollectionsImpl(...(data as Parameters<typeof listCollectionsImpl>)));
 
-export const listCollections = async (
-  queryParams: Record<string, string> = {}
-): Promise<{ collections: HttpTypes.StoreCollection[]; count: number }> => {
-  "use cache"
-  cacheLife("hours")
-  cacheTag(CACHE_TAGS.collections)
+export const listCollections = (...args: Parameters<typeof listCollectionsImpl>) =>
+  listCollectionsServer({ data: args as unknown[] }) as ReturnType<typeof listCollectionsImpl>;
 
-  return (sdk.store.collections
-    .query({
-      limit: "100",
-      offset: "0",
-      ...queryParams,
-      fetchOptions: { cache: "no-store" },
-    } as never) as unknown as Promise<{ collections: HttpTypes.StoreCollection[]; count: number }>)
-    .then(({ collections }) => ({ collections, count: collections.length }))
-    .catch(() => {
-      cacheFailedRead()
-      return { collections: [], count: 0 }
-    })
-}
+const getCollectionByHandleServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown[]) => input)
+  .handler(({ data }) => getCollectionByHandleImpl(...(data as Parameters<typeof getCollectionByHandleImpl>)));
 
-export const getCollectionByHandle = async (
-  handle: string
-): Promise<HttpTypes.StoreCollection | null> => {
-  "use cache"
-  cacheLife("hours")
-  cacheTag(CACHE_TAGS.collections, CACHE_TAGS.collection(handle))
+export const getCollectionByHandle = (...args: Parameters<typeof getCollectionByHandleImpl>) =>
+  getCollectionByHandleServer({ data: args as unknown[] }) as ReturnType<typeof getCollectionByHandleImpl>;
 
-  return (sdk.store.collections
-    .query({
-      handle,
-      fields: "*products",
-      fetchOptions: { cache: "no-store" },
-    } as never) as unknown as Promise<HttpTypes.StoreCollectionListResponse>)
-    .then(({ collections }) => collections[0] ?? null)
-    .catch(() => {
-      cacheFailedRead()
-      return null
-    })
-}
+export const collectionQueryOptions = (handle: string) =>
+  queryOptions({
+    queryKey: ['storefront', 'collection', handle],
+    queryFn: () => getCollectionByHandle(handle),
+    staleTime: 5 * 60_000,
+  });

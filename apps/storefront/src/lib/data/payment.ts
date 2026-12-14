@@ -1,30 +1,17 @@
-'use server';
+import { createServerFn } from '@tanstack/react-start';
+import { queryOptions } from '@tanstack/react-query';
+import { listCartPaymentMethodsImpl } from './payment.server';
 
-import { HttpTypes } from '@medusajs/types';
+const listCartPaymentMethodsServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown[]) => input)
+  .handler(({ data }) => listCartPaymentMethodsImpl(...(data as Parameters<typeof listCartPaymentMethodsImpl>)));
 
-import { sdk } from '../client';
-import { getAuthHeaders, getCacheOptions } from './cookies';
+export const listCartPaymentMethods = (...args: Parameters<typeof listCartPaymentMethodsImpl>) =>
+  listCartPaymentMethodsServer({ data: args as unknown[] }) as ReturnType<typeof listCartPaymentMethodsImpl>;
 
-export const listCartPaymentMethods = async (regionId: string) => {
-  const next = {
-    ...(await getCacheOptions('payment_providers'))
-  };
-
-  return (sdk.store.paymentProviders
-    .query({
-      region_id: regionId,
-      fetchOptions: {
-        headers: { ...(await getAuthHeaders()) },
-        next,
-        cache: 'force-cache'
-      }
-    } as never) as unknown as Promise<HttpTypes.StorePaymentProviderListResponse>)
-    .then(({ payment_providers }) =>
-      payment_providers.sort((a, b) => {
-        return a.id > b.id ? 1 : -1;
-      })
-    )
-    .catch(() => {
-      return null;
-    });
-};
+export const paymentMethodsQueryOptions = (regionId: string) =>
+  queryOptions({
+    queryKey: ['storefront', 'payment-methods', regionId],
+    queryFn: () => listCartPaymentMethods(regionId),
+    staleTime: 5 * 60_000,
+  });

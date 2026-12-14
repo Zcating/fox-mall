@@ -1,30 +1,17 @@
-import { SellerDTO } from '@fox-mall/types';
+import { createServerFn } from '@tanstack/react-start';
+import { queryOptions } from '@tanstack/react-query';
+import { getSellerByHandleImpl } from './seller.server';
 
-import { cacheLife, cacheTag } from 'next/cache';
+const getSellerByHandleServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown[]) => input)
+  .handler(({ data }) => getSellerByHandleImpl(...(data as Parameters<typeof getSellerByHandleImpl>)));
 
-import { sdk } from '../client';
-import { CACHE_TAGS, cacheFailedRead } from './cache-tags';
+export const getSellerByHandle = (...args: Parameters<typeof getSellerByHandleImpl>) =>
+  getSellerByHandleServer({ data: args as unknown[] }) as ReturnType<typeof getSellerByHandleImpl>;
 
-const SELLER_FIELDS =
-  'id,name,handle,description,logo,banner,is_premium,metadata,created_at';
-
-export const getSellerByHandle = async (
-  handle: string
-): Promise<SellerDTO | null> => {
-  'use cache';
-  cacheLife('minutes');
-  cacheTag(CACHE_TAGS.sellers, CACHE_TAGS.seller(handle));
-
-  return (
-    sdk.store.sellers.query({
-      handle,
-      fields: SELLER_FIELDS,
-      fetchOptions: { cache: 'no-store' },
-    } as never) as unknown as Promise<{ sellers: SellerDTO[] }>
-  )
-    .then(({ sellers }) => sellers.find((s) => s.handle === handle) ?? null)
-    .catch(() => {
-      cacheFailedRead();
-      return null;
-    });
-};
+export const sellerQueryOptions = (handle: string) =>
+  queryOptions({
+    queryKey: ['storefront', 'seller', handle],
+    queryFn: () => getSellerByHandle(handle),
+    staleTime: 60_000,
+  });

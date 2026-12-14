@@ -1,5 +1,3 @@
-'use client';
-
 import { useCartContext } from '@/components/providers';
 import { MinusThinIcon, PlusIcon } from '@/icons';
 import { cn } from '@/lib/utils';

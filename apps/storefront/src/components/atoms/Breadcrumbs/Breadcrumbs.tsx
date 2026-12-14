@@ -1,9 +1,8 @@
-"use client"
 import { cn } from "@/lib/utils"
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 
 import { ForwardIcon } from "@/icons"
-import { usePathname } from "next/navigation"
+import { usePathname } from "@/lib/navigation"
 
 interface BreadcrumbsProps {
   items: { label: string; path: string }[]

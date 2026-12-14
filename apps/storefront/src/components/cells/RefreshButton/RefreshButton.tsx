@@ -1,7 +1,6 @@
-"use client"
 import { Button } from '@/components/atoms/Button/Button';
 import { cn } from "@/lib/utils"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/lib/navigation"
 
 interface RefreshButtonProps {
   label: string | React.ReactNode

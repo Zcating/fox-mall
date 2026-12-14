@@ -1,5 +1,5 @@
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 import { Brand } from "@/types/brands"
 
 interface BrandCardProps {

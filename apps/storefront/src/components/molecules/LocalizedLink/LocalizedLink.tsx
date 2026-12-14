@@ -1,32 +1,37 @@
-"use client"
-
-import Link from "next/link"
-
 import { useLocale } from "@/components/providers/Locale/LocaleProvider"
 import React, { MouseEventHandler } from "react"
 
-/**
- * Use this component to create a Next.js `<LocalizedClientLink />` that persists the current country code in the url,
- * without having to explicitly pass it as a prop.
- */
-const LocalizedClientLink = ({
-  children,
-  href,
-  ...props
-}: {
+type LocalizedClientLinkProps = {
   children?: React.ReactNode
   href: string
   className?: string
   onClick?: MouseEventHandler<HTMLAnchorElement> | undefined
-  passHref?: true
-  [x: string]: any
-}) => {
+  prefetch?: boolean
+  replace?: boolean
+  scroll?: boolean
+  locale?: string
+  passHref?: boolean
+  target?: string
+  rel?: string
+  [x: string]: unknown
+}
+
+const LocalizedClientLink = ({
+  children,
+  href,
+  prefetch: _prefetch,
+  replace: _replace,
+  scroll: _scroll,
+  locale: _locale,
+  passHref: _passHref,
+  ...props
+}: LocalizedClientLinkProps) => {
   const locale = useLocale()
 
   return (
-    <Link href={`/${locale}${href}`} {...props}>
+    <a href={`/${locale}${href}`} {...props}>
       {children}
-    </Link>
+    </a>
   )
 }
 

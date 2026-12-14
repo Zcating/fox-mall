@@ -1,5 +1,3 @@
-"use client"
-
 import { Badge } from '@/components/atoms/Badge/Badge';
 import { Divider } from '@/components/atoms/Divider/Divider';
 import { LogoutButton } from '@/components/atoms/LogoutButton/LogoutButton';

@@ -1,4 +1,3 @@
-"use client"
 import { Button } from '@/components/atoms/Button/Button';
 import { Divider } from '@/components/atoms/Divider/Divider';
 import { Modal } from '@/components/molecules/Modal/Modal';

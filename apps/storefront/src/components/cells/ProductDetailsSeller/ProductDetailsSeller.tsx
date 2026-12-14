@@ -1,5 +1,3 @@
-"use client"
-
 import { HttpTypes } from "@medusajs/types"
 import { SellerInfo } from '@/components/molecules/SellerInfo/SellerInfo';
 import { useBuyboxOffer } from "@/hooks/useBuyboxOffer"

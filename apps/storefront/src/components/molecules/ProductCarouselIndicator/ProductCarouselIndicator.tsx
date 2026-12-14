@@ -1,5 +1,4 @@
-"use client"
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 import { HttpTypes } from "@medusajs/types"
 import { EmblaCarouselType } from "embla-carousel"
 import { useCallback, useEffect, useState } from "react"

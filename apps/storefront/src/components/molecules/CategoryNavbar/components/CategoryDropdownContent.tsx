@@ -1,5 +1,3 @@
-'use client'
-
 import { type ReactNode, useRef, useEffect } from 'react'
 
 interface CategoryDropdownContentProps {

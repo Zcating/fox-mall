@@ -1,36 +1,32 @@
-import { Suspense } from "react"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { Suspense } from 'react';
 
-import ProductListingNoResultsView from "@/components/molecules/ProductListingNoResultsView/ProductListingNoResultsView"
-import ProductListingProductsView from "@/components/molecules/ProductListingProductsView/ProductListingProductsView"
-import { ProductListingActiveFilters } from "@/components/organisms/ProductListingActiveFilters/ProductListingActiveFilters"
-import { ProductSearchSidebar } from "@/components/organisms/ProductSearchSidebar/ProductSearchSidebar"
-import { ProductsPagination } from "@/components/organisms/ProductsPagination/ProductsPagination"
-import { PRODUCT_LIMIT } from "@/const"
-import { getSearchFacets, searchProducts } from "@/lib/data/products"
-import type { SortOptions } from "@/types/product"
+import ProductListingNoResultsView from '@/components/molecules/ProductListingNoResultsView/ProductListingNoResultsView';
+import ProductListingProductsView from '@/components/molecules/ProductListingProductsView/ProductListingProductsView';
+import { ProductListingActiveFilters } from '@/components/organisms/ProductListingActiveFilters/ProductListingActiveFilters';
+import { ProductSearchSidebar } from '@/components/organisms/ProductSearchSidebar/ProductSearchSidebar';
+import { ProductsPagination } from '@/components/organisms/ProductsPagination/ProductsPagination';
+import { PRODUCT_LIMIT } from '@/const';
+import { searchFacetsQueryOptions, searchProductsQueryOptions } from '@/lib/data/products';
+import { useSearchParams } from '@/lib/navigation';
+import type { SortOptions } from '@/types/product';
 
-import { ListingResultsBoundary } from "./ListingResultsBoundary"
+import { ListingResultsBoundary } from './ListingResultsBoundary';
 
-export type ListingSearchParams = Promise<Record<string, string | string[] | undefined>>
+export type ListingSearchParams = Record<string, string | undefined>;
 
-// URL params that drive the listing itself rather than attribute filters.
-const RESERVED_PARAMS = new Set(["query", "page", "sortBy", "min_price", "max_price"])
-
-const firstValue = (value: string | string[] | undefined) =>
-  Array.isArray(value) ? value[0] : value
+const RESERVED_PARAMS = new Set(['query', 'page', 'sortBy', 'min_price', 'max_price']);
 
 export const SearchProductsListing = ({
   category_id,
   collection_id,
   seller_id,
   locale,
-  searchParams,
 }: {
-  category_id?: string | string[]
-  collection_id?: string
-  seller_id?: string
-  locale: string
-  searchParams: ListingSearchParams
+  category_id?: string | string[];
+  collection_id?: string;
+  seller_id?: string;
+  locale: string;
 }) => (
   <div className="min-h-[70vh]" data-testid="product-listing-container">
     <div className="hidden md:block min-h-6">
@@ -52,55 +48,55 @@ export const SearchProductsListing = ({
               collection_id={collection_id}
               seller_id={seller_id}
               locale={locale}
-              searchParams={searchParams}
             />
           </ListingResultsBoundary>
         </Suspense>
       </div>
     </div>
   </div>
-)
+);
 
-const ListingFacets = async () => {
-  const facets = await getSearchFacets()
-  return <ProductSearchSidebar facets={facets} />
-}
+const ListingFacets = () => {
+  const { data: facets } = useSuspenseQuery(searchFacetsQueryOptions());
+  return <ProductSearchSidebar facets={facets} />;
+};
 
-const ListingResults = async ({
+const ListingResults = ({
   category_id,
   collection_id,
   seller_id,
   locale,
-  searchParams,
 }: {
-  category_id?: string | string[]
-  collection_id?: string
-  seller_id?: string
-  locale: string
-  searchParams: ListingSearchParams
+  category_id?: string | string[];
+  collection_id?: string;
+  seller_id?: string;
+  locale: string;
 }) => {
-  const params = await searchParams
+  const searchParams = useSearchParams();
+  const params: ListingSearchParams = Object.fromEntries(searchParams.entries());
 
-  const attributes: Record<string, string[]> = {}
+  const attributes: Record<string, string[]> = {};
   for (const [key, raw] of Object.entries(params)) {
-    const value = firstValue(raw)
-    if (RESERVED_PARAMS.has(key) || !value) continue
-    attributes[key] = value.split(",").filter(Boolean)
+    if (RESERVED_PARAMS.has(key) || !raw) continue;
+    attributes[key] = raw.split(',').filter(Boolean);
   }
 
-  const { products, count } = await searchProducts({
-    query: firstValue(params.query) || undefined,
+  const search = {
+    query: params.query || undefined,
     countryCode: locale,
     category_id,
     collection_id,
     seller_id,
     attributes,
-    page: Math.max(Number(firstValue(params.page)) || 1, 1),
+    page: Math.max(Number(params.page) || 1, 1),
     limit: PRODUCT_LIMIT,
-    sortBy: (firstValue(params.sortBy) as SortOptions | undefined) || undefined,
-  })
+    sortBy: (params.sortBy as SortOptions | undefined) || undefined,
+  };
 
-  const pages = Math.ceil(count / PRODUCT_LIMIT) || 1
+  const { data } = useSuspenseQuery(searchProductsQueryOptions(search));
+  const { products, count } = data;
+
+  const pages = Math.ceil(count / PRODUCT_LIMIT) || 1;
 
   return (
     <>
@@ -114,8 +110,8 @@ const ListingResults = async ({
         <ProductsPagination pages={pages} />
       </div>
     </>
-  )
-}
+  );
+};
 
 const ListingResultsSkeleton = () => (
   <div aria-busy="true" data-testid="product-listing-results-skeleton">
@@ -129,4 +125,4 @@ const ListingResultsSkeleton = () => (
       ))}
     </ul>
   </div>
-)
+);

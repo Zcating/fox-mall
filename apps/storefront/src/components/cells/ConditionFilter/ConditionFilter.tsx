@@ -1,5 +1,3 @@
-"use client"
-
 import { Accordion } from '@/components/molecules/Accordion/Accordion';
 import { FilterCheckboxOption } from '@/components/molecules/FilterCheckboxOption/FilterCheckboxOption';
 import useFilters from "@/hooks/useFilters"

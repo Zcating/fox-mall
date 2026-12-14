@@ -1,5 +1,3 @@
-"use client"
-
 import {
   Listbox,
   ListboxButton,
@@ -10,7 +8,7 @@ import {
 import { Fragment, useEffect, useMemo, useState } from "react"
 import ReactCountryFlag from "react-country-flag"
 
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/lib/navigation"
 import { HttpTypes } from "@medusajs/types"
 
 import { useLocale } from "@/components/providers/Locale/LocaleProvider"

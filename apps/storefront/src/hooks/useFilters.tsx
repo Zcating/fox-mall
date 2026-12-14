@@ -1,7 +1,7 @@
 import {
   useRouter,
   useSearchParams,
-} from 'next/navigation';
+} from "@/lib/navigation";
 import useUpdateSearchParams from './useUpdateSearchParams';
 
 const useFilters = (key: string) => {

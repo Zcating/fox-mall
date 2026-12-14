@@ -1,5 +1,3 @@
-'use client';
-
 import { CartSummary } from '@/components/organisms/CartSummary/CartSummary';
 import { PromoCode } from '@/components/organisms/PromoCode/PromoCode';
 

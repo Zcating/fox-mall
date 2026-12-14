@@ -1,4 +1,4 @@
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { usePathname, useRouter, useSearchParams } from "@/lib/navigation"
 
 const useUpdateSearchParams = () => {
   const router = useRouter()

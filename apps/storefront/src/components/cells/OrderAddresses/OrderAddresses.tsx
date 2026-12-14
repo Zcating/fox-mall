@@ -1,10 +1,12 @@
-import { Card } from '@/components/atoms/Card/Card';
-import { retrieveCustomer } from "@/lib/data/customer"
-import { getRegion } from "@/lib/data/regions"
+import { useQuery } from '@tanstack/react-query';
 
-export const OrderAddresses = async ({ singleOrder }: { singleOrder: any }) => {
-  const user = await retrieveCustomer()
-  const region = await getRegion(singleOrder.shipping_address.country_code)
+import { Card } from '@/components/atoms/Card/Card';
+import { customerQueryOptions } from '@/lib/data/customer';
+import { regionQueryOptions } from '@/lib/data/regions';
+
+export const OrderAddresses = ({ singleOrder }: { singleOrder: any }) => {
+  const { data: user } = useQuery(customerQueryOptions());
+  const { data: region } = useQuery(regionQueryOptions(singleOrder.shipping_address.country_code));
 
   if (!user) return null
 

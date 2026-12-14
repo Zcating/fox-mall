@@ -1,5 +1,3 @@
-"use client"
-
 import { HttpTypes } from "@medusajs/types"
 import { useEffect } from "react"
 import { cn } from "@/lib/utils"

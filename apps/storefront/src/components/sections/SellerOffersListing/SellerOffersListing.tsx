@@ -1,30 +1,35 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
+
+import ProductListingNoResultsView from '@/components/molecules/ProductListingNoResultsView/ProductListingNoResultsView';
 import { OfferCard } from '@/components/organisms/OfferCard/OfferCard';
 import { ProductsPagination } from '@/components/organisms/ProductsPagination/ProductsPagination';
-import ProductListingNoResultsView from '@/components/molecules/ProductListingNoResultsView/ProductListingNoResultsView';
-import { PRODUCT_LIMIT } from "@/const"
-import { listOffers } from "@/lib/data/offers"
-import type { StoreOffer } from "@/lib/helpers/buybox"
+import { PRODUCT_LIMIT } from '@/const';
+import { offersQueryOptions } from '@/lib/data/offers';
+import type { StoreOffer } from '@/lib/helpers/buybox';
 
-export const SellerOffersListing = async ({
+export const SellerOffersListing = ({
   seller_id,
   locale,
   page = 1,
 }: {
-  seller_id: string
-  locale: string
-  page?: number
+  seller_id: string;
+  locale: string;
+  page?: number;
 }) => {
-  const currentPage = Math.max(page, 1)
-  const offset = (currentPage - 1) * PRODUCT_LIMIT
+  const currentPage = Math.max(page, 1);
+  const offset = (currentPage - 1) * PRODUCT_LIMIT;
 
-  const { offers, count } = await listOffers({
-    sellerId: seller_id,
-    countryCode: locale,
-    limit: PRODUCT_LIMIT,
-    offset,
-  })
+  const { data } = useSuspenseQuery(
+    offersQueryOptions({
+      sellerId: seller_id,
+      countryCode: locale,
+      limit: PRODUCT_LIMIT,
+      offset,
+    }),
+  );
 
-  const pages = Math.ceil(count / PRODUCT_LIMIT) || 1
+  const { offers, count } = data;
+  const pages = Math.ceil(count / PRODUCT_LIMIT) || 1;
 
   return (
     <div className="py-4" data-testid="seller-offers-listing">
@@ -42,5 +47,5 @@ export const SellerOffersListing = async ({
         </>
       )}
     </div>
-  )
-}
+  );
+};

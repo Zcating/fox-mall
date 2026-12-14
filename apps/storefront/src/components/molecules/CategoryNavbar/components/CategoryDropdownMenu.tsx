@@ -1,5 +1,3 @@
-"use client"
-
 import { HttpTypes } from "@medusajs/types"
 import { CategoryDropdownContainer } from "./CategoryDropdownContainer"
 import { CategoryDropdownContent } from "./CategoryDropdownContent"

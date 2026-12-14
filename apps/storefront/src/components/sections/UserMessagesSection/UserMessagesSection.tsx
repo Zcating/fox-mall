@@ -1,5 +1,3 @@
-"use client"
-
 import { Inbox } from "@talkjs/react"
 import { useCallback } from "react"
 import Talk from "talkjs"

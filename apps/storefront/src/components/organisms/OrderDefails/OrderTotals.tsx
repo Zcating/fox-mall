@@ -1,5 +1,3 @@
-"use client"
-
 import { convertToLocale } from "@/lib/helpers/money"
 import React from "react"
 

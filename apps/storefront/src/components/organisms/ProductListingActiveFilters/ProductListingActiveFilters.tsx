@@ -1,5 +1,3 @@
-"use client"
-
 import { ActiveFilterElement } from '@/components/cells/ActiveFilterElement/ActiveFilterElement';
 import useGetAllSearchParams from "@/hooks/useGetAllSearchParams"
 

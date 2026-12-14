@@ -1,5 +1,3 @@
-'use client';
-
 import { createContext, PropsWithChildren, useCallback, useContext, useState } from 'react';
 
 interface CartDrawerContextValue {

@@ -1,5 +1,5 @@
 import { HttpTypes } from '@medusajs/types';
-import Image from 'next/image';
+import Image from "@/components/atoms/StoreImage/StoreImage";
 
 import { DeleteCartItemButton } from '@/components/molecules/DeleteCartItemButton/DeleteCartItemButton';
 import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedLink';

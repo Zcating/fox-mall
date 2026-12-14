@@ -1,10 +1,8 @@
-"use client"
-
 import { Heading, Text, useToggleState } from "@medusajs/ui"
 import { setAddresses } from "@/lib/data/cart"
 import compareAddresses from "@/lib/helpers/compare-addresses"
 import { HttpTypes } from "@medusajs/types"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { usePathname, useRouter, useSearchParams } from "@/lib/navigation"
 import { useActionState, useEffect } from "react"
 import { Button } from '@/components/atoms/Button/Button';
 import ErrorMessage from "@/components/molecules/ErrorMessage/ErrorMessage"
