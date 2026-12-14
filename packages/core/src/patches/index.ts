@@ -55,6 +55,10 @@ function resolveFile(packageDir: string, relativePath: string): string {
   }
 }
 
+function requireHookReachesLoader(): boolean {
+  return !process.env.JEST_WORKER_ID
+}
+
 /**
  * Returns true when the copy was patched. A non-primary copy that does not
  * match is skipped rather than fatal: package-manager stores are shared between
@@ -97,8 +101,9 @@ function applyToCopy(
   // Something required these modules before `@fox-mall/core` was loaded, so the
   // cache holds their unpatched source. A workflow module re-registers itself
   // under the same id, which is what makes the patch take effect on an
-  // already-loaded package.
-  if (stale.length) {
+  // already-loaded package. That reaches only the loader Node owns; elsewhere
+  // the module was patched as it was compiled (see jest-transformer.ts).
+  if (stale.length && requireHookReachesLoader()) {
     replaceLoaded(copy.dir, stale)
   }
 

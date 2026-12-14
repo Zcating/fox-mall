@@ -64,6 +64,16 @@ environment ever stops seeing patched sources. **Any other runner with its own
 module registry — vitest, some bundlers — needs the same treatment, or the
 patches will not apply there.**
 
+The runtime reload is skipped when it cannot take effect (`JEST_WORKER_ID` is
+set), for the reason above: the override it compiles into is never consulted
+there, and the transformer has already patched those files as they were loaded.
+Re-loading them anyway `require()`s them out of Jest's registry, which with more
+than one physical copy of the package re-registers every workflow under its id in
+the global `WorkflowManager` — the newest definition wins, so a hook handler a
+test registered on the previous one never runs. Bun's isolated store routinely
+installs two copies of `@medusajs/core-flows` (its own dependency contexts), so
+this is not a hypothetical.
+
 Because nothing is written, a patch that a user *also* applied through their own
 package manager is detected and skipped rather than treated as a conflict.
 

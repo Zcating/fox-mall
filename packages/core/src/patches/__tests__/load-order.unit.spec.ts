@@ -12,14 +12,13 @@ function execute(fixture: string, env: NodeJS.ProcessEnv = {}): string {
     {
       cwd: CORE_ROOT,
       encoding: "utf8",
-      env: { ...process.env, NODE_ENV: "test", ...env },
+      env: { ...process.env, NODE_ENV: "test", JEST_WORKER_ID: undefined, ...env },
     }
   )
 }
 
-function run(fixture: string): unknown {
-  // With LOG_LEVEL=debug each applied patch is logged to stdout ahead of the result.
-  return JSON.parse(execute(fixture).trim().split("\n").pop()!)
+function run(fixture: string, env: NodeJS.ProcessEnv = {}): unknown {
+  return JSON.parse(execute(fixture, env).trim().split("\n").pop()!)
 }
 
 describe("patch load order", () => {
@@ -45,5 +44,12 @@ describe("patch load order", () => {
 
   it("exposes fulfillmentDelivered on the workflow exported from @fox-mall/core/workflows", () => {
     expect(run("workflows-entry.ts")).toEqual("function")
+  })
+
+  it("does not reload a loaded package where the require hook cannot apply", () => {
+    expect(run("core-flows-first.ts", { JEST_WORKER_ID: "1" })).toEqual({
+      before: ["undefined", "undefined"],
+      after: ["undefined", "undefined"],
+    })
   })
 })
