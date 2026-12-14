@@ -4,7 +4,7 @@ import { listOffersImpl, retrieveOfferImpl } from './offers.server';
 
 const listOffersServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }) => listOffersImpl(...(data as Parameters<typeof listOffersImpl>)));
+  .handler(({ data }: { data: unknown[] }) => listOffersImpl(...(data as Parameters<typeof listOffersImpl>)));
 
 export const listOffers = (...args: Parameters<typeof listOffersImpl>) =>
   listOffersServer({ data: args as unknown[] }) as ReturnType<typeof listOffersImpl>;

@@ -4,7 +4,7 @@ import { listRegionsImpl, retrieveRegionImpl, getRegionImpl, listCountryCodesImp
 
 const listRegionsServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }) => listRegionsImpl(...(data as Parameters<typeof listRegionsImpl>)));
+  .handler(({ data }: { data: unknown[] }) => listRegionsImpl(...(data as Parameters<typeof listRegionsImpl>)));
 
 export const listRegions = (...args: Parameters<typeof listRegionsImpl>) =>
   listRegionsServer({ data: args as unknown[] }) as ReturnType<typeof listRegionsImpl>;

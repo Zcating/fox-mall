@@ -4,7 +4,7 @@ import { listCartPaymentMethodsImpl } from './payment.server';
 
 const listCartPaymentMethodsServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }) => listCartPaymentMethodsImpl(...(data as Parameters<typeof listCartPaymentMethodsImpl>)));
+  .handler(({ data }: { data: unknown[] }) => listCartPaymentMethodsImpl(...(data as Parameters<typeof listCartPaymentMethodsImpl>)));
 
 export const listCartPaymentMethods = (...args: Parameters<typeof listCartPaymentMethodsImpl>) =>
   listCartPaymentMethodsServer({ data: args as unknown[] }) as ReturnType<typeof listCartPaymentMethodsImpl>;

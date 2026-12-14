@@ -4,7 +4,7 @@ import { signupImpl, loginImpl, signoutImpl, transferCartImpl, retrieveCustomerI
 
 const signoutServer = createServerFn({ method: 'POST' })
   .validator((input: unknown[]) => input)
-  .handler(({ data }) => signoutImpl(...(data as Parameters<typeof signoutImpl>)));
+  .handler(({ data }: { data: unknown[] }) => signoutImpl(...(data as Parameters<typeof signoutImpl>)));
 
 export const signout = (...args: Parameters<typeof signoutImpl>) =>
   signoutServer({ data: args as unknown[] }) as ReturnType<typeof signoutImpl>;
@@ -52,7 +52,7 @@ export const sendResetPasswordEmail = (...args: Parameters<typeof sendResetPassw
   sendResetPasswordEmailServer({ data: args as unknown[] }) as ReturnType<typeof sendResetPasswordEmailImpl>;
 
 const signupServer = createServerFn({ method: 'POST' })
-  .handler(({ data }) => signupImpl(data as FormData));
+  .handler(({ data }: { data: FormData }) => $1Impl(data));
 
 export const signup = (formData: FormData) => signupServer({ data: formData });
 
