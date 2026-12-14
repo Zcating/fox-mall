@@ -35,7 +35,7 @@ describe("path guards", () => {
       "packages/core/src/a.ts",
       ".github/workflows/x.yml",
       ".claude/settings.json",
-      "packages/vendor/CLAUDE.md",
+      "packages/vendor/AGENTS.md",
       ".husky/pre-commit",
       "bun.lock",
       ".npmrc",

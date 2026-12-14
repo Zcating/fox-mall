@@ -78,10 +78,10 @@ Everything from this step onward — edits, commits, `bun run lint`, `bun run bu
 
 This is the part that varies by ticket. Anchor on:
 
-- **`CLAUDE.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/UI-ARCHITECTURE.md`** — already in your context. The team's conventions live there; follow them.
+- **`AGENTS.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/UI-ARCHITECTURE.md`** — already in your context. The team's conventions live there; follow them.
 - **Existing skills** — if the ticket touches admin pages, forms, or tabs, the `admin-page-ui` / `admin-form-ui` / `admin-tab-ui` / `medusa-ui-conformance` skills already encode the rules. Use them; don't re-derive.
-- **Tests** — per `CLAUDE.md`: bug fixes and new features must include tests. For a reproducible bug, write the failing test first.
-- **Conventional Commits & branch conventions** — follow the rules in `@CLAUDE.md` (Conventional Commits: `feat(scope):`, `fix(scope):`, `docs:`, `chore:`, `refactor(scope):`; `!` for breaking changes; PRs target `main`). The scope usually matches the fox-mall area (e.g. `orders`, `admin`, `vendor`, `core`). For the branch name itself, use Linear's `gitBranchName` verbatim (see step 4).
+- **Tests** — per `AGENTS.md`: bug fixes and new features must include tests. For a reproducible bug, write the failing test first.
+- **Conventional Commits & branch conventions** — follow the rules in `@AGENTS.md` (Conventional Commits: `feat(scope):`, `fix(scope):`, `docs:`, `chore:`, `refactor(scope):`; `!` for breaking changes; PRs target `main`). The scope usually matches the fox-mall area (e.g. `orders`, `admin`, `vendor`, `core`). For the branch name itself, use Linear's `gitBranchName` verbatim (see step 4).
 
 If during implementation you hit something you can't resolve without input — credentials you don't have, an ambiguous spec where two valid interpretations would produce different UX, a dependency on work in another repo — that's a real blocker. Go to step 7b.
 
@@ -188,7 +188,7 @@ Auto mode is fine for the happy path, but these warrant a confirmation:
 - **Linear team:** `MER`.
 - **Status names** are exact: `In Progress`, `Waiting For Review`, `Blocked`. They're case-sensitive in Linear's UI but `save_issue` matches by name; if a lookup fails, list statuses with `mcp__claude_ai_Linear__list_issue_statuses` and use the ID instead.
 - **Package manager:** `bun` only. Never `npm`/`yarn`/`pnpm` — this is enforced repo-wide.
-- **Spec tracker:** if the ticket maps to a `docs/specs/SPEC-*.md`, update its `status`, `last_updated`, and `Evidence` section as part of the change. See `CLAUDE.md` for the full Definition of Done.
+- **Spec tracker:** if the ticket maps to a `docs/specs/SPEC-*.md`, update its `status`, `last_updated`, and `Evidence` section as part of the change. See `AGENTS.md` for the full Definition of Done.
 
 ## After merge
 

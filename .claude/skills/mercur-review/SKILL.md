@@ -30,7 +30,7 @@ Launch these in **one message** as `general-purpose` agents. Give each the scrat
 | `dashboard-patterns` | Does the UI look like the surrounding admin/vendor pages | `references/dashboard-ui.md` + `docs/UI-ARCHITECTURE.md` |
 | `qa-technical` | Correctness, data integrity, DB / query cost, transactions, races, empty-input edge cases | the diff + touched callers |
 | `security` | Authz/seller scoping, injection, secrets, webhook trust, unvalidated input | the diff |
-| `taste` | Naming, AI-slop comments and copy, dead code, over-abstraction, file size, `any` | `CLAUDE.md` Writing Code + `references/reviewers.md` |
+| `taste` | Naming, AI-slop comments and copy, dead code, over-abstraction, file size, `any` | `AGENTS.md` Writing Code + `references/reviewers.md` |
 
 Only spawn `dashboard-patterns` for UI diffs and `medusa-patterns` for backend diffs. Keep the swarm at five agents or fewer.
 

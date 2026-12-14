@@ -1,4 +1,6 @@
-# CLAUDE.md -- Quick Reference for Claude Code
+# AGENTS.md -- Quick Reference for Coding Agents
+
+Entry point for coding agents working in this repository (Claude Code, opencode, Codex, and others).
 
 ## Required Reading
 

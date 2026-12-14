@@ -3,8 +3,8 @@ import { join } from "node:path"
 import { paths } from "./config.ts"
 
 export const PREAMBLE =
-  "Ignore CLAUDE.md's Startup Workflow and End Of Session sections. Do not commit, push, or call gh. " +
-  "Your scope is this prompt. The coding rules in CLAUDE.md still apply."
+  "Ignore AGENTS.md's Startup Workflow and End Of Session sections. Do not commit, push, or call gh. " +
+  "Your scope is this prompt. The coding rules in AGENTS.md still apply."
 
 export function renderPrompt(name: string, vars: Record<string, string>): string {
   const template = readFileSync(join(paths.prompts, `${name}.md`), "utf8")

@@ -4,6 +4,7 @@
 工作区：`C:\Users\zcati\orca\workspaces\mercur\rename-fox-mall`（未触碰主检出 `fox-project\mercur`）。
 
 > 后续更新：`apps/admin-test` 已更名为 `apps/admin`；本文保留旧路径作为历史记录，现行目录名以仓库为准。
+> 后续更新：现行 agent 入口文档是 `AGENTS.md`。
 
 ## 0. 结论
 
