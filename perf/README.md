@@ -69,9 +69,9 @@ through SQL:
 
 ```bash
 cd apps/api
-PERF_SKIP_OFFERS=1 DATABASE_URL=postgres://localhost:5433/mercur_perf_heavy \
+PERF_SKIP_OFFERS=1 DATABASE_URL=postgres://localhost:9100/mercur_perf_heavy \
   bunx medusa exec ./src/scripts/perf/seed-marketplace.ts heavy   # ~90 min
-psql -h localhost -p 5433 -d mercur_perf_heavy -v ON_ERROR_STOP=1 -f ../../perf/bulk-offers.sql
+psql -h localhost -p 9100 -d mercur_perf_heavy -v ON_ERROR_STOP=1 -f ../../perf/bulk-offers.sql
 ```
 
 `perf/bulk-offers.sql` writes, for every product without offers, the same rows
@@ -92,7 +92,7 @@ with `pg_dump` 16 (`brew install postgresql@16`, keg-only, at
 `/opt/homebrew/opt/postgresql@16/bin`).
 
 ```bash
-PGHOST=localhost PGPORT=5433 perf/export-dump.sh mercur_perf_large mercur_perf_large.dump
+PGHOST=localhost PGPORT=9100 perf/export-dump.sh mercur_perf_large mercur_perf_large.dump
 ```
 
 Then import the file from the Medusa Cloud dashboard. The import restores with
@@ -112,11 +112,11 @@ So build it locally and ship it inside the dump:
 
 ```bash
 cd apps/api
-PORT=9100 REDIS_URL=redis://localhost:6379/5 \
-  DATABASE_URL=postgres://localhost:5433/mercur_perf_large bunx medusa develop
+PORT=9400 REDIS_URL=redis://localhost:9110/5 \
+  DATABASE_URL=postgres://localhost:9100/mercur_perf_large bunx medusa develop
 # wait for "[Index engine] syncing entity '...' done" for every entity,
 # or poll GET /admin/index/details until all are "done", then stop the server
-PGHOST=localhost PGPORT=5433 KEEP_INDEX=1 \
+PGHOST=localhost PGPORT=9100 KEEP_INDEX=1 \
   perf/export-dump.sh mercur_perf_large mercur_perf_large_indexed.dump
 ```
 
@@ -153,7 +153,7 @@ To check a dump before uploading, restore it locally the way Cloud does:
 
 ```bash
 createdb mercur_restore_test   # on the Postgres 16 server
-DATABASE_URL=postgres://localhost:5433/mercur_restore_test bunx medusa db:migrate
+DATABASE_URL=postgres://localhost:9100/mercur_restore_test bunx medusa db:migrate
 pg_restore -d mercur_restore_test --clean --if-exists --no-owner --no-acl \
   --single-transaction --exit-on-error mercur_perf_large.dump
 ```
