@@ -315,8 +315,8 @@ bun run dev            # api 9000；admin-test 7001；vendor 7002
 
 | 服务 | 本机端口 | 容器内端口 | 说明 |
 | ---- | -------- | ---------- | ---- |
-| Postgres | `9100` | `5432` | `medusa-postgres`（`postgres:16.13-alpine`）。本机 `5432` 已被别的项目占用，不要改回 `5432`。 |
-| Redis | `9110` | `6379` | 另起的 Redis。旧的 `medusa-redis`（映射 `6380`）只停不删。 |
+| Postgres | `9100` | `5432` | `fox-mall-postgres`（`postgres:16.13-alpine`）。本机 `5432` 已被别的项目占用，不要改回 `5432`。 |
+| Redis | `9110` | `6379` | `fox-mall-redis`。旧的 `medusa-redis`（映射 `6380`）只停不删。 |
 | perf 的 index 服务 | `9200` | — | `perf/README.md` 里为 Index 同步临时起的 API 服务，用 `PORT=9200`。它和 PG `9100` 是两回事，不要混用；也不要图省事用 `9000`，本机 `9000` 被别的项目的容器占着。 |
 | factory e2e 的 API | `9300` | — | `tools/factory` 的 e2e 栈（`bin/run-e2e.ts` 的 `API_PORT` 与 `e2e/stack.ts` 的 `FACTORY_API_PORT` 默认值）。环境变量覆盖能力保留，panel 仍是 `7100`。 |
 
