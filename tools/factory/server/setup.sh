@@ -4,7 +4,7 @@
 set -euo pipefail
 
 NODE_VERSION="${NODE_VERSION:-24.21.0}"
-BUN_VERSION=1.3.8
+BUN_VERSION=1.4.5
 PASEO_VERSION="${PASEO_VERSION:-0.20.0}"
 REPO_URL="${REPO_URL:-https://github.com/mercurjs/mercur.git}"
 SWAP_SIZE="${SWAP_SIZE:-8G}"

@@ -63,9 +63,9 @@ async function doctor(): Promise<boolean> {
     if (major < 24 || (major === 24 && minor < 9)) throw new Error(v)
     return v
   })
-  await check("bun 1.3.8", async () => {
+  await check("bun 1.4.5", async () => {
     const v = await run(["bun", "--version"])
-    if (v !== "1.3.8") throw new Error(v)
+    if (v !== "1.4.5") throw new Error(v)
     return v
   })
   await check("github identity", async () => {
