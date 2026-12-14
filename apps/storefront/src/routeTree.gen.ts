@@ -12,9 +12,34 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as SdkProbeRouteImport } from './routes/sdk-probe'
-import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
+import { Route as LocaleMainRouteImport } from './routes/$locale/_main'
+import { Route as LocaleCheckoutRouteImport } from './routes/$locale/checkout'
+import { Route as ApiRevalidateRouteImport } from './routes/api.revalidate'
 import { Route as ApiSpikePostRouteImport } from './routes/api.spike-post'
-import { Route as LocaleProductsHandleRouteImport } from './routes/$locale/products.$handle'
+import { Route as LocaleMainIndexRouteImport } from './routes/$locale/_main/index'
+import { Route as LocaleMainCartRouteImport } from './routes/$locale/_main/cart'
+import { Route as LocaleMainCategoriesRouteImport } from './routes/$locale/_main/categories'
+import { Route as LocaleMainForgotPasswordRouteImport } from './routes/$locale/_main/forgot-password'
+import { Route as LocaleMainLoginRouteImport } from './routes/$locale/_main/login'
+import { Route as LocaleMainRegisterRouteImport } from './routes/$locale/_main/register'
+import { Route as LocaleMainResetPasswordRouteImport } from './routes/$locale/_main/reset-password'
+import { Route as LocaleMainUserRouteImport } from './routes/$locale/_main/user'
+import { Route as LocaleMainCategoriesCategoryRouteImport } from './routes/$locale/_main/categories.$category'
+import { Route as LocaleMainCollectionsHandleRouteImport } from './routes/$locale/_main/collections.$handle'
+import { Route as LocaleMainProductsHandleRouteImport } from './routes/$locale/_main/products.$handle'
+import { Route as LocaleMainSellersHandleRouteImport } from './routes/$locale/_main/sellers.$handle'
+import { Route as LocaleMainUserIndexRouteImport } from './routes/$locale/_main/user/index'
+import { Route as LocaleMainUserAddressesRouteImport } from './routes/$locale/_main/user/addresses'
+import { Route as LocaleMainUserMessagesRouteImport } from './routes/$locale/_main/user/messages'
+import { Route as LocaleMainUserOrdersRouteImport } from './routes/$locale/_main/user/orders'
+import { Route as LocaleMainUserRegisterRouteImport } from './routes/$locale/_main/user/register'
+import { Route as LocaleMainUserReturnsRouteImport } from './routes/$locale/_main/user/returns'
+import { Route as LocaleMainUserSettingsRouteImport } from './routes/$locale/_main/user/settings'
+import { Route as LocaleMainOrderGroupIdConfirmedRouteImport } from './routes/$locale/_main/order-group.$id.confirmed'
+import { Route as LocaleMainOrderIdConfirmedRouteImport } from './routes/$locale/_main/order.$id.confirmed'
+import { Route as LocaleMainUserOrdersIdRouteImport } from './routes/$locale/_main/user/orders.$id'
+import { Route as LocaleMainUserOrdersIdRequestSuccessRouteImport } from './routes/$locale/_main/user/orders.$id.request-success'
+import { Route as LocaleMainUserOrdersIdReturnRouteImport } from './routes/$locale/_main/user/orders.$id.return'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -31,45 +56,249 @@ const SdkProbeRoute = SdkProbeRouteImport.update({
   path: '/sdk-probe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LocaleIndexRoute = LocaleIndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LocaleMainRoute = LocaleMainRouteImport.update({
+  id: '/_main',
   getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleCheckoutRoute = LocaleCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const ApiRevalidateRoute = ApiRevalidateRouteImport.update({
+  id: '/api/revalidate',
+  path: '/api/revalidate',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSpikePostRoute = ApiSpikePostRouteImport.update({
   id: '/api/spike-post',
   path: '/api/spike-post',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LocaleProductsHandleRoute = LocaleProductsHandleRouteImport.update({
-  id: '/products/$handle',
-  path: '/products/$handle',
-  getParentRoute: () => LocaleRoute,
+const LocaleMainIndexRoute = LocaleMainIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LocaleMainRoute,
 } as any)
+const LocaleMainCartRoute = LocaleMainCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => LocaleMainRoute,
+} as any)
+const LocaleMainCategoriesRoute = LocaleMainCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => LocaleMainRoute,
+} as any)
+const LocaleMainForgotPasswordRoute =
+  LocaleMainForgotPasswordRouteImport.update({
+    id: '/forgot-password',
+    path: '/forgot-password',
+    getParentRoute: () => LocaleMainRoute,
+  } as any)
+const LocaleMainLoginRoute = LocaleMainLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => LocaleMainRoute,
+} as any)
+const LocaleMainRegisterRoute = LocaleMainRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => LocaleMainRoute,
+} as any)
+const LocaleMainResetPasswordRoute = LocaleMainResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => LocaleMainRoute,
+} as any)
+const LocaleMainUserRoute = LocaleMainUserRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => LocaleMainRoute,
+} as any)
+const LocaleMainCategoriesCategoryRoute =
+  LocaleMainCategoriesCategoryRouteImport.update({
+    id: '/$category',
+    path: '/$category',
+    getParentRoute: () => LocaleMainCategoriesRoute,
+  } as any)
+const LocaleMainCollectionsHandleRoute =
+  LocaleMainCollectionsHandleRouteImport.update({
+    id: '/collections/$handle',
+    path: '/collections/$handle',
+    getParentRoute: () => LocaleMainRoute,
+  } as any)
+const LocaleMainProductsHandleRoute =
+  LocaleMainProductsHandleRouteImport.update({
+    id: '/products/$handle',
+    path: '/products/$handle',
+    getParentRoute: () => LocaleMainRoute,
+  } as any)
+const LocaleMainSellersHandleRoute = LocaleMainSellersHandleRouteImport.update({
+  id: '/sellers/$handle',
+  path: '/sellers/$handle',
+  getParentRoute: () => LocaleMainRoute,
+} as any)
+const LocaleMainUserIndexRoute = LocaleMainUserIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LocaleMainUserRoute,
+} as any)
+const LocaleMainUserAddressesRoute = LocaleMainUserAddressesRouteImport.update({
+  id: '/addresses',
+  path: '/addresses',
+  getParentRoute: () => LocaleMainUserRoute,
+} as any)
+const LocaleMainUserMessagesRoute = LocaleMainUserMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => LocaleMainUserRoute,
+} as any)
+const LocaleMainUserOrdersRoute = LocaleMainUserOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => LocaleMainUserRoute,
+} as any)
+const LocaleMainUserRegisterRoute = LocaleMainUserRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => LocaleMainUserRoute,
+} as any)
+const LocaleMainUserReturnsRoute = LocaleMainUserReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => LocaleMainUserRoute,
+} as any)
+const LocaleMainUserSettingsRoute = LocaleMainUserSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => LocaleMainUserRoute,
+} as any)
+const LocaleMainOrderGroupIdConfirmedRoute =
+  LocaleMainOrderGroupIdConfirmedRouteImport.update({
+    id: '/order-group/$id/confirmed',
+    path: '/order-group/$id/confirmed',
+    getParentRoute: () => LocaleMainRoute,
+  } as any)
+const LocaleMainOrderIdConfirmedRoute =
+  LocaleMainOrderIdConfirmedRouteImport.update({
+    id: '/order/$id/confirmed',
+    path: '/order/$id/confirmed',
+    getParentRoute: () => LocaleMainRoute,
+  } as any)
+const LocaleMainUserOrdersIdRoute = LocaleMainUserOrdersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => LocaleMainUserOrdersRoute,
+} as any)
+const LocaleMainUserOrdersIdRequestSuccessRoute =
+  LocaleMainUserOrdersIdRequestSuccessRouteImport.update({
+    id: '/request-success',
+    path: '/request-success',
+    getParentRoute: () => LocaleMainUserOrdersIdRoute,
+  } as any)
+const LocaleMainUserOrdersIdReturnRoute =
+  LocaleMainUserOrdersIdReturnRouteImport.update({
+    id: '/return',
+    path: '/return',
+    getParentRoute: () => LocaleMainUserOrdersIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteWithChildren
   '/sdk-probe': typeof SdkProbeRoute
+  '/$locale/checkout': typeof LocaleCheckoutRoute
+  '/api/revalidate': typeof ApiRevalidateRoute
   '/api/spike-post': typeof ApiSpikePostRoute
-  '/$locale/': typeof LocaleIndexRoute
-  '/$locale/products/$handle': typeof LocaleProductsHandleRoute
+  '/$locale/cart': typeof LocaleMainCartRoute
+  '/$locale/categories': typeof LocaleMainCategoriesRouteWithChildren
+  '/$locale/forgot-password': typeof LocaleMainForgotPasswordRoute
+  '/$locale/login': typeof LocaleMainLoginRoute
+  '/$locale/register': typeof LocaleMainRegisterRoute
+  '/$locale/reset-password': typeof LocaleMainResetPasswordRoute
+  '/$locale/user': typeof LocaleMainUserRouteWithChildren
+  '/$locale/': typeof LocaleMainIndexRoute
+  '/$locale/categories/$category': typeof LocaleMainCategoriesCategoryRoute
+  '/$locale/collections/$handle': typeof LocaleMainCollectionsHandleRoute
+  '/$locale/products/$handle': typeof LocaleMainProductsHandleRoute
+  '/$locale/sellers/$handle': typeof LocaleMainSellersHandleRoute
+  '/$locale/user/addresses': typeof LocaleMainUserAddressesRoute
+  '/$locale/user/messages': typeof LocaleMainUserMessagesRoute
+  '/$locale/user/orders': typeof LocaleMainUserOrdersRouteWithChildren
+  '/$locale/user/register': typeof LocaleMainUserRegisterRoute
+  '/$locale/user/returns': typeof LocaleMainUserReturnsRoute
+  '/$locale/user/settings': typeof LocaleMainUserSettingsRoute
+  '/$locale/user/': typeof LocaleMainUserIndexRoute
+  '/$locale/order-group/$id/confirmed': typeof LocaleMainOrderGroupIdConfirmedRoute
+  '/$locale/order/$id/confirmed': typeof LocaleMainOrderIdConfirmedRoute
+  '/$locale/user/orders/$id': typeof LocaleMainUserOrdersIdRouteWithChildren
+  '/$locale/user/orders/$id/request-success': typeof LocaleMainUserOrdersIdRequestSuccessRoute
+  '/$locale/user/orders/$id/return': typeof LocaleMainUserOrdersIdReturnRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleMainIndexRoute
   '/sdk-probe': typeof SdkProbeRoute
+  '/$locale/checkout': typeof LocaleCheckoutRoute
+  '/api/revalidate': typeof ApiRevalidateRoute
   '/api/spike-post': typeof ApiSpikePostRoute
-  '/$locale': typeof LocaleIndexRoute
-  '/$locale/products/$handle': typeof LocaleProductsHandleRoute
+  '/$locale/cart': typeof LocaleMainCartRoute
+  '/$locale/categories': typeof LocaleMainCategoriesRouteWithChildren
+  '/$locale/forgot-password': typeof LocaleMainForgotPasswordRoute
+  '/$locale/login': typeof LocaleMainLoginRoute
+  '/$locale/register': typeof LocaleMainRegisterRoute
+  '/$locale/reset-password': typeof LocaleMainResetPasswordRoute
+  '/$locale/categories/$category': typeof LocaleMainCategoriesCategoryRoute
+  '/$locale/collections/$handle': typeof LocaleMainCollectionsHandleRoute
+  '/$locale/products/$handle': typeof LocaleMainProductsHandleRoute
+  '/$locale/sellers/$handle': typeof LocaleMainSellersHandleRoute
+  '/$locale/user/addresses': typeof LocaleMainUserAddressesRoute
+  '/$locale/user/messages': typeof LocaleMainUserMessagesRoute
+  '/$locale/user/orders': typeof LocaleMainUserOrdersRouteWithChildren
+  '/$locale/user/register': typeof LocaleMainUserRegisterRoute
+  '/$locale/user/returns': typeof LocaleMainUserReturnsRoute
+  '/$locale/user/settings': typeof LocaleMainUserSettingsRoute
+  '/$locale/user': typeof LocaleMainUserIndexRoute
+  '/$locale/order-group/$id/confirmed': typeof LocaleMainOrderGroupIdConfirmedRoute
+  '/$locale/order/$id/confirmed': typeof LocaleMainOrderIdConfirmedRoute
+  '/$locale/user/orders/$id': typeof LocaleMainUserOrdersIdRouteWithChildren
+  '/$locale/user/orders/$id/request-success': typeof LocaleMainUserOrdersIdRequestSuccessRoute
+  '/$locale/user/orders/$id/return': typeof LocaleMainUserOrdersIdReturnRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteWithChildren
   '/sdk-probe': typeof SdkProbeRoute
+  '/$locale/_main': typeof LocaleMainRouteWithChildren
+  '/$locale/checkout': typeof LocaleCheckoutRoute
+  '/api/revalidate': typeof ApiRevalidateRoute
   '/api/spike-post': typeof ApiSpikePostRoute
-  '/$locale/': typeof LocaleIndexRoute
-  '/$locale/products/$handle': typeof LocaleProductsHandleRoute
+  '/$locale/_main/cart': typeof LocaleMainCartRoute
+  '/$locale/_main/categories': typeof LocaleMainCategoriesRouteWithChildren
+  '/$locale/_main/forgot-password': typeof LocaleMainForgotPasswordRoute
+  '/$locale/_main/login': typeof LocaleMainLoginRoute
+  '/$locale/_main/register': typeof LocaleMainRegisterRoute
+  '/$locale/_main/reset-password': typeof LocaleMainResetPasswordRoute
+  '/$locale/_main/user': typeof LocaleMainUserRouteWithChildren
+  '/$locale/_main/': typeof LocaleMainIndexRoute
+  '/$locale/_main/categories/$category': typeof LocaleMainCategoriesCategoryRoute
+  '/$locale/_main/collections/$handle': typeof LocaleMainCollectionsHandleRoute
+  '/$locale/_main/products/$handle': typeof LocaleMainProductsHandleRoute
+  '/$locale/_main/sellers/$handle': typeof LocaleMainSellersHandleRoute
+  '/$locale/_main/user/addresses': typeof LocaleMainUserAddressesRoute
+  '/$locale/_main/user/messages': typeof LocaleMainUserMessagesRoute
+  '/$locale/_main/user/orders': typeof LocaleMainUserOrdersRouteWithChildren
+  '/$locale/_main/user/register': typeof LocaleMainUserRegisterRoute
+  '/$locale/_main/user/returns': typeof LocaleMainUserReturnsRoute
+  '/$locale/_main/user/settings': typeof LocaleMainUserSettingsRoute
+  '/$locale/_main/user/': typeof LocaleMainUserIndexRoute
+  '/$locale/_main/order-group/$id/confirmed': typeof LocaleMainOrderGroupIdConfirmedRoute
+  '/$locale/_main/order/$id/confirmed': typeof LocaleMainOrderIdConfirmedRoute
+  '/$locale/_main/user/orders/$id': typeof LocaleMainUserOrdersIdRouteWithChildren
+  '/$locale/_main/user/orders/$id/request-success': typeof LocaleMainUserOrdersIdRequestSuccessRoute
+  '/$locale/_main/user/orders/$id/return': typeof LocaleMainUserOrdersIdReturnRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -77,30 +306,103 @@ export interface FileRouteTypes {
     | '/'
     | '/$locale'
     | '/sdk-probe'
+    | '/$locale/checkout'
+    | '/api/revalidate'
     | '/api/spike-post'
+    | '/$locale/cart'
+    | '/$locale/categories'
+    | '/$locale/forgot-password'
+    | '/$locale/login'
+    | '/$locale/register'
+    | '/$locale/reset-password'
+    | '/$locale/user'
     | '/$locale/'
+    | '/$locale/categories/$category'
+    | '/$locale/collections/$handle'
     | '/$locale/products/$handle'
+    | '/$locale/sellers/$handle'
+    | '/$locale/user/addresses'
+    | '/$locale/user/messages'
+    | '/$locale/user/orders'
+    | '/$locale/user/register'
+    | '/$locale/user/returns'
+    | '/$locale/user/settings'
+    | '/$locale/user/'
+    | '/$locale/order-group/$id/confirmed'
+    | '/$locale/order/$id/confirmed'
+    | '/$locale/user/orders/$id'
+    | '/$locale/user/orders/$id/request-success'
+    | '/$locale/user/orders/$id/return'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/sdk-probe'
-    | '/api/spike-post'
     | '/$locale'
+    | '/sdk-probe'
+    | '/$locale/checkout'
+    | '/api/revalidate'
+    | '/api/spike-post'
+    | '/$locale/cart'
+    | '/$locale/categories'
+    | '/$locale/forgot-password'
+    | '/$locale/login'
+    | '/$locale/register'
+    | '/$locale/reset-password'
+    | '/$locale/categories/$category'
+    | '/$locale/collections/$handle'
     | '/$locale/products/$handle'
+    | '/$locale/sellers/$handle'
+    | '/$locale/user/addresses'
+    | '/$locale/user/messages'
+    | '/$locale/user/orders'
+    | '/$locale/user/register'
+    | '/$locale/user/returns'
+    | '/$locale/user/settings'
+    | '/$locale/user'
+    | '/$locale/order-group/$id/confirmed'
+    | '/$locale/order/$id/confirmed'
+    | '/$locale/user/orders/$id'
+    | '/$locale/user/orders/$id/request-success'
+    | '/$locale/user/orders/$id/return'
   id:
     | '__root__'
     | '/'
     | '/$locale'
     | '/sdk-probe'
+    | '/$locale/_main'
+    | '/$locale/checkout'
+    | '/api/revalidate'
     | '/api/spike-post'
-    | '/$locale/'
-    | '/$locale/products/$handle'
+    | '/$locale/_main/cart'
+    | '/$locale/_main/categories'
+    | '/$locale/_main/forgot-password'
+    | '/$locale/_main/login'
+    | '/$locale/_main/register'
+    | '/$locale/_main/reset-password'
+    | '/$locale/_main/user'
+    | '/$locale/_main/'
+    | '/$locale/_main/categories/$category'
+    | '/$locale/_main/collections/$handle'
+    | '/$locale/_main/products/$handle'
+    | '/$locale/_main/sellers/$handle'
+    | '/$locale/_main/user/addresses'
+    | '/$locale/_main/user/messages'
+    | '/$locale/_main/user/orders'
+    | '/$locale/_main/user/register'
+    | '/$locale/_main/user/returns'
+    | '/$locale/_main/user/settings'
+    | '/$locale/_main/user/'
+    | '/$locale/_main/order-group/$id/confirmed'
+    | '/$locale/_main/order/$id/confirmed'
+    | '/$locale/_main/user/orders/$id'
+    | '/$locale/_main/user/orders/$id/request-success'
+    | '/$locale/_main/user/orders/$id/return'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LocaleRoute: typeof LocaleRouteWithChildren
   SdkProbeRoute: typeof SdkProbeRoute
+  ApiRevalidateRoute: typeof ApiRevalidateRoute
   ApiSpikePostRoute: typeof ApiSpikePostRoute
 }
 
@@ -127,12 +429,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SdkProbeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$locale/': {
-      id: '/$locale/'
-      path: '/'
-      fullPath: '/$locale/'
-      preLoaderRoute: typeof LocaleIndexRouteImport
+    '/$locale/_main': {
+      id: '/$locale/_main'
+      path: ''
+      fullPath: '/$locale'
+      preLoaderRoute: typeof LocaleMainRouteImport
       parentRoute: typeof LocaleRoute
+    }
+    '/$locale/checkout': {
+      id: '/$locale/checkout'
+      path: '/checkout'
+      fullPath: '/$locale/checkout'
+      preLoaderRoute: typeof LocaleCheckoutRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/api/revalidate': {
+      id: '/api/revalidate'
+      path: '/api/revalidate'
+      fullPath: '/api/revalidate'
+      preLoaderRoute: typeof ApiRevalidateRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/spike-post': {
       id: '/api/spike-post'
@@ -141,24 +457,284 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSpikePostRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$locale/products/$handle': {
-      id: '/$locale/products/$handle'
+    '/$locale/_main/': {
+      id: '/$locale/_main/'
+      path: '/'
+      fullPath: '/$locale/'
+      preLoaderRoute: typeof LocaleMainIndexRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/cart': {
+      id: '/$locale/_main/cart'
+      path: '/cart'
+      fullPath: '/$locale/cart'
+      preLoaderRoute: typeof LocaleMainCartRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/categories': {
+      id: '/$locale/_main/categories'
+      path: '/categories'
+      fullPath: '/$locale/categories'
+      preLoaderRoute: typeof LocaleMainCategoriesRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/forgot-password': {
+      id: '/$locale/_main/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/$locale/forgot-password'
+      preLoaderRoute: typeof LocaleMainForgotPasswordRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/login': {
+      id: '/$locale/_main/login'
+      path: '/login'
+      fullPath: '/$locale/login'
+      preLoaderRoute: typeof LocaleMainLoginRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/register': {
+      id: '/$locale/_main/register'
+      path: '/register'
+      fullPath: '/$locale/register'
+      preLoaderRoute: typeof LocaleMainRegisterRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/reset-password': {
+      id: '/$locale/_main/reset-password'
+      path: '/reset-password'
+      fullPath: '/$locale/reset-password'
+      preLoaderRoute: typeof LocaleMainResetPasswordRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/user': {
+      id: '/$locale/_main/user'
+      path: '/user'
+      fullPath: '/$locale/user'
+      preLoaderRoute: typeof LocaleMainUserRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/categories/$category': {
+      id: '/$locale/_main/categories/$category'
+      path: '/$category'
+      fullPath: '/$locale/categories/$category'
+      preLoaderRoute: typeof LocaleMainCategoriesCategoryRouteImport
+      parentRoute: typeof LocaleMainCategoriesRoute
+    }
+    '/$locale/_main/collections/$handle': {
+      id: '/$locale/_main/collections/$handle'
+      path: '/collections/$handle'
+      fullPath: '/$locale/collections/$handle'
+      preLoaderRoute: typeof LocaleMainCollectionsHandleRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/products/$handle': {
+      id: '/$locale/_main/products/$handle'
       path: '/products/$handle'
       fullPath: '/$locale/products/$handle'
-      preLoaderRoute: typeof LocaleProductsHandleRouteImport
-      parentRoute: typeof LocaleRoute
+      preLoaderRoute: typeof LocaleMainProductsHandleRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/sellers/$handle': {
+      id: '/$locale/_main/sellers/$handle'
+      path: '/sellers/$handle'
+      fullPath: '/$locale/sellers/$handle'
+      preLoaderRoute: typeof LocaleMainSellersHandleRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/user/': {
+      id: '/$locale/_main/user/'
+      path: '/'
+      fullPath: '/$locale/user/'
+      preLoaderRoute: typeof LocaleMainUserIndexRouteImport
+      parentRoute: typeof LocaleMainUserRoute
+    }
+    '/$locale/_main/user/addresses': {
+      id: '/$locale/_main/user/addresses'
+      path: '/addresses'
+      fullPath: '/$locale/user/addresses'
+      preLoaderRoute: typeof LocaleMainUserAddressesRouteImport
+      parentRoute: typeof LocaleMainUserRoute
+    }
+    '/$locale/_main/user/messages': {
+      id: '/$locale/_main/user/messages'
+      path: '/messages'
+      fullPath: '/$locale/user/messages'
+      preLoaderRoute: typeof LocaleMainUserMessagesRouteImport
+      parentRoute: typeof LocaleMainUserRoute
+    }
+    '/$locale/_main/user/orders': {
+      id: '/$locale/_main/user/orders'
+      path: '/orders'
+      fullPath: '/$locale/user/orders'
+      preLoaderRoute: typeof LocaleMainUserOrdersRouteImport
+      parentRoute: typeof LocaleMainUserRoute
+    }
+    '/$locale/_main/user/register': {
+      id: '/$locale/_main/user/register'
+      path: '/register'
+      fullPath: '/$locale/user/register'
+      preLoaderRoute: typeof LocaleMainUserRegisterRouteImport
+      parentRoute: typeof LocaleMainUserRoute
+    }
+    '/$locale/_main/user/returns': {
+      id: '/$locale/_main/user/returns'
+      path: '/returns'
+      fullPath: '/$locale/user/returns'
+      preLoaderRoute: typeof LocaleMainUserReturnsRouteImport
+      parentRoute: typeof LocaleMainUserRoute
+    }
+    '/$locale/_main/user/settings': {
+      id: '/$locale/_main/user/settings'
+      path: '/settings'
+      fullPath: '/$locale/user/settings'
+      preLoaderRoute: typeof LocaleMainUserSettingsRouteImport
+      parentRoute: typeof LocaleMainUserRoute
+    }
+    '/$locale/_main/order-group/$id/confirmed': {
+      id: '/$locale/_main/order-group/$id/confirmed'
+      path: '/order-group/$id/confirmed'
+      fullPath: '/$locale/order-group/$id/confirmed'
+      preLoaderRoute: typeof LocaleMainOrderGroupIdConfirmedRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/order/$id/confirmed': {
+      id: '/$locale/_main/order/$id/confirmed'
+      path: '/order/$id/confirmed'
+      fullPath: '/$locale/order/$id/confirmed'
+      preLoaderRoute: typeof LocaleMainOrderIdConfirmedRouteImport
+      parentRoute: typeof LocaleMainRoute
+    }
+    '/$locale/_main/user/orders/$id': {
+      id: '/$locale/_main/user/orders/$id'
+      path: '/$id'
+      fullPath: '/$locale/user/orders/$id'
+      preLoaderRoute: typeof LocaleMainUserOrdersIdRouteImport
+      parentRoute: typeof LocaleMainUserOrdersRoute
+    }
+    '/$locale/_main/user/orders/$id/request-success': {
+      id: '/$locale/_main/user/orders/$id/request-success'
+      path: '/request-success'
+      fullPath: '/$locale/user/orders/$id/request-success'
+      preLoaderRoute: typeof LocaleMainUserOrdersIdRequestSuccessRouteImport
+      parentRoute: typeof LocaleMainUserOrdersIdRoute
+    }
+    '/$locale/_main/user/orders/$id/return': {
+      id: '/$locale/_main/user/orders/$id/return'
+      path: '/return'
+      fullPath: '/$locale/user/orders/$id/return'
+      preLoaderRoute: typeof LocaleMainUserOrdersIdReturnRouteImport
+      parentRoute: typeof LocaleMainUserOrdersIdRoute
     }
   }
 }
 
+interface LocaleMainCategoriesRouteChildren {
+  LocaleMainCategoriesCategoryRoute: typeof LocaleMainCategoriesCategoryRoute
+}
+
+const LocaleMainCategoriesRouteChildren: LocaleMainCategoriesRouteChildren = {
+  LocaleMainCategoriesCategoryRoute: LocaleMainCategoriesCategoryRoute,
+}
+
+const LocaleMainCategoriesRouteWithChildren =
+  LocaleMainCategoriesRoute._addFileChildren(LocaleMainCategoriesRouteChildren)
+
+interface LocaleMainUserOrdersIdRouteChildren {
+  LocaleMainUserOrdersIdRequestSuccessRoute: typeof LocaleMainUserOrdersIdRequestSuccessRoute
+  LocaleMainUserOrdersIdReturnRoute: typeof LocaleMainUserOrdersIdReturnRoute
+}
+
+const LocaleMainUserOrdersIdRouteChildren: LocaleMainUserOrdersIdRouteChildren =
+  {
+    LocaleMainUserOrdersIdRequestSuccessRoute:
+      LocaleMainUserOrdersIdRequestSuccessRoute,
+    LocaleMainUserOrdersIdReturnRoute: LocaleMainUserOrdersIdReturnRoute,
+  }
+
+const LocaleMainUserOrdersIdRouteWithChildren =
+  LocaleMainUserOrdersIdRoute._addFileChildren(
+    LocaleMainUserOrdersIdRouteChildren,
+  )
+
+interface LocaleMainUserOrdersRouteChildren {
+  LocaleMainUserOrdersIdRoute: typeof LocaleMainUserOrdersIdRouteWithChildren
+}
+
+const LocaleMainUserOrdersRouteChildren: LocaleMainUserOrdersRouteChildren = {
+  LocaleMainUserOrdersIdRoute: LocaleMainUserOrdersIdRouteWithChildren,
+}
+
+const LocaleMainUserOrdersRouteWithChildren =
+  LocaleMainUserOrdersRoute._addFileChildren(LocaleMainUserOrdersRouteChildren)
+
+interface LocaleMainUserRouteChildren {
+  LocaleMainUserAddressesRoute: typeof LocaleMainUserAddressesRoute
+  LocaleMainUserMessagesRoute: typeof LocaleMainUserMessagesRoute
+  LocaleMainUserOrdersRoute: typeof LocaleMainUserOrdersRouteWithChildren
+  LocaleMainUserRegisterRoute: typeof LocaleMainUserRegisterRoute
+  LocaleMainUserReturnsRoute: typeof LocaleMainUserReturnsRoute
+  LocaleMainUserSettingsRoute: typeof LocaleMainUserSettingsRoute
+  LocaleMainUserIndexRoute: typeof LocaleMainUserIndexRoute
+}
+
+const LocaleMainUserRouteChildren: LocaleMainUserRouteChildren = {
+  LocaleMainUserAddressesRoute: LocaleMainUserAddressesRoute,
+  LocaleMainUserMessagesRoute: LocaleMainUserMessagesRoute,
+  LocaleMainUserOrdersRoute: LocaleMainUserOrdersRouteWithChildren,
+  LocaleMainUserRegisterRoute: LocaleMainUserRegisterRoute,
+  LocaleMainUserReturnsRoute: LocaleMainUserReturnsRoute,
+  LocaleMainUserSettingsRoute: LocaleMainUserSettingsRoute,
+  LocaleMainUserIndexRoute: LocaleMainUserIndexRoute,
+}
+
+const LocaleMainUserRouteWithChildren = LocaleMainUserRoute._addFileChildren(
+  LocaleMainUserRouteChildren,
+)
+
+interface LocaleMainRouteChildren {
+  LocaleMainCartRoute: typeof LocaleMainCartRoute
+  LocaleMainCategoriesRoute: typeof LocaleMainCategoriesRouteWithChildren
+  LocaleMainForgotPasswordRoute: typeof LocaleMainForgotPasswordRoute
+  LocaleMainLoginRoute: typeof LocaleMainLoginRoute
+  LocaleMainRegisterRoute: typeof LocaleMainRegisterRoute
+  LocaleMainResetPasswordRoute: typeof LocaleMainResetPasswordRoute
+  LocaleMainUserRoute: typeof LocaleMainUserRouteWithChildren
+  LocaleMainIndexRoute: typeof LocaleMainIndexRoute
+  LocaleMainCollectionsHandleRoute: typeof LocaleMainCollectionsHandleRoute
+  LocaleMainProductsHandleRoute: typeof LocaleMainProductsHandleRoute
+  LocaleMainSellersHandleRoute: typeof LocaleMainSellersHandleRoute
+  LocaleMainOrderGroupIdConfirmedRoute: typeof LocaleMainOrderGroupIdConfirmedRoute
+  LocaleMainOrderIdConfirmedRoute: typeof LocaleMainOrderIdConfirmedRoute
+}
+
+const LocaleMainRouteChildren: LocaleMainRouteChildren = {
+  LocaleMainCartRoute: LocaleMainCartRoute,
+  LocaleMainCategoriesRoute: LocaleMainCategoriesRouteWithChildren,
+  LocaleMainForgotPasswordRoute: LocaleMainForgotPasswordRoute,
+  LocaleMainLoginRoute: LocaleMainLoginRoute,
+  LocaleMainRegisterRoute: LocaleMainRegisterRoute,
+  LocaleMainResetPasswordRoute: LocaleMainResetPasswordRoute,
+  LocaleMainUserRoute: LocaleMainUserRouteWithChildren,
+  LocaleMainIndexRoute: LocaleMainIndexRoute,
+  LocaleMainCollectionsHandleRoute: LocaleMainCollectionsHandleRoute,
+  LocaleMainProductsHandleRoute: LocaleMainProductsHandleRoute,
+  LocaleMainSellersHandleRoute: LocaleMainSellersHandleRoute,
+  LocaleMainOrderGroupIdConfirmedRoute: LocaleMainOrderGroupIdConfirmedRoute,
+  LocaleMainOrderIdConfirmedRoute: LocaleMainOrderIdConfirmedRoute,
+}
+
+const LocaleMainRouteWithChildren = LocaleMainRoute._addFileChildren(
+  LocaleMainRouteChildren,
+)
+
 interface LocaleRouteChildren {
-  LocaleIndexRoute: typeof LocaleIndexRoute
-  LocaleProductsHandleRoute: typeof LocaleProductsHandleRoute
+  LocaleMainRoute: typeof LocaleMainRouteWithChildren
+  LocaleCheckoutRoute: typeof LocaleCheckoutRoute
 }
 
 const LocaleRouteChildren: LocaleRouteChildren = {
-  LocaleIndexRoute: LocaleIndexRoute,
-  LocaleProductsHandleRoute: LocaleProductsHandleRoute,
+  LocaleMainRoute: LocaleMainRouteWithChildren,
+  LocaleCheckoutRoute: LocaleCheckoutRoute,
 }
 
 const LocaleRouteWithChildren =
@@ -168,6 +744,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LocaleRoute: LocaleRouteWithChildren,
   SdkProbeRoute: SdkProbeRoute,
+  ApiRevalidateRoute: ApiRevalidateRoute,
   ApiSpikePostRoute: ApiSpikePostRoute,
 }
 export const routeTree = rootRouteImport

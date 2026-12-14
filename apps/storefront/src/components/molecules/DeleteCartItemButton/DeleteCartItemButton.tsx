@@ -1,5 +1,3 @@
-"use client"
-
 import { Button } from '@/components/atoms/Button/Button';
 import { BinIcon } from "@/icons"
 import { useCartContext } from "@/components/providers"

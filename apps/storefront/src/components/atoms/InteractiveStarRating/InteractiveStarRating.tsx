@@ -1,4 +1,3 @@
-"use client"
 import { StarIcon } from "@/icons"
 import { useState } from "react"
 import { cn } from "@/lib/utils"

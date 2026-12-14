@@ -1,18 +1,14 @@
-import { Outlet, createFileRoute, notFound } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
-import { loadCountryCodes } from '@/features/regions'
+import { LocaleShell, cartQueryOptions, listCountryCodes } from '@/features/shell';
 
 export const Route = createFileRoute('/$locale')({
-  beforeLoad: async ({ context, params }) => {
-    const countryCodes = await loadCountryCodes(context.queryClient)
-
+  loader: ({ context }) => context.queryClient.ensureQueryData(cartQueryOptions()),
+  beforeLoad: async ({ params }) => {
+    const countryCodes = await listCountryCodes()
     if (!countryCodes.includes(params.locale)) {
-      throw notFound()
+      throw redirect({ to: '/' })
     }
   },
-  component: LocaleLayout,
-})
-
-export function LocaleLayout() {
-  return <Outlet />
-}
+  component: LocaleShell,
+});

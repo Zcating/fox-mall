@@ -1,6 +1,6 @@
 import { convertToLocale } from "@/lib/helpers/money"
 import { HttpTypes } from "@medusajs/types"
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 export const Item = ({
   item,
   currencyCode,

@@ -1,6 +1,4 @@
-"use client"
-
-import { useParams } from "next/navigation"
+import { useParams } from "@/lib/navigation"
 import { ReactNode, Suspense } from "react"
 
 // useParams() suspends while a route below has unknown params, so the nav renders

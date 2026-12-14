@@ -1,7 +1,7 @@
 import { HomeProductsCarousel } from '@/components/organisms/HomeProductsCarousel/HomeProductsCarousel';
 import { Product } from "@/types/product"
 
-export const HomeProductSection = async ({
+export const HomeProductSection = ({
   heading,
   locale = process.env.NEXT_PUBLIC_DEFAULT_REGION || "pl",
   products = [],

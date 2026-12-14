@@ -1,10 +1,8 @@
-'use client';
-
 import { useState } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import Link from "@/components/molecules/LocalizedLink/LocalizedLink";
+import { useRouter, useSearchParams } from "@/lib/navigation";
 import { FieldError, FieldValues, FormProvider, useForm, useFormContext } from 'react-hook-form';
 
 import { Button } from '@/components/atoms/Button/Button';

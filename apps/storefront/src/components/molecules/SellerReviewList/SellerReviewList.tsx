@@ -1,8 +1,6 @@
-"use client"
-
 import { OrdersPagination } from '@/components/organisms/OrdersPagination/OrdersPagination';
 import { SellerReview } from "../SellerReview/SellerReview"
-import { useSearchParams } from "next/navigation"
+import { useSearchParams } from "@/lib/navigation"
 
 const LIMIT = 10
 

@@ -1,56 +1,47 @@
-import { HttpTypes } from '@medusajs/types';
-import { cacheLife, cacheTag } from 'next/cache';
+import { createServerFn } from '@tanstack/react-start';
+import { queryOptions } from '@tanstack/react-query';
+import { listRegionsImpl, retrieveRegionImpl, getRegionImpl, listCountryCodesImpl } from './regions.server';
 
-import medusaError from '@/lib/helpers/medusa-error';
+const listRegionsServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }: { data: unknown }) => listRegionsImpl(...((data ?? []) as Parameters<typeof listRegionsImpl>)));
 
-import { sdk } from '../client';
-import { CACHE_TAGS, cacheFailedRead } from './cache-tags';
+export const listRegions = (...args: Parameters<typeof listRegionsImpl>) =>
+  listRegionsServer({ data: args as unknown[] }) as ReturnType<typeof listRegionsImpl>;
 
-export const listRegions = async (): Promise<HttpTypes.StoreRegion[]> => {
-  'use cache';
-  cacheLife('hours');
-  cacheTag(CACHE_TAGS.regions);
+const retrieveRegionServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => retrieveRegionImpl(...(data as Parameters<typeof retrieveRegionImpl>)));
 
-  return sdk.store.regions
-    .query({ fetchOptions: { cache: 'no-store' } })
-    .then(({ regions }) => regions)
-    .catch(() => {
-      cacheFailedRead();
-      return [] as HttpTypes.StoreRegion[];
-    });
-};
+export const retrieveRegion = (...args: Parameters<typeof retrieveRegionImpl>) =>
+  retrieveRegionServer({ data: args as unknown[] }) as ReturnType<typeof retrieveRegionImpl>;
 
-export const retrieveRegion = async (id: string) => {
-  'use cache';
-  cacheLife('hours');
-  cacheTag(CACHE_TAGS.regions);
+const getRegionServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => getRegionImpl(...(data as Parameters<typeof getRegionImpl>)));
 
-  return sdk.store.regions.$id
-    .query({ $id: id, fetchOptions: { cache: 'no-store' } })
-    .then(({ region }) => region)
-    .catch(medusaError);
-};
+export const getRegion = (...args: Parameters<typeof getRegionImpl>) =>
+  getRegionServer({ data: args as unknown[] }) as ReturnType<typeof getRegionImpl>;
 
-export const getRegion = async (countryCode: string) => {
-  try {
-    const regions = await listRegions();
+const listCountryCodesServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => listCountryCodesImpl(...(data as Parameters<typeof listCountryCodesImpl>)));
 
-    const regionMap = new Map<string, HttpTypes.StoreRegion>();
-    regions.forEach(region => {
-      region.countries?.forEach(c => {
-        regionMap.set(c?.iso_2 ?? '', region);
-      });
-    });
+export const listCountryCodes = (...args: Parameters<typeof listCountryCodesImpl>) =>
+  listCountryCodesServer({ data: args as unknown[] }) as ReturnType<typeof listCountryCodesImpl>;
 
-    return regionMap.get(countryCode) ?? regionMap.get('us');
-  } catch (e) {
-    return null;
-  }
-};
+export const regionsQueryKey = () => ['storefront', 'regions'] as const;
 
-export const listCountryCodes = async (): Promise<string[]> => {
-  const regions = await listRegions().catch(() => [] as HttpTypes.StoreRegion[]);
-  return regions.flatMap(region =>
-    (region.countries ?? []).map(country => country.iso_2).filter((code): code is string => !!code)
-  );
-};
+export const regionsQueryOptions = () =>
+  queryOptions({
+    queryKey: regionsQueryKey(),
+    queryFn: () => listRegions(),
+    staleTime: 5 * 60_000,
+  });
+
+export const regionQueryOptions = (countryCode: string) =>
+  queryOptions({
+    queryKey: ['storefront', 'region', countryCode],
+    queryFn: () => getRegion(countryCode),
+    staleTime: 5 * 60_000,
+  });

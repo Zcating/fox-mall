@@ -1,206 +1,114 @@
-'use server';
+import { createServerFn } from '@tanstack/react-start';
+import { queryOptions } from '@tanstack/react-query';
+import { retrieveOrderGroupImpl, retrieveOrderImpl, createReturnRequestImpl, getReturnsImpl, retriveReturnMethodsImpl, listOrdersImpl, createTransferRequestImpl, acceptTransferRequestImpl, declineTransferRequestImpl, retrieveReturnReasonsImpl } from './orders.server';
 
-import { HttpTypes } from '@medusajs/types';
+const retrieveOrderGroupServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => retrieveOrderGroupImpl(...(data as Parameters<typeof retrieveOrderGroupImpl>)));
 
-import { SellerDTO } from '@fox-mall/types';
+export const retrieveOrderGroup = (...args: Parameters<typeof retrieveOrderGroupImpl>) =>
+  retrieveOrderGroupServer({ data: args as unknown[] }) as ReturnType<typeof retrieveOrderGroupImpl>;
 
-import { sdk } from '../client';
-import medusaError from '../helpers/medusa-error';
-import { getAuthHeaders, getCacheOptions } from './cookies';
+const retrieveOrderServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => retrieveOrderImpl(...(data as Parameters<typeof retrieveOrderImpl>)));
 
-// TODO: legacy returns endpoints — migrate when the returns module lands
-type LooseRoute = {
-  query: <T = unknown>(i?: never) => Promise<T>;
-  mutate: <T = unknown>(i?: never) => Promise<T>;
-  delete: <T = unknown>(i?: never) => Promise<T>;
-} & { [k: string]: LooseRoute };
-const storeLoose = sdk.store as unknown as LooseRoute;
+export const retrieveOrder = (...args: Parameters<typeof retrieveOrderImpl>) =>
+  retrieveOrderServer({ data: args as unknown[] }) as ReturnType<typeof retrieveOrderImpl>;
 
-export const retrieveOrderGroup = async (id: string) => {
-  return (
-    sdk.store.orderGroups.$id.query({
-      $id: id,
-      fetchOptions: {
-        headers: { ...(await getAuthHeaders()) },
-        cache: 'no-cache'
-      }
-    } as never) as unknown as Promise<{ order_group: Record<string, unknown> }>
-  )
-    .then(({ order_group }) => order_group)
-    .catch(err => medusaError(err));
-};
+const createReturnRequestServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => createReturnRequestImpl(...(data as Parameters<typeof createReturnRequestImpl>)));
 
-export const retrieveOrder = async (id: string) => {
-  const next = {
-    ...(await getCacheOptions('orders'))
-  };
+export const createReturnRequest = (...args: Parameters<typeof createReturnRequestImpl>) =>
+  createReturnRequestServer({ data: args as unknown[] }) as ReturnType<typeof createReturnRequestImpl>;
 
-  return (
-    sdk.store.orders.$id.query({
-      $id: id,
-      fields:
-        '*payment_collections.payments,*items,*items.metadata,*items.variant,*items.product,*seller,*order_group',
-      fetchOptions: {
-        headers: { ...(await getAuthHeaders()) },
-        next,
-        cache: 'force-cache'
-      }
-    } as never) as unknown as Promise<
-      HttpTypes.StoreOrderResponse & { seller: SellerDTO }
-    >
-  )
-    .then(({ order }) => order)
-    .catch(err => medusaError(err));
-};
+const getReturnsServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => getReturnsImpl(...(data as Parameters<typeof getReturnsImpl>)));
 
-export const createReturnRequest = async (data: Record<string, unknown>) => {
-  const response = await storeLoose.returnRequest
-    .mutate<{ order_return_request: { id: string } }>({
-      ...data,
-      fetchOptions: { headers: { ...(await getAuthHeaders()) } }
-    } as never)
-    .catch(err => medusaError(err));
+export const getReturns = (...args: Parameters<typeof getReturnsImpl>) =>
+  getReturnsServer({ data: args as unknown[] }) as ReturnType<typeof getReturnsImpl>;
 
-  return response;
-};
+const retriveReturnMethodsServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => retriveReturnMethodsImpl(...(data as Parameters<typeof retriveReturnMethodsImpl>)));
 
-export const getReturns = async () => {
-  return storeLoose.returnRequest
-    .query<{
-      order_return_requests: Array<
-        { line_items: Array<{ created_at: string; reason_id?: string }> } & Record<
-          string,
-          unknown
-        >
-      >;
-    }>({
-      fields: '*line_items.reason_id',
-      fetchOptions: {
-        headers: { ...(await getAuthHeaders()) },
-        cache: 'force-cache'
-      }
-    } as never)
-    .then(res => res)
-    .catch(err => medusaError(err));
-};
+export const retriveReturnMethods = (...args: Parameters<typeof retriveReturnMethodsImpl>) =>
+  retriveReturnMethodsServer({ data: args as unknown[] }) as ReturnType<typeof retriveReturnMethodsImpl>;
 
-export const retriveReturnMethods = async (order_id: string) => {
-  return storeLoose.shippingOptions.return
-    .query<{ shipping_options: Array<Record<string, unknown>> }>({
-      order_id,
-      fetchOptions: {
-        headers: { ...(await getAuthHeaders()) },
-        cache: 'no-cache'
-      }
-    } as never)
-    .then(({ shipping_options }) => shipping_options)
-    .catch(() => []);
-};
+const listOrdersServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => listOrdersImpl(...(data as Parameters<typeof listOrdersImpl>)));
 
-export const listOrders = async (
-  limit: number = 10,
-  offset: number = 0,
-  filters?: Record<string, unknown>
-) => {
-  const next = {
-    ...(await getCacheOptions('orders'))
-  };
+export const listOrders = (...args: Parameters<typeof listOrdersImpl>) =>
+  listOrdersServer({ data: args as unknown[] }) as ReturnType<typeof listOrdersImpl>;
 
-  return (
-    sdk.store.orders.query({
-      limit,
-      offset,
-      order: '-created_at',
-      fields:
-        '*items,+items.metadata,*items.variant,*items.product,*seller,*order_group,shipping_total,total,created_at',
-      ...filters,
-      fetchOptions: {
-        headers: { ...(await getAuthHeaders()) },
-        next,
-        cache: 'no-cache'
-      }
-    } as never) as unknown as Promise<{
-      orders: Array<
-        HttpTypes.StoreOrder & {
-          seller: { id: string; name: string };
-          order_group: { id: string };
-        }
-      >;
-    }>
-  )
-    .then(({ orders }) => orders.filter(order => order.order_group))
-    .catch(err => medusaError(err));
-};
+const acceptTransferRequestServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => acceptTransferRequestImpl(...(data as Parameters<typeof acceptTransferRequestImpl>)));
 
-export const createTransferRequest = async (
-  state: {
-    success: boolean;
-    error: string | null;
-    order: HttpTypes.StoreOrder | null;
-  },
-  formData: FormData
-): Promise<{
-  success: boolean;
-  error: string | null;
-  order: HttpTypes.StoreOrder | null;
-}> => {
-  const id = formData.get('order_id') as string;
+export const acceptTransferRequest = (...args: Parameters<typeof acceptTransferRequestImpl>) =>
+  acceptTransferRequestServer({ data: args as unknown[] }) as ReturnType<typeof acceptTransferRequestImpl>;
 
-  if (!id) {
-    return { success: false, error: 'Order ID is required', order: null };
-  }
+const declineTransferRequestServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => declineTransferRequestImpl(...(data as Parameters<typeof declineTransferRequestImpl>)));
 
-  const headers = { ...(await getAuthHeaders()) };
+export const declineTransferRequest = (...args: Parameters<typeof declineTransferRequestImpl>) =>
+  declineTransferRequestServer({ data: args as unknown[] }) as ReturnType<typeof declineTransferRequestImpl>;
 
-  return await (
-    sdk.store.orders.$id.transfer.request.mutate({
-      $id: id,
-      fetchOptions: { headers }
-    } as never) as unknown as Promise<{ order: HttpTypes.StoreOrder }>
-  )
-    .then(({ order }) => ({ success: true, error: null, order }))
-    .catch(err => ({ success: false, error: err.message, order: null }));
-};
+const retrieveReturnReasonsServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => retrieveReturnReasonsImpl(...(data as Parameters<typeof retrieveReturnReasonsImpl>)));
 
-export const acceptTransferRequest = async (id: string, token: string) => {
-  const headers = { ...(await getAuthHeaders()) };
+export const retrieveReturnReasons = (...args: Parameters<typeof retrieveReturnReasonsImpl>) =>
+  retrieveReturnReasonsServer({ data: args as unknown[] }) as ReturnType<typeof retrieveReturnReasonsImpl>;
 
-  return await (
-    sdk.store.orders.$id.transfer.accept.mutate({
-      $id: id,
-      token,
-      fetchOptions: { headers }
-    } as never) as unknown as Promise<{ order: HttpTypes.StoreOrder }>
-  )
-    .then(({ order }) => ({ success: true, error: null, order }))
-    .catch(err => ({ success: false, error: err.message, order: null }));
-};
+const createTransferRequestServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => createTransferRequestImpl(data as FormData));
 
-export const declineTransferRequest = async (id: string, token: string) => {
-  const headers = { ...(await getAuthHeaders()) };
+export const createTransferRequest = (formData: FormData) => createTransferRequestServer({ data: formData });
 
-  return await (
-    sdk.store.orders.$id.transfer.decline.mutate({
-      $id: id,
-      token,
-      fetchOptions: { headers }
-    } as never) as unknown as Promise<{ order: HttpTypes.StoreOrder }>
-  )
-    .then(({ order }) => ({ success: true, error: null, order }))
-    .catch(err => ({ success: false, error: err.message, order: null }));
-};
+export const orderQueryOptions = (id: string) =>
+  queryOptions({
+    queryKey: ['storefront', 'order', id],
+    queryFn: () => retrieveOrder(id),
+    staleTime: 0,
+  });
 
-export const retrieveReturnReasons = async () => {
-  return (
-    sdk.store.returnReasons.query({
-      fetchOptions: {
-        headers: { ...(await getAuthHeaders()) },
-        cache: 'force-cache'
-      }
-    } as never) as unknown as Promise<{
-      return_reasons: Array<HttpTypes.StoreReturnReason>;
-    }>
-  )
-    .then(({ return_reasons }) => return_reasons)
-    .catch(err => medusaError(err));
-};
+export const orderGroupQueryOptions = (id: string) =>
+  queryOptions({
+    queryKey: ['storefront', 'order-group', id],
+    queryFn: () => retrieveOrderGroup(id),
+    staleTime: 0,
+  });
+
+export const ordersQueryOptions = (limit?: number, offset?: number) =>
+  queryOptions({
+    queryKey: ['storefront', 'orders', limit, offset],
+    queryFn: () => listOrders(limit, offset),
+    staleTime: 0,
+  });
+
+export const returnReasonsQueryOptions = () =>
+  queryOptions({
+    queryKey: ['storefront', 'return-reasons'],
+    queryFn: () => retrieveReturnReasons(),
+    staleTime: 5 * 60_000,
+  });
+
+export const returnMethodsQueryOptions = (orderId: string) =>
+  queryOptions({
+    queryKey: ['storefront', 'return-methods', orderId],
+    queryFn: () => retriveReturnMethods(orderId),
+    staleTime: 0,
+  });
+
+export const returnsQueryOptions = () =>
+  queryOptions({
+    queryKey: ['storefront', 'returns'],
+    queryFn: () => getReturns(),
+    staleTime: 0,
+  });

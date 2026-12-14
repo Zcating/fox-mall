@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 
-import Image from 'next/image';
+import Image from "@/components/atoms/StoreImage/StoreImage";
 
 import { Divider } from '@/components/atoms/Divider/Divider';
 import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedLink';

@@ -1,5 +1,3 @@
-'use client';
-
 import { Input } from '@/components/atoms/Input/Input';
 import { Accordion } from '@/components/molecules/Accordion/Accordion';
 import { FilterCheckboxOption } from '@/components/molecules/FilterCheckboxOption/FilterCheckboxOption';

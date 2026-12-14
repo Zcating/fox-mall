@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from 'date-fns';
 
-export const ProductPostedDate = async ({
+export const ProductPostedDate = ({
   posted,
 }: {
   posted: string | null;

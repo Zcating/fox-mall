@@ -1,10 +1,8 @@
-'use client';
-
 import { useState } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ClientError } from '@fox-mall/client';
-import Link from 'next/link';
+import Link from "@/components/molecules/LocalizedLink/LocalizedLink";
 import { FieldError, FormProvider, useForm, useFormContext } from 'react-hook-form';
 
 import { Button } from '@/components/atoms/Button/Button';

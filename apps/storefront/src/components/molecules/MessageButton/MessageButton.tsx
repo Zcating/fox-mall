@@ -1,5 +1,3 @@
-"use client"
-
 import { Badge } from '@/components/atoms/Badge/Badge';
 import { MessageIcon } from "@/icons"
 import LocalizedClientLink from "../LocalizedLink/LocalizedLink"

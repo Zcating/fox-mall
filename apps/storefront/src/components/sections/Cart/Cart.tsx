@@ -1,5 +1,3 @@
-'use client';
-
 import { Button } from '@/components/atoms/Button/Button';
 import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedLink';
 import { CartEmpty } from '@/components/organisms/CartEmpty/CartEmpty';

@@ -1,12 +1,14 @@
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Chat } from "../Chat/Chat"
-import { retrieveCustomer } from "@/lib/data/customer"
+import { useQuery } from '@tanstack/react-query';
+
+import { customerQueryOptions } from '@/lib/data/customer'
 import { OrderParcelItems } from "@/components/molecules/OrderParcelItems/OrderParcelItems"
 import { OrderParcelStatus } from "@/components/molecules/OrderParcelStatus/OrderParcelStatus"
 import { OrderParcelActions } from "@/components/molecules/OrderParcelActions/OrderParcelActions"
 
-export const OrderParcels = async ({ orders }: { orders: any[] }) => {
-  const user = await retrieveCustomer()
+export const OrderParcels = ({ orders }: { orders: any[] }) => {
+  const { data: user } = useQuery(customerQueryOptions())
 
   return (
     <>

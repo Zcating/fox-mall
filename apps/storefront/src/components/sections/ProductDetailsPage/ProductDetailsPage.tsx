@@ -1,61 +1,68 @@
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import type { HttpTypes } from '@medusajs/types';
+
+import type { Product } from '@/types/product';
+
+import { NotFoundView } from '@/components/molecules/NotFoundView/NotFoundView';
 import { ProductDetails } from '@/components/organisms/ProductDetails/ProductDetails';
 import { ProductGallery } from '@/components/organisms/ProductGallery/ProductGallery';
-import { listProducts } from "@/lib/data/products"
-import { listOffers } from "@/lib/data/offers"
-import { retrieveCustomer } from "@/lib/data/customer"
-import { StoreOffer } from "@/lib/helpers/buybox"
-import { HomeProductSection } from "../HomeProductSection/HomeProductSection"
-import NotFound from "@/app/not-found"
+import { customerQueryOptions } from '@/lib/data/customer';
+import { offersQueryOptions } from '@/lib/data/offers';
+import { productDetailQueryOptions } from '@/lib/data/products';
+import { StoreOffer } from '@/lib/helpers/buybox';
 
-export const ProductDetailsPage = async ({
-  handle,
-  locale,
-}: {
-  handle: string
-  locale: string
-}) => {
-  const userPromise = retrieveCustomer()
+import { HomeProductSection } from '../HomeProductSection/HomeProductSection';
 
-  const prod = await listProducts({
-    countryCode: locale,
-    queryParams: { handle: [handle], limit: 1 },
-  }).then(({ response }) => response.products[0])
+type ProductWithSeller = HttpTypes.StoreProduct & {
+  seller?: { store_status?: string; products?: Product[] };
+};
 
-  if (!prod) return null
+export const ProductDetailsPage = ({ handle, locale }: { handle: string; locale: string }) => {
+  const { data: product } = useSuspenseQuery(productDetailQueryOptions(handle, locale));
 
-  if (prod.seller?.store_status === "SUSPENDED") {
-    return NotFound()
+  if (!product) return null;
+
+  if (product.seller?.store_status === 'SUSPENDED') {
+    return <NotFoundView />;
   }
 
-  const [{ offers }, user] = await Promise.all([
-    listOffers({ productId: prod.id, countryCode: locale }),
-    userPromise,
-  ])
+  return <ProductDetailsContent product={product} locale={locale} />;
+};
+
+function ProductDetailsContent({
+  product,
+  locale,
+}: {
+  product: ProductWithSeller;
+  locale: string;
+}) {
+  const { data: offers } = useSuspenseQuery(offersQueryOptions({ productId: product.id, countryCode: locale }));
+  const { data: user } = useQuery(customerQueryOptions());
 
   return (
     <>
       <div className="flex flex-col md:flex-row lg:gap-12" data-testid="product-details-page">
         <div className="md:w-1/2 md:px-2" data-testid="product-gallery-container">
-          <ProductGallery images={prod?.images || []} />
+          <ProductGallery images={product.images || []} />
         </div>
         <div className="md:w-1/2 md:px-2" data-testid="product-details-container">
           <ProductDetails
-            product={prod}
+            product={product}
             locale={locale}
-            offers={offers as StoreOffer[]}
-            user={user}
+            offers={offers.offers as StoreOffer[]}
+            user={user ?? null}
           />
         </div>
       </div>
       <div className="my-8">
         <HomeProductSection
           heading="Similar items"
-          products={prod.seller?.products}
+          products={product.seller?.products}
           locale={locale}
         />
       </div>
     </>
-  )
+  );
 }
 
 export const ProductDetailsPageSkeleton = () => (
@@ -71,4 +78,4 @@ export const ProductDetailsPageSkeleton = () => (
       <div className="h-64 w-full animate-pulse rounded-sm border bg-component-secondary" />
     </div>
   </div>
-)
+);

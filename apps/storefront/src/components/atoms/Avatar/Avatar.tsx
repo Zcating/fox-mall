@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 import { ProfileIcon } from "@/icons"
 
 interface AvatarProps {

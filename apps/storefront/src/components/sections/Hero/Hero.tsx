@@ -1,8 +1,8 @@
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 
 import tailwindConfig from "../../../../tailwind.config"
 import { ArrowRightIcon } from "@/icons"
-import Link from "next/link"
+import Link from "@/components/molecules/LocalizedLink/LocalizedLink"
 
 type HeroProps = {
   image: string

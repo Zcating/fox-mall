@@ -1,5 +1,3 @@
-"use client"
-
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Badge } from '@/components/atoms/Badge/Badge';
 import { Card } from '@/components/atoms/Card/Card';
@@ -10,7 +8,7 @@ import { Heading } from "@medusajs/ui"
 import { format } from "date-fns"
 import { useEffect, useRef, useState } from "react"
 import { Chat } from "../Chat/Chat"
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 import { convertToLocale } from "@/lib/helpers/money"
 import { StepProgressBar } from "@/components/cells/StepProgressBar/StepProgressBar"
 

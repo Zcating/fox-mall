@@ -1,11 +1,9 @@
-'use client';
-
 import { useCallback, useEffect, useState } from 'react';
 
 import { RadioGroup } from '@headlessui/react';
 import { CheckCircleSolid, CreditCard } from '@medusajs/icons';
 import { Container, Heading, Text } from '@medusajs/ui';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from "@/lib/navigation";
 
 import { Button } from '@/components/atoms/Button/Button';
 import ErrorMessage from '@/components/molecules/ErrorMessage/ErrorMessage';

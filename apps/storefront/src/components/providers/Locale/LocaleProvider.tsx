@@ -1,5 +1,3 @@
-"use client"
-
 import { createContext, PropsWithChildren, useContext, useEffect } from "react"
 
 import { toHreflang } from "@/lib/helpers/hreflang"

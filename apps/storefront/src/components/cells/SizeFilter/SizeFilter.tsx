@@ -1,10 +1,9 @@
-"use client"
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Accordion } from '@/components/molecules/Accordion/Accordion';
 import { SelectField } from '@/components/molecules/SelectField/SelectField';
 import useFilters from "@/hooks/useFilters"
 import useUpdateSearchParams from "@/hooks/useUpdateSearchParams"
-import { useSearchParams } from "next/navigation"
+import { useSearchParams } from "@/lib/navigation"
 
 const sizeType = [
   { label: "US", value: "us" },

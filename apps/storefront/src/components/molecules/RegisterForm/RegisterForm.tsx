@@ -1,4 +1,3 @@
-"use client"
 import {
   FieldError,
   FieldValues,
@@ -13,7 +12,7 @@ import { registerFormSchema, RegisterFormData } from "./schema"
 import { signup } from "@/lib/data/customer"
 import { useState } from "react"
 import { Container } from "@medusajs/ui"
-import Link from "next/link"
+import Link from "@/components/molecules/LocalizedLink/LocalizedLink"
 import { PasswordValidator } from "@/components/cells/PasswordValidator/PasswordValidator"
 import { toast } from "@/lib/helpers/toast"
 

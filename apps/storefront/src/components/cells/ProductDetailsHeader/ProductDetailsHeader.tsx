@@ -1,5 +1,3 @@
-"use client"
-
 import { useState } from "react"
 import { Button } from '@/components/atoms/Button/Button';
 import { HttpTypes } from "@medusajs/types"

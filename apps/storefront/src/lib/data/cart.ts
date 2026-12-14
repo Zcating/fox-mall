@@ -1,529 +1,123 @@
-'use server';
-
-import { HttpTypes } from '@medusajs/types';
-import { revalidatePath, revalidateTag } from 'next/cache';
-import { redirect } from 'next/navigation';
-
-import medusaError from '@/lib/helpers/medusa-error';
-import { parseVariantIdsFromError } from '@/lib/helpers/parse-variant-error';
-
-import { sdk } from '../client';
-import {
-  getAuthHeaders,
-  getCacheOptions,
-  getCacheTag,
-  getCartId,
-  removeCartId,
-  setCartId
-} from './cookies';
-import { getRegion } from './regions';
-
-export async function retrieveCart(cartId?: string) {
-  const id = cartId || (await getCartId());
-
-  if (!id) {
-    return null;
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  return await sdk.store.carts.$id
-    .query({
-      $id: id,
-      fields:
-        '*items,*region, *items.product, *items.variant, *items.variant.options,' +
-        '*items.thumbnail, *items.metadata, +items.total, *promotions, +shipping_methods.name, *items.offer, *items.offer.seller' +
-        '',
-      fetchOptions: { headers, cache: 'no-cache' }
-    })
-    .then(({ cart }) => cart)
-    .catch(error => {
-      console.error('Failed to retrieve cart', error);
-      return null;
-    });
-}
-
-export async function getOrSetCart(countryCode: string) {
-  const region = await getRegion(countryCode);
-
-  if (!region) {
-    throw new Error(`Region not found for country code: ${countryCode}`);
-  }
-
-  let cart = await retrieveCart();
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  if (!cart) {
-    const cartResp = await sdk.store.carts.mutate({
-      region_id: region.id,
-      fetchOptions: { headers }
-    });
-    cart = cartResp.cart;
-
-    await setCartId(cart.id);
-  }
-
-  if (cart && cart?.region_id !== region.id) {
-    await sdk.store.carts.$id.mutate({
-      $id: cart.id,
-      region_id: region.id,
-      fetchOptions: { headers }
-    });
-  }
-
-  return cart;
-}
-
-export async function updateCart(data: HttpTypes.StoreUpdateCart) {
-  const cartId = await getCartId();
-
-  if (!cartId) {
-    throw new Error('No existing cart found, please create one before updating');
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  return await sdk.store.carts.$id
-    .mutate({ $id: cartId, ...data, fetchOptions: { headers } })
-    .then(async ({ cart }) => {
-      const cartCacheTag = await getCacheTag('carts');
-      await revalidateTag(cartCacheTag, { expire: 0 });
-      return cart;
-    })
-    .catch(medusaError);
-}
-
-// Line-item actions return the refreshed cart instead of revalidating: carts are
-// never in the data cache, and a revalidate inside a Server Action re-renders the
-// whole current route on every quantity change.
-export async function addToCart({
-  offerId,
-  quantity,
-  countryCode
-}: {
-  offerId: string;
-  quantity: number;
-  countryCode: string;
-}) {
-  if (!offerId) {
-    throw new Error('Missing offer ID when adding to cart');
-  }
-
-  const cart = await getOrSetCart(countryCode);
-
-  if (!cart) {
-    throw new Error('Error retrieving or creating cart');
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  // Line items are offer-scoped: the same variant sold by two sellers are two
-  // distinct offers and two distinct lines. Dedup by the offer stamped on
-  // `metadata.offer_id` (requested by `retrieveCart`).
-  const currentItem = cart.items?.find(
-    item => item.metadata?.offer_id === offerId
-  );
-
-  if (currentItem) {
-    await sdk.store.carts.$id.lineItems.$lineId
-      .mutate({
-        $id: cart.id,
-        $lineId: currentItem.id,
-        quantity: currentItem.quantity + quantity,
-        fetchOptions: { headers }
-      })
-      .catch(medusaError);
-  } else {
-    await (sdk.store.carts.$id.lineItems
-      .mutate({
-        $id: cart.id,
-        offer_id: offerId,
-        quantity,
-        fetchOptions: { headers }
-      } as never) as unknown as Promise<{ cart: HttpTypes.StoreCart }>)
-      .catch(medusaError);
-  }
-
-  return retrieveCart(cart.id);
-}
-
-export async function updateLineItem({ lineId, quantity }: { lineId: string; quantity: number }) {
-  if (!lineId) {
-    throw new Error('Missing lineItem ID when updating line item');
-  }
-
-  const cartId = await getCartId();
-
-  if (!cartId) {
-    throw new Error('Missing cart ID when updating line item');
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  await sdk.store.carts.$id.lineItems.$lineId
-    .mutate({
-      $id: cartId,
-      $lineId: lineId,
-      quantity,
-      fetchOptions: { headers }
-    })
-    .catch(medusaError);
-
-  return retrieveCart(cartId);
-}
-
-export async function deleteLineItem(lineId: string) {
-  if (!lineId) {
-    throw new Error('Missing lineItem ID when deleting line item');
-  }
-
-  const cartId = await getCartId();
-
-  if (!cartId) {
-    throw new Error('Missing cart ID when deleting line item');
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  await sdk.store.carts.$id.lineItems.$lineId
-    .delete({ $id: cartId, $lineId: lineId, fetchOptions: { headers } })
-    .catch(medusaError);
-
-  return retrieveCart(cartId);
-}
-
-export async function setShippingMethod({
-  cartId,
-  shippingMethodId
-}: {
-  cartId: string;
-  shippingMethodId: string;
-}) {
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  const res = await sdk.store.carts.$id.shippingMethods
-    .mutate({ $id: cartId, option_id: shippingMethodId, fetchOptions: { headers } })
-    .then(data => ({ ok: true, error: null, data }))
-    .catch(error => ({ ok: false, error, data: null }));
-
-  const cartCacheTag = await getCacheTag('carts');
-  revalidateTag(cartCacheTag, { expire: 0 });
-
-  return res;
-}
-
-export async function initiatePaymentSession(
-  cart: HttpTypes.StoreCart,
-  data: {
-    provider_id: string;
-    context?: Record<string, unknown>;
-  }
-) {
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  try {
-    let paymentCollection = cart.payment_collection;
-
-    if (!paymentCollection) {
-      const { payment_collection } = await sdk.store.paymentCollections.mutate({
-        cart_id: cart.id,
-        fetchOptions: { headers }
-      });
-      paymentCollection = payment_collection;
-    }
-
-    const resp = await sdk.store.paymentCollections.$id.paymentSessions.mutate({
-      $id: paymentCollection.id,
-      provider_id: data.provider_id,
-      ...(data.context ? { context: data.context } : {}),
-      fetchOptions: { headers }
-    });
-
-    const cartCacheTag = await getCacheTag('carts');
-    revalidateTag(cartCacheTag, { expire: 0 });
-
-    return resp;
-  } catch (error) {
-    return medusaError(error);
-  }
-}
-
-export async function applyPromotions(codes: string[]) {
-  const cartId = await getCartId();
-
-  if (!cartId) {
-    return { success: false, error: "No existing cart found" }
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  try {
-    const { cart } = await sdk.store.carts.$id.mutate({
-      $id: cartId,
-      promo_codes: codes,
-      fetchOptions: { headers }
-    })
-    const cartCacheTag = await getCacheTag("carts")
-    revalidateTag(cartCacheTag, { expire: 0 })
-    // @ts-ignore
-    const applied = cart.promotions?.some((promotion: any) =>
-      codes.includes(promotion.code)
-    )
-    return { success: true, applied }
-  } catch (error: any) {
-    const errorMessage =
-      error?.response?.data?.message ||
-      error?.message ||
-      "Failed to apply promotion code"
-    return { success: false, error: errorMessage }
-  }
-}
-
-export async function removeShippingMethod(shippingMethodId: string) {
-  const cartId = await getCartId();
-
-  if (!cartId) {
-    throw new Error('No existing cart found');
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  return ((sdk.store.carts.$id.shippingMethods as unknown as { delete: (i: never) => unknown })
-    .delete({
-      $id: cartId,
-      shipping_method_ids: [shippingMethodId],
-      fetchOptions: { headers }
-    } as never) as unknown as Promise<{ cart: HttpTypes.StoreCart }>)
-    .then(async () => {
-      const cartCacheTag = await getCacheTag('carts');
-      revalidateTag(cartCacheTag, { expire: 0 });
-    })
-    .catch(medusaError);
-}
-
-export async function deletePromotionCode(promoId: string) {
-  const cartId = await getCartId();
-
-  if (!cartId) {
-    throw new Error('No existing cart found');
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  return ((sdk.store.carts.$id.promotions as unknown as { delete: (i: never) => unknown })
-    .delete({
-      $id: cartId,
-      promo_codes: [promoId],
-      fetchOptions: { headers }
-    } as never) as unknown as Promise<{ cart: HttpTypes.StoreCart }>)
-    .then(async () => {
-      const cartCacheTag = await getCacheTag('carts');
-      revalidateTag(cartCacheTag, { expire: 0 });
-    })
-    .catch(medusaError);
-}
-
-export async function setAddresses(currentState: unknown, formData: FormData) {
-  try {
-    if (!formData) {
-      throw new Error('No form data found when setting addresses');
-    }
-    const cartId = getCartId();
-    if (!cartId) {
-      throw new Error('No existing cart found when setting addresses');
-    }
-
-    const data = {
-      shipping_address: {
-        first_name: formData.get('shipping_address.first_name'),
-        last_name: formData.get('shipping_address.last_name'),
-        address_1: formData.get('shipping_address.address_1'),
-        address_2: '',
-        company: formData.get('shipping_address.company'),
-        postal_code: formData.get('shipping_address.postal_code'),
-        city: formData.get('shipping_address.city'),
-        country_code: formData.get('shipping_address.country_code'),
-        province: formData.get('shipping_address.province'),
-        phone: formData.get('shipping_address.phone')
-      },
-      email: formData.get('email')
-    } as any;
-
-    data.billing_address = data.shipping_address;
-
-    await updateCart(data);
-    await revalidatePath('/cart');
-  } catch (e: any) {
-    return e.message;
-  }
-}
-
-export async function placeOrder(locale: string, cartId?: string) {
-  const id = cartId || (await getCartId());
-
-  if (!id) {
-    throw new Error('No existing cart found when placing an order');
-  }
-
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-
-  const res = await sdk.store.carts.$id.complete
-    .mutate({ $id: id, fetchOptions: { headers } })
-    .then(data => ({ ok: true, error: null, data: data as any }))
-    .catch(error => ({ ok: false, error, data: null as any }));
-
-  const cartCacheTag = await getCacheTag('carts');
-  revalidateTag(cartCacheTag, { expire: 0 });
-
-  if (res.data?.order_group) {
-    revalidatePath('/user/reviews');
-    revalidatePath('/user/orders');
-    removeCartId();
-    redirect(`/${locale}/order-group/${res.data.order_group.id}/confirmed`);
-  }
-
-  return res;
-}
-
-export async function updateRegion(countryCode: string, currentPath: string) {
-  const cartId = await getCartId();
-  const region = await getRegion(countryCode);
-
-  if (!region) {
-    throw new Error(`Region not found for country code: ${countryCode}`);
-  }
-
-  if (cartId) {
-    await updateCart({ region_id: region.id });
-    const cartCacheTag = await getCacheTag('carts');
-    revalidateTag(cartCacheTag, { expire: 0 });
-  }
-
-  const regionCacheTag = await getCacheTag('regions');
-  revalidateTag(regionCacheTag, { expire: 0 });
-
-  const productsCacheTag = await getCacheTag('products');
-  revalidateTag(productsCacheTag, { expire: 0 });
-
-  redirect(`/${countryCode}${currentPath}`);
-}
-
-export async function updateRegionWithValidation(
-  countryCode: string,
-  currentPath: string
-): Promise<{ removedItems: string[]; newPath: string }> {
-  const cartId = await getCartId();
-  const region = await getRegion(countryCode);
-
-  if (!region) {
-    throw new Error(`Region not found for country code: ${countryCode}`);
-  }
-
-  let removedItems: string[] = [];
-
-  if (cartId) {
-    const headers = {
-      ...(await getAuthHeaders())
-    };
-
-    try {
-      await updateCart({ region_id: region.id });
-    } catch (error: any) {
-      if (!error?.message?.includes('do not have a price')) {
-        throw error;
-      }
-
-      const problematicVariantIds = parseVariantIdsFromError(error.message);
-
-      if (!problematicVariantIds.length) {
-        throw new Error('Failed to parse variant IDs from error');
-      }
-
-      try {
-        const { cart } = await sdk.store.carts.$id.query({
-          $id: cartId,
-          fields: '*items',
-          fetchOptions: { headers, cache: 'no-cache' }
-        });
-
-        for (const variantId of problematicVariantIds) {
-          const item = cart?.items?.find(item => item.variant_id === variantId);
-          if (item) {
-            try {
-              await sdk.store.carts.$id.lineItems.$lineId.delete({
-                $id: cart.id,
-                $lineId: item.id,
-                fetchOptions: { headers }
-              });
-              removedItems.push(item.product_title || 'Unknown product');
-            } catch (deleteError) {
-              // ignore individual delete failures and continue removing the rest
-            }
-          }
-        }
-
-        if (removedItems.length > 0) {
-          await updateCart({ region_id: region.id });
-        }
-      } catch (fetchError) {
-        throw new Error('Failed to handle incompatible cart items');
-      }
-    }
-
-    const cartCacheTag = await getCacheTag('carts');
-    revalidateTag(cartCacheTag, { expire: 0 });
-  }
-
-  const regionCacheTag = await getCacheTag('regions');
-  revalidateTag(regionCacheTag, { expire: 0 });
-
-  const productsCacheTag = await getCacheTag('products');
-  revalidateTag(productsCacheTag, { expire: 0 });
-
-  return {
-    removedItems,
-    newPath: `/${countryCode}${currentPath}`
-  };
-}
-
-export async function listCartOptions() {
-  const cartId = await getCartId();
-  const headers = {
-    ...(await getAuthHeaders())
-  };
-  const next = {
-    ...(await getCacheOptions('shippingOptions'))
-  };
-
-  return await (sdk.store.shippingOptions.query({
-    cart_id: cartId,
-    fetchOptions: { headers, next, cache: 'force-cache' }
-  } as never) as unknown as Promise<{
-    shipping_options: HttpTypes.StoreCartShippingOption[];
-  }>);
-}
+import { createServerFn } from '@tanstack/react-start';
+import { queryOptions } from '@tanstack/react-query';
+import { retrieveCartImpl, getOrSetCartImpl, updateCartImpl, addToCartImpl, updateLineItemImpl, deleteLineItemImpl, setShippingMethodImpl, initiatePaymentSessionImpl, applyPromotionsImpl, removeShippingMethodImpl, deletePromotionCodeImpl, setAddressesImpl, placeOrderImpl, updateRegionImpl, updateRegionWithValidationImpl, listCartOptionsImpl } from './cart.server';
+
+const retrieveCartServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => retrieveCartImpl(...(data as Parameters<typeof retrieveCartImpl>)));
+
+export const retrieveCart = (...args: Parameters<typeof retrieveCartImpl>) =>
+  retrieveCartServer({ data: args as unknown[] }) as ReturnType<typeof retrieveCartImpl>;
+
+const getOrSetCartServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => getOrSetCartImpl(...(data as Parameters<typeof getOrSetCartImpl>)));
+
+export const getOrSetCart = (...args: Parameters<typeof getOrSetCartImpl>) =>
+  getOrSetCartServer({ data: args as unknown[] }) as ReturnType<typeof getOrSetCartImpl>;
+
+const updateCartServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => updateCartImpl(...(data as Parameters<typeof updateCartImpl>)));
+
+export const updateCart = (...args: Parameters<typeof updateCartImpl>) =>
+  updateCartServer({ data: args as unknown[] }) as ReturnType<typeof updateCartImpl>;
+
+const addToCartServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => addToCartImpl(...(data as Parameters<typeof addToCartImpl>)));
+
+export const addToCart = (...args: Parameters<typeof addToCartImpl>) =>
+  addToCartServer({ data: args as unknown[] }) as ReturnType<typeof addToCartImpl>;
+
+const updateLineItemServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => updateLineItemImpl(...(data as Parameters<typeof updateLineItemImpl>)));
+
+export const updateLineItem = (...args: Parameters<typeof updateLineItemImpl>) =>
+  updateLineItemServer({ data: args as unknown[] }) as ReturnType<typeof updateLineItemImpl>;
+
+const deleteLineItemServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => deleteLineItemImpl(...(data as Parameters<typeof deleteLineItemImpl>)));
+
+export const deleteLineItem = (...args: Parameters<typeof deleteLineItemImpl>) =>
+  deleteLineItemServer({ data: args as unknown[] }) as ReturnType<typeof deleteLineItemImpl>;
+
+const setShippingMethodServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => setShippingMethodImpl(...(data as Parameters<typeof setShippingMethodImpl>)));
+
+export const setShippingMethod = (...args: Parameters<typeof setShippingMethodImpl>) =>
+  setShippingMethodServer({ data: args as unknown[] }) as ReturnType<typeof setShippingMethodImpl>;
+
+const initiatePaymentSessionServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => initiatePaymentSessionImpl(...(data as Parameters<typeof initiatePaymentSessionImpl>)));
+
+export const initiatePaymentSession = (...args: Parameters<typeof initiatePaymentSessionImpl>) =>
+  initiatePaymentSessionServer({ data: args as unknown[] }) as ReturnType<typeof initiatePaymentSessionImpl>;
+
+const applyPromotionsServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => applyPromotionsImpl(...(data as Parameters<typeof applyPromotionsImpl>)));
+
+export const applyPromotions = (...args: Parameters<typeof applyPromotionsImpl>) =>
+  applyPromotionsServer({ data: args as unknown[] }) as ReturnType<typeof applyPromotionsImpl>;
+
+const removeShippingMethodServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => removeShippingMethodImpl(...(data as Parameters<typeof removeShippingMethodImpl>)));
+
+export const removeShippingMethod = (...args: Parameters<typeof removeShippingMethodImpl>) =>
+  removeShippingMethodServer({ data: args as unknown[] }) as ReturnType<typeof removeShippingMethodImpl>;
+
+const deletePromotionCodeServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => deletePromotionCodeImpl(...(data as Parameters<typeof deletePromotionCodeImpl>)));
+
+export const deletePromotionCode = (...args: Parameters<typeof deletePromotionCodeImpl>) =>
+  deletePromotionCodeServer({ data: args as unknown[] }) as ReturnType<typeof deletePromotionCodeImpl>;
+
+const placeOrderServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => placeOrderImpl(...(data as Parameters<typeof placeOrderImpl>)));
+
+export const placeOrder = (...args: Parameters<typeof placeOrderImpl>) =>
+  placeOrderServer({ data: args as unknown[] }) as ReturnType<typeof placeOrderImpl>;
+
+const updateRegionServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => updateRegionImpl(...(data as Parameters<typeof updateRegionImpl>)));
+
+export const updateRegion = (...args: Parameters<typeof updateRegionImpl>) =>
+  updateRegionServer({ data: args as unknown[] }) as ReturnType<typeof updateRegionImpl>;
+
+const updateRegionWithValidationServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => updateRegionWithValidationImpl(...(data as Parameters<typeof updateRegionWithValidationImpl>)));
+
+export const updateRegionWithValidation = (...args: Parameters<typeof updateRegionWithValidationImpl>) =>
+  updateRegionWithValidationServer({ data: args as unknown[] }) as ReturnType<typeof updateRegionWithValidationImpl>;
+
+const listCartOptionsServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => listCartOptionsImpl(...(data as Parameters<typeof listCartOptionsImpl>)));
+
+export const listCartOptions = (...args: Parameters<typeof listCartOptionsImpl>) =>
+  listCartOptionsServer({ data: args as unknown[] }) as ReturnType<typeof listCartOptionsImpl>;
+
+const setAddressesServer = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(({ data }) => setAddressesImpl(data as FormData));
+
+export const setAddresses = (formData: FormData) => setAddressesServer({ data: formData });
+
+export const cartQueryKey = () => ['storefront', 'cart'] as const;
+
+export const cartQueryOptions = () =>
+  queryOptions({
+    queryKey: cartQueryKey(),
+    queryFn: () => retrieveCart(),
+    staleTime: 0,
+  });

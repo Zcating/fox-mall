@@ -1,5 +1,3 @@
-"use client"
-
 import { loadStripe } from "@stripe/stripe-js"
 import React from "react"
 import { HttpTypes } from "@medusajs/types"

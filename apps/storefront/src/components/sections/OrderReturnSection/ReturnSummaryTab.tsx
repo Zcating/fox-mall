@@ -1,7 +1,7 @@
 import { Button } from '@/components/atoms/Button/Button';
 import { Card } from '@/components/atoms/Card/Card';
 import { convertToLocale } from "@/lib/helpers/money"
-import Image from "next/image"
+import Image from "@/components/atoms/StoreImage/StoreImage"
 
 export const ReturnSummaryTab = ({
   selectedItems,

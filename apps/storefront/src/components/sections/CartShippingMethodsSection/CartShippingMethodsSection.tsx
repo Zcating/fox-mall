@@ -1,5 +1,3 @@
-'use client';
-
 import { Fragment, useEffect, useState, useTransition, type FC } from 'react';
 
 import { Listbox, Transition } from '@headlessui/react';
@@ -7,7 +5,7 @@ import { CheckCircleSolid, ChevronUpDown, Loader } from '@medusajs/icons';
 import type { HttpTypes } from '@medusajs/types';
 import { clx, Heading, Text } from '@medusajs/ui';
 import clsx from 'clsx';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from "@/lib/navigation";
 
 import { Button } from '@/components/atoms/Button/Button';
 import ErrorMessage from '@/components/molecules/ErrorMessage/ErrorMessage';

@@ -1,0 +1,62 @@
+import { HttpTypes } from '@medusajs/types';
+import { sdk } from '@/lib/client';
+
+interface CategoriesProps {
+  query?: Record<string, unknown>;
+}
+
+export const listCategoriesImpl = async ({ query }: Partial<CategoriesProps> = {}) => {
+
+  const limit = query?.limit || 100;
+
+  const allCategories = await (sdk.store.productCategories
+    .query({
+      fields: 'id,handle,name,rank,metadata,parent_category_id,description,*category_children',
+      include_descendants_tree: true,
+      include_ancestors_tree: true,
+      limit,
+      ...query,
+      fetchOptions: { cache: 'no-store' }
+    } as never) as unknown as Promise<{ product_categories: HttpTypes.StoreProductCategory[] }>)
+    .then(({ product_categories }) => product_categories)
+    .catch(() => {
+      return [] as HttpTypes.StoreProductCategory[];
+    });
+
+  const parentCategories = allCategories.filter(cat => !cat.parent_category_id);
+
+  const mainCategories = parentCategories.flatMap(parent => parent.category_children || []);
+
+  const mainCategoriesWithChildren = mainCategories.map(mainCat => {
+    const children = allCategories.filter(cat => cat.parent_category_id === mainCat.id);
+
+    if (children.length > 0) {
+      return {
+        ...mainCat,
+        category_children: children
+      };
+    }
+
+    return mainCat;
+  });
+
+  return {
+    parentCategories,
+    categories: mainCategoriesWithChildren
+  };
+};
+
+export const getCategoryByHandleImpl = async (categoryHandle: string) => {
+
+  return (sdk.store.productCategories
+    .query({
+      fields: 'id,name,handle,parent_category_id,*category_children',
+      handle: categoryHandle,
+      include_descendants_tree: true,
+      fetchOptions: { cache: 'no-store' }
+    } as never) as unknown as Promise<HttpTypes.StoreProductCategoryListResponse>)
+    .then(({ product_categories }) => product_categories[0] ?? null)
+    .catch(() => {
+      return null;
+    });
+};

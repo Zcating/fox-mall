@@ -1,4 +1,3 @@
-"use client"
 import { Button } from '@/components/atoms/Button/Button';
 import { Card } from '@/components/atoms/Card/Card';
 import { HttpTypes } from "@medusajs/types"

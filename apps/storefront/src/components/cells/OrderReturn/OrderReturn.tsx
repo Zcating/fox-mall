@@ -1,7 +1,5 @@
-"use client"
-
 import { Button } from '@/components/atoms/Button/Button';
-import Link from "next/link"
+import Link from "@/components/molecules/LocalizedLink/LocalizedLink"
 
 export const OrderReturn = ({ order }: { order: any }) => {
   return (

@@ -1,5 +1,3 @@
-"use client"
-
 import { Button } from '@/components/atoms/Button/Button';
 import { UserNavigation } from '@/components/molecules/UserNavigation/UserNavigation';
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
@@ -10,7 +8,7 @@ import { ReturnSummaryTab } from "./ReturnSummaryTab"
 import { ReturnMethodsTab } from "./ReturnMethodsTab"
 import { StepProgressBar } from "@/components/cells/StepProgressBar/StepProgressBar"
 import { createReturnRequest } from "@/lib/data/orders"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/lib/navigation"
 
 export const OrderReturnSection = ({
   order,

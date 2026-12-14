@@ -1,5 +1,3 @@
-"use client"
-
 import ErrorMessage from "@/components/molecules/ErrorMessage/ErrorMessage"
 import { useLocale } from "@/components/providers/Locale/LocaleProvider"
 import { isManual, isStripe } from "../../../lib/constants"

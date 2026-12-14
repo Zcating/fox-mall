@@ -1,5 +1,3 @@
-"use client"
-
 import { HttpTypes } from "@medusajs/types"
 
 import { Chip } from '@/components/atoms/Chip/Chip';

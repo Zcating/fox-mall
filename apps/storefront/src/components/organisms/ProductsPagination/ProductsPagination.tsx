@@ -1,4 +1,3 @@
-'use client';
 import { Pagination } from '@/components/cells/Pagination/Pagination';
 import { usePagination } from '@/hooks/usePagination';
 
