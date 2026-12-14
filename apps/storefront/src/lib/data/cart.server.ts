@@ -87,11 +87,7 @@ export async function updateCartImpl(data: HttpTypes.StoreUpdateCart) {
 
   return await sdk.store.carts.$id
     .mutate({ $id: cartId, ...data, fetchOptions: { headers } })
-    .then(async ({ cart }) => {
-      const cartCacheTag = await getCacheTag('carts');
-      await revalidateTag(cartCacheTag, { expire: 0 });
-      return cart;
-    })
+    .then(({ cart }) => cart)
     .catch(medusaError);
 }
 
@@ -365,7 +361,6 @@ export async function setAddressesImpl(currentState: unknown, formData: FormData
     data.billing_address = data.shipping_address;
 
     await updateCartImpl(data);
-    await revalidatePath('/cart');
   } catch (e: any) {
     return e.message;
   }

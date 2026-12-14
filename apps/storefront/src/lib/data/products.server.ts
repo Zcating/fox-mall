@@ -116,10 +116,10 @@ export const listProductsImpl = async ({
   return queryProducts({
     category_id,
     collection_id,
-    limit,
     offset,
     region_id: region.id,
     ...queryParams,
+    limit,
   })
     .then(({ products, count }) => {
       const nextPage = count > offset + limit ? pageParam + 1 : null;

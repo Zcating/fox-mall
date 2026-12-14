@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -32,18 +32,24 @@ export const StoreImage = forwardRef<HTMLImageElement, StoreImageProps>(function
     className,
     sizes,
     loading,
+    onError,
     ...rest
   },
   ref,
 ) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
   if (!src) {
     return null;
   }
 
+  const failed = failedSrc === src;
+  const resolvedSrc = failed ? '/images/placeholder.svg' : src;
+
   return (
     <img
       ref={ref}
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       width={fill ? undefined : width}
       height={fill ? undefined : height}
@@ -52,6 +58,12 @@ export const StoreImage = forwardRef<HTMLImageElement, StoreImageProps>(function
       fetchPriority={priority ? 'high' : undefined}
       decoding="async"
       className={fill ? cn('absolute inset-0 h-full w-full object-cover', className) : className}
+      onError={(event) => {
+        if (!failed && src !== '/images/placeholder.svg') {
+          setFailedSrc(src);
+        }
+        onError?.(event);
+      }}
       {...rest}
     />
   );
