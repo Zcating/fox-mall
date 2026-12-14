@@ -1,74 +1,78 @@
 import { createServerFn } from '@tanstack/react-start';
 import { queryOptions } from '@tanstack/react-query';
 import { signupImpl, loginImpl, signoutImpl, transferCartImpl, retrieveCustomerImpl, updateCustomerImpl, addCustomerAddressImpl, deleteCustomerAddressImpl, updateCustomerAddressImpl, updateCustomerPasswordImpl, sendResetPasswordEmailImpl } from './customer.server';
+import { asServerResult } from './server-result';
 
 const signoutServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => signoutImpl(...(data as Parameters<typeof signoutImpl>)));
+  .handler(({ data }) => asServerResult(signoutImpl(...(data as Parameters<typeof signoutImpl>))));
 
 export const signout = (...args: Parameters<typeof signoutImpl>) =>
   signoutServer({ data: args as unknown[] }) as ReturnType<typeof signoutImpl>;
 
 const transferCartServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => transferCartImpl(...(data as Parameters<typeof transferCartImpl>)));
+  .handler(({ data }) => asServerResult(transferCartImpl(...(data as Parameters<typeof transferCartImpl>))));
 
 export const transferCart = (...args: Parameters<typeof transferCartImpl>) =>
   transferCartServer({ data: args as unknown[] }) as ReturnType<typeof transferCartImpl>;
 
 const retrieveCustomerServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => retrieveCustomerImpl(...(data as Parameters<typeof retrieveCustomerImpl>)));
+  .handler(({ data }) => asServerResult(retrieveCustomerImpl(...(data as Parameters<typeof retrieveCustomerImpl>))));
 
 export const retrieveCustomer = (...args: Parameters<typeof retrieveCustomerImpl>) =>
   retrieveCustomerServer({ data: args as unknown[] }) as ReturnType<typeof retrieveCustomerImpl>;
 
 const updateCustomerServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => updateCustomerImpl(...(data as Parameters<typeof updateCustomerImpl>)));
+  .handler(({ data }) => asServerResult(updateCustomerImpl(...(data as Parameters<typeof updateCustomerImpl>))));
 
 export const updateCustomer = (...args: Parameters<typeof updateCustomerImpl>) =>
   updateCustomerServer({ data: args as unknown[] }) as ReturnType<typeof updateCustomerImpl>;
 
 const deleteCustomerAddressServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => deleteCustomerAddressImpl(...(data as Parameters<typeof deleteCustomerAddressImpl>)));
+  .handler(({ data }) => asServerResult(deleteCustomerAddressImpl(...(data as Parameters<typeof deleteCustomerAddressImpl>))));
 
 export const deleteCustomerAddress = (...args: Parameters<typeof deleteCustomerAddressImpl>) =>
   deleteCustomerAddressServer({ data: args as unknown[] }) as ReturnType<typeof deleteCustomerAddressImpl>;
 
 const updateCustomerPasswordServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => updateCustomerPasswordImpl(...(data as Parameters<typeof updateCustomerPasswordImpl>)));
+  .handler(({ data }) => asServerResult(updateCustomerPasswordImpl(...(data as Parameters<typeof updateCustomerPasswordImpl>))));
 
 export const updateCustomerPassword = (...args: Parameters<typeof updateCustomerPasswordImpl>) =>
   updateCustomerPasswordServer({ data: args as unknown[] }) as ReturnType<typeof updateCustomerPasswordImpl>;
 
 const sendResetPasswordEmailServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => sendResetPasswordEmailImpl(...(data as Parameters<typeof sendResetPasswordEmailImpl>)));
+  .handler(({ data }) => asServerResult(sendResetPasswordEmailImpl(...(data as Parameters<typeof sendResetPasswordEmailImpl>))));
 
 export const sendResetPasswordEmail = (...args: Parameters<typeof sendResetPasswordEmailImpl>) =>
   sendResetPasswordEmailServer({ data: args as unknown[] }) as ReturnType<typeof sendResetPasswordEmailImpl>;
 
 const signupServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => signupImpl(data as FormData));
+  .handler(({ data }) => asServerResult(signupImpl(data as FormData)));
 
 export const signup = (formData: FormData) => signupServer({ data: formData });
 
 const loginServer = createServerFn({ method: 'POST' })
-  .handler(({ data }) => loginImpl(data as FormData));
+  .validator((input: unknown) => input)
+  .handler(({ data }) => asServerResult(loginImpl(data as FormData)));
 
 export const login = (formData: FormData) => loginServer({ data: formData });
 
 const addCustomerAddressServer = createServerFn({ method: 'POST' })
-  .handler(({ data }) => addCustomerAddressImpl(data as FormData));
+  .validator((input: unknown) => input)
+  .handler(({ data }) => asServerResult(addCustomerAddressImpl(data as FormData)));
 
 export const addCustomerAddress = (formData: FormData) => addCustomerAddressServer({ data: formData });
 
 const updateCustomerAddressServer = createServerFn({ method: 'POST' })
-  .handler(({ data }) => updateCustomerAddressImpl(data as FormData));
+  .validator((input: unknown) => input)
+  .handler(({ data }) => asServerResult(updateCustomerAddressImpl(data as FormData)));
 
 export const updateCustomerAddress = (formData: FormData) => updateCustomerAddressServer({ data: formData });
 

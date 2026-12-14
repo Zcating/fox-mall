@@ -1,5 +1,5 @@
 import { HttpTypes } from '@medusajs/types';
-import { SellerDTO } from '@fox-mall/types';
+import { OrderGroupDTO, SellerDTO } from '@fox-mall/types';
 import { sdk } from '../client';
 import medusaError from '../helpers/medusa-error';
 import { getAuthHeaders, getCacheOptions } from './cookies';
@@ -12,6 +12,10 @@ type LooseRoute = {
 } & { [k: string]: LooseRoute };
 const storeLoose = sdk.store as unknown as LooseRoute;
 
+type StoreOrderGroup = OrderGroupDTO & {
+  orders?: HttpTypes.StoreOrder[];
+};
+
 export const retrieveOrderGroupImpl = async (id: string) => {
   return (
     sdk.store.orderGroups.$id.query({
@@ -20,7 +24,7 @@ export const retrieveOrderGroupImpl = async (id: string) => {
         headers: { ...(await getAuthHeaders()) },
         cache: 'no-cache'
       }
-    } as never) as unknown as Promise<{ order_group: Record<string, unknown> }>
+    } as never) as unknown as Promise<{ order_group: StoreOrderGroup }>
   )
     .then(({ order_group }) => order_group)
     .catch(err => medusaError(err));
@@ -119,7 +123,7 @@ export const listOrdersImpl = async (
       orders: Array<
         HttpTypes.StoreOrder & {
           seller: { id: string; name: string };
-          order_group: { id: string };
+          order_group: { id: string; created_at?: string; display_id?: number };
         }
       >;
     }>
@@ -129,11 +133,6 @@ export const listOrdersImpl = async (
 };
 
 export const createTransferRequestImpl = async (
-  state: {
-    success: boolean;
-    error: string | null;
-    order: HttpTypes.StoreOrder | null;
-  },
   formData: FormData
 ): Promise<{
   success: boolean;

@@ -18,6 +18,6 @@ export function ActiveCategory({
 }
 
 function ResolvedCategory({ render }: { render: (category?: string) => ReactNode }) {
-  const { category } = useParams<{ category?: string }>()
+  const { category } = useParams() as { category?: string }
   return render(category)
 }

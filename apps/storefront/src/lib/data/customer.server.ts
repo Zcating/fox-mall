@@ -123,12 +123,9 @@ export async function loginImpl(formData: FormData) {
 export async function signoutImpl() {
   await removeAuthToken();
 
-  const customerCacheTag = await getCacheTag('customers');
-
   await removeCartId();
 
-  const cartCacheTag = await getCacheTag('carts');
-  redirect(`/`);
+  throw redirect({ to: '/' });
 }
 
 export async function transferCartImpl() {

@@ -1,8 +1,7 @@
 import { createClient, type InferClient } from '@fox-mall/client'
+import type { Routes } from '@acme/api/_generated'
 
 import '../styles/app.css'
-
-type Routes = Record<string, unknown>
 
 const backendUrl = process.env.MEDUSA_BACKEND_URL ?? 'http://localhost:9000'
 const publishableKey =
@@ -19,6 +18,6 @@ export const sdk: InferClient<Routes> = createClient({
   },
 })
 
-export function authorizationFromJwt(jwt: string | undefined) {
+export function authorizationFromJwt(jwt: string | undefined): Record<string, string> {
   return jwt ? { authorization: `Bearer ${jwt}` } : {}
 }

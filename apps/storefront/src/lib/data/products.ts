@@ -2,24 +2,25 @@ import { createServerFn } from '@tanstack/react-start';
 import { queryOptions } from '@tanstack/react-query';
 import type { ProductSearchParams } from './products.server';
 import { getSearchFacetsImpl, listProductsImpl, searchProductsImpl } from './products.server';
+import { asServerResult } from './server-result';
 
 const getSearchFacetsServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => getSearchFacetsImpl(...(data as Parameters<typeof getSearchFacetsImpl>)));
+  .handler(({ data }) => asServerResult(getSearchFacetsImpl(...(data as Parameters<typeof getSearchFacetsImpl>))));
 
 export const getSearchFacets = (...args: Parameters<typeof getSearchFacetsImpl>) =>
   getSearchFacetsServer({ data: args as unknown[] }) as ReturnType<typeof getSearchFacetsImpl>;
 
 const listProductsServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => listProductsImpl(...(data as Parameters<typeof listProductsImpl>)));
+  .handler(({ data }) => asServerResult(listProductsImpl(...(data as Parameters<typeof listProductsImpl>))));
 
 export const listProducts = (...args: Parameters<typeof listProductsImpl>) =>
   listProductsServer({ data: args as unknown[] }) as ReturnType<typeof listProductsImpl>;
 
 const searchProductsServer = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }) => searchProductsImpl(...(data as Parameters<typeof searchProductsImpl>)));
+  .handler(({ data }) => asServerResult(searchProductsImpl(...(data as Parameters<typeof searchProductsImpl>))));
 
 export const searchProducts = (...args: Parameters<typeof searchProductsImpl>) =>
   searchProductsServer({ data: args as unknown[] }) as ReturnType<typeof searchProductsImpl>;

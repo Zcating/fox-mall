@@ -1,19 +1,14 @@
 import { StoreCardShippingMethod } from '@/components/sections/CartShippingMethodsSection/CartShippingMethodsSection';
 import { sdk } from '@/lib/client';
-import { getAuthHeaders, getCacheOptions } from './cookies';
+import { getAuthHeaders } from './cookies';
 
 export const listCartShippingMethodsImpl = async (cartId: string, is_return: boolean = false) => {
-  const next = {
-    ...(await getCacheOptions('fulfillment'))
-  };
-
   return (sdk.store.shippingOptions
     .query({
       cart_id: cartId,
       fields: '+service_zone.fulfillment_set.type,*service_zone.fulfillment_set.location.address',
       fetchOptions: {
         headers: { ...(await getAuthHeaders()) },
-        next,
         cache: 'no-cache'
       }
     } as never) as unknown as Promise<{
@@ -66,18 +61,13 @@ export const calculatePriceForShippingOptionImpl = async (
   cartId: string,
   data?: Record<string, unknown>
 ) => {
-  const next = {
-    ...(await getCacheOptions('fulfillment'))
-  };
-
   return sdk.store.shippingOptions.$id.calculate
     .mutate({
       $id: optionId,
       cart_id: cartId,
       ...(data ? { data } : {}),
       fetchOptions: {
-        headers: { ...(await getAuthHeaders()) },
-        next
+        headers: { ...(await getAuthHeaders()) }
       }
     })
     .then(({ shipping_option }) => shipping_option)

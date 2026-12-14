@@ -3,6 +3,9 @@ import {
   MedusaStoreRequest,
 } from "@medusajs/framework/http"
 import {
+  HttpTypes,
+} from "@fox-mall/types"
+import {
   enrichProductAttributes,
   enrichProductVariantAttributes,
   listProducts,
@@ -14,7 +17,10 @@ import {
   stripPricingContextFilters,
 } from "./helpers"
 
-export const GET = async (req: MedusaStoreRequest, res: MedusaResponse) => {
+export const GET = async (
+  req: MedusaStoreRequest<HttpTypes.StoreProductListParams>,
+  res: MedusaResponse<HttpTypes.StoreProductListResponse>
+) => {
   // `variants.calculated_price` / `variants.offer_id` are computed from the
   // cheapest offer post-query, not graph columns — strip them before the read.
   const { fields, withCalculatedPrice } = splitComputedVariantFields(
@@ -28,7 +34,9 @@ export const GET = async (req: MedusaStoreRequest, res: MedusaResponse) => {
     req.filterableFields as Record<string, unknown> | undefined
   )
 
-  const { products, count, estimate_count, offset, limit } = await listProducts(
+  const { products, count, estimate_count, offset, limit } = await listProducts<
+    HttpTypes.StoreProductListResponse["products"][number]
+  >(
     req.scope,
     {
       fields: req.queryConfig.fields,

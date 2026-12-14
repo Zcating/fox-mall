@@ -87,11 +87,7 @@ export async function updateCartImpl(data: HttpTypes.StoreUpdateCart) {
 
   return await sdk.store.carts.$id
     .mutate({ $id: cartId, ...data, fetchOptions: { headers } })
-    .then(async ({ cart }) => {
-      const cartCacheTag = await getCacheTag('carts');
-      await revalidateTag(cartCacheTag, { expire: 0 });
-      return cart;
-    })
+    .then(({ cart }) => cart)
     .catch(medusaError);
 }
 
@@ -336,7 +332,7 @@ export async function deletePromotionCodeImpl(promoId: string) {
     .catch(medusaError);
 }
 
-export async function setAddressesImpl(currentState: unknown, formData: FormData) {
+export async function setAddressesImpl(formData: FormData) {
   try {
     if (!formData) {
       throw new Error('No form data found when setting addresses');
@@ -365,7 +361,6 @@ export async function setAddressesImpl(currentState: unknown, formData: FormData
     data.billing_address = data.shipping_address;
 
     await updateCartImpl(data);
-    await revalidatePath('/cart');
   } catch (e: any) {
     return e.message;
   }
@@ -387,11 +382,12 @@ export async function placeOrderImpl(locale: string, cartId?: string) {
     .then(data => ({ ok: true, error: null, data: data as any }))
     .catch(error => ({ ok: false, error, data: null as any }));
 
-  const cartCacheTag = await getCacheTag('carts');
-
   if (res.data?.order_group) {
     removeCartId();
-    redirect(`/${locale}/order-group/${res.data.order_group.id}/confirmed`);
+    throw redirect({
+      to: '/$locale/order-group/$id/confirmed',
+      params: { locale, id: res.data.order_group.id },
+    });
   }
 
   return res;
@@ -407,14 +403,9 @@ export async function updateRegionImpl(countryCode: string, currentPath: string)
 
   if (cartId) {
     await updateCartImpl({ region_id: region.id });
-    const cartCacheTag = await getCacheTag('carts');
   }
 
-  const regionCacheTag = await getCacheTag('regions');
-
-  const productsCacheTag = await getCacheTag('products');
-
-  redirect(`/${countryCode}${currentPath}`);
+  throw redirect({ href: `/${countryCode}${currentPath}` });
 }
 
 export async function updateRegionWithValidationImpl(

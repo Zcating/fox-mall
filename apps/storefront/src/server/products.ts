@@ -20,14 +20,14 @@ export const listProducts = createServerFn({ method: 'GET' }).handler(
   async (): Promise<ProductList> => {
     const jwt = getCookie('_medusa_jwt')
 
-    const response = (await sdk.store.products.query({
+    const response = await sdk.store.products.query({
       limit: 12,
       fields: 'id,title,handle,thumbnail',
       fetchOptions: {
         cache: 'no-store',
         headers: authorizationFromJwt(jwt),
       },
-    })) as unknown as { products: StoreProduct[]; count: number }
+    })
 
     return {
       products: response.products,
@@ -42,7 +42,7 @@ export const retrieveProduct = createServerFn({ method: 'GET' })
   .handler(async ({ data: handle }): Promise<StoreProduct | null> => {
     const jwt = getCookie('_medusa_jwt')
 
-    const response = (await sdk.store.products.query({
+    const response = await sdk.store.products.query({
       handle,
       limit: 1,
       fields: 'id,title,handle,thumbnail',
@@ -50,7 +50,7 @@ export const retrieveProduct = createServerFn({ method: 'GET' })
         cache: 'no-store',
         headers: authorizationFromJwt(jwt),
       },
-    })) as unknown as { products: StoreProduct[] }
+    })
 
     return response.products[0] ?? null
   })

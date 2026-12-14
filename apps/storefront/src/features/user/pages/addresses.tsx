@@ -2,6 +2,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense } from 'react';
 
 import { RouteFallback } from '@/components/molecules/RouteFallback/RouteFallback';
+import { LoginForm } from '@/components/molecules/LoginForm/LoginForm';
 import { UserNavigation } from '@/components/molecules/UserNavigation/UserNavigation';
 import { Addresses } from '@/components/organisms/Addressess/Addresses';
 import { customerQueryOptions } from '@/lib/data/customer';
@@ -18,6 +19,8 @@ export function AddressesPage() {
 function AddressesContent() {
   const { data: user } = useSuspenseQuery(customerQueryOptions());
   const { data: regions } = useSuspenseQuery(regionsQueryOptions());
+
+  if (!user) return <LoginForm />;
 
   return (
     <main className="container" data-testid="addresses-page">

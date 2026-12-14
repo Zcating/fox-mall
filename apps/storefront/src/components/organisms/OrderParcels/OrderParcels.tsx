@@ -27,7 +27,7 @@ export const OrderParcels = ({ orders }: { orders: any[] }) => {
                 <p className="text-primary">{order.seller?.name}</p>
               </div>
               <Chat
-                user={user}
+                user={user ?? null}
                 seller={order.seller}
                 order_id={order.id}
                 buttonClassNames="label-md text-action-on-secondary uppercase flex items-center gap-2"

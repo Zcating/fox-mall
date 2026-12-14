@@ -1,22 +1,12 @@
 import { HttpTypes } from '@medusajs/types';
 import { sortProducts } from '@/lib/helpers/sort-products';
+import type { SearchFacetBucket, SearchFacets } from '@/types/product';
 import { SortOptions } from '@/types/product';
 import { sdk } from '../client';
 import { getRegion, retrieveRegion } from './regions';
 
 const PRODUCT_LIST_FIELDS =
   '*variants.calculated_price,+variants.inventory_quantity,*variants.options,*attribute_values,*attribute_values.attribute';
-
-export type SearchFacetBucket = { value: string; count: number };
-
-/**
- * Storefront filter facets. `attributes` is keyed by the global product
- * attribute handle (e.g. `size`, `color`, `condition`); each entry is the list
- * of selectable values. Backed by `GET /store/product-attributes`.
- */
-export type SearchFacets = {
-  attributes: Record<string, SearchFacetBucket[]>;
-};
 
 type StoreProductAttribute = {
   handle: string;

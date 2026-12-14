@@ -40,7 +40,7 @@ function ReturnsContent() {
                 new Date(a.line_items[0].created_at).getTime(),
             )}
             user={user}
-            page={page}
+            page={page ?? ''}
             currentReturn={currentReturn}
             returnReasons={returnReasons}
           />
