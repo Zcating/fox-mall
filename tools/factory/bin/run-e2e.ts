@@ -7,7 +7,7 @@ import { APP_DIR, paths, readClaudeToken } from "../src/config.ts"
 import { exec, tail } from "../src/exec.ts"
 import { locked, waitForQuiet } from "../src/lock.ts"
 
-const API_PORT = 9100
+const API_PORT = 9300
 const PANEL_PORT = 7100
 
 function arg(name: string): string {

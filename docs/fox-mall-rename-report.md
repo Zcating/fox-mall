@@ -318,5 +318,6 @@ bun run dev            # api 9000；admin-test 7001；vendor 7002
 | Postgres | `9100` | `5432` | `medusa-postgres`（`postgres:16.13-alpine`）。本机 `5432` 已被别的项目占用，不要改回 `5432`。 |
 | Redis | `9110` | `6379` | 另起的 Redis。旧的 `medusa-redis`（映射 `6380`）只停不删。 |
 | perf 的 index 服务 | `9200` | — | `perf/README.md` 里为 Index 同步临时起的 API 服务，用 `PORT=9200`。它和 PG `9100` 是两回事，不要混用；也不要图省事用 `9000`，本机 `9000` 被别的项目的容器占着。 |
+| factory e2e 的 API | `9300` | — | `tools/factory` 的 e2e 栈（`bin/run-e2e.ts` 的 `API_PORT` 与 `e2e/stack.ts` 的 `FACTORY_API_PORT` 默认值）。环境变量覆盖能力保留，panel 仍是 `7100`。 |
 
-仓库内引用这些端口的地方已按上表更新：`integration-tests/.env.test`（`DATABASE_URL` 与 `DB_PORT`）、`e2e-tests/.env.test`（`DB_PORT`）、`perf/README.md`（`DATABASE_URL`、`psql -p`、`PGPORT`、索引服务那条命令的 `PORT` 与 `REDIS_URL`）。`packages/create-mercur-app` 之类生成新项目的默认值仍是 `5432`，那是通用默认，不是本机约定。
+仓库内引用这些端口的地方已按上表更新：`integration-tests/.env.test`（`DATABASE_URL` 与 `DB_PORT`）、`e2e-tests/.env.test`（`DB_PORT`）、`perf/README.md`（`DATABASE_URL`、`psql -p`、`PGPORT`、索引服务那条命令的 `PORT` 与 `REDIS_URL`）、`tools/factory`（e2e 栈的 `API_PORT` / `FACTORY_API_PORT` 默认值）。`packages/create-mercur-app` 之类生成新项目的默认值仍是 `5432`，那是通用默认，不是本机约定。
