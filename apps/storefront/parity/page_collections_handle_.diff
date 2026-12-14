@@ -1,30 +1,14 @@
 route: page:/collections/[handle]
-old: /dk/collections/{handle} (status 200)
-new: /dk/collections/{handle} (status 404)
+old: /dk/collections/summer (status 200)
+new: /dk/collections/summer (status 200)
+old location: 
+new location: 
+old title: Summer | Parity Test Store
+new title: Summer | Parity Test Store
+old description: Summer - Parity Test Store
+new description: Summer - Parity Test Store
+old robots: index, follow
+new robots: index, follow
+old googlebot: 
+new googlebot: 
 
-- Sandals
-- Sneakers
-- Boots
-- Sport
-- Accessories
-- Shipping to
-- All Products
-- Customer services
-- FAQs
-- Track Order
-- Returns
-- Delivery
-- Payment
-- About
-- About us
-- Blog
-- Privacy Policy
-- Terms & Conditions
-- connect
-- Facebook
-- Instagram
-- LinekdIn
-- © 2026 Fleek
-- fox-mall B2C Demo - Marketplace Storefront
-+ fox-mall
-+ Not Found

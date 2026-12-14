@@ -1,69 +1,14 @@
 route: page:/
 old: /dk (status 200)
 new: /dk (status 200)
+old location: 
+new location: 
+old title: Home | Parity Test Store
+new title: Home | Parity Test Store
+old description: Welcome to fox-mall B2C Demo! Create a modern marketplace that you own and customize in every aspect with high-performance, fully customizable storefront.
+new description: Welcome to fox-mall B2C Demo! Create a modern marketplace that you own and customize in every aspect with high-performance, fully customizable storefront.
+old robots: index, follow
+new robots: index, follow
+old googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1
+new googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1
 
-- Home | fox-mall B2C Demo - Marketplace Storefront
-- Sandals
-- Sneakers
-- Boots
-- Sport
-- Accessories
-- Shipping to
-- All Products
-- Snag your style in a flash
-- Buy, sell, and discover pre-loved gems from the trendiest brands.
-- #
-- Buy now
-- Sell now
-- trending listings
-- See More
-- €132.00
-- €107.00
-- €72.00
-- €84.00
-- SHOP BY CATEGORY
-- #COLLECTION
-- BOHO VIBES: WHERE COMFORT MEETS CREATIVITY
-- Discover boho styles that inspire adventure and embrace the beauty of the unconventional.
-- EXPLORE
-- SHOP BY STYLE
-- LUXURY
-- VINTAGE
-- CASUAL
-- STREETWEAR
-- Y2K
-- STAY UP TO DATE
-- Summer's Most Elegant Accessories
-- Discover this season's most sophisticated accessories that blend timeless elegance with modern design.
-- Read more
-- The Season’s Hottest Trends
-- From bold colors to nostalgic silhouettes, explore the must-have looks defining this season’s fashion narrative.
-- Minimalist Outerwear Trends
-- Explore the latest minimalist outerwear pieces that combine functionality with clean aesthetics.
-- Customer services
-- FAQs
-- Track Order
-- Returns
-- Delivery
-- Payment
-- About
-- About us
-- Blog
-- Privacy Policy
-- Terms & Conditions
-- connect
-- Facebook
-- Instagram
-- LinekdIn
-- © 2026 Fleek
-+ fox-mall
-+ fox-mall storefront spike
-+ 50 products, SSR via createServerFn → @fox-mall/client
-+ Meridian Clog Slide
-+ Cityline Canvas High Top
-+ Meridian Wire Buckle Clog
-+ Cloudpeak Golden Sandal
-+ Cloudpeak Golden Slide
-+ Nimbus Classic Clog
-+ Apex Pool Slides
-+ Strive Mule Slides

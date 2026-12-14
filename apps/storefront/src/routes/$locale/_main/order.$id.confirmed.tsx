@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
 import { OrderConfirmedPage, orderQueryOptions } from '@/features/cart';
+import { orderConfirmedHead } from '@/features/shell';
 
 export const Route = createFileRoute('/$locale/_main/order/$id/confirmed')({
   loader: async ({ context, params }) => {
@@ -10,5 +11,6 @@ export const Route = createFileRoute('/$locale/_main/order/$id/confirmed')({
       throw notFound();
     }
   },
+  head: orderConfirmedHead,
   component: OrderConfirmedPage,
 });

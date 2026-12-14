@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { OrdersPage } from '@/features/user';
 
-import { Route } from './orders';
+import { Route } from './orders.index';
 
 describe('/$locale/_main/user/orders route', () => {
   it('mounts OrdersPage', () => {

@@ -1,30 +1,14 @@
 route: page:/sellers/[handle]
-old: /dk/sellers/{handle} (status 200)
-new: /dk/sellers/{handle} (status 404)
+old: /dk/sellers/sole-society (status 200)
+new: /dk/sellers/sole-society (status 200)
+old location: 
+new location: 
+old title: Sole Society | Parity Test Store
+new title: Sole Society | Parity Test Store
+old description: Sole Society - Parity Test Store
+new description: Sole Society - Parity Test Store
+old robots: index, follow
+new robots: index, follow
+old googlebot: 
+new googlebot: 
 
-- Sandals
-- Sneakers
-- Boots
-- Sport
-- Accessories
-- Shipping to
-- All Products
-- Customer services
-- FAQs
-- Track Order
-- Returns
-- Delivery
-- Payment
-- About
-- About us
-- Blog
-- Privacy Policy
-- Terms & Conditions
-- connect
-- Facebook
-- Instagram
-- LinekdIn
-- © 2026 Fleek
-- fox-mall B2C Demo - Marketplace Storefront
-+ fox-mall
-+ Not Found

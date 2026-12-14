@@ -1,30 +1,14 @@
 route: page:/categories/[category]
-old: /dk/categories/{category} (status 200)
-new: /dk/categories/{category} (status 404)
+old: /dk/categories/sandals (status 200)
+new: /dk/categories/sandals (status 200)
+old location: 
+new location: 
+old title: Sandals Category | Parity Test Store
+new title: Sandals Category | Parity Test Store
+old description: Sandals Category - Parity Test Store
+new description: Sandals Category - Parity Test Store
+old robots: index, follow
+new robots: index, follow
+old googlebot: 
+new googlebot: 
 
-- Sandals
-- Sneakers
-- Boots
-- Sport
-- Accessories
-- Shipping to
-- All Products
-- Customer services
-- FAQs
-- Track Order
-- Returns
-- Delivery
-- Payment
-- About
-- About us
-- Blog
-- Privacy Policy
-- Terms & Conditions
-- connect
-- Facebook
-- Instagram
-- LinekdIn
-- © 2026 Fleek
-- fox-mall B2C Demo - Marketplace Storefront
-+ fox-mall
-+ Not Found

@@ -2,6 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { HeadContent, Outlet, Scripts, createRootRouteWithContext, redirect } from '@tanstack/react-router';
 
 import { regionsQueryOptions } from '@/lib/data/regions';
+import { getSiteDescription, getSiteName } from '@/lib/helpers/seo';
 import appCss from '@/styles/globals.css?url';
 
 export interface StorefrontRouterContext {
@@ -32,15 +33,8 @@ export const Route = createRootRouteWithContext<StorefrontRouterContext>()({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      {
-        title:
-          process.env.NEXT_PUBLIC_SITE_NAME || 'fox-mall B2C Demo - Marketplace Storefront',
-      },
-      {
-        name: 'description',
-        content:
-          process.env.NEXT_PUBLIC_SITE_DESCRIPTION || 'fox-mall B2C Demo - Marketplace Storefront',
-      },
+      { title: getSiteName() },
+      { name: 'description', content: getSiteDescription() },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
