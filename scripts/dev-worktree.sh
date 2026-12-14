@@ -155,7 +155,7 @@ start_app() {
       ;;
     admin)
       (
-        cd "$TARGET/apps/admin-test"
+        cd "$TARGET/apps/admin"
         rm -rf node_modules/.vite
         VITE_MERCUR_BACKEND_URL="http://localhost:$API_PORT" \
         VITE_MERCUR_VENDOR_URL="http://localhost:$VENDOR_PORT" \

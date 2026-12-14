@@ -3,6 +3,8 @@
 分支：`chore/rename-fox-mall`，基于 `origin/main`（`3a5027e`）。
 工作区：`C:\Users\zcati\orca\workspaces\mercur\rename-fox-mall`（未触碰主检出 `fox-project\mercur`）。
 
+> 后续更新：`apps/admin-test` 已更名为 `apps/admin`；本文保留旧路径作为历史记录，现行目录名以仓库为准。
+
 ## 0. 结论
 
 - 旧 scope `@mercurjs`（后接 `/包名`）→ `@fox-mall/包名`：**全仓 0 残留**（含 `bun.lock`、`tools/factory/bun.lock`、11 个受版本控制的生成文件）。

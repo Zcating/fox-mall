@@ -33,7 +33,7 @@ async function waitForServer(url: string, timeoutMs: number): Promise<void> {
 // This keeps the UI dependency closure (vite/react/@fox-mall/admin) out of the
 // Medusa-booting e2e-tests package, which otherwise forks @medusajs/framework
 // into a second copy and breaks the shared config singleton. The backend URL is
-// injected via env, exactly like apps/admin-test and apps/vendor.
+// injected via env, exactly like apps/admin and apps/vendor.
 export async function startDashboard({
   root,
   port,

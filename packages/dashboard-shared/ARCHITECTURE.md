@@ -8,7 +8,7 @@ Reusable React UI primitives, hooks, and helpers shared by the two fox-mall dash
 +-----------------------------------------------------------------+
 |  Consumer apps / packages                                       |
 |    @fox-mall/admin   @fox-mall/vendor   @fox-mall/registry      |
-|    apps/admin-test   apps/vendor        custom block packages   |
+|    apps/admin        apps/vendor        custom block packages   |
 +-----------------------------------------------------------------+
                               |
                               |  import { ... } from "@fox-mall/dashboard-shared"
