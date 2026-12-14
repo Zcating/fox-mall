@@ -31,11 +31,7 @@ and open the pages it lists (append `.md` to a page URL for Markdown).
 Don't guess at an API, data model, or file convention the docs already describe.
 ```
 
-[Claude Code](https://docs.anthropic.com/en/docs/claude-code) reads `CLAUDE.md`; point it at the same instructions instead of duplicating them:
-
-```md CLAUDE.md
-@AGENTS.md
-```
+Claude Code, opencode, and Codex all read `AGENTS.md` from the project root, so one file covers every agent without duplicating instructions.
 
 ## What the agent reads
 

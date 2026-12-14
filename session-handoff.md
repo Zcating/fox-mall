@@ -1,5 +1,7 @@
 # Session Handoff -- fox-mall
 
+> 现行入口文档是 `AGENTS.md`（下方历史记录中的 `CLAUDE.md` 为改名前的名称）。
+
 ## Last Session: 2026-05-15
 
 ### What Was Accomplished

@@ -11,7 +11,7 @@ We’re excited to collaborate with folks building on top of fox-mall. This guid
 
 - Branch from `main`, keeping it up to date via `git pull --rebase origin main`.
 - Keep commits scoped and descriptive. Squash locally if it clarifies the story.
-- Follow module conventions from [`CLAUDE.md`](CLAUDE.md) and prefer the `packages/` workspace for new code.
+- Follow module conventions from [`AGENTS.md`](AGENTS.md) and prefer the `packages/` workspace for new code.
 
 ## Pull Requests
 
@@ -25,7 +25,7 @@ We’re excited to collaborate with folks building on top of fox-mall. This guid
 ## Helpful Resources
 
 - 📚 Documentation: [docs.mercurjs.com](https://docs.mercurjs.com)
-- 🧠 Agents & architecture guide: [`CLAUDE.md`](CLAUDE.md)
+- 🧠 Agents & architecture guide: [`AGENTS.md`](AGENTS.md)
 - 💬 Community discussions and issues: [GitHub issues](https://github.com/mercurjs/mercur/issues)
 
 Thanks for helping us build a more extensible, AI-ready marketplace platform!
