@@ -82,7 +82,7 @@ module.exports = withMercur({
     {
       resolve: '@fox-mall/core/modules/admin-ui',
       options: {
-        appDir: '../admin-test',
+        appDir: '../admin',
         path: '/',
         disable: true
       }

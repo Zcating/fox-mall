@@ -3,8 +3,8 @@
 This document is the contract for every UI surface in the fox-mall monorepo. It covers three packages that ship one consistent dashboard experience:
 
 - **`@fox-mall/dashboard-shared`** — the design-system layer. React primitives, hooks, and helpers (forms, modals, tables, layout shells, action menus, query-key factory) consumed by both dashboards.
-- **`@fox-mall/admin`** — the marketplace **operator** dashboard. Mounted by `apps/admin-test` on port `7000`. Hits `/admin/*` via `sdk.admin.*`.
-- **`@fox-mall/vendor`** — the **seller** dashboard. Mounted by `apps/vendor` on port `7001`. Hits `/vendor/*` via `sdk.vendor.*`.
+- **`@fox-mall/admin`** — the marketplace **operator** dashboard. Mounted by `apps/admin` on port `7001`. Hits `/admin/*` via `sdk.admin.*`.
+- **`@fox-mall/vendor`** — the **seller** dashboard. Mounted by `apps/vendor` on port `7002`. Hits `/vendor/*` via `sdk.vendor.*`.
 
 Both dashboards share identical structure, primitives, and visual rules; they differ only in pages, the SDK namespace, sidebar route set, and which audience-specific data they fetch. Whenever this document says "the dashboard" without qualifier, the rule applies to both admin and vendor. Differences are called out explicitly.
 
@@ -13,8 +13,8 @@ Both dashboards share identical structure, primitives, and visual rules; they di
 ```
 +-----------------------------------------------------------------------+
 | Hosts                                                                 |
-|   apps/admin-test  (Vite, port 7000)  -> mounts @fox-mall/admin       |
-|   apps/vendor      (Vite, port 7001)  -> mounts @fox-mall/vendor      |
+|   apps/admin       (Vite, port 7001)  -> mounts @fox-mall/admin       |
+|   apps/vendor      (Vite, port 7002)  -> mounts @fox-mall/vendor      |
 +-----------------------------------------------------------------------+
 |  App root (packages/{admin,vendor}/src/app.tsx)                       |
 |   TooltipProvider                                                     |

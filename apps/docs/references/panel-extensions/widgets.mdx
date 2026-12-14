@@ -57,8 +57,8 @@ finds it at build time. There is no manifest to edit and no route to register.
     bun run dev
     ```
 
-    The vendor panel runs on `http://localhost:7001` and the admin panel on
-    `http://localhost:7000`.
+    The vendor panel runs on `http://localhost:7002` and the admin panel on
+    `http://localhost:7001`.
   </Step>
 </Steps>
 
@@ -101,7 +101,7 @@ tab of its own: the widget's `label` names the tab and its component renders as
 the tab's panel. The placement decides whether the tab sits before or after the
 built-in ones.
 
-```tsx apps/admin-test/src/widgets/store-loyalty-tab.tsx
+```tsx apps/admin/src/widgets/store-loyalty-tab.tsx
 import { defineWidgetConfig } from "@fox-mall/dashboard-sdk"
 import { Container, Heading } from "@medusajs/ui"
 import type { SellerDTO } from "@fox-mall/types"
@@ -237,7 +237,7 @@ authentication and receive no `data`.
 
 ## Admin zones
 
-Widgets in `@fox-mall/admin` (`apps/admin-test`) can target these surfaces. Each
+Widgets in `@fox-mall/admin` (`apps/admin`) can target these surfaces. Each
 cell expands to a `.before` and an `.after` zone.
 
 | Domain                  | List | Detail main | Detail side | Other |

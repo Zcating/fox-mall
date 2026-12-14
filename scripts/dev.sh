@@ -37,8 +37,8 @@ echo "→ Starting apps/api       (http://localhost:9000)"
 (cd "$REPO_ROOT/apps/api" && bun run dev) &
 pids+=($!)
 
-echo "→ Starting apps/admin-test (http://localhost:7001)"
-(cd "$REPO_ROOT/apps/admin-test" && bun run dev) &
+echo "→ Starting apps/admin (http://localhost:7001)"
+(cd "$REPO_ROOT/apps/admin" && bun run dev) &
 pids+=($!)
 
 echo "→ Starting apps/vendor    (http://localhost:7002)"
