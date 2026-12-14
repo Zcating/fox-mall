@@ -1,34 +1,14 @@
 route: page:/cart
 old: /dk/cart (status 200)
-new: /dk/cart (status 404)
+new: /dk/cart (status 200)
+old location: 
+new location: 
+old title: Cart | Parity Test Store
+new title: Cart | Parity Test Store
+old description: My cart page
+new description: My cart page
+old robots: noindex, nofollow
+new robots: noindex, nofollow
+old googlebot: 
+new googlebot: 
 
-- Cart | fox-mall B2C Demo - Marketplace Storefront
-- Sandals
-- Sneakers
-- Boots
-- Sport
-- Accessories
-- Shipping to
-- All Products
-- Loading...
-- Customer services
-- FAQs
-- Track Order
-- Returns
-- Delivery
-- Payment
-- About
-- About us
-- Blog
-- Privacy Policy
-- Terms & Conditions
-- connect
-- Facebook
-- Instagram
-- LinekdIn
-- © 2026 Fleek
-- SHOPPING CART
-- Your shopping cart is currently empty
-- Explore
-+ fox-mall
-+ Not Found

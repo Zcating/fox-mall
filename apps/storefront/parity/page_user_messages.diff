@@ -1,7 +1,14 @@
 route: page:/user/messages
 old: /dk/user/messages (status 307)
-new: /dk/user/messages (status 404)
+new: /dk/user/messages (status 307)
+old location: /dk/login?sessionRequired=true
+new location: /dk/login?sessionRequired=true
+old title: 
+new title: 
+old description: 
+new description: 
+old robots: 
+new robots: 
+old googlebot: 
+new googlebot: 
 
-- /dk/login?sessionRequired=true
-+ fox-mall
-+ Not Found

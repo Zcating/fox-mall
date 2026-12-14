@@ -1,30 +1,14 @@
 route: page:/order-group/[id]/confirmed
-old: /dk/order-group/{id}/confirmed (status 200)
-new: /dk/order-group/{id}/confirmed (status 404)
+old: /dk/order-group/og_01M9TTAW66D13P293JDNPM16JD/confirmed (status 200)
+new: /dk/order-group/og_01M9TTAW66D13P293JDNPM16JD/confirmed (status 200)
+old location: 
+new location: 
+old title: Order Confirmed | Parity Test Store
+new title: Order Confirmed | Parity Test Store
+old description: Your purchase was successful
+new description: Your purchase was successful
+old robots: noindex, nofollow
+new robots: noindex, nofollow
+old googlebot: 
+new googlebot: 
 
-- Order Confirmed | fox-mall B2C Demo - Marketplace Storefront
-- Sandals
-- Sneakers
-- Boots
-- Sport
-- Accessories
-- Shipping to
-- All Products
-- Customer services
-- FAQs
-- Track Order
-- Returns
-- Delivery
-- Payment
-- About
-- About us
-- Blog
-- Privacy Policy
-- Terms & Conditions
-- connect
-- Facebook
-- Instagram
-- LinekdIn
-- © 2026 Fleek
-+ fox-mall
-+ Not Found

@@ -1,20 +1,30 @@
 {
-  "generatedFrom": "apps/storefront/src/app (Next 16.4.5 App Router)",
-  "localeStrategy": "old: /{countryCode}/... resolved by src/proxy.ts; new: decided in D1 (candidate: /$locale/... real param)",
+  "generatedFrom": "apps/storefront/src/routes (TanStack Start file routes)",
+  "localeStrategy": "old: /{countryCode}/... resolved by src/proxy.ts; new: /$locale/... real param validated in src/routes/$locale.tsx beforeLoad",
+  "sampleData": {
+    "locale": "dk",
+    "siteName": "Parity Test Store",
+    "category": "sandals",
+    "product": "cloudpeak-starlet-sandal",
+    "collection": "summer",
+    "seller": "sole-society",
+    "orderId": "order_01M9TTAW99E7SQ1SKJRYETWH4N",
+    "orderGroupId": "og_01M9TTAW66D13P293JDNPM16JD"
+  },
   "routes": [
     {
       "id": "layout:/",
       "kind": "layout",
       "groups": [],
-      "nextFile": "src/app/layout.tsx",
+      "routeFile": "src/routes/__root.tsx",
       "oldUrl": "/",
       "newUrl": "/",
-      "feature": "layout",
+      "feature": "shell",
       "ssrData": [],
       "clientInteractions": [],
       "compare": false,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "shell route"
     },
     {
       "id": "page:/forgot-password",
@@ -22,15 +32,15 @@
       "groups": [
         "auth"
       ],
-      "nextFile": "src/app/[locale]/(auth)/forgot-password/page.tsx",
+      "routeFile": "src/routes/$locale/_main/forgot-password.tsx",
       "oldUrl": "/dk/forgot-password",
       "newUrl": "/dk/forgot-password",
       "feature": "auth",
       "ssrData": [],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "layout:/",
@@ -38,15 +48,15 @@
       "groups": [
         "auth"
       ],
-      "nextFile": "src/app/[locale]/(auth)/layout.tsx",
+      "routeFile": "src/routes/$locale/_main.tsx",
       "oldUrl": "/",
       "newUrl": "/",
-      "feature": "layout",
+      "feature": "shell",
       "ssrData": [],
       "clientInteractions": [],
       "compare": false,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "shell route"
     },
     {
       "id": "page:/login",
@@ -54,7 +64,7 @@
       "groups": [
         "auth"
       ],
-      "nextFile": "src/app/[locale]/(auth)/login/page.tsx",
+      "routeFile": "src/routes/$locale/_main/login.tsx",
       "oldUrl": "/dk/login",
       "newUrl": "/dk/login",
       "feature": "auth",
@@ -65,8 +75,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/register",
@@ -74,7 +84,7 @@
       "groups": [
         "auth"
       ],
-      "nextFile": "src/app/[locale]/(auth)/register/page.tsx",
+      "routeFile": "src/routes/$locale/_main/register.tsx",
       "oldUrl": "/dk/register",
       "newUrl": "/dk/register",
       "feature": "auth",
@@ -85,8 +95,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/checkout",
@@ -94,7 +104,7 @@
       "groups": [
         "checkout"
       ],
-      "nextFile": "src/app/[locale]/(checkout)/checkout/page.tsx",
+      "routeFile": "src/routes/$locale/checkout.tsx",
       "oldUrl": "/dk/checkout",
       "newUrl": "/dk/checkout",
       "feature": "cart",
@@ -111,8 +121,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "layout:/",
@@ -120,15 +130,15 @@
       "groups": [
         "checkout"
       ],
-      "nextFile": "src/app/[locale]/(checkout)/layout.tsx",
+      "routeFile": "src/routes/$locale/checkout.tsx",
       "oldUrl": "/",
       "newUrl": "/",
-      "feature": "layout",
+      "feature": "shell",
       "ssrData": [],
       "clientInteractions": [],
       "compare": false,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "shell route"
     },
     {
       "id": "page:/cart",
@@ -136,15 +146,15 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/cart/page.tsx",
+      "routeFile": "src/routes/$locale/_main/cart.tsx",
       "oldUrl": "/dk/cart",
       "newUrl": "/dk/cart",
       "feature": "cart",
       "ssrData": [],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/categories",
@@ -152,7 +162,7 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/categories/page.tsx",
+      "routeFile": "src/routes/$locale/_main/categories.tsx",
       "oldUrl": "/dk/categories",
       "newUrl": "/dk/categories",
       "feature": "catalog",
@@ -163,8 +173,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/categories/[category]",
@@ -172,9 +182,9 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/categories/[category]/page.tsx",
-      "oldUrl": "/dk/categories/{category}",
-      "newUrl": "/dk/categories/{category}",
+      "routeFile": "src/routes/$locale/_main/categories.$category.tsx",
+      "oldUrl": "/dk/categories/sandals",
+      "newUrl": "/dk/categories/sandals",
       "feature": "catalog",
       "ssrData": [
         "sdk.store.productAttributes.query",
@@ -184,8 +194,9 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
+      "sample": "sandals"
     },
     {
       "id": "page:/collections/[handle]",
@@ -193,9 +204,9 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/collections/[handle]/page.tsx",
-      "oldUrl": "/dk/collections/{handle}",
-      "newUrl": "/dk/collections/{handle}",
+      "routeFile": "src/routes/$locale/_main/collections.$handle.tsx",
+      "oldUrl": "/dk/collections/summer",
+      "newUrl": "/dk/collections/summer",
       "feature": "catalog",
       "ssrData": [
         "sdk.store.collections",
@@ -203,8 +214,9 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
+      "sample": "summer"
     },
     {
       "id": "layout:/",
@@ -212,15 +224,15 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/layout.tsx",
+      "routeFile": "src/routes/$locale/_main.tsx",
       "oldUrl": "/",
       "newUrl": "/",
-      "feature": "layout",
+      "feature": "shell",
       "ssrData": [],
       "clientInteractions": [],
       "compare": false,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "shell route"
     },
     {
       "id": "page:/order/[id]/confirmed",
@@ -228,10 +240,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/order/[id]/confirmed/page.tsx",
-      "oldUrl": "/dk/order/{id}/confirmed",
-      "newUrl": "/dk/order/{id}/confirmed",
-      "feature": "catalog",
+      "routeFile": "src/routes/$locale/_main/order.$id.confirmed.tsx",
+      "oldUrl": "/dk/order/order_01M9TTAW99E7SQ1SKJRYETWH4N/confirmed",
+      "newUrl": "/dk/order/order_01M9TTAW99E7SQ1SKJRYETWH4N/confirmed",
+      "feature": "cart",
       "ssrData": [
         "sdk.store.orderGroups",
         "sdk.store.orders",
@@ -240,8 +252,9 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
+      "sample": "order_01M9TTAW99E7SQ1SKJRYETWH4N"
     },
     {
       "id": "page:/order-group/[id]/confirmed",
@@ -249,10 +262,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/order-group/[id]/confirmed/page.tsx",
-      "oldUrl": "/dk/order-group/{id}/confirmed",
-      "newUrl": "/dk/order-group/{id}/confirmed",
-      "feature": "catalog",
+      "routeFile": "src/routes/$locale/_main/order-group.$id.confirmed.tsx",
+      "oldUrl": "/dk/order-group/og_01M9TTAW66D13P293JDNPM16JD/confirmed",
+      "newUrl": "/dk/order-group/og_01M9TTAW66D13P293JDNPM16JD/confirmed",
+      "feature": "cart",
       "ssrData": [
         "sdk.store.orderGroups",
         "sdk.store.orders",
@@ -261,8 +274,9 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
+      "sample": "og_01M9TTAW66D13P293JDNPM16JD"
     },
     {
       "id": "page:/",
@@ -270,17 +284,17 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/page.tsx",
+      "routeFile": "src/routes/$locale/_main/index.tsx",
       "oldUrl": "/dk",
       "newUrl": "/dk",
-      "feature": "catalog",
+      "feature": "home",
       "ssrData": [
         "sdk.store.regions"
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": "spike route $locale/index"
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/products/[handle]",
@@ -288,7 +302,7 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/products/[handle]/page.tsx",
+      "routeFile": "src/routes/$locale/_main/products.$handle.tsx",
       "oldUrl": "/dk/products/cloudpeak-starlet-sandal",
       "newUrl": "/dk/products/cloudpeak-starlet-sandal",
       "feature": "catalog",
@@ -298,8 +312,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": "spike route $locale/products/$handle",
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
       "sample": "cloudpeak-starlet-sandal"
     },
     {
@@ -308,10 +322,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/sellers/[handle]/page.tsx",
-      "oldUrl": "/dk/sellers/{handle}",
-      "newUrl": "/dk/sellers/{handle}",
-      "feature": "catalog",
+      "routeFile": "src/routes/$locale/_main/sellers.$handle.tsx",
+      "oldUrl": "/dk/sellers/sole-society",
+      "newUrl": "/dk/sellers/sole-society",
+      "feature": "seller",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -321,8 +335,9 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
+      "sample": "sole-society"
     },
     {
       "id": "page:/user/addresses",
@@ -330,10 +345,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/addresses/page.tsx",
+      "routeFile": "src/routes/$locale/_main/user/addresses.tsx",
       "oldUrl": "/dk/user/addresses",
       "newUrl": "/dk/user/addresses",
-      "feature": "catalog",
+      "feature": "user",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -342,8 +357,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "layout:/user",
@@ -351,15 +366,15 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/layout.tsx",
+      "routeFile": "src/routes/$locale/_main/user.tsx",
       "oldUrl": "/user",
       "newUrl": "/user",
-      "feature": "layout",
+      "feature": "shell",
       "ssrData": [],
       "clientInteractions": [],
       "compare": false,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "shell route"
     },
     {
       "id": "page:/user/messages",
@@ -367,10 +382,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/messages/page.tsx",
+      "routeFile": "src/routes/$locale/_main/user/messages.tsx",
       "oldUrl": "/dk/user/messages",
       "newUrl": "/dk/user/messages",
-      "feature": "catalog",
+      "feature": "user",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -378,8 +393,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/user/orders",
@@ -387,10 +402,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/orders/page.tsx",
+      "routeFile": "src/routes/$locale/_main/user/orders.tsx",
       "oldUrl": "/dk/user/orders",
       "newUrl": "/dk/user/orders",
-      "feature": "catalog",
+      "feature": "user",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -402,8 +417,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/user/orders/[id]",
@@ -411,10 +426,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/orders/[id]/page.tsx",
-      "oldUrl": "/dk/user/orders/{id}",
-      "newUrl": "/dk/user/orders/{id}",
-      "feature": "catalog",
+      "routeFile": "src/routes/$locale/_main/user/orders.$id.tsx",
+      "oldUrl": "/dk/user/orders/og_01M9TTAW66D13P293JDNPM16JD",
+      "newUrl": "/dk/user/orders/og_01M9TTAW66D13P293JDNPM16JD",
+      "feature": "user",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -426,8 +441,9 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
+      "sample": "og_01M9TTAW66D13P293JDNPM16JD"
     },
     {
       "id": "page:/user/orders/[id]/request-success",
@@ -435,15 +451,16 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/orders/[id]/request-success/page.tsx",
-      "oldUrl": "/dk/user/orders/{id}/request-success",
-      "newUrl": "/dk/user/orders/{id}/request-success",
-      "feature": "catalog",
+      "routeFile": "src/routes/$locale/_main/user/orders.$id.request-success.tsx",
+      "oldUrl": "/dk/user/orders/og_01M9TTAW66D13P293JDNPM16JD/request-success",
+      "newUrl": "/dk/user/orders/og_01M9TTAW66D13P293JDNPM16JD/request-success",
+      "feature": "user",
       "ssrData": [],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
+      "sample": "og_01M9TTAW66D13P293JDNPM16JD"
     },
     {
       "id": "page:/user/orders/[id]/return",
@@ -451,10 +468,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/orders/[id]/return/page.tsx",
-      "oldUrl": "/dk/user/orders/{id}/return",
-      "newUrl": "/dk/user/orders/{id}/return",
-      "feature": "catalog",
+      "routeFile": "src/routes/$locale/_main/user/orders.$id.return.tsx",
+      "oldUrl": "/dk/user/orders/og_01M9TTAW66D13P293JDNPM16JD/return",
+      "newUrl": "/dk/user/orders/og_01M9TTAW66D13P293JDNPM16JD/return",
+      "feature": "user",
       "ssrData": [
         "sdk.store.orderGroups",
         "sdk.store.orders",
@@ -463,8 +480,9 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md",
+      "sample": "og_01M9TTAW66D13P293JDNPM16JD"
     },
     {
       "id": "page:/user",
@@ -472,10 +490,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/page.tsx",
+      "routeFile": "src/routes/$locale/_main/user/index.tsx",
       "oldUrl": "/dk/user",
       "newUrl": "/dk/user",
-      "feature": "catalog",
+      "feature": "user",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -483,8 +501,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/user/register",
@@ -492,10 +510,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/register/page.tsx",
+      "routeFile": "src/routes/$locale/_main/user/register.tsx",
       "oldUrl": "/dk/user/register",
       "newUrl": "/dk/user/register",
-      "feature": "catalog",
+      "feature": "user",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -503,8 +521,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/user/returns",
@@ -512,10 +530,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/returns/page.tsx",
+      "routeFile": "src/routes/$locale/_main/user/returns.tsx",
       "oldUrl": "/dk/user/returns",
       "newUrl": "/dk/user/returns",
-      "feature": "catalog",
+      "feature": "user",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -527,8 +545,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "page:/user/settings",
@@ -536,10 +554,10 @@
       "groups": [
         "main"
       ],
-      "nextFile": "src/app/[locale]/(main)/user/settings/page.tsx",
+      "routeFile": "src/routes/$locale/_main/user/settings.tsx",
       "oldUrl": "/dk/user/settings",
       "newUrl": "/dk/user/settings",
-      "feature": "catalog",
+      "feature": "user",
       "ssrData": [
         "sdk.store.carts",
         "sdk.store.customers.me",
@@ -547,8 +565,8 @@
       ],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "layout:/",
@@ -556,15 +574,15 @@
       "groups": [
         "reset-password"
       ],
-      "nextFile": "src/app/[locale]/(reset-password)/layout.tsx",
+      "routeFile": "src/routes/$locale/_main.tsx",
       "oldUrl": "/",
       "newUrl": "/",
-      "feature": "layout",
+      "feature": "shell",
       "ssrData": [],
       "clientInteractions": [],
       "compare": false,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "shell route"
     },
     {
       "id": "page:/reset-password",
@@ -572,29 +590,29 @@
       "groups": [
         "reset-password"
       ],
-      "nextFile": "src/app/[locale]/(reset-password)/reset-password/page.tsx",
+      "routeFile": "src/routes/$locale/_main/reset-password.tsx",
       "oldUrl": "/dk/reset-password",
       "newUrl": "/dk/reset-password",
       "feature": "auth",
       "ssrData": [],
       "clientInteractions": [],
       "compare": true,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "parity: yes · summary.md"
     },
     {
       "id": "layout:/",
       "kind": "layout",
       "groups": [],
-      "nextFile": "src/app/[locale]/layout.tsx",
+      "routeFile": "src/routes/$locale.tsx",
       "oldUrl": "/",
       "newUrl": "/",
-      "feature": "layout",
+      "feature": "shell",
       "ssrData": [],
       "clientInteractions": [],
       "compare": false,
-      "status": "not_started",
-      "evidence": ""
+      "status": "passing",
+      "evidence": "shell route"
     }
   ]
 }
