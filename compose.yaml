@@ -35,8 +35,29 @@ services:
       retries: 6
       start_period: 5s
 
+  meilisearch:
+    image: getmeili/meilisearch:v1.15.2
+    container_name: fox-mall-meilisearch
+    ports:
+      - "8002:7700"
+    environment:
+      MEILI_ENV: development
+      MEILI_MASTER_KEY: masterKey
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - fox-mall-meilisearchdata:/meili_data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:7700/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
 volumes:
   fox-mall-pgdata:
     name: fox-mall-pgdata
   fox-mall-redisdata:
     name: fox-mall-redisdata
+  fox-mall-meilisearchdata:
+    name: fox-mall-meilisearchdata
