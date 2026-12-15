@@ -68,10 +68,10 @@ const LoginForm = () => {
     },
   });
 
-  const { mutateAsync, isPending } = useSignInWithEmailPass();
+  const { mutate, isPending } = useSignInWithEmailPass();
 
-  const handleSubmit = form.handleSubmit(async ({ email, password }) => {
-    await mutateAsync(
+  const handleSubmit = form.handleSubmit(({ email, password }) => {
+    mutate(
       {
         email,
         password,

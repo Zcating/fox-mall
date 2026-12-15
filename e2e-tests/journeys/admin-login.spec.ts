@@ -15,11 +15,42 @@ test.describe("admin authentication", () => {
     await expect(loginPage.emailInput).toBeHidden()
   })
 
-  test("invalid credentials stay on the login page", async ({ loginPage, page }) => {
+  test("invalid credentials stay on the login page without an unhandled rejection", async ({
+    loginPage,
+    page,
+  }) => {
+    const pageErrors: Error[] = []
+    page.on("pageerror", (error) => pageErrors.push(error))
+
     await loginPage.goto()
     await loginPage.login(E2E_ADMIN.email, "wrong-password")
 
     await expect(page).toHaveURL(/\/login/)
     await expect(loginPage.emailInput).toBeVisible()
+    await expect(
+      page.getByText("Incorrect email or password. Please try again.")
+    ).toBeVisible()
+    expect(pageErrors.map((error) => error.message)).toEqual([])
+  })
+
+  test("failed password reset request shows an error without an unhandled rejection", async ({
+    page,
+  }) => {
+    const pageErrors: Error[] = []
+    page.on("pageerror", (error) => pageErrors.push(error))
+    await page.route("**/auth/user/emailpass/reset-password", (route) =>
+      route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: JSON.stringify({ message: "Reset password failed" }),
+      })
+    )
+
+    await page.goto("/reset-password")
+    await page.getByTestId("reset-password-email-input").fill(E2E_ADMIN.email)
+    await page.getByTestId("reset-password-submit-button").click()
+
+    await expect(page.getByText("Reset password failed")).toBeVisible()
+    expect(pageErrors.map((error) => error.message)).toEqual([])
   })
 })
