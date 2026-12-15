@@ -61,14 +61,14 @@ The starter (`apps/api` and projects created with `create-mercur-app`) reads:
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `DATABASE_URL` | Postgres connection string | Required |
-| `REDIS_URL` | Redis for cache, event bus, workflow engine, locking | `redis://localhost:6379` |
+| `REDIS_URL` | Redis for cache, event bus, workflow engine, locking | `redis://localhost:8001` |
 | `STORE_CORS` | Storefront CORS origins | Required |
 | `ADMIN_CORS` | Admin panel CORS origins | Required |
 | `VENDOR_CORS` | Vendor panel CORS origins | Required |
 | `AUTH_CORS` | Auth endpoint CORS origins | Required |
 | `JWT_SECRET` | JWT signing secret | `supersecret` (change in production) |
 | `COOKIE_SECRET` | Cookie signing secret | `supersecret` (change in production) |
-| `FILE_BACKEND_URL` | Public origin baked into uploaded file URLs | `http://localhost:9000/static` |
+| `FILE_BACKEND_URL` | Public origin baked into uploaded file URLs | `http://localhost:8010/static` |
 | `MERCUR_VENDOR_URL` | Vendor dashboard base URL used in member invite links | `""`; can also be set via the seller module's `vendor_url` option |
 | `MERCUR_DEV_CODEGEN` | Set to `"false"` to skip automatic type generation on dev startup | `"true"` |
 | `NODE_ENV` | Environment selection | `development` |

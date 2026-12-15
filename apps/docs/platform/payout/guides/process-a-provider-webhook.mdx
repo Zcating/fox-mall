@@ -24,7 +24,7 @@ fox-mall ships the route, the subscriber, and the workflow. You point the provid
 
     ```bash
     stripe listen --events account.updated,payout.paid,payout.failed,payout.canceled,payout.updated \
-      --forward-connect-to localhost:9000/hooks/payout
+      --forward-connect-to localhost:8010/hooks/payout
     ```
 
     The CLI prints a signing secret. Use it as the provider’s `webhookSecret`.

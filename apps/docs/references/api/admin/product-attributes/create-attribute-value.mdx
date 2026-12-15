@@ -45,7 +45,7 @@ Upserts the given values on the attribute. Items with an `id` update an existing
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/product-attributes/pattr_01HXYZABCDEF/values' \
+curl -X POST 'http://localhost:8010/admin/product-attributes/pattr_01HXYZABCDEF/values' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"values": [{ "name": "Wool" }, { "id": "pattrval_01HXYZABCDEF", "rank": 1 }]}'

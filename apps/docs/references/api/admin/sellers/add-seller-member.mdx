@@ -33,7 +33,7 @@ To add someone who does not have a member record yet, use [Invite Seller Member]
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/sellers/sel_01HXYZABCDEF/members' \
+curl -X POST 'http://localhost:8010/admin/sellers/sel_01HXYZABCDEF/members' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"member_id": "mem_01HXYZMEMBB", "role_id": "role_01HXYZROLEAA"}'

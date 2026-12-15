@@ -5,6 +5,7 @@
 
 > 后续更新：`apps/admin-test` 已更名为 `apps/admin`；本文保留旧路径作为历史记录，现行目录名以仓库为准。
 > 后续更新：现行 agent 入口文档是 `AGENTS.md`。
+> 后续更新：本地端口已硬切到 8000 号段（PG 8000 / Redis 8001 / Meilisearch 8002 / api 8010 / admin 8011 / vendor 8012 / storefront 8013）；本文中的旧端口均为当时记录，现行口径见 `docs/adr/0002-local-ports-8000-range.md` 与 `docs/agents/workflow.md` §4。
 
 ## 0. 结论
 

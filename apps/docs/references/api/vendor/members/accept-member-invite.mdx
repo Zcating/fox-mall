@@ -37,7 +37,7 @@ Accepts a member invite and joins the inviting seller's team.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/vendor/members/invites/accept' \
+curl -X POST 'http://localhost:8010/vendor/members/invites/accept' \
   -H 'Content-Type: application/json' \
   -d '{"invite_token": "<invite_token>", "first_name": "John", "last_name": "Roe"}'
 ```

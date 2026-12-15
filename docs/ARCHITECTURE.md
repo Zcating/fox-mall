@@ -44,7 +44,7 @@ The repository is a Turborepo monorepo managed with Bun. It contains the framewo
 Dashboards (separate Vite apps that talk to the API above):
 
 +-----------------------------------+   +---------------------------------+
-|  Admin (apps/admin :7001)         |   |  Vendor (apps/vendor :7002)     |
+|  Admin (apps/admin :8011)         |   |  Vendor (apps/vendor :8012)     |
 |  @fox-mall/admin pages            |   |  @fox-mall/vendor pages         |
 |  @fox-mall/dashboard-shared       |   |  @fox-mall/dashboard-shared     |
 |  @fox-mall/dashboard-sdk (Vite    |   |  @fox-mall/dashboard-sdk        |
@@ -105,8 +105,8 @@ Private workspace holding the canonical block catalogue (team management, review
 ## Apps (starters wired to the packages)
 
 - **`apps/api`** — Medusa 2.x server. `medusa-config.ts` calls `withMercur()` to mount the core plugin and RBAC module. Exposes `/admin`, `/vendor`, and `/store` routes. Scripts: `dev`, `start`, `test:integration:http`, `test:integration:modules`, `test:unit`.
-- **`apps/admin`** — Vite app on **port 7001**. Mounts `@fox-mall/admin`, runs `mercurDashboardPlugin` from `@fox-mall/dashboard-sdk`, and points at the API. Drop a `page.tsx` under `src/routes` to add an admin page.
-- **`apps/vendor`** — Vite app on **port 7002**. Same setup as admin but mounts `@fox-mall/vendor`. Used by sellers.
+- **`apps/admin`** — Vite app on **port 8011**. Mounts `@fox-mall/admin`, runs `mercurDashboardPlugin` from `@fox-mall/dashboard-sdk`, and points at the API. Drop a `page.tsx` under `src/routes` to add an admin page.
+- **`apps/vendor`** — Vite app on **port 8012**. Same setup as admin but mounts `@fox-mall/vendor`. Used by sellers.
 - **`apps/docs`** — Mintlify documentation site.
 
 ## Templates (consumed by the CLI)

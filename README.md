@@ -79,9 +79,9 @@ Here's what you need to run fox-mall.
    ```
 
 3. Access your marketplace
-   - Backend API: `http://localhost:9000`
-   - Admin Panel: `http://localhost:9000/dashboard`
-   - Vendor Panel: `http://localhost:9000/seller`
+   - Backend API: `http://localhost:8010`
+   - Admin Panel: `http://localhost:8010/dashboard`
+   - Vendor Panel: `http://localhost:8010/seller`
 
    Your marketplace comes seeded with a demo store out of the box — a ready-to-go seller (`seller@fox-mall.dev` / `supersecret`) with a full catalog of products and offers, so you can explore the admin and vendor panels immediately. Sign in to the Vendor Panel with those credentials, or manage everything from the Admin Panel.
 

@@ -55,15 +55,22 @@ bun run lint
 
 ## 4. 本地环境与库
 
-本仓的端口集合（本机专用，不照抄别的仓）：
+本仓的端口集合（本机专用，不照抄别的仓）：整个本地栈常驻 80xx 段——基础设施占 800x，应用/面板占 801x，e2e 占 802x，perf 占 803x。决策来由见 `docs/adr/0002-local-ports-8000-range.md`。
 
 | 服务 | 端口 |
 | --- | --- |
-| Postgres | 9100 |
-| Redis | 9110（+9115） |
-| index sync | 9400 |
+| Postgres（`fox-mall-postgres`） | 8000 |
+| Redis（`fox-mall-redis`） | 8001 |
+| Meilisearch | 8002 |
+| api | 8010 |
+| admin（dev 与 preview 同号） | 8011 |
+| vendor（dev 与 preview 同号） | 8012 |
+| storefront | 8013 |
+| factory e2e API / panel | 8020 / 8021 |
+| perf index | 8030 |
+| templates/basic（生成项目的 api / admin / vendor） | 8010 / 8011 / 8012 |
 
-API 与 web 端口另计：`scripts/dev.sh` 固定 api/admin/vendor 为 9000/7001/7002，`scripts/dev-worktree.sh` 按工作区随机分配。以脚本实际输出为准，不要凭记忆填。
+`scripts/dev.sh` 固定 api/admin/vendor 为 8010/8011/8012；`scripts/dev-worktree.sh` 按工作区在 8040–8099 随机分配；e2e 栈用 `get-port` 随机临时端口，不占固定号。以脚本实际输出为准，不要凭记忆填。
 
 **别的项目的端口与活库绝对不碰**：
 
@@ -78,7 +85,8 @@ API 与 web 端口另计：`scripts/dev.sh` 固定 api/admin/vendor 为 9000/700
 - 库名必须含 `test` 或 `e2e`，否则不许建。
 - 用完 `drop` 库，再 `docker compose -p fox-mall down -v` 清干净。
 - **同一时刻本机只允许一个本仓的 PG 实例**，compose 项目名固定为 `fox-mall`——多开一个就是端口撞车。
-- `e2e-tests/.env.test` 与 `integration-tests/.env.test` 的 `DB_PORT` / `DATABASE_URL` 必须与实际端口一致（本机当前按 9100 口径，改动这种文件前先看工作树里有没有未提交的同名修改）。
+- `e2e-tests/.env.test` 与 `integration-tests/.env.test` 的 `DB_PORT` / `DATABASE_URL` 必须与实际端口一致（本机当前按 8000 口径，改动这种文件前先看工作树里有没有未提交的同名修改）。
+- 端口表与迁移口径以 `docs/adr/0002-local-ports-8000-range.md` 为准；硬切不做旧号兼容，旧号只允许出现在历史记录文档与第三方工具的通用示例里。
 
 ## 5. 自报一律自己核
 

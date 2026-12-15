@@ -126,7 +126,7 @@ bun run dev
 Confirm each of the following:
 
 1. **Sidebar entry:** Sales summary appears in the sidebar (the `config` export registered it), and the page shows the order count.
-2. **Auth guard:** `curl http://localhost:9000/vendor/sales-summary` without a token returns an authentication error. The vendor middleware guards your route.
+2. **Auth guard:** `curl http://localhost:8010/vendor/sales-summary` without a token returns an authentication error. The vendor middleware guards your route.
 3. **Generated contract:** change the route to return `{ count: ... }` instead of `{ order_count: ... }`, rerun codegen, and confirm the page fails to type-check. That is the generated contract doing its job. Revert after.
 
 ## FAQ

@@ -40,8 +40,8 @@ bun run test:integration:tests       # Run integration tests
 - `packages/registry` - Private workspace for the fox-mall blocks registry
 - `packages/plugins/stripe-connector` - Stripe connector plugin: Stripe payment provider, Stripe Connect payout provider, admin and vendor Stripe screens
 - `apps/api` - Starter Medusa server wired to `@fox-mall/core`
-- `apps/admin` - Starter admin Vite app (port 7001)
-- `apps/vendor` - Starter vendor Vite app (port 7001)
+- `apps/admin` - Starter admin Vite app (port 8011)
+- `apps/vendor` - Starter vendor Vite app (port 8012)
 - `apps/docs` - Documentation site (Mintlify)
 - `integration-tests` - Cross-package Jest integration suites
 
@@ -57,9 +57,9 @@ When the user asks to test a worktree (e.g. "test this worktree", "run this work
 
 1. Run `./scripts/dev-worktree.sh <worktree-name>` in the background (e.g. `./scripts/dev-worktree.sh spec013-cont`).
 2. Once the apps are up, return these URLs to the user:
-   - API: http://localhost:9000
-   - Admin: http://localhost:7000
-   - Vendor: http://localhost:7001
+   - API: http://localhost:8010
+   - Admin: http://localhost:8011
+   - Vendor: http://localhost:8012
 
 ## Writing Code
 

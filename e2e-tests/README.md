@@ -52,7 +52,7 @@ bunx tsc --noEmit              # type-check the e2e-tests package
 
 Notes:
 
-- `e2e-tests/.env.test` is tracked with the local compose Postgres (`9100`).
+- `e2e-tests/.env.test` is tracked with the local compose Postgres (`8000`).
   Do not edit it to point elsewhere — override with environment variables
   (`DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`) in the shell or CI.
   `dotenv` does not replace vars that are already set.
@@ -68,9 +68,9 @@ Notes:
 `.github/workflows/e2e.yml` runs on pull requests and pushes to `main`
 (path-filtered to the apps, packages, e2e-tests and workflow files).
 
-- One job with **Postgres 16** and **Redis 7** service containers. Job-level
-  `DB_PORT=5432` overrides `.env.test`'s `9100` so the stack talks to the
-  service container.
+- One job with **Postgres 16** and **Redis 7** service containers. Their host
+  ports match the local convention (`8000` for Postgres, `8001` for Redis), and
+  job-level env sets `DB_PORT=8000` / `REDIS_URL=redis://localhost:8001`.
 - Bun `1.4.5`, Node 24, cached Bun/store/node_modules/Playwright browsers,
   `bun install --frozen-lockfile`, `bun run build`, then
   `bunx playwright install --with-deps chromium`.

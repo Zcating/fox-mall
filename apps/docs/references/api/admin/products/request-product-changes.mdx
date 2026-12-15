@@ -31,7 +31,7 @@ Flags the product as requiring action and records a message for the vendor.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/products/prod_01HXYZABCDEF/request-changes' \
+curl -X POST 'http://localhost:8010/admin/products/prod_01HXYZABCDEF/request-changes' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"message": "Please add size measurements to the description"}'

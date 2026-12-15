@@ -46,7 +46,7 @@ Marks the fulfillment as shipped with optional tracking labels and returns the u
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/vendor/orders/order_01HXYZABCDEF/fulfillments/ful_01HXYZABCDEF/shipments' \
+curl -X POST 'http://localhost:8010/vendor/orders/order_01HXYZABCDEF/fulfillments/ful_01HXYZABCDEF/shipments' \
   -H 'Authorization: Bearer <token>' \
   -H 'x-seller-id: <seller_id>' \
   -H 'Content-Type: application/json' \

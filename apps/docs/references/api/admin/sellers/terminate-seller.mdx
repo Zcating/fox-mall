@@ -31,7 +31,7 @@ Sets the seller's status to `terminated`, optionally recording a reason.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/sellers/sel_01HXYZABCDEF/terminate' \
+curl -X POST 'http://localhost:8010/admin/sellers/sel_01HXYZABCDEF/terminate' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"reason": "Account closed by operator"}'

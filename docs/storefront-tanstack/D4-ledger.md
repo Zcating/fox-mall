@@ -1,5 +1,7 @@
 # D4 · 对照台账 + 双跑 harness
 
+> 现行端口已迁至 8000 号段，见 `docs/adr/0002-local-ports-8000-range.md`；本文为当时记录，旧端口保留不动。
+
 生成方式：`node apps/storefront/scripts/parity/run.mjs`（harness）→ `parity/summary.{md,json}` + `parity/*.diff`；本文件的表格由 `routes.json` + `summary.json` 生成；`SSR 数据依赖` 由页面 import 的 `src/lib/data/*` 反推 `sdk.store.*` 得出。
 
 基线：Next 版 = tag `storefront-next-frozen`（24 page / 7 layout；`sdk.store.*` 47 处、全部在 `src/lib/data/` server 侧）；迁移版 = 本分支 `apps/storefront`（TanStack Start）。两边同一 Medusa seed（5 sellers / 50 products / 1003 offers）。

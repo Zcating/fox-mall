@@ -47,7 +47,7 @@ Adds the chosen shipping option to the cart through fox-mall's seller-aware work
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/store/carts/cart_01JB2KB1CD/shipping-methods' \
+curl -X POST 'http://localhost:8010/store/carts/cart_01JB2KB1CD/shipping-methods' \
   -H 'Content-Type: application/json' \
   -H 'x-publishable-api-key: pk_01JB2K3XYZ' \
   -d '{"option_id": "so_01JB2KC4GH"}'

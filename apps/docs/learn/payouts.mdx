@@ -120,7 +120,7 @@ PayoutAccount
 ### Get seller's payout account (Vendor API)
 
 ```bash
-curl http://localhost:9000/vendor/payout-accounts/<account-id> \
+curl http://localhost:8010/vendor/payout-accounts/<account-id> \
   -H "Authorization: Bearer <seller-token>"
 ```
 
@@ -129,7 +129,7 @@ curl http://localhost:9000/vendor/payout-accounts/<account-id> \
 Initiates provider onboarding (e.g. Stripe Connect account setup). `refresh_url` and `return_url` come from the module's `onboarding` options:
 
 ```bash
-curl -X POST http://localhost:9000/vendor/payout-accounts/<account-id>/onboarding \
+curl -X POST http://localhost:8010/vendor/payout-accounts/<account-id>/onboarding \
   -H "Authorization: Bearer <seller-token>" \
   -H "Content-Type: application/json" \
   -d '{}'
@@ -138,7 +138,7 @@ curl -X POST http://localhost:9000/vendor/payout-accounts/<account-id>/onboardin
 ### List payouts (Admin API)
 
 ```bash
-curl http://localhost:9000/admin/payouts \
+curl http://localhost:8010/admin/payouts \
   -H "Authorization: Bearer <admin-token>"
 ```
 

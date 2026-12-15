@@ -98,7 +98,7 @@ Order reads expose whichever applies under `payment_collections`: the cart's col
 ### List order groups (Admin)
 
 ```bash
-curl http://localhost:9000/admin/order-groups \
+curl http://localhost:8010/admin/order-groups \
   -H "Authorization: Bearer <admin-token>"
 ```
 
@@ -107,7 +107,7 @@ Supports filtering by `customer_id`, `seller_id`, `status`, `sales_channel_id`, 
 ### Get order group detail (Admin)
 
 ```bash
-curl http://localhost:9000/admin/order-groups/<order-group-id> \
+curl http://localhost:8010/admin/order-groups/<order-group-id> \
   -H "Authorization: Bearer <admin-token>"
 ```
 
@@ -116,7 +116,7 @@ Returns the order group with aggregated payment and fulfillment statuses across 
 ### List order groups (Store)
 
 ```bash
-curl http://localhost:9000/store/order-groups \
+curl http://localhost:8010/store/order-groups \
   -H "Authorization: Bearer <customer-token>"
 ```
 
@@ -125,7 +125,7 @@ Returns only order groups belonging to the authenticated customer. Includes nest
 ### Get order group detail (Store)
 
 ```bash
-curl http://localhost:9000/store/order-groups/<order-group-id> \
+curl http://localhost:8010/store/order-groups/<order-group-id> \
   -H "Authorization: Bearer <customer-token>"
 ```
 
