@@ -39,6 +39,7 @@ function ensureStorefrontBuild(): void {
   }
   execFileSync("bun", ["run", "build"], {
     cwd: STOREFRONT_DIR,
+    env: { ...process.env, NODE_ENV: "production" },
     stdio: "inherit",
   })
 }
