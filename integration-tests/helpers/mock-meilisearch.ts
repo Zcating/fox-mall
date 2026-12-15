@@ -15,6 +15,6 @@ export const mockIndexFn = jest.fn().mockReturnValue({
 jest.mock("meilisearch", () => ({
   MeiliSearch: jest.fn().mockImplementation(() => ({
     index: mockIndexFn,
-    config: { host: "http://localhost:7700" },
+    config: { host: "http://localhost:8002" },
   })),
 }))

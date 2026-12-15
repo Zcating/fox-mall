@@ -11,7 +11,7 @@ export default {
     {
       engine: web(),
       app: {
-        url: "http://localhost:7100",
+        url: "http://localhost:8021",
         command: {
           executable: "sh",
           args: [stack],
