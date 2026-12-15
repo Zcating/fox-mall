@@ -18,6 +18,13 @@ export default defineConfig(({ mode }) => {
       .map(([key, value]) => [`process.env.${key}`, JSON.stringify(value)]),
   )
 
+  publicEnv['process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL'] = JSON.stringify(
+    env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || env.MEDUSA_BACKEND_URL || 'http://localhost:9000',
+  )
+  publicEnv['process.env.NEXT_PUBLIC_IMAGE_OPTIMIZER_ALLOWED_SOURCES'] = JSON.stringify(
+    env.NEXT_PUBLIC_IMAGE_OPTIMIZER_ALLOWED_SOURCES || env.IMAGE_OPTIMIZER_ALLOWED_SOURCES || '',
+  )
+
   return {
     plugins: [
       tanstackStart({
