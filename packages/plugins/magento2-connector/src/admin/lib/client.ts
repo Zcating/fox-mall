@@ -92,7 +92,7 @@ type Routes = {
 }
 
 export const client: InferClient<Routes> = createClient({
-  baseUrl: import.meta.env.VITE_MERCUR_BACKEND_URL || "http://localhost:9000",
+  baseUrl: import.meta.env.VITE_MERCUR_BACKEND_URL || "http://localhost:8010",
   fetchOptions: { credentials: "omit" },
   auth: adminAuth(),
 })

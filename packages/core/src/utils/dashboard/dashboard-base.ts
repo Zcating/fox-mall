@@ -40,7 +40,7 @@ export abstract class DashboardBase {
         if (!this.options_.disable) {
             this.app_ = this.createApp_()
             // todo: do not hardcode port
-            this.logger.info(`${this.appName} URL → http://localhost:9000${this.options_.path}`)
+            this.logger.info(`${this.appName} URL → http://localhost:8010${this.options_.path}`)
         }
     }
 

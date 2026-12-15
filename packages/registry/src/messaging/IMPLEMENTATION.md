@@ -53,7 +53,7 @@ All `/store/messages/*` endpoints (except the SSE stream) require a standard Med
 import Medusa from "@medusajs/js-sdk"
 
 const sdk = new Medusa({
-  baseUrl: "http://localhost:9000",
+  baseUrl: "http://localhost:8010",
   auth: { type: "session" },
 })
 
@@ -67,7 +67,7 @@ await sdk.auth.login("customer", "emailpass", {
 If using raw `fetch`, include credentials:
 
 ```ts
-fetch("http://localhost:9000/store/messages", {
+fetch("http://localhost:8010/store/messages", {
   credentials: "include", // sends session cookie
 })
 ```
@@ -809,7 +809,7 @@ A complete storefront integration covering all features:
 
 // ─── Configuration ───────────────────────────────────────────────
 
-const BACKEND_URL = "http://localhost:9000"
+const BACKEND_URL = "http://localhost:8010"
 const MESSAGES_PER_PAGE = 20
 
 // Assumes `sdk` is your configured Medusa JS SDK instance

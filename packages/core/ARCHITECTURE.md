@@ -289,7 +289,7 @@ The two concrete services live in
 `src/modules/admin-ui/services/admin-ui-module-service.ts` and
 `src/modules/vendor-ui/services/vendor-ui-module-service.ts`. Their
 `__hooks.onApplicationStart` triggers detection and logs the
-`http://localhost:9000<path>` URL once ready.
+`http://localhost:8010<path>` URL once ready.
 
 ## Providers (`src/providers/`)
 

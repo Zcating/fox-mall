@@ -33,7 +33,7 @@ type Routes = {
 declare const __BACKEND_URL__: string | undefined
 
 export const backendUrl =
-  typeof __BACKEND_URL__ !== "undefined" ? __BACKEND_URL__ : "http://localhost:9000"
+  typeof __BACKEND_URL__ !== "undefined" ? __BACKEND_URL__ : "http://localhost:8010"
 
 export const client: InferClient<Routes> = createClient({
   baseUrl: backendUrl,

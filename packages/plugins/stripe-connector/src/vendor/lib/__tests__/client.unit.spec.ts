@@ -37,14 +37,14 @@ describe("vendor client backendUrl", () => {
     )
   })
 
-  it("falls back to http://localhost:9000 when __BACKEND_URL__ is undefined", () => {
+  it("falls back to http://localhost:8010 when __BACKEND_URL__ is undefined", () => {
     delete (globalThis as Record<string, unknown>).__BACKEND_URL__
     const { createClient } = require("@fox-mall/client")
     const { backendUrl } = require("../client")
 
-    expect(backendUrl).toBe("http://localhost:9000")
+    expect(backendUrl).toBe("http://localhost:8010")
     expect(createClient).toHaveBeenCalledWith(
-      expect.objectContaining({ baseUrl: "http://localhost:9000" })
+      expect.objectContaining({ baseUrl: "http://localhost:8010" })
     )
   })
 })

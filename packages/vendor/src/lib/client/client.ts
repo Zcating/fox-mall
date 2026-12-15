@@ -5,7 +5,7 @@ import config from 'virtual:fox-mall/config'
 import { assetUrl } from '../../utils/asset-url'
 import { clearAuthToken, getAuthHeaders } from './auth-token'
 
-export const backendUrl = config.backendUrl ?? 'http://localhost:9000'
+export const backendUrl = config.backendUrl ?? 'http://localhost:8010'
 
 export const sdk: InferClient<Routes> = createClient({
   baseUrl: backendUrl,

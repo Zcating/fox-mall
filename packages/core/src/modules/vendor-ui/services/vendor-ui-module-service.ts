@@ -7,7 +7,7 @@ export default class VendorUIModuleService extends DashboardBase {
     constructor(container, options: DashboardModuleOptions) {
         super(container, {
             ...options,
-            viteDevServerPort: options.viteDevServerPort ?? 7001
+            viteDevServerPort: options.viteDevServerPort ?? 8012
         })
     }
 }

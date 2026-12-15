@@ -4,10 +4,10 @@
   "version": "2.5.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port 7001",
+    "dev": "vite --port 8012",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview --port 7001"
+    "preview": "vite preview --port 8012"
   },
   "dependencies": {
     "@fox-mall/vendor": "2.5.0",

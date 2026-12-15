@@ -7,7 +7,7 @@ export default class AdminUIModuleService extends DashboardBase {
     constructor(container, options: DashboardModuleOptions) {
         super(container, {
             ...options,
-            viteDevServerPort: options.viteDevServerPort ?? 7000
+            viteDevServerPort: options.viteDevServerPort ?? 8011
         })
     }
 }
