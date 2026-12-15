@@ -23,7 +23,8 @@ fox-mall is open source marketplace platform repository built using Medusa.js + 
 bun install        # Install dependencies
 bun run lint      # Type-check without emitting
 bun run build      # Compile all packages
-bun run dev        # Build + launch api, admin + vendor panels
+bun run dev        # Start containers + auto-init + launch api/admin/vendor/storefront (Ctrl+C stops apps only)
+bun run dev:down   # Stop the fox-mall containers (keeps data volumes)
 bun run test:integration:tests       # Run integration tests
 ```
 

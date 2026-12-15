@@ -61,7 +61,7 @@ bun run lint
 | --- | --- |
 | Postgres（`fox-mall-postgres`） | 8000 |
 | Redis（`fox-mall-redis`） | 8001 |
-| Meilisearch | 8002 |
+| Meilisearch（`fox-mall-meilisearch`） | 8002 |
 | api | 8010 |
 | admin（dev 与 preview 同号） | 8011 |
 | vendor（dev 与 preview 同号） | 8012 |
@@ -70,7 +70,16 @@ bun run lint
 | perf index | 8030 |
 | templates/basic（生成项目的 api / admin / vendor） | 8010 / 8011 / 8012 |
 
-`scripts/dev.sh` 固定 api/admin/vendor 为 8010/8011/8012；`scripts/dev-worktree.sh` 按工作区在 8040–8099 随机分配；e2e 栈用 `get-port` 随机临时端口，不占固定号。以脚本实际输出为准，不要凭记忆填。
+`compose.yaml` 的三个基础设施容器固定为 `fox-mall-postgres`（卷 `fox-mall-pgdata`）、`fox-mall-redis`（卷 `fox-mall-redisdata`）、`fox-mall-meilisearch`（`getmeili/meilisearch:v1.15.2`，master key `masterKey`，与 `integration-tests/.env.meilisearch.test` 和 `bun run test:integration:meilisearch` 对齐，卷 `fox-mall-meilisearchdata`）。
+
+根目录的 `bun run dev` 是一键本地入口（`bun scripts/dev.ts`，跨平台，Windows PowerShell 与 bash 都可用）：
+
+1. `docker compose -p fox-mall up -d` 并等待 Postgres / Redis / Meilisearch 三个容器 healthy（8000/8001/8002）。
+2. 幂等初始化：缺 `apps/api/.env` 时从 tracked 的 `apps/api/.env.template` 生成，已有 `.env` 不覆盖；缺 `apps/storefront/.env` 时从 `apps/storefront/.env.template` 生成，并在 `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` 为空时从数据库填入库里最早的 publishable key（非空不覆盖）。空库会自动跑 `medusa db:migrate` 和 `bun run seed`；已有 `seller@fox-mall.dev` 种子数据的库跳过这两步，不动现有数据。`DATABASE_URL` 环境变量优先于 `apps/api/.env` 里的值（用于临时库验证，例如 `DATABASE_URL=postgres://postgres:postgres@localhost:8000/fox_mall_dev_test bun run dev`）。
+3. 用 turbo 预算出 4 个 app 的 workspace 依赖包，再依次启动 api 8010、admin 8011、vendor 8012、storefront 8013，启动前打印 4 个 URL。端口被占用时直接报错退出，不会杀不确定的进程。按 Ctrl+C 只停这 4 个 app 子进程并等 8010–8013 释放，容器保留运行。
+4. `bun run dev:down` 等价于 `docker compose -p fox-mall down`，停容器但保留命名数据卷；**永远不要加 `-v`**，本机 `fox-mall-pgdata` 等卷里是共享的本地数据。
+
+`scripts/dev.sh` 只是 `bun scripts/dev.ts` 的薄包装（给 bash / git-bash 用户），不再维护第二套启动逻辑；`scripts/dev-worktree.sh` 继续按工作区在 8040–8099 随机分配 api/admin/vendor 端口，不走这套固定端口入口；e2e 栈用 `get-port` 随机临时端口，不占固定号。以脚本实际输出为准，不要凭记忆填。
 
 **别的项目的端口与活库绝对不碰**：
 
@@ -83,7 +92,7 @@ bun run lint
 测试 / scratch 库的规矩：
 
 - 库名必须含 `test` 或 `e2e`，否则不许建。
-- 用完 `drop` 库，再 `docker compose -p fox-mall down -v` 清干净。
+- 用完直接 `drop` 临时库；容器用 `bun run dev:down`（不带 `-v`）停即可，命名卷保留。不要执行 `docker compose -p fox-mall down -v`，会删掉共享的本地数据卷。
 - **同一时刻本机只允许一个本仓的 PG 实例**，compose 项目名固定为 `fox-mall`——多开一个就是端口撞车。
 - `e2e-tests/.env.test` 与 `integration-tests/.env.test` 的 `DB_PORT` / `DATABASE_URL` 必须与实际端口一致（本机当前按 8000 口径，改动这种文件前先看工作树里有没有未提交的同名修改）。
 - 端口表与迁移口径以 `docs/adr/0002-local-ports-8000-range.md` 为准；硬切不做旧号兼容，旧号只允许出现在历史记录文档与第三方工具的通用示例里。
