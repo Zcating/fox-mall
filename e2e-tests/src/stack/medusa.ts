@@ -1,7 +1,8 @@
-import { spawn, execFileSync } from "child_process"
+import { execFileSync } from "child_process"
 import { existsSync } from "fs"
 import { resolve } from "path"
 import { E2E_ROOT } from "./paths"
+import { killProcessTree, spawnProcess } from "./process"
 
 export interface MedusaHandle {
   url: string
@@ -45,7 +46,7 @@ export async function startMedusa(
 ): Promise<MedusaHandle> {
   ensureBuild(env)
 
-  const child = spawn("medusa", ["start"], {
+  const child = spawnProcess("medusa", ["start"], {
     cwd: E2E_ROOT,
     env: { ...env, PORT: String(port) },
     stdio: ["ignore", "inherit", "inherit"],
@@ -58,7 +59,7 @@ export async function startMedusa(
     url,
     port,
     shutdown: async () => {
-      child.kill("SIGTERM")
+      await killProcessTree(child)
     },
   }
 }

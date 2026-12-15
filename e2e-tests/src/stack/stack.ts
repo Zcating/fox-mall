@@ -1,14 +1,12 @@
 import { loadEnv } from "./env"
-import { createEphemeralDb, type EphemeralDb } from "./db"
+import { createEphemeralDb, readPublishableKey, type EphemeralDb } from "./db"
 import { startMedusa, type MedusaHandle } from "./medusa"
 import { startDashboard, type DashboardHandle } from "./dashboard"
+import { startStorefront, type StorefrontHandle } from "./storefront"
 import { runSeed, DEFAULT_SEED_EXEC } from "./seed"
 import { ADMIN_HOST_DIR, VENDOR_HOST_DIR } from "./paths"
 
 export interface StartStackOptions {
-  // `medusa exec` entry (relative to e2e-tests/) that seeds the ephemeral DB.
-  // Defaults to the minimal login-only e2e seed; the docs guide generator
-  // passes its own entry to seed the apps/api demo catalog.
   seedExec?: string
 }
 
@@ -16,8 +14,14 @@ export interface Stack {
   medusa: MedusaHandle
   admin: DashboardHandle
   vendor: DashboardHandle
+  storefront: StorefrontHandle
   db: EphemeralDb
-  urls: { medusa: string; admin: string; vendor: string }
+  urls: {
+    medusa: string
+    admin: string
+    vendor: string
+    storefront: string
+  }
   reseed: () => Promise<void>
   shutdownAll: () => Promise<void>
 }
@@ -29,11 +33,13 @@ export async function startStack(
   loadEnv()
 
   const getPort = (await import("get-port")).default
-  // All three ports are chosen up front so Medusa can boot with CORS that
-  // already allows the dashboard origins (the config reads *_CORS at load time).
   const medusaPort = await getPort()
-  const adminPort = await getPort({ exclude: [medusaPort] })
-  const vendorPort = await getPort({ exclude: [medusaPort, adminPort] })
+  const used = [medusaPort]
+  const adminPort = await getPort({ exclude: used })
+  used.push(adminPort)
+  const vendorPort = await getPort({ exclude: used })
+  used.push(vendorPort)
+  const storefrontPort = await getPort({ exclude: used })
   const adminOrigin = `http://localhost:${adminPort}`
   const vendorOrigin = `http://localhost:${vendorPort}`
 
@@ -49,24 +55,53 @@ export async function startStack(
   const db = await createEphemeralDb(env)
   env.DATABASE_URL = db.url
 
-  runSeed(env, seedExec)
+  let medusa: MedusaHandle | undefined
+  let admin: DashboardHandle | undefined
+  let vendor: DashboardHandle | undefined
+  let storefront: StorefrontHandle | undefined
 
-  const medusa = await startMedusa(env, medusaPort)
+  try {
+    runSeed(env, seedExec)
+    const publishableKey = await readPublishableKey(db.url)
 
-  const admin = await startDashboard({
-    root: ADMIN_HOST_DIR,
-    port: adminPort,
-    backendUrl: medusa.url,
-    vendorUrl: vendorOrigin,
-  })
-  const vendor = await startDashboard({
-    root: VENDOR_HOST_DIR,
-    port: vendorPort,
-    backendUrl: medusa.url,
-  })
+    medusa = await startMedusa(env, medusaPort)
+
+    ;[admin, vendor, storefront] = await Promise.all([
+      startDashboard({
+        root: ADMIN_HOST_DIR,
+        port: adminPort,
+        backendUrl: medusa.url,
+        vendorUrl: vendorOrigin,
+      }),
+      startDashboard({
+        root: VENDOR_HOST_DIR,
+        port: vendorPort,
+        backendUrl: medusa.url,
+      }),
+      startStorefront({
+        port: storefrontPort,
+        medusaUrl: medusa.url,
+        publishableKey,
+        vendorUrl: vendorOrigin,
+      }),
+    ])
+  } catch (error) {
+    await Promise.allSettled([
+      admin?.close(),
+      vendor?.close(),
+      storefront?.close(),
+    ])
+    await medusa?.shutdown()
+    await db.drop()
+    throw error
+  }
 
   const shutdownAll = async () => {
-    await Promise.allSettled([admin.close(), vendor.close()])
+    await Promise.allSettled([
+      admin.close(),
+      vendor.close(),
+      storefront.close(),
+    ])
     await medusa.shutdown()
     await db.drop()
   }
@@ -80,8 +115,14 @@ export async function startStack(
     medusa,
     admin,
     vendor,
+    storefront,
     db,
-    urls: { medusa: medusa.url, admin: admin.url, vendor: vendor.url },
+    urls: {
+      medusa: medusa.url,
+      admin: admin.url,
+      vendor: vendor.url,
+      storefront: storefront.url,
+    },
     reseed,
     shutdownAll,
   }

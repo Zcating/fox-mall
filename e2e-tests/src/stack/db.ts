@@ -1,5 +1,6 @@
 import { execFileSync } from "child_process"
 import { TestDatabaseUtils } from "@medusajs/test-utils"
+import { Client } from "@medusajs/framework/pg"
 import { E2E_ROOT } from "./paths"
 
 export interface EphemeralDb {
@@ -8,6 +9,23 @@ export interface EphemeralDb {
   snapshot: () => Promise<void>
   restore: () => Promise<void>
   drop: () => Promise<void>
+}
+
+export async function readPublishableKey(databaseUrl: string): Promise<string> {
+  const client = new Client({ connectionString: databaseUrl })
+  await client.connect()
+  try {
+    const result = await client.query(
+      "SELECT token FROM api_key WHERE type = 'publishable' ORDER BY created_at ASC LIMIT 1"
+    )
+    const token = result.rows[0]?.token
+    if (!token) {
+      throw new Error("No publishable API key found in the seeded e2e database")
+    }
+    return token as string
+  } finally {
+    await client.end()
+  }
 }
 
 // Mirrors medusaIntegrationTestRunner: create a random-named database from the
@@ -36,20 +54,6 @@ export async function createEphemeralDb(env: NodeJS.ProcessEnv): Promise<Ephemer
     restore: () => dbUtils.restore({ databaseName: name, templateName }),
     drop: async () => {
       await dbUtils.shutdown(name)
-      dropDatabase(name, env)
     },
   }
-}
-
-// dbUtils.shutdown only closes the pool; the database itself must be dropped
-// explicitly or ephemeral DBs pile up. WITH (FORCE) terminates any stragglers.
-function dropDatabase(name: string, env: NodeJS.ProcessEnv): void {
-  const host = env.DB_HOST ?? "localhost"
-  const port = env.DB_PORT ?? "5432"
-  const user = env.DB_USERNAME ?? "postgres"
-  execFileSync(
-    "psql",
-    ["-h", host, "-p", port, "-U", user, "-d", "postgres", "-c", `DROP DATABASE IF EXISTS "${name}" WITH (FORCE);`],
-    { env: { ...env, PGPASSWORD: env.DB_PASSWORD ?? "" }, stdio: "ignore" }
-  )
 }
