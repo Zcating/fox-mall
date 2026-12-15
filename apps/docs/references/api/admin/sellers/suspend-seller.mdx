@@ -31,7 +31,7 @@ Sets the seller's status to `suspended`, optionally recording a reason.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/sellers/sel_01HXYZABCDEF/suspend' \
+curl -X POST 'http://localhost:8010/admin/sellers/sel_01HXYZABCDEF/suspend' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"reason": "Policy violation"}'

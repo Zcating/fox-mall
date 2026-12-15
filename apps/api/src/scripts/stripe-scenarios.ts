@@ -34,7 +34,7 @@ import { requireStripeTestKey } from "./utils/stripe-test-key"
  *   bun --cwd apps/api run stripe:scenarios
  *   ONLY=two-sellers,hold runs a subset; NOTIFICATIONS_LOG=<file> enables the notification checks
  */
-const API = process.env.BACKEND_URL ?? "http://localhost:9000"
+const API = process.env.BACKEND_URL ?? "http://localhost:8010"
 const ADMIN = { email: process.env.ADMIN_EMAIL ?? "admin@medusa-test.com", password: process.env.ADMIN_PASSWORD ?? "supersecret" }
 const SELLER_PASSWORD = "supersecret"
 const CURRENCY = "usd"

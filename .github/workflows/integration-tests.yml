@@ -111,7 +111,7 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: fox-mall
         ports:
-          - 5432:5432
+          - 8000:5432
         options: >-
           --health-cmd "pg_isready -U postgres"
           --health-interval 10s
@@ -121,7 +121,7 @@ jobs:
       redis:
         image: redis:7
         ports:
-          - 6379:6379
+          - 8001:6379
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 10s
@@ -129,16 +129,16 @@ jobs:
           --health-retries 10
 
     env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fox-mall
+      DATABASE_URL: postgresql://postgres:postgres@localhost:8000/fox-mall
       # @medusajs/test-utils derives its Postgres connection from these DB_*
       # vars (NOT DATABASE_URL). Without DB_PASSWORD the generated connection
       # URL has no password segment and SCRAM auth fails with
       # "client password must be a string".
       DB_HOST: localhost
-      DB_PORT: "5432"
+      DB_PORT: "8000"
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
-      REDIS_URL: redis://localhost:6379
+      REDIS_URL: redis://localhost:8001
       MEDUSA_FF_SELLER_REGISTRATION: "true"
       MEDUSA_FF_PRODUCT_REQUEST: "false"
       JWT_SECRET: supersecret

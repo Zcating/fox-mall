@@ -9,7 +9,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ENV_FILE="$ROOT/apps/api/.env"
-API_URL="${API_URL:-http://localhost:9000}"
+API_URL="${API_URL:-http://localhost:8010}"
 LOG_DIR="$ROOT/.stripe"
 
 PAYMENT_EVENTS="payment_intent.amount_capturable_updated,payment_intent.succeeded,payment_intent.payment_failed,payment_intent.canceled,payment_intent.partially_funded,payment_intent.requires_action,charge.refunded"

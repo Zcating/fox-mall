@@ -502,7 +502,7 @@ async function loadMedusaConfig(
             const vendorHost =
                 vendorModule?.options?.viteDevServerHost ?? "localhost";
             const vendorPort =
-                vendorModule?.options?.viteDevServerPort ?? 7001;
+                vendorModule?.options?.viteDevServerPort ?? 8012;
 
             vendorAppUrl = `http://${vendorHost}:${vendorPort}${vendorPath}`;
         } else {
@@ -607,7 +607,7 @@ export function mercurDashboardPlugin(pluginConfig: MercurConfig): Vite.Plugin {
             );
 
             const srcDir = path.join(root, "src");
-            const backendUrl = pluginConfig.backendUrl ?? "http://localhost:9000";
+            const backendUrl = pluginConfig.backendUrl ?? "http://localhost:8010";
             const imageLimit = pluginConfig.imageLimit ?? 2 * 1024 * 1024;
             const envTelemetryDisabled =
                 isTruthy(process.env.MERCUR_DISABLE_TELEMETRY) ||

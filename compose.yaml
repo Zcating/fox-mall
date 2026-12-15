@@ -5,7 +5,7 @@ services:
     image: postgres:16.13-alpine
     container_name: fox-mall-postgres
     ports:
-      - "9100:5432"
+      - "8000:5432"
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -24,7 +24,7 @@ services:
     image: redis:7-alpine
     container_name: fox-mall-redis
     ports:
-      - "9110:6379"
+      - "8001:6379"
     volumes:
       - fox-mall-redisdata:/data
     restart: unless-stopped

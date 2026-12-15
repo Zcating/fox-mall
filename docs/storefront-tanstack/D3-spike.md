@@ -1,5 +1,7 @@
 # D3 · 主链路 spike（可行性 gate）
 
+> 现行端口已迁至 8000 号段，见 `docs/adr/0002-local-ports-8000-range.md`；本文为当时记录，旧端口保留不动。
+
 结论：**可行**。`createServerFn` → `@fox-mall/client` / `@medusajs/js-sdk` → Store API 的主链路在 vite build 后的 Nitro 产物里跑通，SSR HTML 带真实商品名；CSRF、客户端 bundle 两项也都实测。
 
 ## 1. 目标版本组合（实测可用）

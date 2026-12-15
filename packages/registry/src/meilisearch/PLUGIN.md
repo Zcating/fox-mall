@@ -156,7 +156,7 @@ docker run -d \
 
 2. Trigger an initial sync to populate the search index. Use the admin endpoint:
    ```bash
-   curl -X POST http://localhost:9000/admin/meilisearch \
+   curl -X POST http://localhost:8010/admin/meilisearch \
      -H "Authorization: Bearer YOUR_ADMIN_TOKEN"
    ```
 
@@ -255,7 +255,7 @@ Your storefront should call the search endpoint using the Medusa JS SDK:
 import Medusa from "@medusajs/js-sdk"
 
 const sdk = new Medusa({
-  baseUrl: "http://localhost:9000",
+  baseUrl: "http://localhost:8010",
   publishableKey: "pk_your_key_here",
 })
 

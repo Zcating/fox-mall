@@ -22,7 +22,7 @@ Applies the pending change set to the product and marks the change as confirmed.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/product-changes/prodch_01HXYZABCDEF/confirm' \
+curl -X POST 'http://localhost:8010/admin/product-changes/prodch_01HXYZABCDEF/confirm' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"internal_note": "Approved after review"}'

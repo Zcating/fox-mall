@@ -31,7 +31,7 @@ Rejects the product's publish request and returns the updated product.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/products/prod_01HXYZABCDEF/reject' \
+curl -X POST 'http://localhost:8010/admin/products/prod_01HXYZABCDEF/reject' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"message": "Images are too low resolution"}'

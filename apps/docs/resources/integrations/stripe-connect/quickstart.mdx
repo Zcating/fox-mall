@@ -28,8 +28,8 @@ bun add @fox-mall/stripe-connector-plugin
 Start the two webhook forwarders first, so you have their signing secrets:
 
 ```bash
-stripe listen --forward-to localhost:9000/hooks/payment/pp_stripe-connector_stripe
-stripe listen --forward-connect-to localhost:9000/hooks/payout
+stripe listen --forward-to localhost:8010/hooks/payment/pp_stripe-connector_stripe
+stripe listen --forward-connect-to localhost:8010/hooks/payout
 ```
 
 Each command prints a `whsec_...` secret. Add both to your API's `.env`, with your test secret key:
@@ -38,8 +38,8 @@ Each command prints a `whsec_...` secret. Add both to your API's `.env`, with yo
 STRIPE_SECRET_KEY=sk_test_...
 STRIPE_OPERATOR_WEBHOOK_SECRET=whsec_...   # from the first command
 STRIPE_SELLERS_WEBHOOK_SECRET=whsec_...    # from the second command
-BACKEND_URL=http://localhost:9000
-VENDOR_URL=http://localhost:7001
+BACKEND_URL=http://localhost:8010
+VENDOR_URL=http://localhost:8012
 ```
 
 Leave both forwarders running.

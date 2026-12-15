@@ -153,8 +153,8 @@ The product has three audiences:
 +---------------------------------------------------------------+
 | Storefront (any framework)        ─ Store API  (/store/*)     |
 +---------------------------------------------------------------+
-| Vendor Portal  (port 7001)        ─ Vendor API (/vendor/*)    |
-| Admin Panel    (port 7000)        ─ Admin API  (/admin/*)     |
+| Vendor Portal  (port 8012)        ─ Vendor API (/vendor/*)    |
+| Admin Panel    (port 8011)        ─ Admin API  (/admin/*)     |
 +---------------------------------------------------------------+
 |                  fox-mall Core Plugin (@fox-mall/core)          |
 |  Modules: Seller · Commission · Offer · Payout ·              |

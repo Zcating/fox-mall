@@ -46,7 +46,7 @@ Creates a new variant on the product and returns the updated product.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/products/prod_01HXYZABCDEF/variants' \
+curl -X POST 'http://localhost:8010/admin/products/prod_01HXYZABCDEF/variants' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"title": "L", "sku": "LS-L", "options": {"Size": "L"}}'

@@ -241,7 +241,7 @@ ln -sfn "$DEPLOY_DIR/apps/admin" "$DEPLOY_DIR/packages/api/apps/admin"
 ln -sfn "$DEPLOY_DIR/apps/vendor" "$DEPLOY_DIR/packages/api/apps/vendor"
 
 # Patch the dashboard Vite configs. Two things baked in here:
-#   1. backendUrl: @fox-mall/dashboard-sdk defaults it to http://localhost:9000,
+#   1. backendUrl: @fox-mall/dashboard-sdk defaults it to http://localhost:8010,
 #      which gets baked into the SPA bundle and breaks every non-local deploy.
 #      We pass an empty string so API calls go to the same origin the dashboard
 #      is served from.
@@ -466,7 +466,7 @@ log "Preparing prod dir at $PROD_DIR"
 cp "$DEPLOY_DIR/packages/api/.env" "$PROD_DIR/.env"
 
 # Point the local file provider at the public origin. Without this it
-# defaults to http://localhost:9000/static and every uploaded image
+# defaults to http://localhost:8010/static and every uploaded image
 # (category thumbnails, product media) renders broken in the dashboards
 # served from $MERCUR_BACKEND_URL. Medusa serves the upload dir natively
 # at /static; Caddy (the reverse proxy on the host) maps /dist/* onto that

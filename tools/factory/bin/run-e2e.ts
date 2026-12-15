@@ -7,8 +7,8 @@ import { APP_DIR, paths, readClaudeToken } from "../src/config.ts"
 import { exec, tail } from "../src/exec.ts"
 import { locked, waitForQuiet } from "../src/lock.ts"
 
-const API_PORT = 9300
-const PANEL_PORT = 7100
+const API_PORT = 8020
+const PANEL_PORT = 8021
 
 function arg(name: string): string {
   const i = process.argv.indexOf(`--${name}`)

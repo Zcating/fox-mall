@@ -308,8 +308,8 @@ export const create = new Command()
         spinner("Starting development server...").info();
 
         const inviteUrl = dbResult.inviteToken
-          ? `http://localhost:9000/dashboard/invite?token=${dbResult.inviteToken}&first_run=true`
-          : "http://localhost:9000/dashboard";
+          ? `http://localhost:8010/dashboard/invite?token=${dbResult.inviteToken}&first_run=true`
+          : "http://localhost:8010/dashboard";
 
         const devCmd = packageManager === "npm" ? "npm" : packageManager;
         const devArgs = packageManager === "npm" ? ["run", "dev"] : ["dev"];
@@ -338,7 +338,7 @@ export const create = new Command()
         });
 
         waitOn({
-          resources: ["http://localhost:9000/health"],
+          resources: ["http://localhost:8010/health"],
           timeout: 60000,
         }).then(async () => {
           logger.break();
@@ -570,7 +570,7 @@ ${header("Launch Application:")}
 ${header("Create your first seller:")}
 
   Once the server is running, open the Vendor Panel and register at:
-  ${highlighter.info("http://localhost:9000/seller/register")}
+  ${highlighter.info("http://localhost:8010/seller/register")}
 
 ${header("Documentation:")}
 
@@ -610,14 +610,14 @@ function serverUrls(): string {
   return `
 ${header("Your marketplace is running:")}
 
-  API:          ${highlighter.info("http://localhost:9000")}
-  Admin Panel:  ${highlighter.info("http://localhost:9000/dashboard")}
-  Vendor Panel: ${highlighter.info("http://localhost:9000/seller")}
+  API:          ${highlighter.info("http://localhost:8010")}
+  Admin Panel:  ${highlighter.info("http://localhost:8010/dashboard")}
+  Vendor Panel: ${highlighter.info("http://localhost:8010/seller")}
 
 ${header("Create your first seller:")}
 
   Open the Vendor Panel and register a new account at:
-  ${highlighter.info("http://localhost:9000/seller/register")}
+  ${highlighter.info("http://localhost:8010/seller/register")}
 `;
 }
 

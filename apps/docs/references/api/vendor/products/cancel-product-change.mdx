@@ -33,7 +33,7 @@ Cancels the product's pending change request; responds `404` when no pending cha
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/vendor/products/prod_01HXYZ/cancel' \
+curl -X POST 'http://localhost:8010/vendor/products/prod_01HXYZ/cancel' \
   -H 'Authorization: Bearer <token>' \
   -H 'x-seller-id: <seller_id>' \
   -H 'Content-Type: application/json' \

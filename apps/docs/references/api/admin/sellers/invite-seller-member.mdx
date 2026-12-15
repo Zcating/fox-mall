@@ -31,7 +31,7 @@ Creates a member invite for the given email and role.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/sellers/sel_01HXYZABCDEF/members/invite' \
+curl -X POST 'http://localhost:8010/admin/sellers/sel_01HXYZABCDEF/members/invite' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"email": "new.member@acme.co", "role_id": "role_01HXYZROLEAA"}'

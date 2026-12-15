@@ -44,7 +44,7 @@ This tutorial sets up the two kinds that matter most: a plain filterable attribu
     Products manage attributes through one **batch** endpoint that adds, removes, and updates in a single request.
 
     ```bash Terminal
-    curl -X POST "http://localhost:9000/vendor/products/prod_123/attributes/batch" \
+    curl -X POST "http://localhost:8010/vendor/products/prod_123/attributes/batch" \
       -H "Authorization: Bearer <token>" \
       -H "Content-Type: application/json" \
       -d '{
@@ -61,7 +61,7 @@ This tutorial sets up the two kinds that matter most: a plain filterable attribu
     Sometimes one product needs an axis that does not belong in the shared catalog. Define it **inline** by `title` instead of referencing an `id`.
 
     ```bash Terminal
-    curl -X POST "http://localhost:9000/vendor/products/prod_123/attributes/batch" \
+    curl -X POST "http://localhost:8010/vendor/products/prod_123/attributes/batch" \
       -H "Authorization: Bearer <token>" \
       -H "Content-Type: application/json" \
       -d '{

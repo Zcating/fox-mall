@@ -22,7 +22,7 @@ Links or unlinks sellers from the product to control selling eligibility.
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/products/prod_01HXYZABCDEF/sellers' \
+curl -X POST 'http://localhost:8010/admin/products/prod_01HXYZABCDEF/sellers' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"add": ["sel_01HXYZABCDEF"], "remove": ["sel_01HXYZABCDEG"]}'

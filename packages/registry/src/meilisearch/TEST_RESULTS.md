@@ -91,7 +91,7 @@
 
 ## Manual Endpoint Tests
 
-**Server:** `http://localhost:9000` (mercur backend with meilisearch block installed)
+**Server:** `http://localhost:8010` (mercur backend with meilisearch block installed)
 **Meilisearch:** `http://localhost:7700` (Docker, 31 indexed products, 13 active sellers)
 **All 30 tests passed.**
 

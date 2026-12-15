@@ -61,7 +61,7 @@ The scope is chosen when the attribute is created and cannot be changed afterwar
 Products manage their attributes through a single **batch** endpoint that adds, removes, and updates in one request:
 
 ```bash
-curl -X POST "http://localhost:9000/vendor/products/prod_123/attributes/batch" \
+curl -X POST "http://localhost:8010/vendor/products/prod_123/attributes/batch" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -80,7 +80,7 @@ At product create time, the same shape is passed as a unified `attributes[]` arr
 Variant-level attributes use the same `add` / `remove` / `update` body against a variant:
 
 ```bash
-curl -X POST "http://localhost:9000/vendor/products/prod_123/variants/variant_456/attributes/batch" \
+curl -X POST "http://localhost:8010/vendor/products/prod_123/variants/variant_456/attributes/batch" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{

@@ -66,7 +66,7 @@ Adds an item to the cart by offer. fox-mall resolves the offer's variant and sta
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/store/carts/cart_01JB2KB1CD/line-items' \
+curl -X POST 'http://localhost:8010/store/carts/cart_01JB2KB1CD/line-items' \
   -H 'Content-Type: application/json' \
   -H 'x-publishable-api-key: pk_01JB2K3XYZ' \
   -d '{"offer_id": "offer_01JB2K6G5H", "quantity": 1}'

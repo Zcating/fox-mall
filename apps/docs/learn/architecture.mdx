@@ -111,7 +111,7 @@ import "@fox-mall/admin/index.css"
 createRoot(document.getElementById("root")!).render(<App />)
 ```
 
-In development, the host apps run on ports 7001 and 7002. In production you can deploy them as static sites, or serve them from the backend with the `admin-ui` and `vendor-ui` modules of `@fox-mall/core`.
+In development, the host apps run on ports 8011 and 8012. In production you can deploy them as static sites, or serve them from the backend with the `admin-ui` and `vendor-ui` modules of `@fox-mall/core`.
 
 [Admin source](https://github.com/mercurjs/mercur/tree/main/packages/admin) · [Vendor source](https://github.com/mercurjs/mercur/tree/main/packages/vendor)
 
@@ -155,7 +155,7 @@ import { createClient, type InferClient } from "@fox-mall/client"
 import type { Routes } from "@acme/api/_generated"
 
 export const client: InferClient<Routes> = createClient({
-  baseUrl: "http://localhost:9000",
+  baseUrl: "http://localhost:8010",
 })
 
 const { sellers } = await client.admin.sellers.query({ limit: 20 })

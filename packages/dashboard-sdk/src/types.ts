@@ -21,7 +21,7 @@ export interface MercurConfig {
     medusaConfigPath: string
     /**
      * Backend URL for API requests.
-     * @default "http://localhost:9000"
+     * @default "http://localhost:8010"
      */
     backendUrl?: string
     /**

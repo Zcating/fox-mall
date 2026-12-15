@@ -10,8 +10,8 @@ type Db = { url: string; drop: () => Promise<void> }
 
 const worktree = process.env.FACTORY_WORKTREE ?? "/srv/worktrees/work"
 const panel = process.env.FACTORY_PANEL === "admin" ? "admin" : "vendor"
-const apiPort = Number(process.env.FACTORY_API_PORT ?? 9300)
-const panelPort = Number(process.env.FACTORY_PANEL_PORT ?? 7100)
+const apiPort = Number(process.env.FACTORY_API_PORT ?? 8020)
+const panelPort = Number(process.env.FACTORY_PANEL_PORT ?? 8021)
 const stackDir = join(worktree, "e2e-tests", "src", "stack")
 const log = (msg: string) => console.error(`[stack] ${msg}`)
 

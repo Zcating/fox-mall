@@ -50,7 +50,7 @@ Creates a commission rate, optionally with scoping rules and per-currency values
 
 <RequestExample>
 ```bash cURL
-curl -X POST 'http://localhost:9000/admin/commission-rates' \
+curl -X POST 'http://localhost:8010/admin/commission-rates' \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{"name": "Electronics", "code": "electronics", "type": "percentage", "value": 12, "rules": [{"reference": "product_category", "reference_id": "pcat_01HXYZ"}]}'

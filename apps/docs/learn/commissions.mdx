@@ -77,7 +77,7 @@ The `getCommissionLines` step calculates commissions when an order is placed:
 ### Set up the global commission (Admin API)
 
 ```bash
-curl -X POST http://localhost:9000/admin/commission-rates \
+curl -X POST http://localhost:8010/admin/commission-rates \
   -H "Authorization: Bearer <admin-token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -93,7 +93,7 @@ curl -X POST http://localhost:9000/admin/commission-rates \
 ### Create a scoped rate with rules (Admin API)
 
 ```bash
-curl -X POST http://localhost:9000/admin/commission-rates \
+curl -X POST http://localhost:8010/admin/commission-rates \
   -H "Authorization: Bearer <admin-token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -110,7 +110,7 @@ curl -X POST http://localhost:9000/admin/commission-rates \
 ### Create a fixed rate with per-currency amounts
 
 ```bash
-curl -X POST http://localhost:9000/admin/commission-rates \
+curl -X POST http://localhost:8010/admin/commission-rates \
   -H "Authorization: Bearer <admin-token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -131,7 +131,7 @@ curl -X POST http://localhost:9000/admin/commission-rates \
 ### List commission rates
 
 ```bash
-curl http://localhost:9000/admin/commission-rates \
+curl http://localhost:8010/admin/commission-rates \
   -H "Authorization: Bearer <admin-token>"
 ```
 

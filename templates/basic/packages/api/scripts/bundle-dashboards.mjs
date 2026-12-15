@@ -16,7 +16,7 @@
  *
  * In production builds (NODE_ENV=production — Medusa Cloud builds this way) the script fails
  * fast on a missing panel build, a wrong base path, or a missing MERCUR_BACKEND_URL instead
- * of shipping a panel that points at http://localhost:9000 or 404s on its own assets.
+ * of shipping a panel that points at http://localhost:8010 or 404s on its own assets.
  * Outside production it warns and skips the affected panel, so local builds keep working.
  */
 import fs from 'node:fs'
@@ -48,7 +48,7 @@ if (!fs.existsSync(artifactDir)) {
 if (isProduction && !process.env.MERCUR_BACKEND_URL && !process.env.VITE_MERCUR_BACKEND_URL) {
   fail(
     'NODE_ENV=production but MERCUR_BACKEND_URL is not set — the panels would target ' +
-      'http://localhost:9000. Set MERCUR_BACKEND_URL to the deployed backend origin ' +
+      'http://localhost:8010. Set MERCUR_BACKEND_URL to the deployed backend origin ' +
       '(on Medusa Cloud: an environment variable with the Build toggle enabled).'
   )
 }

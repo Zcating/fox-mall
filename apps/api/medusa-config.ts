@@ -3,7 +3,7 @@ import { withMercur } from '@fox-mall/core'
 
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 
-const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379'
+const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:8001'
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY
 
 module.exports = withMercur({
@@ -72,8 +72,8 @@ module.exports = withMercur({
                 },
               ],
               onboarding: {
-                returnUrl: `${process.env.VENDOR_URL || 'http://localhost:7001'}/stripe`,
-                refreshBaseUrl: process.env.BACKEND_URL || 'http://localhost:9000',
+                returnUrl: `${process.env.VENDOR_URL || 'http://localhost:8012'}/stripe`,
+                refreshBaseUrl: process.env.BACKEND_URL || 'http://localhost:8010',
               },
             },
           },
@@ -131,7 +131,7 @@ module.exports = withMercur({
               // The local provider bakes this into every uploaded file URL.
               // It must be the publicly reachable origin in production, or
               // images resolve to localhost and render broken.
-              backend_url: process.env.FILE_BACKEND_URL || 'http://localhost:9000/static',
+              backend_url: process.env.FILE_BACKEND_URL || 'http://localhost:8010/static',
             },
           },
         ],
