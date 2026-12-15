@@ -88,9 +88,9 @@ ensure_ports() {
     source "$PORTS_FILE"
     return
   fi
-  API_PORT=$(find_free_port 9000 400)
-  ADMIN_PORT=$(find_free_port 7000 400)
-  VENDOR_PORT=$(find_free_port 7500 400)
+  API_PORT=$(find_free_port 8040 20)
+  ADMIN_PORT=$(find_free_port 8060 20)
+  VENDOR_PORT=$(find_free_port 8080 20)
   cat >"$PORTS_FILE" <<EOF
 API_PORT=$API_PORT
 ADMIN_PORT=$ADMIN_PORT

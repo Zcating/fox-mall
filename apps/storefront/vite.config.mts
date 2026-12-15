@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
   )
 
   publicEnv['process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL'] = JSON.stringify(
-    env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || env.MEDUSA_BACKEND_URL || 'http://localhost:9000',
+    env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || env.MEDUSA_BACKEND_URL || 'http://localhost:8010',
   )
   publicEnv['process.env.NEXT_PUBLIC_IMAGE_OPTIMIZER_ALLOWED_SOURCES'] = JSON.stringify(
     env.NEXT_PUBLIC_IMAGE_OPTIMIZER_ALLOWED_SOURCES || env.IMAGE_OPTIMIZER_ALLOWED_SOURCES || '',
@@ -47,7 +47,7 @@ export default defineConfig(({ mode }) => {
       noExternal: ['@medusajs/ui', 'lodash'],
     },
     server: {
-      port: Number(process.env.PORT ?? 3001),
+      port: Number(process.env.PORT ?? 8013),
     },
   }
 })

@@ -138,14 +138,14 @@ function configuredBackendOrigin(): string {
   const raw =
     process.env.MEDUSA_BACKEND_URL ||
     process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL ||
-    'http://localhost:9000';
+    'http://localhost:8010';
   try {
     const url = new URL(raw);
     if (url.protocol === 'http:' || url.protocol === 'https:') return url.origin;
   } catch {
-    return 'http://localhost:9000';
+    return 'http://localhost:8010';
   }
-  return 'http://localhost:9000';
+  return 'http://localhost:8010';
 }
 
 function remoteSourceRules(): RemoteSourceRule[] {

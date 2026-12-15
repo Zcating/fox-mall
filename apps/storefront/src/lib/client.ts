@@ -1,7 +1,7 @@
 import { createClient, InferClient } from '@fox-mall/client';
 import type { Routes } from '@acme/api/_generated';
 
-const MEDUSA_BACKEND_URL = process.env.MEDUSA_BACKEND_URL || 'http://localhost:9000';
+const MEDUSA_BACKEND_URL = process.env.MEDUSA_BACKEND_URL || 'http://localhost:8010';
 
 export const sdk: InferClient<Routes> = createClient({
   baseUrl: MEDUSA_BACKEND_URL,

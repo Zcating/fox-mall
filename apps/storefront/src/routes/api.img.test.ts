@@ -7,7 +7,7 @@ import sharp from 'sharp';
 import { getOptimizedImageSource, isOptimizableImageSrc } from '@/lib/image-loader';
 import { handleImageRequest } from '@/server/image-optimizer';
 
-const ENDPOINT = 'http://localhost:3001/api/img';
+const ENDPOINT = 'http://localhost:8013/api/img';
 const originalEnv = {
   backend: process.env.MEDUSA_BACKEND_URL,
   cache: process.env.IMAGE_OPTIMIZER_CACHE_DIR,
@@ -29,10 +29,10 @@ afterEach(() => {
 describe('image loader source selection', () => {
   it('only builds optimized sources for whitelisted images', () => {
     expect(isOptimizableImageSrc('/images/hero/Image.jpg')).toBe(true);
-    expect(isOptimizableImageSrc('http://localhost:9000/static/cloudpeak-starlet-sandal-1.png')).toBe(true);
+    expect(isOptimizableImageSrc('http://localhost:8010/static/cloudpeak-starlet-sandal-1.png')).toBe(true);
     expect(isOptimizableImageSrc('https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/item.png')).toBe(false);
     expect(isOptimizableImageSrc('https://example.com/static/item.png')).toBe(false);
-    expect(isOptimizableImageSrc('http://localhost:9100/static/item.png')).toBe(false);
+    expect(isOptimizableImageSrc('http://localhost:9999/static/item.png')).toBe(false);
     expect(isOptimizableImageSrc('/images/placeholder.svg')).toBe(false);
 
     const direct = { src: 'https://example.com/static/item.png' };
@@ -60,12 +60,12 @@ describe('image optimizer endpoint', () => {
     expect(external.status).toBe(403);
 
     const wrongPath = await imageRequest(
-      `src=${encodeURIComponent('http://localhost:9000/admin/hero.jpg')}&w=600`,
+      `src=${encodeURIComponent('http://localhost:8010/admin/hero.jpg')}&w=600`,
     );
     expect(wrongPath.status).toBe(403);
 
     const otherPort = await imageRequest(
-      `src=${encodeURIComponent('http://localhost:9100/static/hero.jpg')}&w=600`,
+      `src=${encodeURIComponent('http://localhost:9999/static/hero.jpg')}&w=600`,
     );
     expect(otherPort.status).toBe(403);
   });
@@ -101,7 +101,7 @@ describe('image optimizer endpoint', () => {
       Promise.resolve(new Response(null, { status: 404 }))) as unknown as typeof fetch;
     try {
       const response = await imageRequest(
-        `src=${encodeURIComponent('http://localhost:9000/static/missing.png')}&w=600`,
+        `src=${encodeURIComponent('http://localhost:8010/static/missing.png')}&w=600`,
       );
       expect(response.status).toBe(404);
     } finally {

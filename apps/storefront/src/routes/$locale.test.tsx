@@ -15,6 +15,6 @@ describe('/$locale route', () => {
     expect(localizeHref('/de/user', 'de')).toBe('/de/user');
     expect(localizeHref('/de/checkout?step=payment', 'de')).toBe('/de/checkout?step=payment');
     expect(localizeHref('/', 'de')).toBe('/de');
-    expect(localizeHref('http://localhost:7002', 'de')).toBe('http://localhost:7002');
+    expect(localizeHref('http://localhost:8012', 'de')).toBe('http://localhost:8012');
   });
 });

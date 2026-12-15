@@ -34,7 +34,7 @@ function parseRemoteSourceRules(raw: string): RemoteSourceRule[] {
   return rules;
 }
 
-const backendUrl = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || 'http://localhost:9000';
+const backendUrl = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || 'http://localhost:8010';
 const extraAllowedSources = process.env.NEXT_PUBLIC_IMAGE_OPTIMIZER_ALLOWED_SOURCES || '';
 const remoteSourceRules = parseRemoteSourceRules(
   `${backendUrl.replace(/\/+$/, '')}/static/,${extraAllowedSources}`,

@@ -2,8 +2,8 @@
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-# api=9000, admin=7001, vendor=7002
-PORTS=(9000 7001 7002)
+# api=8010, admin=8011, vendor=8012
+PORTS=(8010 8011 8012)
 
 echo "→ Killing previous dev processes"
 for port in "${PORTS[@]}"; do
@@ -33,15 +33,15 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-echo "→ Starting apps/api       (http://localhost:9000)"
+echo "→ Starting apps/api       (http://localhost:8010)"
 (cd "$REPO_ROOT/apps/api" && bun run dev) &
 pids+=($!)
 
-echo "→ Starting apps/admin (http://localhost:7001)"
+echo "→ Starting apps/admin (http://localhost:8011)"
 (cd "$REPO_ROOT/apps/admin" && bun run dev) &
 pids+=($!)
 
-echo "→ Starting apps/vendor    (http://localhost:7002)"
+echo "→ Starting apps/vendor    (http://localhost:8012)"
 (cd "$REPO_ROOT/apps/vendor" && bun run dev) &
 pids+=($!)
 

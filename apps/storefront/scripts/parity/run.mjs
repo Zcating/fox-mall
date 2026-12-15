@@ -16,7 +16,7 @@ const NOT_FOUND_LINES = new Set([
 function parseArgs(argv) {
   const options = {
     oldUrl: 'http://localhost:3000',
-    newUrl: 'http://localhost:3001',
+    newUrl: 'http://localhost:8013',
     routes: path.join(STOREFRONT_DIR, 'scripts/parity/routes.json'),
     out: path.join(STOREFRONT_DIR, 'parity'),
     only: null,
@@ -175,7 +175,7 @@ if (options.start) {
     cwd: STOREFRONT_DIR,
     shell: false,
     stdio: 'ignore',
-    env: { ...process.env, PORT: '3001' },
+    env: { ...process.env, PORT: '8013' },
   })
   servers = [oldProcess, newProcess]
   const [oldReady, newReady] = await Promise.all([waitFor(options.oldUrl), waitFor(options.newUrl)])

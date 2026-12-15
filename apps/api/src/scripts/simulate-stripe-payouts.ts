@@ -202,7 +202,7 @@ export default async function simulateStripePayouts({ container }: ExecArgs) {
 
   await stripe.paymentIntents.confirm(intentId, {
     payment_method: TEST_PAYMENT_METHOD,
-    return_url: "http://localhost:9000",
+    return_url: "http://localhost:8010",
   })
   logger.info(`Confirmed ${intentId} with ${TEST_PAYMENT_METHOD} (authorized, not captured)`)
 
