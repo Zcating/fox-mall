@@ -15,6 +15,6 @@ export default async function globalSetup() {
   writeFileSync(STACK_STATE_FILE, JSON.stringify(stack.urls, null, 2))
 
   console.log(
-    `\n[guides] stack up:\n  medusa: ${stack.urls.medusa}\n  admin:  ${stack.urls.admin}\n  vendor: ${stack.urls.vendor}\n`
+    `\n[guides] stack up:\n  medusa:     ${stack.urls.medusa}\n  admin:      ${stack.urls.admin}\n  vendor:     ${stack.urls.vendor}\n  storefront: ${stack.urls.storefront}\n`
   )
 }

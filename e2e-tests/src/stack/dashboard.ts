@@ -1,4 +1,4 @@
-import { spawn } from "child_process"
+import { killProcessTree, spawnProcess } from "./process"
 
 export interface DashboardHandle {
   url: string
@@ -22,25 +22,19 @@ async function waitForServer(url: string, timeoutMs: number): Promise<void> {
         return
       }
     } catch {
-      // not up yet
     }
     await new Promise((r) => setTimeout(r, 500))
   }
   throw new Error(`Dashboard did not become ready at ${url} within ${timeoutMs}ms`)
 }
 
-// Each dashboard runs as its own Vite child process from a host sub-package.
-// This keeps the UI dependency closure (vite/react/@fox-mall/admin) out of the
-// Medusa-booting e2e-tests package, which otherwise forks @medusajs/framework
-// into a second copy and breaks the shared config singleton. The backend URL is
-// injected via env, exactly like apps/admin and apps/vendor.
 export async function startDashboard({
   root,
   port,
   backendUrl,
   vendorUrl,
 }: StartDashboardOptions): Promise<DashboardHandle> {
-  const child = spawn(
+  const child = spawnProcess(
     "bun",
     ["run", "dev", "--", "--port", String(port), "--strictPort"],
     {
@@ -61,7 +55,7 @@ export async function startDashboard({
     url,
     port,
     close: async () => {
-      child.kill("SIGTERM")
+      await killProcessTree(child)
     },
   }
 }

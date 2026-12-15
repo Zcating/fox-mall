@@ -1,12 +1,19 @@
 import { readFileSync } from "fs"
 import { test as base, expect } from "@playwright/test"
-import { STACK_STATE_FILE } from "../src/stack/paths"
+import { STACK_STATE_FILE, STOREFRONT_LOCALE } from "../src/stack/paths"
 import { LoginPage } from "./pages/login.page"
+import { StoreSelectPage } from "./pages/store-select.page"
+import { StorefrontAuthPage } from "./pages/storefront-auth.page"
+import { StorefrontCartPage } from "./pages/storefront-cart.page"
+import { StorefrontCatalogPage } from "./pages/storefront-catalog.page"
+import { StorefrontHomePage } from "./pages/storefront-home.page"
+import { StorefrontProductPage } from "./pages/storefront-product.page"
 
 export interface StackUrls {
   medusa: string
   admin: string
   vendor: string
+  storefront: string
 }
 
 export type DashboardArea = "admin" | "vendor"
@@ -17,13 +24,9 @@ export function stackUrls(): StackUrls {
 
 interface DashboardFixtures {
   loginPage: LoginPage
+  storeSelectPage: StoreSelectPage
 }
 
-// The stack runs Medusa + both dashboards on random ports (written to
-// .stack.json by global-setup), so baseURL cannot be static in the config.
-// Each dashboard flow builds its own `test` bound to that panel's baseURL, so
-// specs stay URL-free and use page.goto("/login") etc. Future vendor flows call
-// createDashboardTest("vendor"); the admin flow below is the reference.
 export function createDashboardTest(area: DashboardArea) {
   return base.extend<DashboardFixtures>({
     // eslint-disable-next-line no-empty-pattern
@@ -33,7 +36,42 @@ export function createDashboardTest(area: DashboardArea) {
     loginPage: async ({ page }, use) => {
       await use(new LoginPage(page))
     },
+    storeSelectPage: async ({ page }, use) => {
+      await use(new StoreSelectPage(page))
+    },
   })
 }
 
-export { expect }
+interface StorefrontFixtures {
+  homePage: StorefrontHomePage
+  catalogPage: StorefrontCatalogPage
+  productPage: StorefrontProductPage
+  cartPage: StorefrontCartPage
+  authPage: StorefrontAuthPage
+}
+
+export function createStorefrontTest() {
+  return base.extend<StorefrontFixtures>({
+    // eslint-disable-next-line no-empty-pattern
+    baseURL: async ({}, use) => {
+      await use(stackUrls().storefront)
+    },
+    homePage: async ({ page }, use) => {
+      await use(new StorefrontHomePage(page))
+    },
+    catalogPage: async ({ page }, use) => {
+      await use(new StorefrontCatalogPage(page))
+    },
+    productPage: async ({ page }, use) => {
+      await use(new StorefrontProductPage(page))
+    },
+    cartPage: async ({ page }, use) => {
+      await use(new StorefrontCartPage(page))
+    },
+    authPage: async ({ page }, use) => {
+      await use(new StorefrontAuthPage(page))
+    },
+  })
+}
+
+export { expect, STOREFRONT_LOCALE }

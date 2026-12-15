@@ -12,8 +12,8 @@ export class LoginPage {
 
   constructor(private readonly page: Page) {
     this.emailInput = page.getByRole("textbox", { name: "Email" })
-    this.passwordInput = page.getByPlaceholder("Password")
-    this.submitButton = page.getByRole("button", { name: /continue with email/i })
+    this.passwordInput = page.getByRole("textbox", { name: "Password" })
+    this.submitButton = page.getByRole("button", { name: /^log in$/i })
     this.errorMessage = page.getByRole("alert")
   }
 
