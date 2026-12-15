@@ -1,5 +1,6 @@
 import { forwardRef, useState } from 'react';
 
+import { getOptimizedImageSource } from '@/lib/image-loader';
 import { cn } from '@/lib/utils';
 
 type StoreImageProps = Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src' | 'width' | 'height'> & {
@@ -24,8 +25,8 @@ export const StoreImage = forwardRef<HTMLImageElement, StoreImageProps>(function
     height,
     fill,
     priority,
-    unoptimized: _unoptimized,
-    quality: _quality,
+    unoptimized,
+    quality,
     placeholder: _placeholder,
     blurDataURL: _blurDataURL,
     loader: _loader,
@@ -44,16 +45,21 @@ export const StoreImage = forwardRef<HTMLImageElement, StoreImageProps>(function
   }
 
   const failed = failedSrc === src;
-  const resolvedSrc = failed ? '/images/placeholder.svg' : src;
+  const optimized = failed
+    ? { src: '/images/placeholder.svg' }
+    : getOptimizedImageSource(src, { quality, unoptimized });
+  const resolvedSizes =
+    sizes ?? (typeof width === 'number' ? `${width}px` : fill ? '100vw' : undefined);
 
   return (
     <img
       ref={ref}
-      src={resolvedSrc}
+      src={optimized.src}
+      srcSet={optimized.srcSet}
       alt={alt}
       width={fill ? undefined : width}
       height={fill ? undefined : height}
-      sizes={sizes}
+      sizes={resolvedSizes}
       loading={loading ?? (priority ? 'eager' : 'lazy')}
       fetchPriority={priority ? 'high' : undefined}
       decoding="async"

@@ -14,6 +14,7 @@ import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as SdkProbeRouteImport } from './routes/sdk-probe'
 import { Route as LocaleMainRouteImport } from './routes/$locale/_main'
 import { Route as LocaleCheckoutRouteImport } from './routes/$locale/checkout'
+import { Route as ApiImgRouteImport } from './routes/api.img'
 import { Route as ApiRevalidateRouteImport } from './routes/api.revalidate'
 import { Route as ApiSpikePostRouteImport } from './routes/api.spike-post'
 import { Route as LocaleMainIndexRouteImport } from './routes/$locale/_main/index'
@@ -64,6 +65,11 @@ const LocaleCheckoutRoute = LocaleCheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
   getParentRoute: () => LocaleRoute,
+} as any)
+const ApiImgRoute = ApiImgRouteImport.update({
+  id: '/api/img',
+  path: '/api/img',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiRevalidateRoute = ApiRevalidateRouteImport.update({
   id: '/api/revalidate',
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/$locale': typeof LocaleRouteWithChildren
   '/sdk-probe': typeof SdkProbeRoute
   '/$locale/checkout': typeof LocaleCheckoutRoute
+  '/api/img': typeof ApiImgRoute
   '/api/revalidate': typeof ApiRevalidateRoute
   '/api/spike-post': typeof ApiSpikePostRoute
   '/$locale/cart': typeof LocaleMainCartRoute
@@ -244,6 +251,7 @@ export interface FileRoutesByTo {
   '/$locale': typeof LocaleMainIndexRoute
   '/sdk-probe': typeof SdkProbeRoute
   '/$locale/checkout': typeof LocaleCheckoutRoute
+  '/api/img': typeof ApiImgRoute
   '/api/revalidate': typeof ApiRevalidateRoute
   '/api/spike-post': typeof ApiSpikePostRoute
   '/$locale/cart': typeof LocaleMainCartRoute
@@ -276,6 +284,7 @@ export interface FileRoutesById {
   '/sdk-probe': typeof SdkProbeRoute
   '/$locale/_main': typeof LocaleMainRouteWithChildren
   '/$locale/checkout': typeof LocaleCheckoutRoute
+  '/api/img': typeof ApiImgRoute
   '/api/revalidate': typeof ApiRevalidateRoute
   '/api/spike-post': typeof ApiSpikePostRoute
   '/$locale/_main/cart': typeof LocaleMainCartRoute
@@ -310,6 +319,7 @@ export interface FileRouteTypes {
     | '/$locale'
     | '/sdk-probe'
     | '/$locale/checkout'
+    | '/api/img'
     | '/api/revalidate'
     | '/api/spike-post'
     | '/$locale/cart'
@@ -342,6 +352,7 @@ export interface FileRouteTypes {
     | '/$locale'
     | '/sdk-probe'
     | '/$locale/checkout'
+    | '/api/img'
     | '/api/revalidate'
     | '/api/spike-post'
     | '/$locale/cart'
@@ -373,6 +384,7 @@ export interface FileRouteTypes {
     | '/sdk-probe'
     | '/$locale/_main'
     | '/$locale/checkout'
+    | '/api/img'
     | '/api/revalidate'
     | '/api/spike-post'
     | '/$locale/_main/cart'
@@ -405,6 +417,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LocaleRoute: typeof LocaleRouteWithChildren
   SdkProbeRoute: typeof SdkProbeRoute
+  ApiImgRoute: typeof ApiImgRoute
   ApiRevalidateRoute: typeof ApiRevalidateRoute
   ApiSpikePostRoute: typeof ApiSpikePostRoute
 }
@@ -445,6 +458,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/$locale/checkout'
       preLoaderRoute: typeof LocaleCheckoutRouteImport
       parentRoute: typeof LocaleRoute
+    }
+    '/api/img': {
+      id: '/api/img'
+      path: '/api/img'
+      fullPath: '/api/img'
+      preLoaderRoute: typeof ApiImgRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/revalidate': {
       id: '/api/revalidate'
@@ -717,6 +737,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LocaleRoute: LocaleRouteWithChildren,
   SdkProbeRoute: SdkProbeRoute,
+  ApiImgRoute: ApiImgRoute,
   ApiRevalidateRoute: ApiRevalidateRoute,
   ApiSpikePostRoute: ApiSpikePostRoute,
 }
