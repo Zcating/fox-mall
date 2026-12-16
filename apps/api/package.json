@@ -19,6 +19,7 @@
   ],
   "scripts": {
     "seed": "medusa exec ./src/scripts/seed.ts",
+    "seed:admin": "medusa exec ./src/scripts/seed-admin.ts",
     "stripe:simulate": "medusa exec ./src/scripts/simulate-stripe-payouts.ts",
     "stripe:check-webhooks": "medusa exec ./src/scripts/check-stripe-webhooks.ts",
     "stripe:onboarding": "medusa exec ./src/scripts/stripe-onboarding.ts",

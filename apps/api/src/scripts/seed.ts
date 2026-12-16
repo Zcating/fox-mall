@@ -10,6 +10,7 @@ import {
   type CreateOfferDTO,
   type CreateProductDTO,
 } from "@fox-mall/types";
+import { ensureDemoAdmin } from "./seed-admin";
 import { seedCatalog } from "./seed-catalog";
 import { buildProductDescription } from "./seed-descriptions";
 import {
@@ -77,6 +78,8 @@ export default async function seedDemoData({ container }: ExecArgs) {
   const storeModuleService = container.resolve(Modules.STORE);
 
   const countries = ["gb", "de", "dk", "se", "fr", "es", "it"];
+
+  await ensureDemoAdmin(container);
 
   logger.info("Seeding store data...");
   const [store] = await storeModuleService.listStores();

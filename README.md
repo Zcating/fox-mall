@@ -113,6 +113,8 @@ This is the fox-mall development monorepo: the `@fox-mall/core` plugin, the Reac
 
 To run the monorepo locally, run `bun run dev` from the repository root: it starts the Docker infrastructure (Postgres 8000, Redis 8001, Meilisearch 8002), generates missing `.env` files and seeds an empty database automatically, then launches api 8010, admin 8011, vendor 8012 and storefront 8013. Press Ctrl+C to stop the apps (containers keep running); `bun run dev:down` stops the containers without deleting data volumes. See [docs/agents/workflow.md](docs/agents/workflow.md) for the full local environment contract.
 
+The demo seed creates two accounts: admin `admin@fox.dev` / `Abcd1234` for the Admin Panel and seller `seller@fox-mall.dev` / `supersecret` for the Vendor Panel. If your local database was seeded before the admin account existed, backfill it without re-seeding the catalog by running `bun run --cwd apps/api seed:admin` (idempotent; safe to re-run).
+
 ## Deployment
 
 Because fox-mall is a plain Node.js application backed by PostgreSQL and Redis, it deploys the same way whether you ship it as a container, orchestrate it with Kubernetes, push it to a managed cloud, or lock it inside an air-gapped network. There's no proprietary runtime to adopt and no hosting tier you're forced onto, so where your marketplace lives and where its data sits stay entirely under your control. Prefer a managed backend? fox-mall also deploys to [Medusa Cloud](https://medusajs.com/pricing/) with push-to-deploy and auto-scaling.
