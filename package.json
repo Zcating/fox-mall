@@ -5,6 +5,8 @@
     "build": "turbo run build",
     "dev": "bun scripts/dev.ts",
     "dev:down": "docker compose -p fox-mall down",
+    "docker:up": "docker compose -p fox-mall up -d --build",
+    "docker:down": "docker compose -p fox-mall down",
     "lint": "oxlint --quiet",
     "guard": "bun run --filter @fox-mall/storefront guard",
     "test:unit": "cd integration-tests && bun run test:unit",
