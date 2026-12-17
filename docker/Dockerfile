@@ -38,7 +38,8 @@ COPY --from=api-builder /usr/local/lib/node_modules/bun /usr/local/lib/node_modu
 COPY --from=api-builder /app /app
 COPY --chmod=755 docker/api-entrypoint.sh /usr/local/bin/api-entrypoint.sh
 COPY --chmod=755 docker/db-state.mjs /usr/local/bin/db-state.mjs
-RUN ln -sf ../lib/node_modules/bun/bin/bun.exe /usr/local/bin/bun \
+RUN sed -i 's/\r$//' /usr/local/bin/api-entrypoint.sh /usr/local/bin/db-state.mjs \
+    && ln -sf ../lib/node_modules/bun/bin/bun.exe /usr/local/bin/bun \
     && mkdir -p /app/apps/api/static
 EXPOSE 8010
 ENTRYPOINT ["/usr/local/bin/api-entrypoint.sh"]
@@ -89,6 +90,7 @@ COPY --from=storefront-builder /usr/local/lib/node_modules/bun /usr/local/lib/no
 COPY --from=storefront-builder /app/apps/storefront/.output ./.output
 COPY --chmod=755 docker/storefront-entrypoint.sh /usr/local/bin/storefront-entrypoint.sh
 COPY --chmod=755 docker/db-state.mjs /usr/local/bin/db-state.mjs
-RUN ln -sf ../lib/node_modules/bun/bin/bun.exe /usr/local/bin/bun
+RUN sed -i 's/\r$//' /usr/local/bin/storefront-entrypoint.sh /usr/local/bin/db-state.mjs \
+    && ln -sf ../lib/node_modules/bun/bin/bun.exe /usr/local/bin/bun
 EXPOSE 8013
 ENTRYPOINT ["/usr/local/bin/storefront-entrypoint.sh"]
