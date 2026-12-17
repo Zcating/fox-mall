@@ -6,7 +6,7 @@ import {
   Tooltip,
   clx,
 } from "@medusajs/ui"
-import { Label as RadixLabel, Slot } from "radix-ui"
+import { Label as RadixLabel, Slot } from "@animate-ui/react/primitives/radix-ui"
 import React, {
   ReactNode,
   createContext,

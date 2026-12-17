@@ -13,7 +13,7 @@ import {
   Text,
   Tooltip,
 } from "@medusajs/ui"
-import { Collapsible as RadixCollapsible } from "radix-ui"
+import { Collapsible as RadixCollapsible } from "@animate-ui/react/primitives/radix-ui"
 import { ComponentPropsWithoutRef } from "react"
 import { useTranslation } from "react-i18next"
 

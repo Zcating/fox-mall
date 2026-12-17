@@ -1,5 +1,5 @@
 import { Text } from "@medusajs/ui"
-import { Collapsible as RadixCollapsible } from "radix-ui"
+import { Collapsible as RadixCollapsible } from "@animate-ui/react/primitives/radix-ui"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Activity } from "../hooks/use-activity-items"

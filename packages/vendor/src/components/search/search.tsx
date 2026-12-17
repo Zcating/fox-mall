@@ -8,7 +8,7 @@ import {
   Text,
 } from "@medusajs/ui";
 import { Command } from "cmdk";
-import { Dialog as RadixDialog } from "radix-ui";
+import { Dialog as RadixDialog } from "@animate-ui/react/primitives/radix-ui";
 import {
   Children,
   ComponentPropsWithoutRef,

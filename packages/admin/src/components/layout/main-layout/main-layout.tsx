@@ -23,7 +23,7 @@ import {
 } from "@medusajs/ui";
 
 import { Fragment, useMemo } from "react";
-import { Collapsible as RadixCollapsible } from "radix-ui";
+import { Collapsible as RadixCollapsible } from "@animate-ui/react/primitives/radix-ui";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 

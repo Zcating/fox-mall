@@ -1,5 +1,5 @@
 import { Button, clx } from "@medusajs/ui"
-import { Popover as RadixPopover } from "radix-ui"
+import { Popover as RadixPopover } from "@animate-ui/react/primitives/radix-ui"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 

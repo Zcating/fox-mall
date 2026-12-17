@@ -7,7 +7,7 @@ import {
 } from "@medusajs/icons";
 import { ProductCategoryDTO } from "@medusajs/types";
 import { Divider, Text, clx } from "@medusajs/ui";
-import { Popover as RadixPopover } from "radix-ui";
+import { Popover as RadixPopover } from "@animate-ui/react/primitives/radix-ui";
 import { usePermissionGate } from "@fox-mall/dashboard-shared";
 import {
   CSSProperties,
@@ -342,9 +342,6 @@ export const CategoryCombobox = forwardRef<
         className={clx(
           "shadow-elevation-flyout bg-ui-bg-base -start-2 z-50 w-[var(--radix-popper-anchor-width)] rounded-[8px]",
           "max-h-[200px] overflow-y-auto",
-          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-          "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-          "data-[side=bottom]:slide-in-from-top-2 data-[side=start]:slide-in-from-end-2 data-[side=end]:slide-in-from-start-2 data-[side=top]:slide-in-from-bottom-2",
         )}
         onInteractOutside={(e) => {
           e.preventDefault();

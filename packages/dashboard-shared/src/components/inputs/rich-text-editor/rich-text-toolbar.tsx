@@ -14,7 +14,7 @@ import {
   clx,
 } from "@medusajs/ui"
 import { Editor } from "@tiptap/react"
-import { Popover as RadixPopover } from "radix-ui"
+import { Popover as RadixPopover } from "@animate-ui/react/primitives/radix-ui"
 import {
   ChangeEvent,
   FormEvent,

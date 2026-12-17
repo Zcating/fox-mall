@@ -4,7 +4,7 @@ import debounce from "lodash.debounce"
 import {
   Popover as RadixPopover,
   RadioGroup as RadixRadioGroup,
-} from "radix-ui"
+} from "@animate-ui/react/primitives/radix-ui"
 import { ChangeEvent, useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 

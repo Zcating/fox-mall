@@ -9,6 +9,10 @@ import {
 } from "@medusajs/ui";
 import i18n from "i18next";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  ReducedMotionConfig,
+  useMotionTokens,
+} from "@animate-ui/react/utils/motion";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { decodeToken } from "react-jwt";
@@ -77,6 +81,7 @@ type DecodedInvite = {
 };
 
 export const Invite = () => {
+  const { blur, transition } = useMotionTokens();
   const [searchParams] = useSearchParams();
   const [success, setSuccess] = useState(false);
 
@@ -85,54 +90,60 @@ export const Invite = () => {
   const isValidInvite = invite && validateDecodedInvite(invite);
 
   return (
-    <div className="flex h-dvh w-dvw overflow-hidden">
-      <div className="flex w-full flex-col lg:w-[584px] lg:shrink-0 h-full bg-ui-bg-base border-r border-ui-border-base overflow-y-auto">
-        <AnimatePresence mode="wait">
-          {success && invite ? (
-            <motion.div
-              key="success"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-1 flex-col items-center justify-center p-8 lg:px-14"
-            >
-              <SuccessView sellerName={invite.seller_name} />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="form"
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="flex flex-1 flex-col p-8 lg:px-14 lg:py-12"
-            >
-              <AvatarBox />
-              <div className="mt-8 w-full">
-                {isValidInvite ? (
-                  <CreateView
-                    token={token!}
-                    invite={invite}
-                    onSuccess={() => setSuccess(true)}
-                  />
-                ) : (
-                  <InvalidView />
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+    <ReducedMotionConfig>
+      <div className="flex h-dvh w-dvw overflow-hidden">
+        <div className="flex w-full flex-col lg:w-[584px] lg:shrink-0 h-full bg-ui-bg-base border-r border-ui-border-base overflow-y-auto">
+          <AnimatePresence mode="wait">
+            {success && invite ? (
+              <motion.div
+                key="success"
+                initial={{ opacity: 0, filter: blur.surface }}
+                animate={{ opacity: 1, filter: "blur(0px)" }}
+                transition={transition.reveal}
+                className="flex flex-1 flex-col items-center justify-center p-8 lg:px-14"
+              >
+                <SuccessView sellerName={invite.seller_name} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="form"
+                exit={{
+                  opacity: 0,
+                  y: -12,
+                  transition: transition.panelOut,
+                }}
+                className="flex flex-1 flex-col p-8 lg:px-14 lg:py-12"
+              >
+                <AvatarBox />
+                <div className="mt-8 w-full">
+                  {isValidInvite ? (
+                    <CreateView
+                      token={token!}
+                      invite={invite}
+                      onSuccess={() => setSuccess(true)}
+                    />
+                  ) : (
+                    <InvalidView />
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <div className="hidden lg:flex flex-1 relative overflow-hidden">
+          <img
+            src={assetUrl("/onboarding/illustration.svg")}
+            alt=""
+            className="h-full w-full object-cover"
+          />
+        </div>
       </div>
-      <div className="hidden lg:flex flex-1 relative overflow-hidden">
-        <img
-          src={assetUrl("/onboarding/illustration.svg")}
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
-    </div>
+    </ReducedMotionConfig>
   );
 };
 
 const SuccessView = ({ sellerName }: { sellerName: string }) => {
+  const { transition } = useMotionTokens();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { mutateAsync: selectSeller } = useSelectSeller();
@@ -168,7 +179,7 @@ const SuccessView = ({ sellerName }: { sellerName: string }) => {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.6 }}
+        transition={transition.reveal}
       >
         <Heading>
           {t("invite.successTitle", { name: sellerName })}

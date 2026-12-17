@@ -2,6 +2,10 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Alert, Button, Heading, Hint, Input, Text, toast } from "@medusajs/ui"
 import i18n from "i18next"
 import { AnimatePresence, motion } from "motion/react"
+import {
+  ReducedMotionConfig,
+  useMotionTokens,
+} from "@animate-ui/react/utils/motion"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -42,6 +46,7 @@ type DecodedInvite = {
 }
 
 export const Invite = () => {
+  const { blur, transition } = useMotionTokens()
   const [searchParams] = useSearchParams()
   const [success, setSuccess] = useState(false)
 
@@ -50,85 +55,76 @@ export const Invite = () => {
   const isValidInvite = invite && validateDecodedInvite(invite)
 
   return (
-    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center p-4" data-testid="invite-page">
-      <div className="flex w-full max-w-[360px] flex-col items-center" data-testid="invite-container">
-        <AvatarBox checked={success} />
-        <div className="max-h-[557px] w-full will-change-contents">
-          {isValidInvite ? (
-            <AnimatePresence>
-              {!success ? (
-                <motion.div
-                  key="create-account"
-                  initial={false}
-                  animate={{
-                    height: "557px",
-                    y: 0,
-                  }}
-                  exit={{
-                    height: 0,
-                    y: 40,
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    delay: 0.6,
-                    ease: [0, 0.71, 0.2, 1.01],
-                  }}
-                  className="w-full will-change-transform"
-                  data-testid="invite-create-account-view"
-                >
+    <ReducedMotionConfig>
+      <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center p-4" data-testid="invite-page">
+        <div className="flex w-full max-w-[360px] flex-col items-center" data-testid="invite-container">
+          <AvatarBox checked={success} />
+          <div className="max-h-[557px] w-full will-change-contents">
+            {isValidInvite ? (
+              <AnimatePresence>
+                {!success ? (
                   <motion.div
+                    key="create-account"
                     initial={false}
                     animate={{
-                      opacity: 1,
-                      scale: 1,
+                      height: "557px",
+                      y: 0,
+                      transition,
                     }}
                     exit={{
-                      opacity: 0,
-                      scale: 0.7,
+                      height: 0,
+                      y: 40,
+                      transition: transition.disclosure,
                     }}
-                    transition={{
-                      duration: 0.6,
-                      delay: 0,
-                      ease: [0, 0.71, 0.2, 1.01],
-                    }}
-                    key="inner-create-account"
+                    className="w-full will-change-transform"
+                    data-testid="invite-create-account-view"
                   >
-                    <CreateView
-                      onSuccess={() => setSuccess(true)}
-                      token={token!}
-                      invite={invite}
-                    />
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        opacity: 1,
+                        filter: "blur(0px)",
+                      }}
+                      exit={{
+                        opacity: 0,
+                        filter: blur.surface,
+                        transition: transition.fade,
+                      }}
+                      key="inner-create-account"
+                    >
+                      <CreateView
+                        onSuccess={() => setSuccess(true)}
+                        token={token!}
+                        invite={invite}
+                      />
+                    </motion.div>
                   </motion.div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="success-view"
-                  initial={{
-                    opacity: 0,
-                    scale: 0.4,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
-                  transition={{
-                    duration: 1,
-                    delay: 0.6,
-                    ease: [0, 0.71, 0.2, 1.01],
-                  }}
-                  className="w-full"
-                  data-testid="invite-success-view"
-                >
-                  <SuccessView />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          ) : (
-            <InvalidView />
-          )}
+                ) : (
+                  <motion.div
+                    key="success-view"
+                    initial={{
+                      opacity: 0,
+                      filter: blur.surface,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      filter: "blur(0px)",
+                    }}
+                    transition={transition.reveal}
+                    className="w-full"
+                    data-testid="invite-success-view"
+                  >
+                    <SuccessView />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            ) : (
+              <InvalidView />
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </ReducedMotionConfig>
   )
 }
 

@@ -19,7 +19,7 @@ import {
   Text,
   clx,
 } from "@medusajs/ui";
-import { Dialog as RadixDialog } from "radix-ui";
+import { Dialog as RadixDialog } from "@animate-ui/react/primitives/radix-ui";
 import { useTranslation } from "react-i18next";
 
 import { Skeleton } from "../../common/skeleton";

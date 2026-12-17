@@ -2,8 +2,13 @@ import { XMarkMini } from "@medusajs/icons"
 import { Badge, clx } from "@medusajs/ui"
 import { AnimatePresence, motion } from "motion/react"
 import {
+  ReducedMotionConfig,
+  useMotionTokens,
+} from "@animate-ui/react/utils/motion"
+import {
   FocusEvent,
   KeyboardEvent,
+  RefObject,
   forwardRef,
   useImperativeHandle,
   useRef,
@@ -114,80 +119,146 @@ export const ChipInput = forwardRef<HTMLInputElement, ChipInputProps>(
       }
     }
 
-    // create a shake animation using framer motion
-    const shake = {
-      x: [0, -2, 2, -2, 2, 0],
-      transition: { duration: 0.3 },
-    }
-
     return (
-      // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
-      <div
-        className={clx(
-          "shadow-borders-base flex min-h-8 flex-wrap items-center gap-1 rounded-md px-2 py-1.5",
-          "transition-fg focus-within:shadow-borders-interactive-with-active",
-          "has-[input:disabled]:bg-ui-bg-disabled has-[input:disabled]:text-ui-fg-disabled has-[input:disabled]:cursor-not-allowed",
-          {
-            "bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover":
-              variant === "contrast",
-            "bg-ui-bg-field hover:bg-ui-bg-field-hover": variant === "base",
-          },
-          className
-        )}
-        tabIndex={-1}
-        onClick={() => innerRef.current?.focus()}
-      >
-        {chips.map((v, index) => {
-          return (
-            <AnimatePresence key={`${v}-${index}`}>
-              <Badge
-                size="2xsmall"
-                className={clx("gap-x-0.5 pl-1.5 pr-1.5", {
-                  "transition-fg pr-1": showRemove,
-                  "shadow-borders-focus": index === duplicateIndex,
-                })}
-                asChild
-              >
-                <motion.div
-                  animate={index === duplicateIndex ? shake : undefined}
-                >
-                  {v}
-                  {showRemove && (
-                    <button
-                      tabIndex={-1}
-                      type="button"
-                      onClick={() => handleRemoveChip(v)}
-                      className={clx(
-                        "text-ui-fg-subtle transition-fg outline-hidden"
-                      )}
-                    >
-                      <XMarkMini />
-                    </button>
-                  )}
-                </motion.div>
-              </Badge>
-            </AnimatePresence>
-          )
-        })}
-        <input
-          aria-label="Chip input"
-          className={clx(
-            "caret-ui-fg-base text-ui-fg-base txt-compact-small flex-1 appearance-none bg-transparent",
-            "disabled:text-ui-fg-disabled disabled:cursor-not-allowed",
-            "focus:outline-hidden",
-            "placeholder:text-ui-fg-muted"
-          )}
-          onKeyDown={handleKeyDown}
-          onBlur={handleBlur}
+      <ReducedMotionConfig>
+        <ChipInputField
+          chips={chips}
+          duplicateIndex={duplicateIndex}
+          handleRemoveChip={handleRemoveChip}
+          handleBlur={handleBlur}
+          handleKeyDown={handleKeyDown}
+          innerRef={innerRef}
           disabled={disabled}
           name={name}
-          ref={innerRef}
-          placeholder={chips.length === 0 ? placeholder : undefined}
-          autoComplete="off"
+          showRemove={showRemove}
+          variant={variant}
+          placeholder={placeholder}
+          className={className}
         />
-      </div>
+      </ReducedMotionConfig>
     )
   }
 )
+
+type ChipInputFieldProps = {
+  chips: string[]
+  duplicateIndex: number | null
+  handleRemoveChip: (chip: string) => void
+  handleBlur: (e: FocusEvent<HTMLInputElement>) => void
+  handleKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void
+  innerRef: RefObject<HTMLInputElement | null>
+  disabled?: boolean
+  name?: string
+  showRemove: boolean
+  variant: "base" | "contrast"
+  placeholder?: string
+  className?: string
+}
+
+const ChipInputField = ({
+  chips,
+  duplicateIndex,
+  handleRemoveChip,
+  handleBlur,
+  handleKeyDown,
+  innerRef,
+  disabled,
+  name,
+  showRemove,
+  variant,
+  placeholder,
+  className,
+}: ChipInputFieldProps) => {
+  const { spring, shift, transition } = useMotionTokens()
+
+  return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+    <div
+      className={clx(
+        "shadow-borders-base flex min-h-8 flex-wrap items-center gap-1 rounded-md px-2 py-1.5",
+        "transition-fg focus-within:shadow-borders-interactive-with-active",
+        "has-[input:disabled]:bg-ui-bg-disabled has-[input:disabled]:text-ui-fg-disabled has-[input:disabled]:cursor-not-allowed",
+        {
+          "bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover":
+            variant === "contrast",
+          "bg-ui-bg-field hover:bg-ui-bg-field-hover": variant === "base",
+        },
+        className
+      )}
+      tabIndex={-1}
+      onClick={() => innerRef.current?.focus()}
+    >
+      <AnimatePresence initial={false}>
+        {chips.map((v, index) => (
+          <Badge
+            key={`${v}-${index}`}
+            size="2xsmall"
+            className={clx("gap-x-0.5 pl-1.5 pr-1.5", {
+              "transition-fg pr-1": showRemove,
+              "shadow-borders-focus": index === duplicateIndex,
+            })}
+            asChild
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={
+                index === duplicateIndex
+                  ? {
+                      opacity: 1,
+                      scale: 1,
+                      x: [
+                        0,
+                        -shift.shake,
+                        shift.shake,
+                        -shift.shake * 0.66,
+                        shift.shake * 0.66,
+                        0,
+                      ],
+                    }
+                  : { opacity: 1, scale: 1, x: 0 }
+              }
+              exit={{
+                opacity: 0,
+                scale: 0.9,
+                transition: { ...transition.popOut },
+              }}
+              transition={index === duplicateIndex ? transition.shake : spring.pop}
+            >
+              {v}
+              {showRemove && (
+                <button
+                  tabIndex={-1}
+                  type="button"
+                  onClick={() => handleRemoveChip(v)}
+                  className={clx(
+                    "text-ui-fg-subtle transition-fg outline-hidden"
+                  )}
+                >
+                  <XMarkMini />
+                </button>
+              )}
+            </motion.div>
+          </Badge>
+        ))}
+      </AnimatePresence>
+      <input
+        aria-label="Chip input"
+        className={clx(
+          "caret-ui-fg-base text-ui-fg-base txt-compact-small flex-1 appearance-none bg-transparent",
+          "disabled:text-ui-fg-disabled disabled:cursor-not-allowed",
+          "focus:outline-hidden",
+          "placeholder:text-ui-fg-muted"
+        )}
+        onKeyDown={handleKeyDown}
+        onBlur={handleBlur}
+        disabled={disabled}
+        name={name}
+        ref={innerRef}
+        placeholder={chips.length === 0 ? placeholder : undefined}
+        autoComplete="off"
+      />
+    </div>
+  )
+}
 
 ChipInput.displayName = "ChipInput"

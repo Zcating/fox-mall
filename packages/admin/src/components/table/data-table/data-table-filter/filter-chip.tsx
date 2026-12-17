@@ -1,6 +1,6 @@
 import { XMarkMini } from "@medusajs/icons"
 import { Text, clx } from "@medusajs/ui"
-import { Popover as RadixPopover } from "radix-ui"
+import { Popover as RadixPopover } from "@animate-ui/react/primitives/radix-ui"
 import { MouseEvent } from "react"
 import { useTranslation } from "react-i18next"
 
