@@ -8,7 +8,10 @@ import {
 } from "../../../helpers/create-admin-user"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
-import { createVendorProduct } from "../../../helpers/create-product"
+import {
+  assignProductsToSeller,
+  createVendorProduct,
+} from "../../../helpers/create-product"
 
 jest.setTimeout(90000)
 
@@ -87,6 +90,7 @@ medusaIntegrationTestRunner({
           title: `Stats Product B ${Date.now()}`,
           variants: [{ title: "Default" }],
         })
+        await assignProductsToSeller(container, seller2.id, [productA.id])
 
         const profile1 = await createShippingProfile(container, {
           name: "Stats Profile One",

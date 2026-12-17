@@ -4,9 +4,14 @@ import {
   promiseAll,
 } from "@medusajs/framework/utils"
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { ProductChangeActionType, ProductStatus } from "@fox-mall/types"
+import { ProductChangeActionType } from "@fox-mall/types"
 
 import type { ProductVisibility } from "../../utils/list-products"
+
+const EMPTY_PRODUCT_ID = "__none__"
+
+const uniqueIds = (ids: (string | null | undefined)[]) =>
+  Array.from(new Set(ids.filter((id): id is string => !!id)))
 
 export const getSellerOwnedProductIds = async (
   scope: MedusaContainer,
@@ -29,16 +34,10 @@ export const getSellerOwnedProductIds = async (
     },
   })
 
-  return actions.map((action) => action.product_id)
+  return uniqueIds(actions.map((action) => action.product_id))
 }
 
-/**
- * Product ids that are restricted (have at least one `product_seller` row) but
- * NOT assigned to this seller — i.e. restricted to other sellers, so they must
- * be hidden from this seller's product list. Pass `productIds` to scope the
- * check to a known set; without it only the rows of other sellers are read.
- */
-export const getProductIdsRestrictedFromSeller = async (
+export const getSellerAssignedProductIds = async (
   scope: MedusaContainer,
   sellerId: string,
   productIds?: string[]
@@ -48,96 +47,105 @@ export const getProductIdsRestrictedFromSeller = async (
   }
 
   const query = scope.resolve(ContainerRegistrationKeys.QUERY)
-  const productScope = productIds ? { product_id: productIds } : {}
 
-  const [{ data: otherSellerLinks }, { data: ownLinks }] = await promiseAll([
-    query.graph({
-      entity: "product_seller",
-      fields: ["product_id"],
-      filters: { seller_id: { $ne: sellerId }, ...productScope },
-    }),
-    query.graph({
-      entity: "product_seller",
-      fields: ["product_id"],
-      filters: { seller_id: sellerId, ...productScope },
-    }),
-  ])
+  const { data: links } = await query.graph({
+    entity: "product_seller",
+    fields: ["product_id"],
+    filters: {
+      seller_id: sellerId,
+      ...(productIds ? { product_id: productIds } : {}),
+    },
+  })
 
-  const assigned = new Set(
-    (ownLinks as { product_id: string | null }[]).map((link) => link.product_id)
+  return uniqueIds(
+    links.map((link: { product_id: string | null }) => link.product_id)
   )
-  const restricted = new Set<string>()
-  for (const link of otherSellerLinks as { product_id: string | null }[]) {
-    if (link.product_id && !assigned.has(link.product_id)) {
-      restricted.add(link.product_id)
-    }
+}
+
+export const getSellerOfferedProductIds = async (
+  scope: MedusaContainer,
+  sellerId: string,
+  productIds?: string[]
+): Promise<string[]> => {
+  if (productIds && !productIds.length) {
+    return []
   }
 
-  return Array.from(restricted)
+  const query = scope.resolve(ContainerRegistrationKeys.QUERY)
+
+  const { data: offers } = await query.graph({
+    entity: "offer",
+    fields: ["product_id"],
+    filters: {
+      seller_id: sellerId,
+      ...(productIds ? { product_id: productIds } : {}),
+    },
+  })
+
+  return uniqueIds(
+    offers.map((offer: { product_id: string | null }) => offer.product_id)
+  )
+}
+
+export const getSellerMyProductIds = async (
+  scope: MedusaContainer,
+  sellerId: string,
+  productIds?: string[]
+): Promise<string[]> => {
+  if (productIds && !productIds.length) {
+    return []
+  }
+
+  const [ownedIds, assignedIds, offeredIds] = await promiseAll([
+    getSellerOwnedProductIds(scope, sellerId, productIds),
+    getSellerAssignedProductIds(scope, sellerId, productIds),
+    getSellerOfferedProductIds(scope, sellerId, productIds),
+  ])
+
+  return uniqueIds([...ownedIds, ...assignedIds, ...offeredIds])
+}
+
+export const getProductIdsRestrictedFromSeller = async (
+  scope: MedusaContainer,
+  sellerId: string,
+  productIds?: string[]
+): Promise<string[]> => {
+  if (productIds && !productIds.length) {
+    return []
+  }
+
+  const visible = new Set(await getSellerMyProductIds(scope, sellerId, productIds))
+  if (productIds) {
+    return productIds.filter((id) => !visible.has(id))
+  }
+
+  const query = scope.resolve(ContainerRegistrationKeys.QUERY)
+  const { data: products } = await query.graph({
+    entity: "product",
+    fields: ["id"],
+  })
+
+  return products
+    .map((product: { id: string }) => product.id)
+    .filter((id) => !visible.has(id))
 }
 
 export const getSellerProductVisibility = async (
   scope: MedusaContainer,
   sellerId: string
 ): Promise<ProductVisibility> => {
-  const query = scope.resolve(ContainerRegistrationKeys.QUERY)
-
-  const [ownProductIds, { data: allowlistLinks }] = await promiseAll([
-    getSellerOwnedProductIds(scope, sellerId),
-    query.graph({
-      entity: "product_seller",
-      fields: ["product_id"],
-      filters: { seller_id: sellerId },
-    }),
-  ])
-
-  const ownSubmissions = ownProductIds.length
-    ? [
-        {
-          id: ownProductIds,
-          status: {
-            $in: [
-              ProductStatus.DRAFT,
-              ProductStatus.PROPOSED,
-              ProductStatus.REJECTED,
-            ],
-          },
-        },
-      ]
-    : []
-  const allowlistedIds = (allowlistLinks as { product_id: string | null }[])
-    .map((link) => link.product_id)
-    .filter((id): id is string => !!id)
+  const visibleProductIds = await getSellerMyProductIds(scope, sellerId)
+  const productIds = visibleProductIds.length
+    ? visibleProductIds
+    : [EMPTY_PRODUCT_ID]
 
   return {
-    // A bare `null` compiles to `= NULL` in the index query builder, hence `$eq`.
     index: {
-      $or: [
-        ...ownSubmissions,
-        {
-          status: ProductStatus.PUBLISHED,
-          product_seller: { id: { $eq: null } },
-        },
-        ...(allowlistedIds.length
-          ? [{ status: ProductStatus.PUBLISHED, id: allowlistedIds }]
-          : []),
-      ],
+      id: { $in: productIds },
     },
-    graph: async () => {
-      const restrictedFromSellerIds = await getProductIdsRestrictedFromSeller(
-        scope,
-        sellerId
-      )
-      return {
-        $or: [
-          ...ownSubmissions,
-          {
-            status: ProductStatus.PUBLISHED,
-            id: { $nin: restrictedFromSellerIds },
-          },
-        ],
-      }
-    },
+    graph: async () => ({
+      id: { $in: productIds },
+    }),
   }
 }
 
@@ -148,53 +156,16 @@ export const isProductVisibleToSeller = async (
 ): Promise<boolean> => {
   const query = scope.resolve(ContainerRegistrationKeys.QUERY)
 
-  const [ownProductIds, restrictedFromSellerIds, { data: [product] }] =
-    await promiseAll([
-      getSellerOwnedProductIds(scope, sellerId, [productId]),
-      getProductIdsRestrictedFromSeller(scope, sellerId, [productId]),
-      query.graph({
-        entity: "product",
-        fields: ["id", "status"],
-        filters: { id: productId },
-      }),
-    ])
-
-  if (!product) {
-    return false
-  }
-
-  return (
-    ownProductIds.includes(productId) ||
-    (product.status === ProductStatus.PUBLISHED &&
-      !restrictedFromSellerIds.includes(productId))
-  )
-}
-
-const getSellerManagedProductIds = async (
-  scope: MedusaContainer,
-  sellerId: string,
-  productIds: string[]
-): Promise<Set<string | null>> => {
-  const query = scope.resolve(ContainerRegistrationKeys.QUERY)
-
-  // A seller may manage a product it is assigned to (product_seller eligibility)
-  // OR a product it created (master-product authoring).
-  const [{ data }, createdIds] = await promiseAll([
+  const [visibleProductIds, { data: [product] }] = await promiseAll([
+    getSellerMyProductIds(scope, sellerId, [productId]),
     query.graph({
-      entity: "product_seller",
-      fields: ["product_id"],
-      filters: {
-        seller_id: sellerId,
-        product_id: productIds,
-      },
+      entity: "product",
+      fields: ["id"],
+      filters: { id: productId },
     }),
-    getSellerOwnedProductIds(scope, sellerId, productIds),
   ])
 
-  return new Set<string | null>([
-    ...data.map(({ product_id }) => product_id),
-    ...createdIds,
-  ])
+  return !!product && visibleProductIds.includes(productId)
 }
 
 export const sellerOwnsProduct = async (
@@ -202,9 +173,7 @@ export const sellerOwnsProduct = async (
   sellerId: string,
   productId: string
 ): Promise<boolean> =>
-  (await getSellerManagedProductIds(scope, sellerId, [productId])).has(
-    productId
-  )
+  (await getSellerMyProductIds(scope, sellerId, [productId])).includes(productId)
 
 export const ensureSellerOwnsProduct = async (
   scope: MedusaContainer,
@@ -215,10 +184,8 @@ export const ensureSellerOwnsProduct = async (
     return
   }
 
-  const ownedProductIds = await getSellerManagedProductIds(
-    scope,
-    sellerId,
-    productIds
+  const ownedProductIds = new Set(
+    await getSellerMyProductIds(scope, sellerId, productIds)
   )
   const missingProductId = productIds.find((id) => !ownedProductIds.has(id))
 

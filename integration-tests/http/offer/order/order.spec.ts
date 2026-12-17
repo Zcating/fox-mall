@@ -12,7 +12,10 @@ import { MercurModules, SellerStatus } from "@fox-mall/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
 import { createCustomerUser } from "../../../helpers/create-customer-user"
-import { createVendorProduct } from "../../../helpers/create-product"
+import {
+    assignProductsToSeller,
+    createVendorProduct,
+} from "../../../helpers/create-product"
 import {
     generatePublishableKey,
     generateStoreHeaders,
@@ -158,6 +161,12 @@ medusaIntegrationTestRunner({
                         `/vendor/sales-channels/${salesChannel.id}/products`,
                         { add: [product.id] },
                         headers
+                    )
+                } else {
+                    await assignProductsToSeller(
+                        appContainer,
+                        result.seller.id,
+                        [product.id]
                     )
                 }
 

@@ -10,7 +10,10 @@ import {
 } from "@fox-mall/core/workflows"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
-import { createVendorProduct } from "../../../helpers/create-product"
+import {
+    assignProductsToSeller,
+    createVendorProduct,
+} from "../../../helpers/create-product"
 
 jest.setTimeout(120000)
 
@@ -83,6 +86,7 @@ medusaIntegrationTestRunner({
             const seedOfferForVariant = async (
                 tag: string,
                 variantId: string,
+                productId: string,
                 prices: Array<{ amount: number; currency_code: string }>
             ) => {
                 const { seller, member, headers } = await createSellerUser(
@@ -101,6 +105,8 @@ medusaIntegrationTestRunner({
                 const shippingProfile = await createShippingProfile(appContainer, {
                     name: `Profile ${tag}`,
                 })
+
+                await assignProductsToSeller(appContainer, seller.id, [productId])
 
                 const { result } = await createOffersWorkflow(
                     appContainer
@@ -271,14 +277,16 @@ medusaIntegrationTestRunner({
                 )
                 const { data } = await query.graph({
                     entity: "offer",
-                    fields: ["variant_id"],
+                    fields: ["variant_id", "product_id"],
                     filters: { id: offer1.id },
                 })
                 const variantId = data[0].variant_id
+                const productId = data[0].product_id
 
                 const offer2 = await seedOfferForVariant(
                     `${tag}-2`,
                     variantId,
+                    productId,
                     [
                         { amount: 2000, currency_code: "usd" },
                         { amount: 1800, currency_code: "eur" },

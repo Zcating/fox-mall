@@ -6,6 +6,7 @@ import {
 } from "@medusajs/framework/utils";
 import {
   AttributeType,
+  MercurModules,
   ProductStatus,
   type CreateOfferDTO,
   type CreateProductDTO,
@@ -823,16 +824,20 @@ export default async function seedDemoData({ container }: ExecArgs) {
   });
 
   const offers: CreateOfferDTO[] = [];
+  const productSellerPairs = new Map<string, { product_id: string; seller_id: string }>();
 
   for (const product of seededProducts) {
     const basePrice = priceByHandle.get(product.handle) ?? 50;
 
-    // At least one seller always carries the product; the rest are random.
     const shuffledSellers = [...sellers].sort(() => rand() - 0.5);
     const participantCount = randInt(1, sellers.length);
     const participants = shuffledSellers.slice(0, participantCount);
 
     for (const seller of participants) {
+      productSellerPairs.set(`${product.id}:${seller.id}`, {
+        product_id: product.id,
+        seller_id: seller.id,
+      });
       for (const variant of product.variants as {
         id: string;
         sku: string | null;
@@ -869,6 +874,31 @@ export default async function seedDemoData({ container }: ExecArgs) {
       }
     }
   }
+
+  const { data: existingProductSellerLinks } = await query.graph({
+    entity: "product_seller",
+    fields: ["product_id", "seller_id"],
+    filters: {
+      product_id: seededProducts.map((product) => product.id),
+    },
+  });
+  const existingLinkKeys = new Set(
+    (existingProductSellerLinks as { product_id: string | null; seller_id: string | null }[]).map(
+      (link) => `${link.product_id}:${link.seller_id}`
+    )
+  );
+  const missingProductSellerLinks = Array.from(productSellerPairs.entries())
+    .filter(([key]) => !existingLinkKeys.has(key))
+    .map(([, pair]) => ({
+      [Modules.PRODUCT]: { product_id: pair.product_id },
+      [MercurModules.SELLER]: { seller_id: pair.seller_id },
+    }));
+  if (missingProductSellerLinks.length) {
+    await link.create(missingProductSellerLinks);
+  }
+  logger.info(
+    `Finished linking ${productSellerPairs.size} product-seller pairs.`
+  );
 
   await createOffersWorkflow(container).run({ input: { offers } });
   logger.info(

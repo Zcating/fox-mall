@@ -34,10 +34,8 @@ import {
 } from "./validators"
 import {
   ContainerRegistrationKeys,
-  FeatureFlag,
   MedusaError,
 } from "@medusajs/framework/utils"
-import { MercurFeatureFlags } from "@fox-mall/types"
 
 const ensureProductVisibleToSeller = async (
   req: AuthenticatedMedusaRequest,
@@ -63,9 +61,6 @@ const ensureProductVisibleToSeller = async (
   return next()
 }
 
-// Sellers share one catalog, so a seller that neither created nor is assigned
-// to a product may only propose edits for operator review. Without the review
-// queue those edits would apply directly, and a delete is never theirs to ask.
 const ensureSellerCanChangeProduct = async (
   req: AuthenticatedMedusaRequest,
   _res: MedusaResponse,
@@ -73,12 +68,7 @@ const ensureSellerCanChangeProduct = async (
 ) => {
   const productId = req.params.id
 
-  const canPropose =
-    req.method !== "DELETE" &&
-    FeatureFlag.isFeatureEnabled(MercurFeatureFlags.PRODUCT_REQUEST)
-
   if (
-    !canPropose &&
     !(await sellerOwnsProduct(
       req.scope,
       req.seller_context!.seller_id,

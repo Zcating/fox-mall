@@ -44,9 +44,11 @@ The product has three audiences:
 - Independent fulfillment, returns, and refunds per child order.
 
 ### Master Products & Offers
-- **Master products** form a single shared catalog — products are *not* seller-owned. Creating a product adds it to the shared catalog; the creator only gets attribution on unreviewed submissions.
-- A **product–seller link** acts as an allowlist controlling which sellers may sell which products.
-- Product status lifecycle: `draft` → `proposed` → `published`, or → `rejected`. Vendor-created products default to `proposed`. Visibility: vendors see their own submissions (any status) plus published products not allowlisted to others; admins see everything; the store sees published products of visible sellers.
+- **Master products** form a single shared catalog — products are *not* seller-owned. Master products and offers keep the shared catalog model; creating a product adds it to the catalog.
+- A **product–seller link** (`product_seller`) is an allowlist assigning which sellers may sell which products.
+- Product status lifecycle: `draft` → `proposed` → `published`, or → `rejected`. Vendor-created products default to `proposed`.
+- **Vendor product visibility is mine-only**: a master product is a seller's **My Product** when any of the following holds — the seller created and submitted it (`PRODUCT_ADD`, any status), an operator assigned it to the seller through a product–seller link, or the seller already has an offer on it. Vendor read and write routes (product list, detail, preview, variants, attribute batches, change cancel, collection/category/sales-channel product links) only expose the seller's My Products; any other product returns 404. Creating an offer requires its product to be a My Product. Operators see everything.
+- Admin-created products with `globally_available=true` and no product–seller link are hidden from every vendor; an operator assigns them to sellers through the product organization's `seller_ids` (`/admin/products/:id/sellers`) to make them visible to those sellers.
 - **Offers** are how a seller sells against a master product. An offer carries the seller's own SKU (unique per seller), price (offer-scoped pricing rule), inventory (offer-scoped, not variant-scoped), and shipping profile. Cart/order line items record which offer was purchased.
 
 ### Product Requests & Change Pipeline
