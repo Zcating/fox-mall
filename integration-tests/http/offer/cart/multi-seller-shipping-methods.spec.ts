@@ -13,7 +13,10 @@ import {
 } from "../../../helpers/create-admin-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
 import { createCustomerUser } from "../../../helpers/create-customer-user"
-import { createVendorProduct } from "../../../helpers/create-product"
+import {
+    assignProductsToSeller,
+    createVendorProduct,
+} from "../../../helpers/create-product"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 
 const approveSeller = async (container: MedusaContainer, sellerId: string) => {
@@ -125,6 +128,12 @@ medusaIntegrationTestRunner({
                         title: `Prod${suffix}`,
                         sku: `V${suffix}`,
                     }))
+
+                if (opts.existingProduct) {
+                    await assignProductsToSeller(appContainer, result.seller.id, [
+                        product.id,
+                    ])
+                }
 
                 if (!opts.existingProduct) {
                     await api.post(

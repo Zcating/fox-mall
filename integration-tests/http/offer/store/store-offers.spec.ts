@@ -15,7 +15,10 @@ import {
 } from "@fox-mall/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
-import { createVendorProduct } from "../../../helpers/create-product"
+import {
+    assignProductsToSeller,
+    createVendorProduct,
+} from "../../../helpers/create-product"
 import {
     generatePublishableKey,
     generateStoreHeaders,
@@ -99,6 +102,12 @@ medusaIntegrationTestRunner({
 
                     productId = product.id
                     variantId = product.variants[0].id
+                } else {
+                    await assignProductsToSeller(
+                        appContainer,
+                        result.seller.id,
+                        [productId]
+                    )
                 }
 
                 const shippingProfile = await createShippingProfile(appContainer, {
