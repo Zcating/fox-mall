@@ -1,5 +1,5 @@
 import { Button, Text, Tooltip, clx, toast, usePrompt } from "@medusajs/ui";
-import { Collapsible as RadixCollapsible } from "radix-ui";
+import { Collapsible as RadixCollapsible } from "@animate-ui/react/primitives/radix-ui";
 
 import { PropsWithChildren, ReactNode, useMemo, useState } from "react";
 

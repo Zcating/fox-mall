@@ -1,4 +1,5 @@
-import { DropdownMenu, IconButton, clx } from "@medusajs/ui"
+import { IconButton, clx } from "@medusajs/ui"
+import * as DropdownMenu from "@animate-ui/react/primitives/radix-ui/dropdown-menu"
 
 import { EllipsisHorizontal } from "@medusajs/icons"
 import type { Permission } from "@fox-mall/dashboard-sdk"
@@ -9,6 +10,15 @@ import { ConditionalTooltip } from "../conditional-tooltip"
 import { useDocumentDirection } from "../../../hooks/use-document-direction"
 import { applyActionPermissions } from "../../../permissions/action-permissions"
 import { PermissionsContext } from "../../../permissions/permissions-context"
+
+const CONTENT_CLASSES =
+  "bg-ui-bg-component text-ui-fg-base shadow-elevation-flyout max-h-[var(--radix-popper-available-height)] min-w-[220px] overflow-hidden rounded-lg p-1"
+
+const ITEM_CLASSES =
+  "bg-ui-bg-component text-ui-fg-base txt-compact-small relative flex cursor-pointer select-none items-center rounded-md px-2 py-1.5 outline-hidden transition-colors focus-visible:bg-ui-bg-component-hover focus:bg-ui-bg-component-hover active:bg-ui-bg-component-hover data-[disabled]:text-ui-fg-disabled data-[disabled]:pointer-events-none"
+
+const SEPARATOR_CLASSES =
+  "bg-ui-border-component border-t-ui-border-menu-top border-b-ui-border-menu-bot -mx-1 my-1 h-0.5 border-b border-t"
 
 export type Action = {
   icon: ReactNode
@@ -72,79 +82,85 @@ export const ActionMenu = ({
   )
 
   return (
-    <DropdownMenu dir={direction}>
+    <DropdownMenu.Root dir={direction}>
       <DropdownMenu.Trigger asChild>{inner}</DropdownMenu.Trigger>
-      <DropdownMenu.Content>
-        {groups.map((group, index) => {
-          if (!group.actions.length) {
-            return null
-          }
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content className={CONTENT_CLASSES}>
+          {groups.map((group, index) => {
+            if (!group.actions.length) {
+              return null
+            }
 
-          const isLast = index === groups.length - 1
+            const isLast = index === groups.length - 1
 
-          return (
-            <DropdownMenu.Group key={index}>
-              {group.actions.map((action, index) => {
-                const Wrapper = action.disabledTooltip
-                  ? ({ children }: { children: ReactNode }) => (
-                      <ConditionalTooltip
-                        showTooltip={action.disabled}
-                        content={action.disabledTooltip}
-                        side="right"
-                      >
-                        <div>{children}</div>
-                      </ConditionalTooltip>
+            return (
+              <DropdownMenu.Group key={index}>
+                {group.actions.map((action, index) => {
+                  const Wrapper = action.disabledTooltip
+                    ? ({ children }: { children: ReactNode }) => (
+                        <ConditionalTooltip
+                          showTooltip={action.disabled}
+                          content={action.disabledTooltip}
+                          side="right"
+                        >
+                          <div>{children}</div>
+                        </ConditionalTooltip>
+                      )
+                    : "div"
+
+                  if (action.onClick) {
+                    return (
+                      <Wrapper key={index}>
+                        <DropdownMenu.Item
+                          disabled={action.disabled}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            action.onClick()
+                          }}
+                          className={clx(
+                            ITEM_CLASSES,
+                            "[&_svg]:text-ui-fg-subtle flex items-center gap-x-2",
+                            {
+                              "[&_svg]:text-ui-fg-disabled": action.disabled,
+                            }
+                          )}
+                        >
+                          {action.icon}
+                          <span>{action.label}</span>
+                        </DropdownMenu.Item>
+                      </Wrapper>
                     )
-                  : "div"
+                  }
 
-                if (action.onClick) {
                   return (
                     <Wrapper key={index}>
                       <DropdownMenu.Item
-                        disabled={action.disabled}
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          action.onClick()
-                        }}
                         className={clx(
+                          ITEM_CLASSES,
                           "[&_svg]:text-ui-fg-subtle flex items-center gap-x-2",
                           {
                             "[&_svg]:text-ui-fg-disabled": action.disabled,
                           }
                         )}
+                        asChild
+                        disabled={action.disabled}
                       >
-                        {action.icon}
-                        <span>{action.label}</span>
+                        <Link to={action.to} onClick={(e) => e.stopPropagation()}>
+                          {action.icon}
+                          <span>{action.label}</span>
+                        </Link>
                       </DropdownMenu.Item>
                     </Wrapper>
                   )
-                }
-
-                return (
-                  <Wrapper key={index}>
-                    <DropdownMenu.Item
-                      className={clx(
-                        "[&_svg]:text-ui-fg-subtle flex items-center gap-x-2",
-                        {
-                          "[&_svg]:text-ui-fg-disabled": action.disabled,
-                        }
-                      )}
-                      asChild
-                      disabled={action.disabled}
-                    >
-                      <Link to={action.to} onClick={(e) => e.stopPropagation()}>
-                        {action.icon}
-                        <span>{action.label}</span>
-                      </Link>
-                    </DropdownMenu.Item>
-                  </Wrapper>
-                )
-              })}
-              {!isLast && <DropdownMenu.Separator />}
-            </DropdownMenu.Group>
-          )
-        })}
-      </DropdownMenu.Content>
-    </DropdownMenu>
+                })}
+                {!isLast && (
+                  <DropdownMenu.Separator className={SEPARATOR_CLASSES} />
+                )}
+              </DropdownMenu.Group>
+            )
+          })}
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   )
 }

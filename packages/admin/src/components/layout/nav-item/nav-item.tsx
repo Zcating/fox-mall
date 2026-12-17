@@ -8,7 +8,7 @@ import {
 
 import { Kbd, Text, Tooltip, clx } from "@medusajs/ui";
 
-import { Collapsible as RadixCollapsible } from "radix-ui";
+import { Collapsible as RadixCollapsible } from "@animate-ui/react/primitives/radix-ui";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
 

@@ -1,4 +1,8 @@
 import { motion } from "motion/react"
+import {
+  ReducedMotionConfig,
+  useMotionTokens,
+} from "@animate-ui/react/utils/motion"
 
 interface ProgressBarProps {
   /**
@@ -11,22 +15,26 @@ interface ProgressBarProps {
 
 export const ProgressBar = ({ duration = 2 }: ProgressBarProps) => {
   return (
+    <ReducedMotionConfig>
+      <ProgressBarTrack duration={duration} />
+    </ReducedMotionConfig>
+  )
+}
+
+const ProgressBarTrack = ({ duration }: { duration: number }) => {
+  const { spring, transition } = useMotionTokens()
+
+  return (
     <motion.div
-      className="bg-ui-fg-subtle size-full"
-      initial={{
-        width: "0%",
-      }}
-      transition={{
-        delay: 0.2,
-        duration,
-        ease: "linear",
-      }}
-      animate={{
-        width: "90%",
-      }}
+      className="bg-ui-fg-subtle size-full origin-left"
+      initial={{ scaleX: 0 }}
+      animate={{ scaleX: 0.9, transition: spring.progress }}
       exit={{
-        width: "100%",
-        transition: { duration: 0.2, ease: "linear" },
+        scaleX: 1,
+        transition: {
+          ...transition.fade,
+          duration: Math.min(duration, transition.fade.duration ?? 0),
+        },
       }}
     />
   )

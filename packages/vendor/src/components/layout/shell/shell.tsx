@@ -1,7 +1,7 @@
 import { SidebarLeft, TriangleRightMini, XMark } from "@medusajs/icons"
 import { IconButton, clx } from "@medusajs/ui"
 import { AnimatePresence } from "motion/react"
-import { Dialog as RadixDialog } from "radix-ui"
+import { Dialog as RadixDialog } from "@animate-ui/react/primitives/radix-ui"
 import { PropsWithChildren, ReactNode, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import {
@@ -263,13 +263,11 @@ const MobileSidebarContainer = ({ children }: PropsWithChildren) => {
         <RadixDialog.Overlay
           className={clx(
             "bg-ui-bg-overlay fixed inset-0",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
           )}
         />
         <RadixDialog.Content
           className={clx(
             "bg-ui-bg-subtle shadow-elevation-modal fixed inset-y-2 start-2 flex w-full max-w-[304px] flex-col overflow-hidden rounded-lg border-r",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-start-1/2 data-[state=open]:slide-in-from-start-1/2 duration-200"
           )}
         >
           <div className="p-3">

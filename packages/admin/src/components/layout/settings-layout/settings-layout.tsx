@@ -3,7 +3,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUturnLeft, MinusMini } from "@medusajs/icons";
 import { Divider, IconButton, Text, clx } from "@medusajs/ui";
 
-import { Collapsible as RadixCollapsible } from "radix-ui";
+import { Collapsible as RadixCollapsible } from "@animate-ui/react/primitives/radix-ui";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 

@@ -1,5 +1,5 @@
 import { clx, Textarea } from "@medusajs/ui";
-import { Popover as RadixPopover } from "radix-ui";
+import { Popover as RadixPopover } from "@animate-ui/react/primitives/radix-ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Controller, ControllerRenderProps } from "react-hook-form";
 

@@ -8,7 +8,7 @@ import {
   Kbd,
   Text,
 } from "@medusajs/ui"
-import { Dialog as RadixDialog } from "radix-ui"
+import { Dialog as RadixDialog } from "@animate-ui/react/primitives/radix-ui"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -187,7 +187,6 @@ export const DataGridKeyboardShortcutModal = ({
         <RadixDialog.Overlay
           className={clx(
             "bg-ui-bg-overlay fixed inset-0",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
           )}
         />
         <RadixDialog.Content className="bg-ui-bg-subtle shadow-elevation-modal fixed left-[50%] top-[50%] flex h-full max-h-[612px] w-full max-w-[560px] translate-x-[-50%] translate-y-[-50%] flex-col divide-y overflow-hidden rounded-lg outline-hidden">

@@ -9,6 +9,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { ExtensionProvider, resolveRouteOverrides } from "@fox-mall/dashboard-shared";
 import { FeatureFlagProvider, ThemeProvider } from "./providers";
 import { I18nProvider, Toaster, TooltipProvider } from "@medusajs/ui";
+import { ReducedMotionConfig } from "@animate-ui/react/utils/motion";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { I18n } from "./components/utilities/i18n";
 import { getRouteMap } from "./get-route-map";
@@ -27,32 +28,34 @@ export default function App() {
   }, []);
 
   return (
-    <TooltipProvider>
-      <HelmetProvider>
-        <QueryClientProvider client={queryClient}>
-          <ThemeProvider>
-            <FeatureFlagProvider>
-              <ExtensionProvider
-                widgets={widgets}
-                navigation={navigation}
-                customFields={customFields}
-                layouts={layouts}
-                preferences={preferences}
-              >
-                <I18n />
-                <I18nProvider>
-                  <RouterProvider
-                    router={createBrowserRouter(getRouteMap(routes), {
-                      basename: __BASE__,
-                    })}
-                  />
-                </I18nProvider>
-                <Toaster />
-              </ExtensionProvider>
-            </FeatureFlagProvider>
-          </ThemeProvider>
-        </QueryClientProvider>
-      </HelmetProvider>
-    </TooltipProvider>
+    <ReducedMotionConfig>
+      <TooltipProvider>
+        <HelmetProvider>
+          <QueryClientProvider client={queryClient}>
+            <ThemeProvider>
+              <FeatureFlagProvider>
+                <ExtensionProvider
+                  widgets={widgets}
+                  navigation={navigation}
+                  customFields={customFields}
+                  layouts={layouts}
+                  preferences={preferences}
+                >
+                  <I18n />
+                  <I18nProvider>
+                    <RouterProvider
+                      router={createBrowserRouter(getRouteMap(routes), {
+                        basename: __BASE__,
+                      })}
+                    />
+                  </I18nProvider>
+                  <Toaster />
+                </ExtensionProvider>
+              </FeatureFlagProvider>
+            </ThemeProvider>
+          </QueryClientProvider>
+        </HelmetProvider>
+      </TooltipProvider>
+    </ReducedMotionConfig>
   );
 }

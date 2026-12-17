@@ -1,4 +1,5 @@
-import { Button, Popover, Text, Textarea, clx, toast } from "@medusajs/ui"
+import { Button, Text, Textarea, clx, toast } from "@medusajs/ui"
+import * as Popover from "@animate-ui/react/primitives/radix-ui/popover"
 import { FormEvent, useState } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -66,39 +67,41 @@ const FeedbackPopover = ({ onSubmit }: { onSubmit: FeedbackSubmitHandler }) => {
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
         <Button size="small" variant="secondary" data-testid="topbar-feedback">
           {t("app.topbar.feedback.label")}
         </Button>
       </Popover.Trigger>
-      <Popover.Content
-        align="end"
-        sideOffset={8}
-        collisionPadding={8}
-        className="w-[360px] p-3"
-      >
-        <form onSubmit={handleSubmit} className="flex flex-col gap-y-3">
-          <Textarea
-            rows={5}
-            value={message}
-            onChange={(event) => setMessage(event.target.value)}
-            placeholder={t("app.topbar.feedback.placeholder")}
-            data-testid="topbar-feedback-textarea"
-          />
-          <div className="flex justify-end">
-            <Button
-              size="small"
-              type="submit"
-              disabled={!message.trim()}
-              isLoading={isSubmitting}
-              data-testid="topbar-feedback-submit"
-            >
-              {t("app.topbar.feedback.submit")}
-            </Button>
-          </div>
-        </form>
-      </Popover.Content>
-    </Popover>
+      <Popover.Portal>
+        <Popover.Content
+          align="end"
+          sideOffset={8}
+          collisionPadding={8}
+          className="max-h-[var(--radix-popper-available-height)] w-[360px] min-w-[220px] overflow-hidden rounded-lg bg-ui-bg-base p-3 text-ui-fg-base shadow-elevation-flyout"
+        >
+          <form onSubmit={handleSubmit} className="flex flex-col gap-y-3">
+            <Textarea
+              rows={5}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              placeholder={t("app.topbar.feedback.placeholder")}
+              data-testid="topbar-feedback-textarea"
+            />
+            <div className="flex justify-end">
+              <Button
+                size="small"
+                type="submit"
+                disabled={!message.trim()}
+                isLoading={isSubmitting}
+                data-testid="topbar-feedback-submit"
+              >
+                {t("app.topbar.feedback.submit")}
+              </Button>
+            </div>
+          </form>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   )
 }

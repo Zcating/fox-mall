@@ -18,7 +18,7 @@ import {
   Text,
   Tooltip,
 } from "@medusajs/ui"
-import { Accordion as RadixAccordion } from "radix-ui"
+import { Accordion as RadixAccordion } from "@animate-ui/react/primitives/radix-ui"
 import React, { Fragment, ReactNode, useRef, useState } from "react"
 import {
   Control,
