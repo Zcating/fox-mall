@@ -13,7 +13,7 @@ medusaIntegrationTestRunner({
   testSuite: ({ getContainer, api }) => {
     describe("Vendor - product variant list scoping", () => {
       let appContainer: MedusaContainer
-      let sellerB: any
+      let sellerA: any
       let headersA: any
       let headersB: any
 
@@ -26,12 +26,12 @@ medusaIntegrationTestRunner({
           email: "variants-a@test.com",
           name: "Variants A Store",
         })
+        sellerA = a.seller
         headersA = a.headers
         const b = await createSellerUser(appContainer, {
           email: "variants-b@test.com",
           name: "Variants B Store",
         })
-        sellerB = b.seller
         headersB = b.headers
       })
 
@@ -44,13 +44,13 @@ medusaIntegrationTestRunner({
         return response.data.variants.map((v: { id: string }) => v.id)
       }
 
-      it("lists the seller's own proposed variants plus published ones", async () => {
+      it("only lists variants of the seller's own products", async () => {
         const proposedByA = await createVendorProduct(api, headersA, {
           title: "A Proposed",
           status: "proposed",
           sku: "A-PROPOSED",
         })
-        const published = await createVendorProduct(api, headersB, {
+        const publishedByB = await createVendorProduct(api, headersB, {
           title: "B Published",
           status: "published",
           sku: "B-PUBLISHED",
@@ -58,26 +58,33 @@ medusaIntegrationTestRunner({
 
         const idsA = await variantIds(headersA)
         expect(idsA).toContain(proposedByA.variants[0].id)
-        expect(idsA).toContain(published.variants[0].id)
+        expect(idsA).not.toContain(publishedByB.variants[0].id)
 
         const idsB = await variantIds(headersB)
-        expect(idsB).toContain(published.variants[0].id)
+        expect(idsB).toContain(publishedByB.variants[0].id)
         expect(idsB).not.toContain(proposedByA.variants[0].id)
       })
 
-      it("hides variants of a published product restricted to other sellers", async () => {
-        const restrictedToB = await createVendorProduct(api, headersA, {
-          title: "Restricted To B",
+      it("lists variants of a product assigned to the seller and hides them from others", async () => {
+        const assignedToB = await createVendorProduct(api, headersB, {
+          title: "Assigned To B",
           status: "published",
-          sku: "RESTRICTED-B",
+          sku: "ASSIGNED-B",
         })
-        await assignProductsToSeller(appContainer, sellerB.id, [restrictedToB.id])
+        const assignedToA = await createVendorProduct(api, headersB, {
+          title: "Granted To A",
+          status: "published",
+          sku: "GRANTED-A",
+        })
+        await assignProductsToSeller(appContainer, sellerA.id, [assignedToA.id])
 
         const idsA = await variantIds(headersA)
-        expect(idsA).not.toContain(restrictedToB.variants[0].id)
+        expect(idsA).not.toContain(assignedToB.variants[0].id)
+        expect(idsA).toContain(assignedToA.variants[0].id)
 
         const idsB = await variantIds(headersB)
-        expect(idsB).toContain(restrictedToB.variants[0].id)
+        expect(idsB).toContain(assignedToB.variants[0].id)
+        expect(idsB).toContain(assignedToA.variants[0].id)
       })
     })
   },

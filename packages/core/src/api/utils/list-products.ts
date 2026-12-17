@@ -204,7 +204,15 @@ export const listProducts = async <T = Record<string, unknown>>(
 
   const indexFilters = withClause(toIndexFilters(filters), visibility?.index)
 
-  if (!withDeleted && canUseProductIndex(scope, indexFilters, pagination)) {
+  const useIndex =
+    !withDeleted &&
+    (visibility
+      ? isIndexEngineEnabled(scope) &&
+        isIndexable(indexFilters, INDEXED_PRODUCT) &&
+        isOrderIndexable(pagination?.order, INDEXED_PRODUCT)
+      : canUseProductIndex(scope, indexFilters, pagination))
+
+  if (useIndex) {
     // One event clears the cache and starts the async index sync, so a request
     // in between re-caches pre-write index state; the TTL bounds that.
     const indexTtl = Math.min(

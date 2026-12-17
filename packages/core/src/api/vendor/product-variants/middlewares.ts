@@ -10,12 +10,7 @@ import {
   MedusaResponse,
   MiddlewareRoute,
 } from "@medusajs/framework/http"
-import { ProductStatus } from "@fox-mall/types"
-
-import {
-  getProductIdsRestrictedFromSeller,
-  getSellerOwnedProductIds,
-} from "../products/helpers"
+import { getSellerMyProductIds } from "../products/helpers"
 import { vendorProductVariantsQueryConfig } from "./query-config"
 import { VendorGetProductVariantsParams } from "./validators"
 
@@ -25,29 +20,14 @@ const applySellerProductVariantFilter = async (
   next: MedusaNextFunction
 ) => {
   const sellerId = req.seller_context!.seller_id
-
-  const [ownProductIds, restrictedFromSellerIds] = await Promise.all([
-    getSellerOwnedProductIds(req.scope, sellerId),
-    getProductIdsRestrictedFromSeller(req.scope, sellerId),
-  ])
+  const visibleProductIds = await getSellerMyProductIds(req.scope, sellerId)
 
   req.filterableFields ??= {}
   const existingAnd = (req.filterableFields.$and as object[] | undefined) ?? []
   req.filterableFields.$and = [
     ...existingAnd,
     {
-      $or: [
-        {
-          product_id: ownProductIds,
-          product: {
-            status: { $in: [ProductStatus.DRAFT, ProductStatus.PROPOSED] },
-          },
-        },
-        {
-          product: { status: ProductStatus.PUBLISHED },
-          product_id: { $nin: restrictedFromSellerIds },
-        },
-      ],
+      product_id: visibleProductIds.length ? visibleProductIds : ["__none__"],
     },
   ]
 

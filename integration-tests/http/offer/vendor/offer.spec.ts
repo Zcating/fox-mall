@@ -19,7 +19,6 @@ medusaIntegrationTestRunner({
             let seller1Headers: any
             let seller2Headers: any
             let seller1Id: string
-            let seller2Id: string
 
             let seedCounter = 0
             const seedSellerOfferDeps = async (headers: any) => {
@@ -69,7 +68,6 @@ medusaIntegrationTestRunner({
                     name: "Seller Two",
                 })
                 seller2Headers = result2.headers
-                seller2Id = result2.seller.id
             })
 
             describe("POST /vendor/offers", () => {
@@ -112,15 +110,14 @@ medusaIntegrationTestRunner({
                     ).toBeDefined()
                 })
 
-                it("should reject an offer on a product restricted to other sellers", async () => {
-                    const deps = await seedSellerOfferDeps(seller1Headers)
-                    await assignProductsToSeller(appContainer, seller2Id, [deps.product_id])
+                it("should reject an offer on a product the seller does not own", async () => {
+                    const deps = await seedSellerOfferDeps(seller2Headers)
 
                     const response = await api
                         .post(
                             `/vendor/offers`,
                             {
-                                sku: "SELLER1-RESTRICTED",
+                                sku: "SELLER1-NOT-OWNED",
                                 variant_id: deps.variant_id,
                                 shipping_profile_id: deps.shipping_profile_id,
                                 inventory_items: [{ required_quantity: 1 }],
@@ -131,17 +128,17 @@ medusaIntegrationTestRunner({
                         .catch((e: any) => e.response)
 
                     expect(response.status).toEqual(400)
-                    expect(response.data.message).toContain("restricted to other sellers")
+                    expect(response.data.message).toContain("not available to this seller")
                 })
 
-                it("should allow an offer on a product restricted to the offering seller", async () => {
-                    const deps = await seedSellerOfferDeps(seller1Headers)
+                it("should allow an offer on a product assigned to the offering seller", async () => {
+                    const deps = await seedSellerOfferDeps(seller2Headers)
                     await assignProductsToSeller(appContainer, seller1Id, [deps.product_id])
 
                     const response = await api.post(
                         `/vendor/offers`,
                         {
-                            sku: "SELLER1-ALLOWED",
+                            sku: "SELLER1-ASSIGNED",
                             variant_id: deps.variant_id,
                             shipping_profile_id: deps.shipping_profile_id,
                             inventory_items: [{ required_quantity: 1 }],
@@ -501,19 +498,16 @@ medusaIntegrationTestRunner({
                     expect(response.status).toEqual(400)
                 })
 
-                it("should reject the whole batch when any item targets a product restricted to other sellers", async () => {
+                it("should reject the whole batch when any item targets a product the seller does not own", async () => {
                     const allowed = await seedSellerOfferDeps(seller1Headers)
-                    const restricted = await seedSellerOfferDeps(seller1Headers)
-                    await assignProductsToSeller(appContainer, seller2Id, [
-                        restricted.product_id,
-                    ])
+                    const foreign = await seedSellerOfferDeps(seller2Headers)
 
                     const response = await api
                         .post(
                             `/vendor/offers/batch`,
                             {
-                                offers: [allowed, restricted].map((deps, i) => ({
-                                    sku: `BATCH-RESTRICTED-${i}`,
+                                offers: [allowed, foreign].map((deps, i) => ({
+                                    sku: `BATCH-FOREIGN-${i}`,
                                     variant_id: deps.variant_id,
                                     shipping_profile_id: deps.shipping_profile_id,
                                     inventory_items: [{ required_quantity: 1 }],
@@ -525,7 +519,7 @@ medusaIntegrationTestRunner({
                         .catch((e: any) => e.response)
 
                     expect(response.status).toEqual(400)
-                    expect(response.data.message).toContain("restricted to other sellers")
+                    expect(response.data.message).toContain("not available to this seller")
 
                     const query = appContainer.resolve(ContainerRegistrationKeys.QUERY)
                     const { data: offers } = await query.graph({

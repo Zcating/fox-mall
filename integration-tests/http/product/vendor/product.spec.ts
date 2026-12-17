@@ -401,17 +401,18 @@ medusaIntegrationTestRunner({
         return id
       }
 
-      it("scopes the vendor list to the seller's own proposed products plus published", async () => {
+      it("only lists the seller's own products and hides global published products", async () => {
         const proposedByA = await createProduct("A Proposed", "proposed", sellerA.id)
         const published = await createProduct("Global Published", "published", "other-actor")
 
         const listAsA = await api.get("/vendor/products?limit=100", headersA)
         const idsA = listAsA.data.products.map((p: { id: string }) => p.id)
-        expect(idsA).toEqual(expect.arrayContaining([proposedByA, published]))
+        expect(idsA).toContain(proposedByA)
+        expect(idsA).not.toContain(published)
 
         const listAsB = await api.get("/vendor/products?limit=100", headersB)
         const idsB = listAsB.data.products.map((p: { id: string }) => p.id)
-        expect(idsB).toContain(published)
+        expect(idsB).not.toContain(published)
         expect(idsB).not.toContain(proposedByA)
       })
 
@@ -485,15 +486,17 @@ medusaIntegrationTestRunner({
         expect(stillThere.data.product.title).toEqual("A Draft")
       })
 
-      it("does not let a seller change a published product it does not own", async () => {
+      it("does not read or change a global published product it does not own", async () => {
         const published = await createProduct(
           "Shared Published",
           "published",
           "other-actor"
         )
 
-        const visible = await api.get(`/vendor/products/${published}`, headersB)
-        expect(visible.status).toEqual(200)
+        const visible = await api
+          .get(`/vendor/products/${published}`, headersB)
+          .catch((e) => e.response)
+        expect(visible.status).toEqual(404)
 
         const attempts = [
           api.post(`/vendor/products/${published}`, { title: "Hijacked" }, headersB),
@@ -515,9 +518,48 @@ medusaIntegrationTestRunner({
           expect(res.status).toEqual(404)
         }
 
-        const after = await api.get(`/vendor/products/${published}`, headersA)
-        expect(after.data.product.title).toEqual("Shared Published")
-        expect(after.data.product.status).toEqual("published")
+        const query = appContainer.resolve(ContainerRegistrationKeys.QUERY)
+        const {
+          data: [after],
+        } = await query.graph({
+          entity: "product",
+          fields: ["title", "status"],
+          filters: { id: published },
+        })
+        expect(after.title).toEqual("Shared Published")
+        expect(after.status).toEqual("published")
+      })
+
+      it("hides an admin global product until admin assigns it via /admin/products/:id/sellers", async () => {
+        await createAdminUser(dbConnection, adminHeaders, appContainer)
+        const productId = await createProduct(
+          "Admin Global Assignment",
+          "published",
+          "other-actor"
+        )
+
+        const hidden = await api
+          .get(`/vendor/products/${productId}`, headersB)
+          .catch((e) => e.response)
+        expect(hidden.status).toEqual(404)
+
+        const assign = await api.post(
+          `/admin/products/${productId}/sellers`,
+          { add: [sellerB.id] },
+          adminHeaders
+        )
+        expect(assign.status).toEqual(200)
+
+        const visible = await api.get(
+          `/vendor/products/${productId}`,
+          headersB
+        )
+        expect(visible.status).toEqual(200)
+
+        const stillHidden = await api
+          .get(`/vendor/products/${productId}`, headersA)
+          .catch((e) => e.response)
+        expect(stillHidden.status).toEqual(404)
       })
 
       it("lets an assigned seller edit a product it did not create", async () => {
@@ -581,22 +623,25 @@ medusaIntegrationTestRunner({
           headersA
         )
         expect(asA.data.products.map((p: { id: string }) => p.id).sort()).toEqual(
-          [open, restrictedToA, proposedByA].sort()
+          [restrictedToA, proposedByA].sort()
         )
 
         const asB = await api.get(
           `/vendor/products?category_id=${category.id}&limit=100`,
           headersB
         )
-        expect(asB.data.products.map((p: { id: string }) => p.id)).toEqual([open])
-        expect(asB.data.count).toEqual(1)
+        expect(asB.data.products.map((p: { id: string }) => p.id)).not.toContain(
+          open
+        )
+        expect(asB.data.products.map((p: { id: string }) => p.id)).toEqual([])
+        expect(asB.data.count).toEqual(0)
       })
 
       it("paginates the index-backed list with a count that is exact on the last page", async () => {
         const ids = [
-          await createProduct("CountProbe One", "published", "other-actor"),
-          await createProduct("CountProbe Two", "published", "other-actor"),
-          await createProduct("CountProbe Three", "published", "other-actor"),
+          await createProduct("CountProbe One", "published", sellerA.id),
+          await createProduct("CountProbe Two", "published", sellerA.id),
+          await createProduct("CountProbe Three", "published", sellerA.id),
         ]
 
         const idFilter = ids.map((id) => `id[]=${id}`).join("&")
@@ -619,8 +664,8 @@ medusaIntegrationTestRunner({
       })
 
       it("matches a partial word in q, as before the index engine", async () => {
-        const shirt = await createProduct("Linen Shirt", "published", "other-actor")
-        await createProduct("Wool Scarf", "published", "other-actor")
+        const shirt = await createProduct("Linen Shirt", "published", sellerA.id)
+        await createProduct("Wool Scarf", "published", sellerA.id)
 
         const response = await api.get("/vendor/products?q=Shi", headersA)
 
@@ -635,26 +680,26 @@ medusaIntegrationTestRunner({
             (p: { id: string }) => p.id
           )
 
-        it("drops a product from a cached list once it is restricted to another seller", async () => {
-          const productId = await createProduct("Cache Restrict", "published", "other-actor")
+        it("adds a product to a cached list once it is assigned to the seller", async () => {
+          const productId = await createProduct("Cache Assign", "published", "other-actor")
 
-          expect(await listIds(headersB)).toContain(productId)
-          expect(await listIds(headersB)).toContain(productId)
+          expect(await listIds(headersB)).not.toContain(productId)
+          expect(await listIds(headersB)).not.toContain(productId)
 
           await appContainer.resolve(ContainerRegistrationKeys.LINK).create({
             [Modules.PRODUCT]: { product_id: productId },
-            [MercurModules.SELLER]: { seller_id: sellerA.id },
+            [MercurModules.SELLER]: { seller_id: sellerB.id },
           })
           await waitForIndexedProducts(appContainer, [
             { id: productId, status: "published", restricted: true },
           ])
 
-          expect(await listIds(headersB)).not.toContain(productId)
-          expect(await listIds(headersA)).toContain(productId)
+          expect(await listIds(headersB)).toContain(productId)
+          expect(await listIds(headersA)).not.toContain(productId)
         })
 
         it("serves a product update instead of the cached list entry", async () => {
-          const productId = await createProduct("Cache Before", "published", "other-actor")
+          const productId = await createProduct("Cache Before", "published", sellerA.id)
           const titleOf = async () =>
             (await api.get("/vendor/products?limit=100", headersA)).data.products.find(
               (p: { id: string }) => p.id === productId
@@ -674,7 +719,7 @@ medusaIntegrationTestRunner({
       })
 
       it("serves the seller-scoped list through the index engine", async () => {
-        await createProduct("Index Path", "published", "other-actor")
+        await createProduct("Index Path", "published", sellerA.id)
         const query = appContainer.resolve(ContainerRegistrationKeys.QUERY)
         const indexSpy = jest.spyOn(query, "index")
 
@@ -686,14 +731,16 @@ medusaIntegrationTestRunner({
 
       it("returns the exact visible count on a full page, not the planner estimate", async () => {
         const visible = [
-          await createProduct("Exact Open 1", "published", "other-actor"),
-          await createProduct("Exact Open 2", "published", "other-actor"),
-          await createProduct("Exact Allowlisted", "published", "other-actor", [
+          await createProduct("Exact Allowlisted 1", "published", "other-actor", [
+            sellerA.id,
+          ]),
+          await createProduct("Exact Allowlisted 2", "published", "other-actor", [
             sellerA.id,
           ]),
           await createProduct("Exact Own Draft", "draft", sellerA.id),
           await createProduct("Exact Own Proposed", "proposed", sellerA.id),
         ]
+        await createProduct("Exact Hidden Global", "published", "other-actor")
         await createProduct("Exact Hidden Restricted", "published", "other-actor", [
           sellerB.id,
         ])
@@ -704,7 +751,7 @@ medusaIntegrationTestRunner({
         expect(page.data.count).toEqual(visible.length)
       })
 
-      it("hides a published product from its creator once restricted to other sellers", async () => {
+      it("keeps a published product visible to its creator even when assigned to other sellers", async () => {
         const b = await createSellerUser(appContainer, {
           email: "scope-c@test.com",
           name: "Scope C Store",
@@ -718,11 +765,45 @@ medusaIntegrationTestRunner({
 
         const listAsA = await api.get("/vendor/products?limit=100", headersA)
         const idsA = listAsA.data.products.map((p: { id: string }) => p.id)
-        expect(idsA).not.toContain(createdByAForC)
+        expect(idsA).toContain(createdByAForC)
 
         const listAsC = await api.get("/vendor/products?limit=100", b.headers)
         const idsC = listAsC.data.products.map((p: { id: string }) => p.id)
         expect(idsC).toContain(createdByAForC)
+      })
+
+      it("keeps a published product visible to a seller with an existing offer", async () => {
+        const offeredProduct = await createProduct(
+          "Offered By B",
+          "published",
+          "other-actor"
+        )
+
+        const offerService: any = appContainer.resolve(MercurModules.OFFER)
+        await offerService.createOffers({
+          seller_id: sellerB.id,
+          variant_id: "variant_offer_visibility",
+          product_id: offeredProduct,
+          shipping_profile_id: "sp_offer_visibility",
+          sku: `OFFER-VISIBILITY-${Date.now()}`,
+          created_by: sellerB.id,
+        })
+
+        const detailAsB = await api.get(
+          `/vendor/products/${offeredProduct}`,
+          headersB
+        )
+        expect(detailAsB.status).toEqual(200)
+
+        const listAsB = await api.get("/vendor/products?limit=100", headersB)
+        expect(
+          listAsB.data.products.map((p: { id: string }) => p.id)
+        ).toContain(offeredProduct)
+
+        const listAsA = await api.get("/vendor/products?limit=100", headersA)
+        expect(
+          listAsA.data.products.map((p: { id: string }) => p.id)
+        ).not.toContain(offeredProduct)
       })
     })
 

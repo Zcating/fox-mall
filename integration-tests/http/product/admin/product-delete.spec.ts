@@ -8,7 +8,10 @@ import {
 } from "@fox-mall/types"
 
 import { createSellerUser } from "../../../helpers/create-seller-user"
-import { createVendorProduct } from "../../../helpers/create-product"
+import {
+  assignProductsToSeller,
+  createVendorProduct,
+} from "../../../helpers/create-product"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
 import {
   adminHeaders,
@@ -34,6 +37,7 @@ medusaIntegrationTestRunner({
       let container: MedusaContainer
       let sellerHeaders: Headers
       let otherSellerHeaders: Headers
+      let otherSellerId: string
 
       beforeAll(async () => {
         container = getContainer()
@@ -53,6 +57,7 @@ medusaIntegrationTestRunner({
           name: "Delete Cascade Seller Two",
         })
         otherSellerHeaders = b.headers
+        otherSellerId = b.seller.id
       })
 
       const createOffer = async (
@@ -88,6 +93,7 @@ medusaIntegrationTestRunner({
           variants: [{ title: "Default" }],
         })
         const variantId = product.variants[0].id
+        await assignProductsToSeller(container, otherSellerId, [product.id])
 
         const offerIds = [
           await createOffer(sellerHeaders, variantId, "CASCADE-ADMIN-1"),

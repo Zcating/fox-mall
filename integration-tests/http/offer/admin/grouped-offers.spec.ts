@@ -3,7 +3,10 @@ import { MedusaContainer } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 import { createShippingProfile } from "../../../helpers/create-shipping-profile"
-import { createVendorProduct } from "../../../helpers/create-product"
+import {
+    assignProductsToSeller,
+    createVendorProduct,
+} from "../../../helpers/create-product"
 import {
     adminHeaders,
     createAdminUser,
@@ -70,6 +73,7 @@ medusaIntegrationTestRunner({
                     }
                 )
                 const variantId = product.variants[0].id
+                await assignProductsToSeller(appContainer, seller2.id, [product.id])
 
                 const sp1 = await createProfile("s1")
                 const sp2 = await createProfile("s2")
@@ -142,6 +146,7 @@ medusaIntegrationTestRunner({
                     variants: [{ title: "Default" }],
                 })
                 const variantId = product.variants[0].id
+                await assignProductsToSeller(appContainer, seller2.id, [product.id])
 
                 const sp1 = await createProfile("f1")
                 const sp2 = await createProfile("f2")
@@ -200,6 +205,7 @@ medusaIntegrationTestRunner({
                     }
                 )
                 const variantId = product.variants[0].id
+                await assignProductsToSeller(appContainer, seller2.id, [product.id])
 
                 const sp1 = await createProfile("sc1")
                 const sp2 = await createProfile("sc2")
@@ -250,6 +256,7 @@ medusaIntegrationTestRunner({
                     variants: [{ title: "EU 44" }],
                 })
                 const variantId = product.variants[0].id
+                await assignProductsToSeller(appContainer, seller2.id, [product.id])
 
                 const productModule = appContainer.resolve(Modules.PRODUCT)
                 const [collection] =
@@ -339,6 +346,7 @@ medusaIntegrationTestRunner({
                     variants: [{ title: "Default" }],
                 })
                 const variantId = product.variants[0].id
+                await assignProductsToSeller(appContainer, seller2.id, [product.id])
 
                 const sp1 = await createProfile("d1")
                 const sp2 = await createProfile("d2")
