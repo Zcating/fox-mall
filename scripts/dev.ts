@@ -243,11 +243,11 @@ function printContainerLogs(name: string): void {
 }
 
 async function startInfrastructure(): Promise<void> {
-  log('Starting infrastructure: docker compose -p fox-mall up -d')
-  const up = runDocker(['compose', '-p', 'fox-mall', 'up', '-d'])
+  log('Starting infrastructure: docker compose -p fox-mall up -d postgres redis meilisearch')
+  const up = runDocker(['compose', '-p', 'fox-mall', 'up', '-d', 'postgres', 'redis', 'meilisearch'])
   if (up.status !== 0) {
     fail(
-      'docker compose -p fox-mall up -d failed. Check that Docker is running and ports 8000-8002 are free.'
+      'docker compose -p fox-mall up -d postgres redis meilisearch failed. Check that Docker is running and ports 8000-8002 are free.'
     )
   }
 

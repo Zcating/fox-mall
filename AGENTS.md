@@ -25,6 +25,8 @@ bun run lint      # Type-check without emitting
 bun run build      # Compile all packages
 bun run dev        # Start containers + auto-init + launch api/admin/vendor/storefront (Ctrl+C stops apps only)
 bun run dev:down   # Stop the fox-mall containers (keeps data volumes)
+bun run docker:up  # Production-style build images + start all 7 services in Docker
+bun run docker:down # Stop all fox-mall containers (keeps data volumes)
 bun run test:integration:tests       # Run integration tests
 ```
 
