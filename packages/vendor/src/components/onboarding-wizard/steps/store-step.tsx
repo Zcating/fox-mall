@@ -23,6 +23,9 @@ import { StepProps } from "./types";
 const HANDLE_REGEX = /^[\p{Ll}\p{Lo}\p{Lm}\p{N}]+(?:-[\p{Ll}\p{Lo}\p{Lm}\p{N}]+)*$/u;
 const HANDLE_CHECK_DEBOUNCE_MS = 400;
 
+const ONBOARDING_CURRENCY_CODE = "cny";
+const ONBOARDING_CURRENCY_LABEL = "人民币 (CNY)";
+
 const StoreStepSchema = z.object({
   name: z.string().min(1, i18n.t("onboarding.wizard.validation.nameRequired")),
   email: z.string().email(i18n.t("onboarding.wizard.validation.emailInvalid")),
@@ -76,7 +79,7 @@ export const StoreStep = ({
       name: "",
       email: "",
       phone: "",
-      currency_code: "",
+      currency_code: ONBOARDING_CURRENCY_CODE,
       description: "",
       handle: "",
     },
@@ -260,14 +263,9 @@ export const StoreStep = ({
                         />
                       </Select.Trigger>
                       <Select.Content>
-                        {store?.supported_currencies?.map((sc) => (
-                          <Select.Item
-                            key={sc.currency_code}
-                            value={sc.currency_code}
-                          >
-                            {sc.currency_code.toUpperCase()}
-                          </Select.Item>
-                        ))}
+                        <Select.Item value={ONBOARDING_CURRENCY_CODE}>
+                          {ONBOARDING_CURRENCY_LABEL}
+                        </Select.Item>
                       </Select.Content>
                     </Select>
                   </Form.Control>
