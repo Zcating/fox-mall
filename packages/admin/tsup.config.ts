@@ -5,6 +5,7 @@ export default defineConfig({
   dts: true,
   entry: ["src/index.ts", "src/index.css", 'src/pages/index.ts'],
   format: ["esm"],
+  loader: { ".svg": "text" },
   // Kept external so the host app bundles Medusa's fonts; Tailwind would inline it
   // and lose the relative font URLs.
   banner: { css: '@import "@medusajs/dashboard/css";' },
