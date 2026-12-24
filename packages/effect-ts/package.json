@@ -1,0 +1,33 @@
+{
+  "name": "effect-ts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/main.ts",
+    "start": "bun run src/main.ts",
+    "migrate": "bun run src/infra/db/migrate.ts",
+    "lifecycle:check": "bun run scripts/lifecycle-check.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:pg": "vitest run test/migrations.postgres.test.ts"
+  },
+  "dependencies": {
+    "@effect/sql-pg": "4.2.2",
+    "@effect/sql-pglite": "4.2.2",
+    "@effect/platform-bun": "4.2.2",
+    "@effect/platform-node": "4.2.2",
+    "effect": "4.2.2",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.2",
+    "@electric-sql/pglite": "0.6.4",
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "testcontainers": "12.2.3",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

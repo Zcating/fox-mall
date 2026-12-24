@@ -1,0 +1,4 @@
+packages/effect-ts/src/application/__boundary_violation__.ts:1:1: error eslint(no-restricted-imports): '../infra/db/Migrations.ts' import is restricted from being used by a pattern.
+packages/effect-ts/src/domain/__boundary_violation__.ts:1:1: error eslint(no-restricted-imports): '../application/Readiness.ts' import is restricted from being used by a pattern.
+packages/effect-ts/src/domain/__boundary_violation__.ts:2:1: error eslint(no-restricted-imports): 'effect/http' import is restricted from being used by a pattern.
+packages/effect-ts/src/domain/__boundary_violation__.ts:3:1: error eslint(no-restricted-imports): '@effect/sql-pg' import is restricted from being used by a pattern.

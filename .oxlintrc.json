@@ -1,0 +1,94 @@
+{
+  "overrides": [
+    {
+      "files": ["packages/effect-ts/src/domain/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              "**/application/**",
+              "**/infra/**",
+              "**/transport/**",
+              "**/config/**",
+              "effect/http",
+              "effect/http/**",
+              "effect/http-api",
+              "effect/http-api/**",
+              "effect/sql",
+              "effect/sql/**",
+              "@effect/sql-*",
+              "@effect/platform-*",
+              "fastify"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/effect-ts/src/application/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              "**/infra/**",
+              "**/transport/**",
+              "**/config/**",
+              "effect/http",
+              "effect/http/**",
+              "effect/http-api",
+              "effect/http-api/**",
+              "effect/sql",
+              "effect/sql/**",
+              "@effect/sql-*",
+              "@effect/platform-*",
+              "fastify"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/effect-ts/src/infra/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              "**/transport/**",
+              "effect/http-api",
+              "effect/http-api/**",
+              "fastify"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/effect-ts/src/config/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              "**/application/**",
+              "**/infra/**",
+              "**/transport/**",
+              "effect/http",
+              "effect/http/**",
+              "effect/sql",
+              "effect/sql/**",
+              "@effect/sql-*",
+              "@effect/platform-*",
+              "fastify"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rules": {
+    "typescript/no-explicit-any": "error"
+  }
+}
