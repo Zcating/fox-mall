@@ -15,6 +15,9 @@
     "build:web": "bun run --filter './packages/web-*' build",
     "gen:client": "bun run --cwd packages/web-core gen:client",
     "verify:openapi": "bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json",
+    "dev": "bun run scripts/dev.ts",
+    "dev:reset": "bun run scripts/dev-reset.ts",
+    "dev:api": "bun run --cwd packages/effect-ts dev",
     "dev:storefront": "bun run --cwd packages/web-storefront dev",
     "dev:tenant": "bun run --cwd packages/web-tenant dev",
     "dev:operator": "bun run --cwd packages/web-operator dev",
@@ -22,7 +25,8 @@
     "seed": "bun run --cwd packages/effect-ts seed",
     "openapi": "bun run --cwd packages/effect-ts openapi",
     "acceptance": "bun run scripts/acceptance/run-all.ts",
-    "e2e:blackbox": "playwright test -c playwright.config.ts"
+    "e2e:blackbox": "bun run scripts/e2e-run.ts",
+    "e2e:blackbox:only": "playwright test -c playwright.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

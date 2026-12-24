@@ -137,3 +137,8 @@ fox-mall 的差异化在于：**严格 RLS 多租户 + 复式账本 + 事务 out
 
 - 上表 `†` 项与正文中标注「推断」「未验证」的内容，均不是已核实的一手事实；尤其各平台 PSP 入站 webhook 的签名/幂等细节、Mercur Enterprise 的 settlement ledger 是否复式、Shopware/Adobe/Spryker 是否存在原生复式总账，均需在真正选型时向厂商或源码二次确认。
 - 竞品功能随版本演进；本对比仅代表 2026-12-24 查阅到的公开资料。本仓数字为本地环境实测（Windows + Docker + Postgres 16.13 + Bun 1.4.5），非生产容量规划数据。
+
+## 10. W6 验收补注（2026-12-24）
+
+- 本仓当前规模已随 W4/W5/W6 演进：租户表 37 张（W4 新增 7 张）、全局表 10 张、OpenAPI 103 路径、三端前端（运营端 8011 / 商户端 8012 / 消费者商城 8013）；上文矩阵中「30 张租户表」「54 路径」「无 storefront」为本文件初稿时的旧快照，以 `docs/adr/0009-closed-loop.md` 与 `docs/adr/evidence/closed-loop/summary.md` 为准。
+- W6 新增：`bun run dev` 本地 PGlite（单连接、无 RLS 强制）单命令栈与 `bun run e2e:blackbox` 三端真实浏览器闭环黑盒（7 阶段 60 步、`retries: 0`，连续两次从空数据全绿，证据 `docs/adr/evidence/closed-loop/`）。RLS 双角色与并发证据仍来自真 Postgres 测试/验收（`bun run acceptance`），PGlite 仅用于本地开发/演示，不改变上文「RLS + 复式账本 + 事务 outbox」的差异化结论。

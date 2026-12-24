@@ -4,11 +4,22 @@ import { expect, type APIRequestContext, type Page } from "@playwright/test"
 
 export const urls = {
   api: process.env["E2E_API_URL"] ?? "http://127.0.0.1:8010",
-  tenant: process.env["E2E_TENANT_URL"] ?? "http://127.0.0.1:8012",
-  operator: process.env["E2E_OPERATOR_URL"] ?? "http://127.0.0.1:8011"
+  operator: process.env["E2E_OPERATOR_URL"] ?? "http://localhost:8011",
+  tenant: process.env["E2E_TENANT_URL"] ?? "http://localhost:8012",
+  storefront: process.env["E2E_STOREFRONT_URL"] ?? "http://localhost:8013"
 }
 
-export const evidenceDir = path.resolve("docs/adr/evidence/blackbox")
+export const evidenceDir = path.resolve("docs/adr/evidence/closed-loop")
+
+export const platformAdminCredentials = {
+  username: "platform-admin@foxmall.test",
+  password: "platform-admin-pass"
+} as const
+
+export const platformSupportCredentials = {
+  username: "platform-support@foxmall.test",
+  password: "platform-support-pass"
+} as const
 
 export const ensureDir = (dir: string): void => {
   fs.mkdirSync(dir, { recursive: true })
@@ -55,6 +66,13 @@ export const fieldArray = (
   if (!Array.isArray(value)) throw new Error(`${label}: expected array field "${key}"`)
   return value
 }
+
+export const recordsOf = (
+  record: Record<string, unknown>,
+  key: string,
+  label: string
+): ReadonlyArray<Record<string, unknown>> =>
+  fieldArray(record, key, label).map((entry) => expectRecord(entry, `${label}.${key}`))
 
 export interface ApiSession {
   readonly token: string

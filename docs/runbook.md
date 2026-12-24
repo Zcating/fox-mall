@@ -4,6 +4,50 @@
 
 ## 0. 本地开发两种运行形态
 
+### 0.1 一键本地开发栈 `bun run dev`（W6，推荐）
+
+从空数据一条命令拉起完整本地栈（无需 Docker/Postgres）：PGlite 迁移+seed → 后端 API（8010）→ 运营端（8011）/ 商户端（8012）/ 消费者商城（8013）三端 Vite。
+
+```bash
+bun install
+bun run dev        # 预检端口 → seed/migrate 子进程 → API + 三 Vite → 探活 → 打印横幅；Ctrl+C 关闭
+```
+
+| 项 | 说明 |
+|---|---|
+| 端口 | API `127.0.0.1:8010`（`PORT` 可覆盖）、运营端 8011、商户端 8012、商城 8013（固定）；启动前探测 `127.0.0.1`/`::1` 占用，占用则报错退出 1 |
+| 数据目录 | `PGLITE_DATA_DIR`，默认 `<repo>/.data/pglite`（gitignore；相对路径按仓库根解析）；后端子进程强制 `DB_DRIVER=pglite`、移除 `DATABASE_URL`/`APP_DATABASE_URL`、`HOST=127.0.0.1` |
+| 启动顺序 | 先以独立子进程运行 `packages/effect-ts/scripts/seed.ts`（迁移 + 幂等 seed，输出 `seed: platform tenant + admin + support + 4 settings ready (migrations applied: 3)`），完成后再起 API 与三端 Vite（`VITE_API_PROXY_TARGET=http://127.0.0.1:8010`） |
+| 就绪判断 | 轮询 API `/health/ready` = 200 `{"status":"ready","database":true}` 与 `http://localhost:8011|8012|8013/` = 200；120s 超时 |
+| 日志前缀 | `[seed]` `[api]` `[operator]` `[tenant]` `[storefront]`，按行转发到当前终端 |
+| 关闭 | `Ctrl+C`/SIGTERM 清理整个进程树（Windows `taskkill /pid <pid> /T /F`） |
+| 失败行为 | 端口占用、子进程提前退出、seed 失败、就绪超时都会打印明确错误并退出 1（子进程最后 20 行日志随错误输出） |
+| 演示账号 | 平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员走商户端 `/apply` → 运营端 `/onboarding`；消费者走商城 `/register` |
+
+- 重置本地数据：`bun run dev:reset`（删除 `.data/pglite` 或 `PGLITE_DATA_DIR` 指向目录并提示下一步）；先确认没有运行中的 dev 栈占用该目录，下次 `bun run dev` 会重新迁移 + seed。
+- 备份/升级前：停止 dev 栈后复制 `.data/pglite` 目录即可保留数据；PGlite 为单连接，同一时间只允许一个进程占用同一目录（`seed`/`migrate`/`dev`/`e2e:blackbox` 不可并发）。
+- 单独启动：`bun run dev:api`（仅后端，默认 8080，可 `PORT=8010`）、`bun run dev:storefront`（8013）、`bun run dev:tenant`（8012）、`bun run dev:operator`（8011）。
+- 手工启动记录见 `docs/adr/evidence/closed-loop/dev-stack.txt`。
+
+### 0.2 闭环黑盒 `bun run e2e:blackbox`（W6）
+
+```bash
+# 浏览器：本机缓存 chromium-1208，而 @playwright/test 1.66.1 期望 chromium-1260
+$env:E2E_CHROMIUM_EXECUTABLE = "$env:LOCALAPPDATA\ms-playwright\chromium-1208\chrome-win64\chrome.exe"
+# 或：bunx playwright install chromium
+bun run e2e:blackbox
+```
+
+- 一条命令：清理 `docs/adr/evidence/closed-loop/` 生成物 → 删除 `.data/pglite`（`E2E_REUSE_STACK=1` 时跳过）→ 启动 `scripts/dev.ts`（日志写 `dev-stack.log`）→ 等 `/health/ready` 与三端首页 200 → 跑 Playwright（`e2e/closed-loop.spec.ts`，7 阶段 60 步，workers 1、`retries: 0`）→ 写 `run-meta.json` → 清理 dev 进程树 → 返回 Playwright 退出码。
+- 可选环境变量：`E2E_REUSE_STACK=1`（复用已在运行的栈，不重置数据/不启停 dev）、`E2E_CHROMIUM_EXECUTABLE`、`PORT`、`PGLITE_DATA_DIR`、`E2E_API_URL` / `E2E_OPERATOR_URL` / `E2E_TENANT_URL` / `E2E_STOREFRONT_URL`。
+- 只跑 Playwright：`bun run e2e:blackbox:only`（需 8010/8011/8012/8013 已就绪）。
+- 输出与证据（`docs/adr/evidence/closed-loop/`）：`playwright-report.json`、`html-report/`、`test-results/`、`screenshots/01…56-*.png` + `permission-redirect.png`、`export/export-<tenantId>.json`、`run.log`（及 `run-1.log`/`run-2.log`）、`run-meta.json`（及 `run-1-meta.json`/`run-2-meta.json`）、`state.json`（及 `state-1.json`/`state-2.json`）、`run-events.log`、`dev-stack.log`、`summary.md`、`README.md`；门禁输出 `verify-openapi.txt`、`ci-output.txt`、`gate-exit.txt`。最近两次连续运行均退出码 0、60 步全绿（63.5s / 76.8s）。
+- 结算/提现/退款申请操作路径（UI + API）：
+  - 售后退款申请：消费者商城订单详情发起（`POST /storefront/orders/:tenantId/:orderId/refund-requests`）→ 商户端 `/refund-requests` 同意/拒绝（`POST /merchant/refund-requests/:id/approve|reject`，拒绝必填 `note`）。
+  - 对账与导出：运营端 `/reconciliation` 触发并查看异常/导出（`POST /platform/reconciliation/run`、`GET /platform/tenants/:tenantId/export`）。
+  - 结算：运营端 `/settlements` 确认（`POST /platform/finance/settlements/:id/confirm`）；商户端 `/finance` 查看余额/结算单。
+  - 提现：商户端 `/finance` 申请（`POST /merchant/finance/withdrawals`）→ 运营端 `/withdrawals` 同意 mock 打款 `MOCK-PAYOUT-<id>` 或拒绝填原因（`POST /platform/finance/withdrawals/:id/approve|reject`）。
+
 ### A. PGlite 模式（无需 Docker / Postgres，W4 新增）
 
 未设置 `DATABASE_URL`（或显式 `DB_DRIVER=pglite`）时，后端使用进程内 PGlite 单连接 + 持久化目录 `.data/pglite`。首次使用先执行一次 `seed`（内部先重放迁移，再幂等写入平台租户、管理员/客服 mock IdP 身份与默认配置），再启动 `dev`（启动时自动重放未应用迁移并启动 HTTP + outbox relay）；`main.ts` 不自动 seed，空库直接 `dev` 时只有迁移后的默认类目，平台管理员登录会 401：
@@ -187,8 +231,12 @@ curl http://127.0.0.1:8080/health/ready
 | `bun run build:web` | 构建 `packages/web-storefront`、`packages/web-tenant`、`packages/web-operator`（`dist/`） |
 | `bun run gen:client` | 由 `docs/openapi.json` 生成 `packages/web-core/src/api/schema.d.ts`（`openapi-typescript`，需 web-core 内 TS 5.9.3 供生成器使用） |
 | `bun run verify:openapi` | 重新生成 OpenAPI 与前端类型客户端并 `git diff --exit-code`（CI 防漂移） |
+| `bun run dev` | 一键本地开发栈（W6）：PGlite seed + API 8010 + 三端 Vite 8011/8012/8013；端口预检、日志前缀、`Ctrl+C` 清理进程树 |
+| `bun run dev:reset` | 删除本地 PGlite 数据目录（`.data/pglite` 或 `PGLITE_DATA_DIR`）并提示下一步；先停止运行中的 dev 栈 |
+| `bun run dev:api` | 仅启动后端（等价 `bun run --cwd packages/effect-ts dev`；默认 8080，`PORT=8010`） |
 | `bun run dev:storefront` / `bun run dev:tenant` / `bun run dev:operator` | 前端本地 Vite 开发（8013 / 8012 / 8011，`/api` 代理到 `VITE_API_PROXY_TARGET`，默认 `http://127.0.0.1:8010`） |
-| `bun run e2e:blackbox` | 对已部署本地栈（compose）跑 Playwright 黑盒测试；证据写入 `docs/adr/evidence/blackbox/` |
+| `bun run e2e:blackbox` | W6 闭环黑盒：清证据 → 删 `.data/pglite` → 起 `scripts/dev.ts` → Playwright 7 阶段 60 步 → 拆栈；证据写入 `docs/adr/evidence/closed-loop/`（`E2E_REUSE_STACK=1` 复用已运行栈） |
+| `bun run e2e:blackbox:only` | 仅执行 `playwright test -c playwright.config.ts`（需 8010/8011/8012/8013 已就绪） |
 | `bun run seed`（或 `bun run --cwd packages/effect-ts seed`） | 对 `DATABASE_URL`（Postgres 模式）或 `PGLITE_DATA_DIR`（PGlite 模式）先重放迁移，再幂等写入平台租户、平台管理员/客服 mock IdP 身份（密码 sha256）、默认 `platform_settings`（不覆盖已有修改）并补齐商户 `shop_profiles` |
 | `bun run --cwd packages/effect-ts dev` | 启动 API；PGlite 模式（无 `DATABASE_URL` 或 `DB_DRIVER=pglite`）使用 `.data/pglite` 持久化单连接（先 `seed` 一次），Postgres 模式保持 `app_user` + RLS 双连接 |
 | `bun run --cwd packages/effect-ts migrate` | 仅重放迁移（两种模式均支持） |
@@ -196,7 +244,7 @@ curl http://127.0.0.1:8080/health/ready
 | `bun run openapi`（或 `bun run --cwd packages/effect-ts openapi`） | 重新生成 `docs/openapi.json` |
 | `bun run acceptance`（可附脚本名，如 `bun run acceptance closed-loop`） | 依次运行 `scripts/acceptance/` 全部验收（含 `closed-loop.ts`）并归档证据 |
 
-验收证据归档在 `docs/adr/evidence/phase1/`：每个脚本独立运行，输出可读摘要与最后一行 `ACCEPTANCE_RESULT <name> <json>`，并写入 `<name>.json`；`scripts/acceptance/run-all.ts` 额外保存每个脚本原始 stdout/stderr 到 `<name>.txt` 以及 `summary.json` / `summary.md`；demo 原始输出保存为 `demo.txt`。W4 PGlite 本地开发冒烟（seed 幂等、`/health/ready`、关键 API 与重启持久化）原始输出归档在 `docs/adr/evidence/closed-loop-backend/`。
+验收证据归档在 `docs/adr/evidence/phase1/`：每个脚本独立运行，输出可读摘要与最后一行 `ACCEPTANCE_RESULT <name> <json>`，并写入 `<name>.json`；`scripts/acceptance/run-all.ts` 额外保存每个脚本原始 stdout/stderr 到 `<name>.txt` 以及 `summary.json` / `summary.md`；demo 原始输出保存为 `demo.txt`。W4 PGlite 本地开发冒烟（seed 幂等、`/health/ready`、关键 API 与重启持久化）原始输出归档在 `docs/adr/evidence/closed-loop-backend/`；W6 闭环黑盒证据与门禁输出归档在 `docs/adr/evidence/closed-loop/`（旧 `docs/adr/evidence/blackbox/` 仅作 W3 历史保留）。
 
 ## 9. 故障排查
 
@@ -204,8 +252,13 @@ curl http://127.0.0.1:8080/health/ready
 - `api` 容器不 healthy：`docker compose logs api`。入口依次执行 `src/infra/db/migrate.ts` → `scripts/seed.ts` → `src/main.ts`；常见原因是 postgres 尚未 ready、`DATABASE_URL`/`APP_DATABASE_URL` 写错、或 `MERCHANT_OF_RECORD` 非法。
 - 前端打开但 `/api/*` 502：`api` 容器未 healthy 或 nginx 反代目标不是 `api:8080`（compose 网络内服务名）。`curl http://127.0.0.1:8010/health/ready` 与 `docker compose logs web-tenant web-operator` 定位。
 - 前端构建找不到 `tw-animate-css` / `@fontsource-variable/geist`：执行 `bun install`（三个前端各自声明了这两个依赖；Bun 隔离 node_modules 不会把 web-core 的依赖借给应用）。
-- e2e 报浏览器缺失：`bunx playwright install chromium`；截图/报告/下载文件位于 `docs/adr/evidence/blackbox/`（`screenshots/`、`html-report/`、`playwright-report.json`、`export/`）。若环境无法下载对应 Chromium 版本，可设置 `E2E_CHROMIUM_EXECUTABLE=<本机 chrome.exe 绝对路径>` 复用已有 Chromium（`playwright.config.ts` 仅在设置该变量时传 `launchOptions.executablePath`）。
-- 黑盒数据残留：e2e 每次使用随机后缀创建商户/商品/消费者，可重复运行；需要干净数据时按第 0 节重置卷。
+- e2e 报浏览器缺失（`Executable doesn't exist`，期望 `chromium-1260` / `chromium_headless_shell-1260`）：本机 ms-playwright 缓存可能只有其它版本（如 `chromium-1208`）。两种解法：`bunx playwright install chromium` 安装 1.66.1 期望的版本；或设置 `E2E_CHROMIUM_EXECUTABLE=<本机 chrome.exe 绝对路径>` 复用已有 Chromium（`playwright.config.ts` 仅在该变量存在时传 `launchOptions.executablePath`）。证据/报告/下载文件位于 `docs/adr/evidence/closed-loop/`（`screenshots/`、`html-report/`、`playwright-report.json`、`export/`、`run.log`、`run-meta.json`、`state.json`、`run-events.log`、`dev-stack.log`）；W3 历史证据在 `docs/adr/evidence/blackbox/`。
+- `bun run dev` / `e2e:blackbox` 报端口被占用：占用 8010（或 `PORT`）、8011、8012、8013 的旧 dev 栈/compose 前端/Vite 未退出；先停掉对应进程（Windows 可用 `Get-NetTCPConnection -LocalPort 8010` 定位并结束）再重试。`e2e:blackbox` 可先用 `Get-NetTCPConnection -LocalPort 8010,8011,8012,8013` 确认无残留。
+- `bun run dev` 报 seed/migrate 失败：输出会附 `[seed]` 最后 20 行日志；常见原因是 `.data/pglite` 被另一个进程占用（PGlite 单连接）、目录不可写、或 `PORT`/`PGLITE_DATA_DIR` 非法；停掉其它进程后 `bun run dev:reset` 再重试。
+- `bun run dev` 报等待服务就绪超时：错误会列出未就绪目标及最后探测结果（如 `api: HTTP 503` 表示迁移/数据库未就绪，前端超时多为 Vite 启动失败）；查看终端 `[api]`/`[tenant]`/`[operator]`/`[storefront]` 前缀日志定位；`bun run dev` 失败会清理全部子进程并退出 1。
+- 异常中断后确认清理：检查 8010–8013 无监听、无残留 `bun`/`node`/`vite` 子进程（Windows `taskkill /pid <pid> /T /F` 清理整棵进程树；`get-process`/任务管理器确认），必要时 `bun run dev:reset` 删除 `.data/pglite`（单连接被占用时删不掉或下次启动报锁错误）。
+- 黑盒数据残留：e2e 每次从空 `.data/pglite` 开始并使用随机后缀创建商户/商品/消费者，可重复运行；`E2E_REUSE_STACK=1` 复用运行中的栈时数据会累积，需干净环境时停栈后 `bun run dev:reset`。
+- compose 模式黑盒数据残留：每次使用随机后缀创建商户/商品/消费者，可重复运行；需要干净数据时按第 0 节重置卷。
 
 - `/health/ready` 503：检查 `DATABASE_URL`、Postgres 容器端口映射（用 `127.0.0.1` 而非 `localhost`，避免 Windows 解析到 `::1`）。
 - 租户请求全部 403/空结果：确认 `APP_DATABASE_URL` 指向 `app_user` 且事务内已 `set_config('app.tenant_id', ..., true)`；PGlite 下 RLS 不生效属预期。

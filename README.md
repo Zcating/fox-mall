@@ -1,6 +1,6 @@
 # fox-mall
 
-以 Effect v4 重建的 B2B2C 多租户商城后端，外加三个可运行前端与本地一键部署。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档；W3 新增 `packages/web-tenant`（商户端）、`packages/web-operator`（运营端）、共享 `packages/web-core`、`compose.yaml` 本地部署与 Playwright 黑盒测试；W4 补齐完整闭环后端：消费者商城公开只读/注册登录/地址/收藏/评价/跨商户购物车与拆单/支付/收货、订单 `shipped` 状态与承运商/运单号、独立售后退款申请、商户店铺资料与平台内容运营、对账驱动的结算单与提现闭环，以及无需 Docker/Postgres 的 PGlite 本地开发模式；W5 新增消费者商城前端 `packages/web-storefront`（8013）并补齐商户端（退款审核、资金提现、店铺资料、商品类目/编辑）与运营端（类目、运营位、结算、提现、商户店铺资料）页面。
+以 Effect v4 重建的 B2B2C 多租户商城后端，外加三个可运行前端与本地一键部署。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档；W3 新增 `packages/web-tenant`（商户端）、`packages/web-operator`（运营端）、共享 `packages/web-core`、`compose.yaml` 本地部署与 Playwright 黑盒测试；W4 补齐完整闭环后端：消费者商城公开只读/注册登录/地址/收藏/评价/跨商户购物车与拆单/支付/收货、订单 `shipped` 状态与承运商/运单号、独立售后退款申请、商户店铺资料与平台内容运营、对账驱动的结算单与提现闭环，以及无需 Docker/Postgres 的 PGlite 本地开发模式；W5 新增消费者商城前端 `packages/web-storefront`（8013）并补齐商户端（退款审核、资金提现、店铺资料、商品类目/编辑）与运营端（类目、运营位、结算、提现、商户店铺资料）页面；W6 新增 `bun run dev` 本地 PGlite 单命令开发栈（seed + API + 三端 Vite，零 Docker）与 `bun run e2e:blackbox` 三端真实浏览器闭环黑盒（7 阶段 60 步，连续两次从空数据全绿，证据 `docs/adr/evidence/closed-loop/`）。
 
 - 架构决定见 `docs/adr/0001-rebuild-scope-and-layout.md` 至 `0007-event-delivery.md`、`0008-frontends-and-local-deploy.md` 与 `0009-closed-loop.md`（对 ADR-0003/0006 作追加修订）。
 - 术语见 `GLOSSARY.md`，待 owner 决定的产品/部署选项与当前占位见 `docs/choices-for-owner.md`。
@@ -34,18 +34,25 @@ packages/web-storefront/      消费者商城（8013）：/ 首页（banner/两�
   src/lib/                    labels（订单/退款/发货状态与能力判断、banner 链接、地址格式化）、search（商品列表查询参数解析）
 packages/web-tenant/          商户端（8012）：/login、/apply 入驻申请、/products 商品/SKU/多仓库存/二级类目/编辑、/orders 与详情发货/退款、/refund-requests 退款审核、/finance 余额/结算/提现、/shop-profile 店铺资料
 packages/web-operator/        运营端（8011）：/login、/onboarding 入驻审核、/merchants 商户+费率/政策配置+店铺资料、/products 全局商品审核、/reconciliation 对账+导出、/categories 类目管理、/content 运营位（banner/推荐位/活动专区）、/settlements 结算管理、/withdrawals 提现管理
-compose.yaml                  本地部署：postgres(8000) + api(8010) + web-operator(8011) + web-tenant(8012)（本轮不改，商城本地 dev 8013）
+compose.yaml                  本地部署：postgres(8000) + api(8010) + web-operator(8011) + web-tenant(8012)（W6 本轮未修改/未验证，部署时再走；商城本地 dev 8013）
 deploy/                       Dockerfile.api / Dockerfile.web / nginx 反代配置
-e2e/                          Playwright 黑盒测试（真实浏览器 + API 断言）
-playwright.config.ts          黑盒测试配置（报告/证据写入 docs/adr/evidence/blackbox/）
+e2e/                          Playwright 闭环黑盒（三端真实浏览器 + API 断言）
+  closed-loop.spec.ts         唯一顺序用例（W6）；旧 W3 blackbox.spec.ts 已退役
+  phases/01-onboarding.ts … 07-wrapup.ts  7 个阶段（60 步）
+  context.ts / state.ts / helpers.ts      浏览器上下文、运行态 ID、辅助
+playwright.config.ts          闭环黑盒配置（workers 1、retries 0、报告/证据写入 docs/adr/evidence/closed-loop/）
+scripts/dev.ts                一键本地开发栈：PGlite seed + API(8010) + 三端 Vite(8011/8012/8013)
+scripts/dev-reset.ts          删除 PGlite 数据目录（.data/pglite）
+scripts/e2e-run.ts            e2e:blackbox 编排：清证据 → 删数据 → 起 dev → Playwright → 拆栈
 scripts/acceptance/           根级验收脚本（独立可运行）与 run-all.ts
 experiments/<id>/             六组 Phase 0 实验（各自独立 bun 包，不在根 workspace）
 docs/adr/                     ADR 0001–0009
 docs/adr/evidence/<id>/       实验与骨架的原始输出证据
-docs/adr/evidence/phase1/     Phase 1 验收证据（每脚本 JSON + 原始输出 + summary）
+docs/adr/evidence/phase1/     Phase 1 / W4 验收证据（每脚本 JSON + 原始输出 + summary）
 docs/adr/evidence/closed-loop-backend/ W4 闭环验收 + PGlite 本地开发冒烟原始输出证据
 docs/adr/evidence/closed-loop-web/     W5 三端前端页面截图与冒烟说明
-docs/adr/evidence/blackbox/   黑盒测试证据（Playwright JSON/HTML 报告、步骤截图、导出包）
+docs/adr/evidence/closed-loop/         W6 闭环黑盒证据（summary、Playwright JSON/HTML 报告、56 张阶段截图、导出包、run 日志/元数据/状态、门禁输出）
+docs/adr/evidence/blackbox/   W3 历史黑盒证据（仅存档，已被 closed-loop 取代）
 docs/openapi.json             由 Api.ts 生成的 OpenAPI 3.1 规范（103 路径）
 docs/runbook.md               运行手册（本地部署/重置、环境变量、RLS、迁移/回滚、outbox 重放、对账异常）
 docs/comparison.md            同业对比（含来源链接、查阅日期、推断标注、选型触发条件）
@@ -58,6 +65,24 @@ docs/effect-v4-notes.md       Effect v4.2.2 API 实测笔记
 - Bun `1.4.5`（根 `package.json` 用 `packageManager: bun@1.4.5` 固定；CI 同样固定）
 - Node `26.15.1`（vitest 测试运行在 Node 上）
 - Docker（真 Postgres 测试、`bun run demo`、`bun run acceptance` 默认用 testcontainers/`docker` 启动随机宿主端口容器；本机已有 `postgres:16.13-alpine`；验收脚本也可用外部 `DATABASE_URL` 覆盖）
+
+## 5 分钟跑起完整闭环（本地 PGlite，无需 Docker）
+
+从空数据起，一条命令拉起后端 + 三端前端，再用一条命令跑完三端真实浏览器闭环：
+
+```bash
+bun install
+bun run dev          # PGlite 迁移+seed → API 8010 + 运营端 8011 + 商户端 8012 + 商城 8013；Ctrl+C 干净关闭
+bun run e2e:blackbox # 清空 .data/pglite → 起 dev → 三端 Playwright 7 阶段 60 步 → 拆栈
+bun run dev:reset    # 删除本地 PGlite 数据目录（下次 dev 会重新迁移 + seed）
+```
+
+- 启动后访问：运营端 <http://localhost:8011>、商户端 <http://localhost:8012>、消费者商城 <http://localhost:8013>、API <http://127.0.0.1:8010>（`/health/ready` 返回 `{"status":"ready","database":true}`）；页面路由与演示账号见下文「本地一键部署」小节（平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员走 `/apply` → 运营端 `/onboarding`；消费者走商城 `/register`）。
+- `bun run dev` 行为：预检 8010/8011/8012/8013 端口占用；强制后端 `DB_DRIVER=pglite`（移除 `DATABASE_URL`/`APP_DATABASE_URL`，`HOST=127.0.0.1`、`PORT=8010`）；先以独立子进程跑迁移 + 幂等 seed（`packages/effect-ts/scripts/seed.ts`），再起 API（`packages/effect-ts/src/main.ts`）与三个 Vite（`VITE_API_PROXY_TARGET=http://127.0.0.1:8010`）；轮询 `/health/ready` 与三端首页 200；打印就绪横幅（URL + 演示账号）；日志带 `[seed] [api] [operator] [tenant] [storefront]` 前缀；`Ctrl+C`/SIGTERM 清理整个进程树（Windows `taskkill /pid <pid> /T /F`）；端口占用、子进程提前退出、seed 失败、就绪超时都会给出明确错误并以退出码 1 退出。
+- 数据目录：默认 `.data/pglite`（已 gitignore），可用 `PGLITE_DATA_DIR` 覆盖（相对路径按仓库根解析）；PGlite 单连接，同一时间只允许一个进程占用，停止服务后再删目录/备份。
+- 单独起某端/后端：`bun run dev:api`（仅后端，默认 8080，可 `PORT=8010`）、`bun run dev:storefront`（8013）、`bun run dev:tenant`（8012）、`bun run dev:operator`（8011）。
+- 闭环黑盒需要 Chromium：`bunx playwright install chromium`，或设置 `E2E_CHROMIUM_EXECUTABLE` 指向本机已有的 Chromium 可执行文件（本机缓存为 `chromium-1208` 而 `@playwright/test` 1.66.1 默认找 `chromium-1260`，需该变量或安装匹配版本）；证据与最近一次结果见 `docs/adr/evidence/closed-loop/`（`summary.md`、`playwright-report.json`、`html-report/`、`screenshots/`、`export/`）。
+- 详细步骤、备份与排障见 `docs/runbook.md` 第 0 节与第 9 节。
 
 ## 5 分钟 demo
 
@@ -88,7 +113,9 @@ bun run demo
 | api | `8010` | 容器入口自动 `migrate` → `seed` → 启动 HTTP（含 outbox relay），`/health/ready` |
 | operator（运营端） | `8011` | <http://127.0.0.1:8011>，nginx 静态站 + `/api/` 反代 `api:8080` |
 | tenant（商户端） | `8012` | <http://127.0.0.1:8012>，同上 |
-| storefront（消费者商城，本地 dev） | `8013` | <http://127.0.0.1:8013>，`bun run dev:storefront`（Vite，`/api` 代理 8010）；`compose.yaml` 本轮不新增静态站 |
+| storefront（消费者商城，本地 dev） | `8013` | <http://127.0.0.1:8013>，`bun run dev:storefront`（Vite，`/api` 代理 8010）；`compose.yaml` 本轮未修改/未验证（部署时再走），未新增商城静态站 |
+
+> 说明：`compose.yaml` 本轮（W6）**未修改、未验证**（本地闭环改由上面的 `bun run dev` PGlite 栈覆盖）；compose 部署路径保留，待部署时重新验证。
 
 ```bash
 docker compose up -d --build --wait
@@ -128,21 +155,33 @@ bun run dev:operator     # 运营端 8011
 | 运营端 `packages/web-operator`（8011） | 原有 `/login`、`/onboarding`、`/merchants`、`/products`、`/reconciliation` + 新增 `/categories`、`/content`、`/settlements`、`/withdrawals` | 两级类目树 CRUD 与校验错误展示；运营位管理（banner CRUD、推荐位与已审核商品关联、活动专区 CRUD + 标签/排序/时间窗/上下线）；结算单按商户/状态筛选与确认结算；提现列表、同意 mock 打款、拒绝填原因；`/merchants` 展示店铺资料（logo/名称/公告） |
 
 - 新增/修改的自动化测试：`packages/web-storefront/src/lib/labels.test.ts`（订单/退款/发货标签与能力判断、banner 链接、地址格式化、查询解析）、`packages/web-tenant/src/lib/labels.test.ts`、`packages/web-operator/src/lib/labels.test.ts`；`bun run typecheck`、`bun run lint`、`bun run build:web`、`bun run test`、`bun run verify:openapi`、`bun run ci` 全绿。
-- 页面截图与冒烟记录归档在 `docs/adr/evidence/closed-loop-web/`（商城首页/商品详情/购物车/结算/模拟收银台/订单详情/评价/收藏/地址，运营端类目/运营位/结算/提现，商户端退款审核/资金/店铺资料/商品类目与编辑）；W3 黑盒用例保持原有路由与关键文案/封面不变，三端完整黑盒链路留待 W6。
-- 后端接口无缺口，本轮未修改 `docs/openapi.json`、`packages/web-core/src/api/schema.d.ts` 与 `compose.yaml`；`bun run verify:openapi` 通过。
+- 页面截图与冒烟记录归档在 `docs/adr/evidence/closed-loop-web/`（商城首页/商品详情/购物车/结算/模拟收银台/订单详情/评价/收藏/地址，运营端类目/运营位/结算/提现，商户端退款审核/资金/店铺资料/商品类目与编辑）；W3 黑盒用例保持原有路由与关键文案/封面不变，三端完整闭环黑盒已由 W6 覆盖（见「黑盒测试」与 `docs/adr/evidence/closed-loop/`），W3 旧 spec 已退役。
+- 后端接口无缺口，W5 未修改 `docs/openapi.json`、`packages/web-core/src/api/schema.d.ts` 与 `compose.yaml`；`bun run verify:openapi` 通过。
 
-## 黑盒测试（Playwright）
+## 黑盒测试（Playwright，三端完整闭环）
 
-对已部署的本地栈（compose）跑真实浏览器闭环：
+W6 起黑盒测试为**一条命令、7 个阶段、60 步、三端真实浏览器 + 后端状态断言**的顺序闭环；`bun run e2e:blackbox` 自动清理证据、删除 `.data/pglite`、启动 `bun run dev`（PGlite seed + API + 三端 Vite）、等待就绪、运行 Playwright、写 `run-meta.json`、清理 dev 进程树并返回 Playwright 退出码：
 
 ```bash
-docker compose up -d --build --wait
+bun install
+bunx playwright install chromium          # 或用 E2E_CHROMIUM_EXECUTABLE 指向本机已有 Chromium
 bun run e2e:blackbox
 ```
 
-覆盖：租户端登录页（封面 HTML 文案 + 内联 SVG 无 `<text>`）→ 提交入驻申请 → 运营端登录 → 入驻审核通过 → 商户登录建仓/建商品/SKU/送审/入库 → 运营端商品审核通过 → 消费者通过后端 API 下单（`WELCOME` 券）→ mock 支付确认（自动生成发货单，订单 `fulfilling`）→ 商户端订单详情发货（`completed`）→ 全额退款（`refunded`，库存回补 20）→ 运营端日终对账（`matched`，异常 0）+ 选择商户导出数据包。每一步都同时断言 UI 与后端状态一致。
-
-证据归档在 `docs/adr/evidence/blackbox/`：`playwright-report.json`、`html-report/`、`screenshots/01-…12-*.png`、`export/export-<tenantId>.json`、`test-results/`（失败 trace）。最近一次本地运行结果见 `docs/adr/evidence/blackbox/summary.md`。
+- 覆盖（`e2e/closed-loop.spec.ts`，阶段见 `e2e/phases/`）：
+  1. **入驻审核**：商户端登录页封面 HTML 文案 + 内联 SVG `<text>` 数为 0、`/apply` 提交商户 A、运营端登录 + `/onboarding` 审核通过、租户激活与管理员登录；
+  2. **平台配置**：运营端两级类目（保留 seed 默认根/子类）、Banner、核对默认佣金与 WELCOME 券配置；
+  3. **商户上架与内容**：商户 A 店铺资料、仓库/商品/SKU/入库送审；商户 B 入驻审核、建仓建品送审；运营端审核 A1/A2/B1、配置推荐位与活动专区；
+  4. **商城购物/拆单/支付**：消费者注册登录、首页/搜索/类目/价格/排序/分页、详情收藏加购、地址簿、跨商户购物车按商户分组各选一张 WELCOME 券、一次结算拆 2 单、两单模拟收银台支付 → `fulfilling`、佣金 5%；
+  5. **履约/评价/取消/售后**：商户发货（承运商/运单号）→ `shipped`、消费者确认收货 → `completed`、5 星文字评价与商品详情脱敏展示、未支付订单取消并回补库存、部分退款申请被拒（订单/账本/库存不变）与全额退款申请通过（`refunded`、账本冲回、库存回补）；
+  6. **对账/结算/提现**：运营端日终对账（两商户 `matched`、异常 0）、仅商户 A 生成 pending 结算单并确认入账、商户 A 两笔提现申请（一笔 mock 打款 `paid`、一笔拒绝）、余额与账本断言；
+  7. **收尾/导出/权限**：运营端导出下载并校验收支与借贷平衡、商城 UI 展示运营内容、消费者/商户/平台客服令牌 RBAC 冒烟、全新浏览器上下文跨端重定向 `/login`、商户隔离列表。
+- 每次运行使用随机 suffix 创建商户/商品/消费者/内容；`E2E_REUSE_STACK=1` 可复用已在运行的本地栈（不重置数据、不启动/停止 dev）；`bun run e2e:blackbox:only` 只跑 Playwright（需 8010/8011/8012/8013 已就绪）。
+- 默认 URL：API `http://127.0.0.1:8010`、operator `http://localhost:8011`、tenant `http://localhost:8012`、storefront `http://localhost:8013`；可用 `E2E_API_URL` / `E2E_OPERATOR_URL` / `E2E_TENANT_URL` / `E2E_STOREFRONT_URL` 覆盖；`PORT` 覆盖 API 端口。
+- 证据归档在 `docs/adr/evidence/closed-loop/`：`summary.md`、`playwright-report.json`、`html-report/`、`screenshots/01…56-*.png` + `permission-redirect.png`、`export/export-<tenantId>.json`、`test-results/`、`run.log`、`run-1.log` / `run-2.log`、`run-1-meta.json` / `run-2-meta.json` / `run-meta.json`、`state.json` / `state-1.json` / `state-2.json`、`run-events.log`、`dev-stack.log`、`dev-stack.txt`、`verify-openapi.txt`、`ci-output.txt`、`gate-exit.txt`。最近结果：连续两次从空 `.data/pglite` 运行退出码 0，`expected=1, unexpected=0, skipped=0, flaky=0`，`retries=0`，60 步通过（耗时 63.5s / 76.8s）。
+- 浏览器注意：`@playwright/test` 1.66.1 默认期望 `chromium-1260` / `chromium_headless_shell-1260`；本机 ms-playwright 缓存为 `chromium-1208`，不设 `E2E_CHROMIUM_EXECUTABLE` 会报 `Executable doesn't exist`。绿灯运行使用 `E2E_CHROMIUM_EXECUTABLE=%LOCALAPPDATA%\ms-playwright\chromium-1208\chrome-win64\chrome.exe`；替代方案 `bunx playwright install chromium`。
+- 旧 W3 用例 `e2e/blackbox.spec.ts` 已退役，其覆盖（登录封面、入驻、商品/SKU/审核、mock 支付、发货、退款、对账、导出）已并入上述 7 个阶段；`docs/adr/evidence/blackbox/` 仅作 W3 历史证据保留。
+- `playwright.config.ts`：`workers: 1`、`fullyParallel: false`、`retries: 0`（禁止重试掩盖不稳定）、`forbidOnly: true`、用例超时 900s、list + JSON + HTML 报告。
 
 ## 手动启动后端
 
@@ -263,13 +302,21 @@ bun run typecheck       # strict + noUncheckedIndexedAccess + exactOptionalPrope
 bun run lint            # oxlint：no-restricted-imports 强制分层边界 + 禁止 any；覆盖后端/前端/e2e
 bun run build:web       # 构建 web-storefront / web-tenant / web-operator（Vite 8 + Tailwind v4）
 bun run test            # vitest（PGlite + 真 Postgres 迁移）+ bun test（web-core 会话/格式化、三端标签映射与商城检索解析）
+bun run dev             # 一键本地栈：PGlite seed + API 8010 + 三端 Vite 8011/8012/8013（Ctrl+C 关闭）
+bun run dev:reset       # 删除本地 PGlite 数据目录（.data/pglite 或 PGLITE_DATA_DIR）
+bun run dev:api         # 仅后端（等价 bun run --cwd packages/effect-ts dev）
 bun run dev:storefront  # 商城本地 Vite 8013（/api 代理 8010）
+bun run dev:tenant      # 商户端本地 Vite 8012（/api 代理 8010）
+bun run dev:operator    # 运营端本地 Vite 8011（/api 代理 8010）
 bun run acceptance      # 验收脚本（每个脚本独立启动随机端口 Postgres + 真实服务子进程）
 bun run verify:openapi  # 重新生成 docs/openapi.json 与前端类型客户端并检查无 diff（CI 执行）
-bun run e2e:blackbox    # Playwright 黑盒（需先 docker compose up；不在 bun run ci 内）
+bun run e2e:blackbox    # 三端闭环黑盒：清证据/数据 → 起 dev(PGlite) → Playwright 7 阶段 60 步 → 拆栈（不在 bun run ci 内）
+bun run e2e:blackbox:only  # 仅跑 Playwright（需 8010/8011/8012/8013 已就绪；E2E_REUSE_STACK=1 时由 e2e:blackbox 复用）
 ```
 
-`bun run ci` 在 GitHub Actions（`.github/workflows/ci.yml`，bun 1.4.5）执行，前置 `bun run verify:openapi`；ubuntu runner 使用自带 Docker 启动随机端口容器；目标总时长 ≤ ~20 分钟。
+`bun run ci` 在 GitHub Actions（`.github/workflows/ci.yml`，bun 1.4.5）执行，前置 `bun run verify:openapi`；ubuntu runner 使用自带 Docker 启动随机端口容器；目标总时长 ≤ ~20 分钟。W6 门禁原始输出见 `docs/adr/evidence/closed-loop/verify-openapi.txt`、`ci-output.txt`、`gate-exit.txt`（本次 `verify:openapi exit=0`、`ci exit=0`）。
+
+测试与证据文档索引：`docs/adr/evidence/closed-loop/summary.md`（W6 闭环黑盒）、`docs/adr/evidence/closed-loop/README.md`（证据目录说明）、`docs/adr/evidence/phase1/summary.md`（验收脚本）、`docs/adr/evidence/closed-loop-backend/README.md`（W4 PGlite 冒烟）、`docs/adr/evidence/closed-loop-web/`（W5 页面截图）、`docs/adr/evidence/blackbox/`（W3 历史）。
 
 ## OpenAPI 与前端类型化客户端
 
@@ -300,7 +347,8 @@ cd experiments/e1-version-compat && bun install && bun run <script>
 
 ## 已知边界与待 owner 决定
 
-- 不接真实支付渠道（仅 mock 适配器）；不包含 K8s/云清单；W5 已交付消费者商城前端（`packages/web-storefront`，8013 本地 dev）并补齐商户端/运营端页面；`compose.yaml` 本轮不改，商城静态站未纳入 compose；W3 黑盒 e2e 仍以 API 模拟消费者下单/支付（三端完整浏览器闭环留待 W6）；商品无图片字段（商城用渐变占位，banner 使用运营配置的 `imageUrl`），评价无图片/退货物流。
+- 不接真实支付渠道（仅 mock 适配器）；不包含 K8s/云清单；W5 已交付消费者商城前端（`packages/web-storefront`，8013 本地 dev）并补齐商户端/运营端页面；W6 已交付 `bun run dev` 本地 PGlite 单命令栈与三端真实浏览器闭环黑盒（`docs/adr/evidence/closed-loop/`，连续两次全绿）。`compose.yaml` 本轮未修改、未验证（部署时再走），商城静态站未纳入 compose；旧 W3 黑盒 spec 已退役（覆盖并入 W6 7 阶段）；商品无图片字段（商城用渐变占位，banner 使用运营配置的 `imageUrl`），评价无图片/退货物流。
+- 本地闭环黑盒跑在 PGlite（单连接、无 RLS 强制）之上，RLS 双角色证据仍由真 Postgres 测试与验收脚本提供；PGlite 仅用于本地开发/演示。
 - `MERCHANT_OF_RECORD` 当前仅实现 `platform`（平台收钱再分账）；`merchant` 模式影响与改动点见 `docs/choices-for-owner.md` 第 5 节。
 - 对账异常处理为人工核对流程（Phase 1 不提供自动冲正接口）；详见 `docs/runbook.md`。
-- 其余 owner 待决事项与当前占位见 `docs/choices-for-owner.md`。
+- 其余 owner 待决事项与当前占位见 `docs/choices-for-owner.md`（真实支付渠道、云/K8s/域名 TLS、商户 MoR、商品规则如手续费/最低提现/负应收追偿/售后仲裁等仍待决定）。

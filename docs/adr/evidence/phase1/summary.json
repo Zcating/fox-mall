@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T12:27:03.142Z",
+  "generatedAt": "2026-12-24T15:29:34.004Z",
   "scripts": [
     {
       "name": "inventory-concurrency",
@@ -43,7 +43,7 @@
           {
             "case": "read_cross_tenant_order_by_id",
             "method": "GET",
-            "path": "/merchant/orders/d1e4875b-815f-44dc-9d41-5bda229414c3",
+            "path": "/merchant/orders/3a5f4faa-ff72-48b0-ad9d-9a1513a71b65",
             "status": 404,
             "rejected": true
           },
@@ -57,7 +57,7 @@
           {
             "case": "read_cross_tenant_product_by_id",
             "method": "GET",
-            "path": "/merchant/products/98654013-91da-425f-9e92-841e994e9c4c",
+            "path": "/merchant/products/81875fce-5dea-4f8e-87ba-d9bd4e7aac47",
             "status": 404,
             "rejected": true
           },
@@ -71,7 +71,7 @@
           {
             "case": "submit_cross_tenant_product",
             "method": "POST",
-            "path": "/merchant/products/98654013-91da-425f-9e92-841e994e9c4c/submit",
+            "path": "/merchant/products/81875fce-5dea-4f8e-87ba-d9bd4e7aac47/submit",
             "status": 404,
             "rejected": true
           },
@@ -85,7 +85,7 @@
           {
             "case": "add_sku_to_cross_tenant_product",
             "method": "POST",
-            "path": "/merchant/products/98654013-91da-425f-9e92-841e994e9c4c/skus",
+            "path": "/merchant/products/81875fce-5dea-4f8e-87ba-d9bd4e7aac47/skus",
             "status": 404,
             "rejected": true
           },
@@ -113,7 +113,7 @@
           {
             "case": "read_cross_tenant_reconciliation_run_by_id",
             "method": "GET",
-            "path": "/merchant/reconciliation/runs/25c0ea4d-aaf8-44d9-bf3a-42fd3e5c6118",
+            "path": "/merchant/reconciliation/runs/93efe0f2-1376-440f-9c29-2110bf1b8600",
             "status": 404,
             "rejected": true
           },
@@ -141,35 +141,35 @@
           {
             "case": "export_cross_tenant_bundle_via_header",
             "method": "GET",
-            "path": "/merchant/export?from=0&to=1798115199867",
+            "path": "/merchant/export?from=0&to=1798126119858",
             "status": 403,
             "rejected": true
           },
           {
             "case": "refund_cross_tenant_order",
             "method": "POST",
-            "path": "/merchant/orders/d1e4875b-815f-44dc-9d41-5bda229414c3/refund",
+            "path": "/merchant/orders/3a5f4faa-ff72-48b0-ad9d-9a1513a71b65/refund",
             "status": 404,
             "rejected": true
           },
           {
             "case": "deliver_cross_tenant_order",
             "method": "POST",
-            "path": "/merchant/orders/d1e4875b-815f-44dc-9d41-5bda229414c3/deliver",
+            "path": "/merchant/orders/3a5f4faa-ff72-48b0-ad9d-9a1513a71b65/deliver",
             "status": 404,
             "rejected": true
           },
           {
             "case": "customer_read_cross_tenant_order_merchant_route",
             "method": "GET",
-            "path": "/merchant/orders/d1e4875b-815f-44dc-9d41-5bda229414c3",
+            "path": "/merchant/orders/3a5f4faa-ff72-48b0-ad9d-9a1513a71b65",
             "status": 404,
             "rejected": true
           },
           {
             "case": "customer_read_cross_tenant_order_customer_route",
             "method": "GET",
-            "path": "/orders/d1e4875b-815f-44dc-9d41-5bda229414c3",
+            "path": "/orders/3a5f4faa-ff72-48b0-ad9d-9a1513a71b65",
             "status": 404,
             "rejected": true
           },
@@ -199,12 +199,12 @@
         "leakChecks": 30,
         "leaks": [],
         "setup": {
-          "aTenantId": "b66d4895-86e2-47cf-879f-3dc5253b04a7",
-          "bTenantId": "93052f1b-5033-4b74-a50f-7eb62d51f93e",
-          "orderAId": "c94d6b21-a1cd-47e5-a311-25e8a748046e",
-          "orderBId": "d1e4875b-815f-44dc-9d41-5bda229414c3",
-          "runAId": "a4b3d733-b396-4f54-a1a7-89d15445680f",
-          "runBId": "25c0ea4d-aaf8-44d9-bf3a-42fd3e5c6118",
+          "aTenantId": "a6f51239-5456-4632-a638-50dc49666fab",
+          "bTenantId": "cc8173f4-e58a-4d0e-84c2-4eb928ad741a",
+          "orderAId": "4a01ad71-8774-402b-97b4-89a5a457f14b",
+          "orderBId": "3a5f4faa-ff72-48b0-ad9d-9a1513a71b65",
+          "runAId": "71f65773-f437-4356-b32e-e3dc037651bd",
+          "runBId": "93efe0f2-1376-440f-9c29-2110bf1b8600",
           "businessDate": "2026-12-24"
         }
       }
@@ -275,8 +275,8 @@
       "result": {
         "ordersTested": 3,
         "fullRefund": {
-          "orderId": "0170b4e6-4207-417c-908d-77d04a7ce473",
-          "refundId": "8545c177-181c-4d2a-b86e-14022f89674b",
+          "orderId": "f1d2f8ec-5deb-468d-9e47-0f754182327e",
+          "refundId": "703162a2-9adb-4b62-a565-ddc1c4e71e1e",
           "amountCents": 5000,
           "commissionReversalCents": 250,
           "receivableReversalCents": 4750,
@@ -286,7 +286,7 @@
           "ledgerNetCents": 0
         },
         "partialRefunds": {
-          "orderId": "78a01279-155f-41b1-9f7a-00f8ee73d29a",
+          "orderId": "b9eaed68-3817-4cac-ba5a-5b6de27bff69",
           "count": 2,
           "amountsCents": [
             1000,
@@ -308,7 +308,7 @@
           "finalOrderStatus": "refunded"
         },
         "timeoutRefund": {
-          "orderId": "4a2546f9-b980-4263-83d4-ac6cd15cb226",
+          "orderId": "4686a4af-685f-4783-9050-2daf61c54671",
           "blockedBeforeDeadline": true,
           "blockedStatus": 422,
           "succeededAfterDeadline": true,
@@ -479,7 +479,7 @@
         "violations": 0,
         "amounts": {
           "orderA": {
-            "id": "9d210f99-66f3-4108-9e70-02f49cb3b85f",
+            "id": "703deeaf-4fc4-4a92-88b7-f019f82d177b",
             "subtotalCents": 8000,
             "discountCents": 500,
             "payableCents": 7500,
@@ -487,16 +487,16 @@
             "receivableCents": 7125
           },
           "orderB": {
-            "id": "d979b3f5-e010-4730-adc9-9d94eb53cce6",
+            "id": "a0fa80e2-6fd1-48de-b253-9f0bc99ff7fd",
             "subtotalCents": 3000,
             "discountCents": 0,
             "payableCents": 3000,
             "commissionCents": 150,
             "refundedCents": 3000,
-            "refundId": "4a257652-3188-4a2f-b1e3-f5c280c8ce04"
+            "refundId": "88ff57e2-f0ab-43d0-9279-5759aab6fa0e"
           },
           "orderB2": {
-            "id": "7365ae92-cc3c-41a2-b74f-938395e8ebf6",
+            "id": "9f7f0e6f-1443-46a2-b458-e31391078197",
             "subtotalCents": 3000,
             "payableCents": 3000,
             "commissionCents": 150,
@@ -510,13 +510,13 @@
         "reconciliation": {
           "businessDate": "2026-12-24",
           "runA": {
-            "id": "c9ebe75e-396b-4572-99b3-a5fbbfb3bc53",
+            "id": "0fb9616d-d5f8-4788-b442-adc916fca1f0",
             "status": "matched",
             "exceptionCount": 0,
             "netCents": 7500
           },
           "runB": {
-            "id": "bdbb56fe-25cf-4ab0-b330-b24b2fcb3bbf",
+            "id": "c21e99bc-e078-436f-af47-cc168eedcf18",
             "status": "matched",
             "exceptionCount": 0,
             "netCents": 3000
@@ -560,9 +560,9 @@
           }
         },
         "ledger": {
-          "paymentTransactionId": "c9db9661-95a0-46e7-9a89-5ff4ff070717",
-          "settlementTransactionId": "6949dd86-c004-43e3-a372-f55cd228c2ab",
-          "withdrawalTransactionId": "057f81a1-3b69-46d7-a8e2-9c126db07ba8",
+          "paymentTransactionId": "3c47327b-38ac-4823-9b4c-a907b13bb395",
+          "settlementTransactionId": "39df94dd-c96e-4f75-a701-4480368843d6",
+          "withdrawalTransactionId": "010dc18d-13ed-41fa-8c0f-d504086115c5",
           "invariantsHold": true
         },
         "rbac": {
@@ -571,9 +571,9 @@
           "supportBannerCreateStatus": 403
         },
         "content": {
-          "bannerId": "f480ebd8-14f1-4c6e-b47f-10380d002022",
-          "recommendationSlotKey": "home-my1jdfx1ujpe",
-          "activityId": "2f10ebe3-98f0-4b7f-aae3-6fef46e22de5"
+          "bannerId": "b3d6e3c4-6f5b-4100-abef-0bc4e866e697",
+          "recommendationSlotKey": "home-my1pw4w0lmsn",
+          "activityId": "6e95a60d-a5a9-40c4-a56d-6778a7e5f974"
         }
       }
     }

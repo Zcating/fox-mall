@@ -1,12 +1,13 @@
 import { defineConfig, devices } from "@playwright/test"
 
 const chromiumExecutable = process.env["E2E_CHROMIUM_EXECUTABLE"]
+const evidenceRoot = "docs/adr/evidence/closed-loop"
 
 export default defineConfig({
   testDir: "./e2e",
   testMatch: "**/*.spec.ts",
-  timeout: 180_000,
-  expect: { timeout: 10_000 },
+  timeout: 900_000,
+  expect: { timeout: 15_000 },
   fullyParallel: false,
   workers: 1,
   retries: 0,
@@ -16,24 +17,24 @@ export default defineConfig({
     [
       "json",
       {
-        outputFile: "docs/adr/evidence/blackbox/playwright-report.json"
+        outputFile: `${evidenceRoot}/playwright-report.json`
       }
     ],
     [
       "html",
       {
-        outputFolder: "docs/adr/evidence/blackbox/html-report",
+        outputFolder: `${evidenceRoot}/html-report`,
         open: "never"
       }
     ]
   ],
-  outputDir: "docs/adr/evidence/blackbox/test-results",
+  outputDir: `${evidenceRoot}/test-results`,
   use: {
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "off",
-    actionTimeout: 15_000,
-    navigationTimeout: 30_000
+    actionTimeout: 20_000,
+    navigationTimeout: 45_000
   },
   projects: [
     {

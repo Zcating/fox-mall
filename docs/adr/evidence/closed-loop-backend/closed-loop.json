@@ -1,7 +1,7 @@
 {
   "command": "bun run scripts/acceptance/closed-loop.ts",
   "exitCode": 0,
-  "generatedAt": "2026-12-24T12:26:58.119Z",
+  "generatedAt": "2026-12-24T15:29:28.860Z",
   "result": {
     "name": "closed-loop",
     "merchants": 2,
@@ -22,7 +22,7 @@
     "violations": 0,
     "amounts": {
       "orderA": {
-        "id": "9d210f99-66f3-4108-9e70-02f49cb3b85f",
+        "id": "703deeaf-4fc4-4a92-88b7-f019f82d177b",
         "subtotalCents": 8000,
         "discountCents": 500,
         "payableCents": 7500,
@@ -30,16 +30,16 @@
         "receivableCents": 7125
       },
       "orderB": {
-        "id": "d979b3f5-e010-4730-adc9-9d94eb53cce6",
+        "id": "a0fa80e2-6fd1-48de-b253-9f0bc99ff7fd",
         "subtotalCents": 3000,
         "discountCents": 0,
         "payableCents": 3000,
         "commissionCents": 150,
         "refundedCents": 3000,
-        "refundId": "4a257652-3188-4a2f-b1e3-f5c280c8ce04"
+        "refundId": "88ff57e2-f0ab-43d0-9279-5759aab6fa0e"
       },
       "orderB2": {
-        "id": "7365ae92-cc3c-41a2-b74f-938395e8ebf6",
+        "id": "9f7f0e6f-1443-46a2-b458-e31391078197",
         "subtotalCents": 3000,
         "payableCents": 3000,
         "commissionCents": 150,
@@ -53,13 +53,13 @@
     "reconciliation": {
       "businessDate": "2026-12-24",
       "runA": {
-        "id": "c9ebe75e-396b-4572-99b3-a5fbbfb3bc53",
+        "id": "0fb9616d-d5f8-4788-b442-adc916fca1f0",
         "status": "matched",
         "exceptionCount": 0,
         "netCents": 7500
       },
       "runB": {
-        "id": "bdbb56fe-25cf-4ab0-b330-b24b2fcb3bbf",
+        "id": "c21e99bc-e078-436f-af47-cc168eedcf18",
         "status": "matched",
         "exceptionCount": 0,
         "netCents": 3000
@@ -103,9 +103,9 @@
       }
     },
     "ledger": {
-      "paymentTransactionId": "c9db9661-95a0-46e7-9a89-5ff4ff070717",
-      "settlementTransactionId": "6949dd86-c004-43e3-a372-f55cd228c2ab",
-      "withdrawalTransactionId": "057f81a1-3b69-46d7-a8e2-9c126db07ba8",
+      "paymentTransactionId": "3c47327b-38ac-4823-9b4c-a907b13bb395",
+      "settlementTransactionId": "39df94dd-c96e-4f75-a701-4480368843d6",
+      "withdrawalTransactionId": "010dc18d-13ed-41fa-8c0f-d504086115c5",
       "invariantsHold": true
     },
     "rbac": {
@@ -114,9 +114,9 @@
       "supportBannerCreateStatus": 403
     },
     "content": {
-      "bannerId": "f480ebd8-14f1-4c6e-b47f-10380d002022",
-      "recommendationSlotKey": "home-my1jdfx1ujpe",
-      "activityId": "2f10ebe3-98f0-4b7f-aae3-6fef46e22de5"
+      "bannerId": "b3d6e3c4-6f5b-4100-abef-0bc4e866e697",
+      "recommendationSlotKey": "home-my1pw4w0lmsn",
+      "activityId": "6e95a60d-a5a9-40c4-a56d-6778a7e5f974"
     }
   }
 }

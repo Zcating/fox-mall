@@ -1,0 +1,160 @@
+{
+  "suffix": "my1ppmte91v",
+  "shotSeq": 56,
+  "merchants": {
+    "a": {
+      "slug": "e2e-shop-a-my1ppmte91v",
+      "companyName": "E2E 星河优选 my1ppmte91v",
+      "licenseNo": "LIC-A-my1ppmte91v",
+      "adminName": "星河管理员",
+      "adminEmail": "e2e-admin-a-my1ppmte91v@foxmall.test",
+      "adminPassword": "e2e-admin-pass-A",
+      "applicationId": "f2234b84-b313-488f-b4b2-32b39fa3e6b0",
+      "tenantId": "533ef2f9-8986-4301-81d2-e1ab4f5ab2c8",
+      "warehouseCode": "WH-A-MY1PPMTE91V",
+      "warehouseId": "dbf7a8e6-3b74-4ba5-b96a-2a59c6cf02a1",
+      "shopDisplayName": "星河优选旗舰店",
+      "shopAnnouncement": "满 99 包邮，7 天无理由退换。",
+      "adminToken": "eyJzdWIiOiJhMGZmYjhkOS1kOGVhLTQ5YjEtOTI1YS00MWUyMDk0ZTRlYWYiLCJ0aWQiOiI1MzNlZjJmOS04OTg2LTQzMDEtODFkMi1lMWFiNGY1YWIyYzgiLCJleHAiOjE3OTgyMTIyNjYzMzQsInJvbGVzIjpbIm1lcmNoYW50X2FkbWluIl19.51c873fb430f780b6bc240c82e0ca29fbb027d00de559d7a7602b09c70957b2f"
+    },
+    "b": {
+      "slug": "e2e-shop-b-my1ppmte91v",
+      "companyName": "E2E 山野风物 my1ppmte91v",
+      "licenseNo": "LIC-B-my1ppmte91v",
+      "adminName": "山野管理员",
+      "adminEmail": "e2e-admin-b-my1ppmte91v@foxmall.test",
+      "adminPassword": "e2e-admin-pass-B",
+      "applicationId": "a0ac1829-ff20-4f05-8295-315050687f88",
+      "tenantId": "d3e4a4b9-daff-414f-8533-f3ac90fc6945",
+      "warehouseCode": "WH-B-MY1PPMTE91V",
+      "warehouseId": "0af95801-792e-4e43-8a25-c5fb97442b86",
+      "shopDisplayName": "",
+      "shopAnnouncement": "",
+      "adminToken": "eyJzdWIiOiI5MWZkYmZmOC04YmUwLTQ2ZjAtOTk4YS0yMjNhZDY2ZjQ5MzgiLCJ0aWQiOiJkM2U0YTRiOS1kYWZmLTQxNGYtODUzMy1mM2FjOTBmYzY5NDUiLCJleHAiOjE3OTgyMTIyODE3NjQsInJvbGVzIjpbIm1lcmNoYW50X2FkbWluIl19.e8fb25b4be25d75c9ecbf2a2dc708a1c801ef3a5a1cf7b41870e9c56e9287456"
+    }
+  },
+  "categories": {
+    "root": {
+      "id": "00ec9a9d-b841-4f29-9ede-5f40d4a8b372",
+      "slug": "e2e-picks-my1ppmte91v",
+      "name": "E2E 精选 my1ppmte91v"
+    },
+    "child": {
+      "id": "c9731c32-16a3-437f-9765-79b9692d5871",
+      "slug": "e2e-fragrance-my1ppmte91v",
+      "name": "E2E 香氛 my1ppmte91v"
+    }
+  },
+  "content": {
+    "bannerTitle": "E2E 焕新季 my1ppmte91v",
+    "bannerId": "d893259f-956d-4935-a046-db192f985549",
+    "slotKey": "e2e-picks-my1ppmte91v",
+    "slotTitle": "E2E 为你精选",
+    "slotId": "21055ce4-5f24-4d58-8964-969cdbce8838",
+    "activityTitle": "E2E 冬日暖意节",
+    "activityTag": "限时活动",
+    "activityId": "5fd06f46-c184-4a80-b34e-91560405a4b9"
+  },
+  "products": {
+    "a1": {
+      "id": "b13b358a-f3fb-4434-a9e0-fe7a444509a0",
+      "title": "E2E 香薰礼盒 my1ppmte91v",
+      "skuId": "9bf09377-b066-419b-82df-e02c9c9551f2",
+      "skuCode": "SKU-A1-my1ppmte91v",
+      "skuName": "120ml 礼盒装",
+      "priceCents": 19900,
+      "stockQty": 20
+    },
+    "a2": {
+      "id": "1704a1f1-abdb-4d99-8c1b-83395d24d523",
+      "title": "E2E 原木收纳盒 my1ppmte91v",
+      "skuId": "f8147d79-c53b-4752-b26e-0dd55ec38cbc",
+      "skuCode": "SKU-A2-my1ppmte91v",
+      "skuName": "胡桃木色·三格",
+      "priceCents": 5900,
+      "stockQty": 30
+    },
+    "b1": {
+      "id": "2fab9522-4686-439c-b1c0-c4bae9539be3",
+      "title": "E2E 冷萃茶包 my1ppmte91v",
+      "skuId": "3734826e-eae4-46ff-b1a5-bd4d15f5423b",
+      "skuCode": "SKU-B1-my1ppmte91v",
+      "skuName": "冷萃茶包 12 袋装",
+      "priceCents": 6900,
+      "stockQty": 40
+    }
+  },
+  "customer": {
+    "email": "e2e-customer-my1ppmte91v@foxmall.test",
+    "password": "e2e-customer-pass",
+    "name": "E2E 消费者",
+    "userId": "334d8285-9bc8-4533-8606-d08e67843115",
+    "token": "eyJzdWIiOiIzMzRkODI4NS05YmM4LTQ1MzMtODYwNi1kMDhlNjc4NDMxMTUiLCJ0aWQiOiJwbGF0Zm9ybSIsImV4cCI6MTc5ODIxMjI5MDc4NSwicm9sZXMiOlsiY3VzdG9tZXIiXX0.b9d6468d4345890a2717f64571361e067d917050508b19af5df5db2f1f889038",
+    "addressId": "d7eec488-b7d0-4bb4-ad5a-0bf304cd253e",
+    "addressDetail": "文三路 478 号 A 座 1201"
+  },
+  "orders": {
+    "a1": {
+      "tenantId": "533ef2f9-8986-4301-81d2-e1ab4f5ab2c8",
+      "orderId": "906c5bc1-d8c9-4d2c-9020-fb2a61b3b06a",
+      "orderNo": "ORD-1798125899929-abdb8f94",
+      "paymentId": "af0e33f2-ae13-4282-bfab-31ac6bc0130e",
+      "itemId": "96f856d3-924f-4961-abcb-77e12c1a6715",
+      "skuId": "9bf09377-b066-419b-82df-e02c9c9551f2",
+      "subtotalCents": 19900,
+      "discountCents": 500,
+      "payableCents": 19400,
+      "carrier": "顺丰速运",
+      "trackingNo": "SFmy1ppmte91vA1",
+      "refundRequestId": "04e5a38a-9ee0-4b1a-8bbe-164266737986"
+    },
+    "b1": {
+      "tenantId": "d3e4a4b9-daff-414f-8533-f3ac90fc6945",
+      "orderId": "4aae0fcb-b707-4d73-9ab2-56180bb3d577",
+      "orderNo": "ORD-1798125899949-ca6af14c",
+      "paymentId": "f0e4a27f-3512-4ef3-9754-9502c0399da8",
+      "itemId": "69bbf0e6-6740-463e-82f7-7ff23ee99ced",
+      "skuId": "3734826e-eae4-46ff-b1a5-bd4d15f5423b",
+      "subtotalCents": 6900,
+      "discountCents": 500,
+      "payableCents": 6400,
+      "carrier": "",
+      "trackingNo": "",
+      "refundRequestId": "38f92bba-17f8-47c4-8a2a-08e7c3aaf22d"
+    },
+    "unpaid": {
+      "tenantId": "533ef2f9-8986-4301-81d2-e1ab4f5ab2c8",
+      "orderId": "4a440c1f-631f-4137-80b1-42717e9ea37e",
+      "orderNo": "ORD-1798125906931-47ef07c4",
+      "paymentId": "",
+      "itemId": "6dd83940-4f2d-4715-9fd7-f3a7e94c303b",
+      "skuId": "f8147d79-c53b-4752-b26e-0dd55ec38cbc",
+      "subtotalCents": 5900,
+      "discountCents": 500,
+      "payableCents": 5400,
+      "carrier": "",
+      "trackingNo": "",
+      "refundRequestId": ""
+    }
+  },
+  "finance": {
+    "businessDate": "2026-12-24",
+    "reconciliationRunA": "6d6ec09d-daab-4b22-aded-79bf7e3942c8",
+    "reconciliationRunB": "935e0b72-84e1-42c0-a82a-84573a404ece",
+    "settlementA": "1e7898af-060d-438a-b17e-11461e35c4ee",
+    "settlementB": "",
+    "withdrawalPaid": "9e05b0a8-a226-4b4e-8893-cb3d1b1f87d4",
+    "withdrawalRejected": "37b71fe5-e938-4c0f-aa6a-8f426862d404",
+    "withdrawalPaidCents": 10000,
+    "withdrawalRejectedCents": 5000,
+    "merchantABalanceAfterSettlementCents": 18430,
+    "merchantABalanceAfterPayoutCents": 8430
+  },
+  "refunds": {
+    "approvedRefundId": "56b71312-48c6-4ef4-b245-a92a6b56d319",
+    "approvedAmountCents": 6400,
+    "rejectedRequestId": "04e5a38a-9ee0-4b1a-8bbe-164266737986",
+    "rejectedAmountCents": 3000
+  },
+  "notes": {}
+}
