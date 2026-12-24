@@ -86,6 +86,32 @@
         "vite": "8.4.6",
       },
     },
+    "packages/web-storefront": {
+      "name": "@fox-mall/web-storefront",
+      "version": "0.0.0",
+      "dependencies": {
+        "@fontsource-variable/geist": "5.3.1",
+        "@fox-mall/web-core": "workspace:*",
+        "@tanstack/react-query": "5.108.9",
+        "@tanstack/react-router": "1.172.1",
+        "lucide-react": "1.96.0",
+        "motion": "15.0.3",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "tw-animate-css": "1.5.0",
+      },
+      "devDependencies": {
+        "@tailwindcss/vite": "4.3.5",
+        "@types/bun": "1.4.5",
+        "@types/node": "26.6.12",
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+        "@vitejs/plugin-react": "6.4.0",
+        "tailwindcss": "4.3.5",
+        "typescript": "7.1.2",
+        "vite": "8.4.6",
+      },
+    },
     "packages/web-tenant": {
       "name": "@fox-mall/web-tenant",
       "version": "0.0.0",
@@ -147,6 +173,8 @@
     "@fox-mall/web-core": ["@fox-mall/web-core@workspace:packages/web-core"],
 
     "@fox-mall/web-operator": ["@fox-mall/web-operator@workspace:packages/web-operator"],
+
+    "@fox-mall/web-storefront": ["@fox-mall/web-storefront@workspace:packages/web-storefront"],
 
     "@fox-mall/web-tenant": ["@fox-mall/web-tenant@workspace:packages/web-tenant"],
 

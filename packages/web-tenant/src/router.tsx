@@ -1,15 +1,21 @@
 import { Navigate, Outlet, createRootRoute, createRoute, createRouter, useParams } from "@tanstack/react-router"
 import { AppShell, RequireAuth, type ShellNavItem } from "@fox-mall/web-core"
-import { Boxes, ClipboardList } from "lucide-react"
+import { Boxes, ClipboardList, Store, Undo2, Wallet } from "lucide-react"
 import { ApplyPage } from "./pages/apply"
+import { FinancePage } from "./pages/finance"
 import { LoginPage } from "./pages/login"
 import { OrderDetailPage } from "./pages/order-detail"
 import { OrdersPage } from "./pages/orders"
 import { ProductsPage } from "./pages/products"
+import { RefundRequestsPage } from "./pages/refund-requests"
+import { ShopProfilePage } from "./pages/shop-profile"
 
 const NAV: ReadonlyArray<ShellNavItem> = [
   { to: "/products", label: "商品与库存", icon: Boxes },
-  { to: "/orders", label: "订单与履约", icon: ClipboardList }
+  { to: "/orders", label: "订单与履约", icon: ClipboardList },
+  { to: "/refund-requests", label: "退款申请", icon: Undo2 },
+  { to: "/finance", label: "资金与提现", icon: Wallet },
+  { to: "/shop-profile", label: "店铺资料", icon: Store }
 ]
 
 const TenantLayout = () => (
@@ -58,6 +64,24 @@ const ordersRoute = createRoute({
   component: OrdersPage
 })
 
+const refundRequestsRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/refund-requests",
+  component: RefundRequestsPage
+})
+
+const financeRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/finance",
+  component: FinancePage
+})
+
+const shopProfileRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/shop-profile",
+  component: ShopProfilePage
+})
+
 const OrderDetailRouteComponent = () => {
   const { orderId } = useParams({ from: "/_app/orders/$orderId" })
   return <OrderDetailPage orderId={orderId} />
@@ -72,7 +96,15 @@ const orderDetailRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   loginRoute,
   applyRoute,
-  appRoute.addChildren([indexRoute, productsRoute, ordersRoute, orderDetailRoute])
+  appRoute.addChildren([
+    indexRoute,
+    productsRoute,
+    ordersRoute,
+    refundRequestsRoute,
+    financeRoute,
+    shopProfileRoute,
+    orderDetailRoute
+  ])
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: "intent" })

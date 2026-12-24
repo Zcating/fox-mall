@@ -34,13 +34,14 @@ import {
   expectData,
   formatCents,
   makeIdempotencyKey,
-  messageOfError,
   type InventoryMovement,
   type ProductWithSkus,
   type Sku,
+  type StorefrontCategory,
   type Warehouse
 } from "@fox-mall/web-core"
 import { api } from "@/app-services"
+import { localizeTenantError } from "@/lib/error-text"
 import { productStatusLabels, productStatusTone } from "@/lib/labels"
 import { formatTimestamp, toTimestampMs } from "@/lib/time"
 
@@ -57,8 +58,42 @@ const movementTypeLabels: Readonly<Record<InventoryMovement["type"], string>> = 
   receive: "入库"
 }
 
+interface CategoryOption {
+  readonly parentId: string
+  readonly parentName: string
+  readonly childId: string
+  readonly childName: string
+}
+
+interface ParentOption {
+  readonly id: string
+  readonly name: string
+}
+
 const isEditableProduct = (product: ProductWithSkus): boolean =>
   product.status === "draft" || product.status === "rejected"
+
+const buildCategoryOptions = (
+  categories: ReadonlyArray<StorefrontCategory>
+): { readonly parents: ReadonlyArray<ParentOption>; readonly children: ReadonlyArray<CategoryOption> } => {
+  const parents: Array<ParentOption> = []
+  const children: Array<CategoryOption> = []
+  for (const parent of categories) {
+    if (!parent.active) continue
+    const activeChildren = parent.children.filter((child) => child.active)
+    if (activeChildren.length === 0) continue
+    parents.push({ id: parent.id, name: parent.name })
+    for (const child of activeChildren) {
+      children.push({
+        parentId: parent.id,
+        parentName: parent.name,
+        childId: child.id,
+        childName: child.name
+      })
+    }
+  }
+  return { parents, children }
+}
 
 export const ProductsPage = () => {
   const queryClient = useQueryClient()
@@ -68,8 +103,17 @@ export const ProductsPage = () => {
   const [createOpen, setCreateOpen] = useState(false)
   const [createTitle, setCreateTitle] = useState("")
   const [createDescription, setCreateDescription] = useState("")
+  const [createParentId, setCreateParentId] = useState("")
+  const [createCategoryId, setCreateCategoryId] = useState("")
   const [createKey, setCreateKey] = useState(() => makeIdempotencyKey("product"))
   const [createFormError, setCreateFormError] = useState<string | undefined>(undefined)
+
+  const [editProductId, setEditProductId] = useState<string | undefined>(undefined)
+  const [editTitle, setEditTitle] = useState("")
+  const [editDescription, setEditDescription] = useState("")
+  const [editParentId, setEditParentId] = useState("")
+  const [editCategoryId, setEditCategoryId] = useState("")
+  const [editFormError, setEditFormError] = useState<string | undefined>(undefined)
 
   const [skuProductId, setSkuProductId] = useState<string | undefined>(undefined)
   const [skuCode, setSkuCode] = useState("")
@@ -92,6 +136,11 @@ export const ProductsPage = () => {
   const productsQuery = useQuery({
     queryKey: ["tenant", "products"],
     queryFn: async () => expectData(await api.GET("/merchant/products")).products
+  })
+
+  const categoriesQuery = useQuery({
+    queryKey: ["tenant", "categories"],
+    queryFn: async () => expectData(await api.GET("/storefront/categories")).categories
   })
 
   const warehousesQuery = useQuery({
@@ -121,9 +170,38 @@ export const ProductsPage = () => {
       setCreateOpen(false)
       setCreateTitle("")
       setCreateDescription("")
+      setCreateParentId("")
+      setCreateCategoryId("")
       setCreateFormError(undefined)
       setCreateKey(makeIdempotencyKey("product"))
       setNotice({ tone: "success", message: `商品「${product.title}」已创建。` })
+    }
+  })
+
+  const updateProductMutation = useMutation({
+    mutationFn: async (input: {
+      productId: string
+      title: string
+      description: string
+      categoryId: string
+    }) =>
+      expectData(
+        await api.PUT("/merchant/products/{id}", {
+          params: { path: { id: input.productId } },
+          body: {
+            title: input.title,
+            description: input.description,
+            categoryId: input.categoryId
+          }
+        })
+      ),
+    onSuccess: (product) => {
+      void queryClient.invalidateQueries({ queryKey: ["tenant", "products"] })
+      setEditProductId(undefined)
+      setEditTitle("")
+      setEditDescription("")
+      setEditFormError(undefined)
+      setNotice({ tone: "success", message: `商品「${product.title}」已更新。` })
     }
   })
 
@@ -189,6 +267,38 @@ export const ProductsPage = () => {
   const allSkus: ReadonlyArray<Sku> = products.flatMap((product) => product.skus)
   const skuProduct = products.find((product) => product.id === skuProductId)
 
+  const categoryData = buildCategoryOptions(categoriesQuery.data ?? [])
+  const parentOptions = categoryData.parents
+  const categoryOptions = categoryData.children
+  const firstParentId = parentOptions[0]?.id ?? ""
+
+  const createParentValue =
+    createParentId !== "" && parentOptions.some((parent) => parent.id === createParentId)
+      ? createParentId
+      : firstParentId
+  const createChildOptions = categoryOptions.filter((option) => option.parentId === createParentValue)
+  const createCategoryValue =
+    createCategoryId !== "" && createChildOptions.some((option) => option.childId === createCategoryId)
+      ? createCategoryId
+      : (createChildOptions[0]?.childId ?? "")
+
+  const editProduct = products.find((product) => product.id === editProductId)
+  const editParentValue =
+    editParentId !== "" && parentOptions.some((parent) => parent.id === editParentId)
+      ? editParentId
+      : firstParentId
+  const editChildOptions = categoryOptions.filter((option) => option.parentId === editParentValue)
+  const editLegacyCategoryId =
+    editCategoryId !== "" && !categoryOptions.some((option) => option.childId === editCategoryId)
+      ? editCategoryId
+      : undefined
+  const editCategoryValue =
+    editCategoryId !== "" &&
+    (editChildOptions.some((option) => option.childId === editCategoryId) ||
+      editLegacyCategoryId !== undefined)
+      ? editCategoryId
+      : (editChildOptions[0]?.childId ?? "")
+
   const recentMovements = [...(movementsQuery.data ?? [])]
     .sort((left, right) => toTimestampMs(right.createdAtMs) - toTimestampMs(left.createdAtMs))
     .slice(0, 20)
@@ -216,16 +326,20 @@ export const ProductsPage = () => {
       : (warehouses[0]?.id ?? "")
 
   const createErrorText =
-    createFormError ?? (createProductMutation.isError ? messageOfError(createProductMutation.error) : undefined)
-  const addSkuErrorText = addSkuError ?? (addSkuMutation.isError ? messageOfError(addSkuMutation.error) : undefined)
+    createFormError ?? (createProductMutation.isError ? localizeTenantError(createProductMutation.error) : undefined)
+  const editErrorText =
+    editFormError ?? (updateProductMutation.isError ? localizeTenantError(updateProductMutation.error) : undefined)
+  const addSkuErrorText = addSkuError ?? (addSkuMutation.isError ? localizeTenantError(addSkuMutation.error) : undefined)
   const warehouseErrorText =
     warehouseFormError ??
-    (createWarehouseMutation.isError ? messageOfError(createWarehouseMutation.error) : undefined)
+    (createWarehouseMutation.isError ? localizeTenantError(createWarehouseMutation.error) : undefined)
   const receiveErrorText =
-    receiveFormError ?? (receiveMutation.isError ? messageOfError(receiveMutation.error) : undefined)
+    receiveFormError ?? (receiveMutation.isError ? localizeTenantError(receiveMutation.error) : undefined)
 
   const openCreateProduct = () => {
     setCreateFormError(undefined)
+    setCreateParentId("")
+    setCreateCategoryId("")
     createProductMutation.reset()
     setCreateOpen(true)
   }
@@ -233,6 +347,8 @@ export const ProductsPage = () => {
   const closeCreateProduct = () => {
     setCreateOpen(false)
     setCreateFormError(undefined)
+    setCreateParentId("")
+    setCreateCategoryId("")
     createProductMutation.reset()
   }
 
@@ -246,11 +362,75 @@ export const ProductsPage = () => {
       setCreateFormError("请填写商品名称与商品描述。")
       return
     }
+    if (categoriesQuery.isPending) {
+      setCreateFormError("类目数据加载中，请稍候重试。")
+      return
+    }
+    if (categoryOptions.length === 0) {
+      setCreateFormError("暂无可选商品类目，请联系平台配置启用的二级类目。")
+      return
+    }
+    if (createCategoryValue === "") {
+      setCreateFormError("请选择商品二级类目。")
+      return
+    }
     createProductMutation.mutate({
       title,
       description,
-      categoryId: "cat-general-default",
+      categoryId: createCategoryValue,
       idempotencyKey: createKey
+    })
+  }
+
+  const openEditProduct = (product: ProductWithSkus) => {
+    const currentCategoryId = product.categoryId ?? product.category?.id ?? ""
+    const matched = categoryOptions.find((option) => option.childId === currentCategoryId)
+    const parentId = matched?.parentId ?? firstParentId
+    setEditProductId(product.id)
+    setEditTitle(product.title)
+    setEditDescription(product.description)
+    setEditParentId(parentId)
+    setEditCategoryId(
+      currentCategoryId !== ""
+        ? currentCategoryId
+        : (categoryOptions.find((option) => option.parentId === parentId)?.childId ?? "")
+    )
+    setEditFormError(undefined)
+    updateProductMutation.reset()
+  }
+
+  const closeEditProduct = () => {
+    setEditProductId(undefined)
+    setEditFormError(undefined)
+    updateProductMutation.reset()
+  }
+
+  const handleEditParentChange = (value: string) => {
+    setEditParentId(value)
+    const firstChild = categoryOptions.find((option) => option.parentId === value)
+    setEditCategoryId(firstChild?.childId ?? "")
+    if (updateProductMutation.isError) updateProductMutation.reset()
+  }
+
+  const handleUpdateProduct = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (editProduct === undefined || updateProductMutation.isPending) return
+    const title = editTitle.trim()
+    const description = editDescription.trim()
+    setEditFormError(undefined)
+    if (title.length === 0 || description.length === 0) {
+      setEditFormError("请填写商品名称与商品描述。")
+      return
+    }
+    if (editCategoryValue === "") {
+      setEditFormError("请选择商品二级类目。")
+      return
+    }
+    updateProductMutation.mutate({
+      productId: editProduct.id,
+      title,
+      description,
+      categoryId: editCategoryValue
     })
   }
 
@@ -297,7 +477,7 @@ export const ProductsPage = () => {
           setNotice({ tone: "success", message: `商品「${updated.title}」已提交平台审核。` })
         },
         onError: (error) => {
-          setNotice({ tone: "error", message: messageOfError(error) })
+          setNotice({ tone: "error", message: localizeTenantError(error) })
         }
       }
     )
@@ -402,7 +582,7 @@ export const ProductsPage = () => {
           <LoadingState label="正在加载商品…" />
         ) : productsQuery.isError ? (
           <ErrorState
-            message={messageOfError(productsQuery.error)}
+            message={localizeTenantError(productsQuery.error)}
             onRetry={() => void productsQuery.refetch()}
           />
         ) : products.length === 0 ? (
@@ -422,6 +602,9 @@ export const ProductsPage = () => {
                       <div className="min-w-0">
                         <CardTitle className="text-base">{product.title}</CardTitle>
                         <CardDescription className="mt-1 whitespace-pre-line">{product.description}</CardDescription>
+                        {product.category === null ? null : (
+                          <p className="mt-1 text-xs text-muted-foreground">类目：{product.category.name}</p>
+                        )}
                       </div>
                       <Badge variant={productStatusTone[product.status]}>{productStatusLabels[product.status]}</Badge>
                     </div>
@@ -460,6 +643,16 @@ export const ProductsPage = () => {
                       </ul>
                     )}
                     <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        data-testid="product-edit-button"
+                        disabled={!editable || updateProductMutation.isPending}
+                        onClick={() => openEditProduct(product)}
+                      >
+                        编辑
+                      </Button>
                       <Button
                         type="button"
                         variant="outline"
@@ -507,7 +700,7 @@ export const ProductsPage = () => {
           <LoadingState label="正在加载仓库…" />
         ) : warehousesQuery.isError ? (
           <ErrorState
-            message={messageOfError(warehousesQuery.error)}
+            message={localizeTenantError(warehousesQuery.error)}
             onRetry={() => void warehousesQuery.refetch()}
           />
         ) : warehouses.length === 0 ? (
@@ -545,7 +738,7 @@ export const ProductsPage = () => {
           <LoadingState label="正在加载库存…" />
         ) : inventoryQuery.isError ? (
           <ErrorState
-            message={messageOfError(inventoryQuery.error)}
+            message={localizeTenantError(inventoryQuery.error)}
             onRetry={() => void inventoryQuery.refetch()}
           />
         ) : levels.length === 0 ? (
@@ -587,7 +780,7 @@ export const ProductsPage = () => {
           <LoadingState label="正在加载库存流水…" />
         ) : movementsQuery.isError ? (
           <ErrorState
-            message={messageOfError(movementsQuery.error)}
+            message={localizeTenantError(movementsQuery.error)}
             onRetry={() => void movementsQuery.refetch()}
           />
         ) : recentMovements.length === 0 ? (
@@ -666,6 +859,59 @@ export const ProductsPage = () => {
                 }}
               />
             </Field>
+            {categoriesQuery.isPending ? (
+              <Alert tone="info">正在加载商品类目…</Alert>
+            ) : categoriesQuery.isError ? (
+              <Alert tone="error">{localizeTenantError(categoriesQuery.error)}</Alert>
+            ) : categoryOptions.length === 0 ? (
+              <Alert tone="error">暂无可选商品类目，请联系平台配置启用的二级类目。</Alert>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="一级类目" htmlFor="product-parent-category">
+                  <Select
+                    id="product-parent-category"
+                    data-testid="product-parent-category-select"
+                    value={createParentValue}
+                    onChange={(event) => {
+                      const nextParentId = event.target.value
+                      setCreateParentId(nextParentId)
+                      const firstChild = categoryOptions.find(
+                        (option) => option.parentId === nextParentId
+                      )
+                      setCreateCategoryId(firstChild?.childId ?? "")
+                      if (createProductMutation.isError) createProductMutation.reset()
+                    }}
+                  >
+                    {parentOptions.map((parent) => (
+                      <option key={parent.id} value={parent.id}>
+                        {parent.name}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="二级类目" htmlFor="product-category" hint="必选，决定商品在买家端的一级/二级类目归属。">
+                  <Select
+                    id="product-category"
+                    data-testid="product-category-select"
+                    value={createCategoryValue}
+                    disabled={createChildOptions.length === 0}
+                    onChange={(event) => {
+                      setCreateCategoryId(event.target.value)
+                      if (createProductMutation.isError) createProductMutation.reset()
+                    }}
+                  >
+                    {createChildOptions.length === 0 ? (
+                      <option value="">暂无可选二级类目</option>
+                    ) : null}
+                    {createChildOptions.map((option) => (
+                      <option key={option.childId} value={option.childId}>
+                        {option.childName}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
+            )}
             {createErrorText === undefined ? null : <Alert tone="error">{createErrorText}</Alert>}
             <DialogFooter>
               <Button type="button" variant="outline" onClick={closeCreateProduct}>
@@ -904,6 +1150,117 @@ export const ProductsPage = () => {
                   </>
                 ) : (
                   "确认入库"
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={editProductId !== undefined}
+        onOpenChange={(open) => {
+          if (!open) closeEditProduct()
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>编辑商品</DialogTitle>
+            <DialogDescription>
+              {editProduct === undefined ? "" : `修改商品「${editProduct.title}」的名称、描述与类目。`}
+            </DialogDescription>
+          </DialogHeader>
+          <form className="flex flex-col gap-4" onSubmit={handleUpdateProduct}>
+            <Field label="商品名称" htmlFor="edit-product-title">
+              <Input
+                id="edit-product-title"
+                data-testid="edit-product-title-input"
+                placeholder="例如：手冲咖啡礼盒"
+                value={editTitle}
+                onChange={(event) => {
+                  setEditTitle(event.target.value)
+                  setEditFormError(undefined)
+                  if (updateProductMutation.isError) updateProductMutation.reset()
+                }}
+              />
+            </Field>
+            <Field label="商品描述" htmlFor="edit-product-description">
+              <Textarea
+                id="edit-product-description"
+                data-testid="edit-product-description-input"
+                placeholder="简要描述商品卖点与规格"
+                value={editDescription}
+                onChange={(event) => {
+                  setEditDescription(event.target.value)
+                  setEditFormError(undefined)
+                  if (updateProductMutation.isError) updateProductMutation.reset()
+                }}
+              />
+            </Field>
+            {categoryOptions.length === 0 ? (
+              <Alert tone="error">暂无可选商品类目，请联系平台配置启用的二级类目。</Alert>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="一级类目" htmlFor="edit-product-parent-category">
+                  <Select
+                    id="edit-product-parent-category"
+                    data-testid="edit-product-parent-category-select"
+                    value={editParentValue}
+                    onChange={(event) => handleEditParentChange(event.target.value)}
+                  >
+                    {parentOptions.map((parent) => (
+                      <option key={parent.id} value={parent.id}>
+                        {parent.name}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="二级类目" htmlFor="edit-product-category">
+                  <Select
+                    id="edit-product-category"
+                    data-testid="edit-product-category-select"
+                    value={editCategoryValue}
+                    disabled={editChildOptions.length === 0 && editLegacyCategoryId === undefined}
+                    onChange={(event) => {
+                      setEditCategoryId(event.target.value)
+                      setEditFormError(undefined)
+                      if (updateProductMutation.isError) updateProductMutation.reset()
+                    }}
+                  >
+                    {editLegacyCategoryId === undefined ? null : (
+                      <option value={editLegacyCategoryId}>
+                        {editProduct?.category?.name ?? "当前类目"}（当前类目）
+                      </option>
+                    )}
+                    {editChildOptions.length === 0 && editLegacyCategoryId === undefined ? (
+                      <option value="">暂无可选二级类目</option>
+                    ) : null}
+                    {editChildOptions.map((option) => (
+                      <option key={option.childId} value={option.childId}>
+                        {option.childName}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
+            )}
+            {editErrorText === undefined ? null : <Alert tone="error">{editErrorText}</Alert>}
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={closeEditProduct}>
+                取消
+              </Button>
+              <Button
+                type="submit"
+                data-testid="edit-product-submit"
+                disabled={updateProductMutation.isPending || editCategoryValue === ""}
+              >
+                {updateProductMutation.isPending ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" strokeWidth={1.7} />
+                    保存中…
+                  </>
+                ) : (
+                  "保存修改"
                 )}
               </Button>
             </DialogFooter>

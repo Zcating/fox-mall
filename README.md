@@ -1,12 +1,12 @@
 # fox-mall
 
-以 Effect v4 重建的 B2B2C 多租户商城后端，外加两个可运行前端与本地一键部署。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档；W3 新增 `packages/web-tenant`（商户端）、`packages/web-operator`（运营端）、共享 `packages/web-core`、`compose.yaml` 本地部署与 Playwright 黑盒测试；W4 补齐完整闭环后端：消费者商城公开只读/注册登录/地址/收藏/评价/跨商户购物车与拆单/支付/收货、订单 `shipped` 状态与承运商/运单号、独立售后退款申请、商户店铺资料与平台内容运营、对账驱动的结算单与提现闭环，以及无需 Docker/Postgres 的 PGlite 本地开发模式。
+以 Effect v4 重建的 B2B2C 多租户商城后端，外加三个可运行前端与本地一键部署。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档；W3 新增 `packages/web-tenant`（商户端）、`packages/web-operator`（运营端）、共享 `packages/web-core`、`compose.yaml` 本地部署与 Playwright 黑盒测试；W4 补齐完整闭环后端：消费者商城公开只读/注册登录/地址/收藏/评价/跨商户购物车与拆单/支付/收货、订单 `shipped` 状态与承运商/运单号、独立售后退款申请、商户店铺资料与平台内容运营、对账驱动的结算单与提现闭环，以及无需 Docker/Postgres 的 PGlite 本地开发模式；W5 新增消费者商城前端 `packages/web-storefront`（8013）并补齐商户端（退款审核、资金提现、店铺资料、商品类目/编辑）与运营端（类目、运营位、结算、提现、商户店铺资料）页面。
 
 - 架构决定见 `docs/adr/0001-rebuild-scope-and-layout.md` 至 `0007-event-delivery.md`、`0008-frontends-and-local-deploy.md` 与 `0009-closed-loop.md`（对 ADR-0003/0006 作追加修订）。
 - 术语见 `GLOSSARY.md`，待 owner 决定的产品/部署选项与当前占位见 `docs/choices-for-owner.md`。
 - Effect v4（4.2.2）真实 API 笔记见 `docs/effect-v4-notes.md`；运行/运维手册见 `docs/runbook.md`。
 - 同业对比（Medusa/Mercur、Saleor、Shopware、Spryker、Adobe Commerce）见 `docs/comparison.md`。
-- 前端（`packages/web-tenant`、`packages/web-operator`）与本地 compose 部署见下文；OpenAPI 规范 `docs/openapi.json` 为前后端唯一契约。
+- 前端（`packages/web-storefront`、`packages/web-tenant`、`packages/web-operator`）与本地 compose 部署见下文；OpenAPI 规范 `docs/openapi.json` 为前后端唯一契约。
 
 ## 目录
 
@@ -25,13 +25,16 @@ packages/web-core/            共享前端契约（React 19 + Vite 8 + Tailwind 
   src/api/schema.d.ts         由 docs/openapi.json 生成的类型（提交；bun run gen:client 重生成）
   src/api/                    openapi-fetch 客户端、统一错误映射、领域类型别名
   src/auth/                   会话存储/校验、SessionProvider（Bearer 令牌 + 角色白名单）
-  src/components/auth/        登录封面（内联 SVG + HTML 文案，左封面右 584px 表单）与登录面板
+  src/components/auth/        登录封面（内联 SVG + HTML 文案，左封面右 584px 表单；operator/tenant/storefront 变体）与登录面板
   src/components/shell/       AppShell（218px 可折叠侧栏 + 顶栏 + 退出登录）、RequireAuth
   src/components/ui/          Button/Input/Field/Select/Card/Badge/Table/Dialog/Alert/状态视图
   src/lib/                    cn、金额/时间格式化（整数最小货币单位）
-packages/web-tenant/          商户端（8012）：/login、/apply 入驻申请、/products 商品/SKU/多仓库存、/orders 与详情发货/退款
-packages/web-operator/        运营端（8011）：/login、/onboarding 入驻审核、/merchants 商户+费率/政策配置、/products 全局商品审核、/reconciliation 对账+导出
-compose.yaml                  本地部署：postgres(8000) + api(8010) + web-operator(8011) + web-tenant(8012)
+packages/web-storefront/      消费者商城（8013）：/ 首页（banner/两级类目/推荐位/活动专区）、/products 搜索筛选排序分页、/products/:id 详情+评价、/shops 与 /shops/:slug、/activities/:id、/login /register、/cart、/checkout、/pay/:tenantId/:orderId/:paymentId 模拟收银台、/orders 与详情（支付/取消/收货/退款申请/评价）、/favorites、/addresses
+  src/components/             商城组件：StorefrontLayout、ProductCard、Price、Rating/RatingInput、ProductImage、BannerCarousel、Section、ShopHeader、Stepper、Tabs、OrderStatusBadge
+  src/lib/                    labels（订单/退款/发货状态与能力判断、banner 链接、地址格式化）、search（商品列表查询参数解析）
+packages/web-tenant/          商户端（8012）：/login、/apply 入驻申请、/products 商品/SKU/多仓库存/二级类目/编辑、/orders 与详情发货/退款、/refund-requests 退款审核、/finance 余额/结算/提现、/shop-profile 店铺资料
+packages/web-operator/        运营端（8011）：/login、/onboarding 入驻审核、/merchants 商户+费率/政策配置+店铺资料、/products 全局商品审核、/reconciliation 对账+导出、/categories 类目管理、/content 运营位（banner/推荐位/活动专区）、/settlements 结算管理、/withdrawals 提现管理
+compose.yaml                  本地部署：postgres(8000) + api(8010) + web-operator(8011) + web-tenant(8012)（本轮不改，商城本地 dev 8013）
 deploy/                       Dockerfile.api / Dockerfile.web / nginx 反代配置
 e2e/                          Playwright 黑盒测试（真实浏览器 + API 断言）
 playwright.config.ts          黑盒测试配置（报告/证据写入 docs/adr/evidence/blackbox/）
@@ -41,6 +44,7 @@ docs/adr/                     ADR 0001–0009
 docs/adr/evidence/<id>/       实验与骨架的原始输出证据
 docs/adr/evidence/phase1/     Phase 1 验收证据（每脚本 JSON + 原始输出 + summary）
 docs/adr/evidence/closed-loop-backend/ W4 闭环验收 + PGlite 本地开发冒烟原始输出证据
+docs/adr/evidence/closed-loop-web/     W5 三端前端页面截图与冒烟说明
 docs/adr/evidence/blackbox/   黑盒测试证据（Playwright JSON/HTML 报告、步骤截图、导出包）
 docs/openapi.json             由 Api.ts 生成的 OpenAPI 3.1 规范（103 路径）
 docs/runbook.md               运行手册（本地部署/重置、环境变量、RLS、迁移/回滚、outbox 重放、对账异常）
@@ -74,7 +78,7 @@ bun run demo
 
 每一步打印实际 HTTP 输出与关键数值；任一步失败即非 0 退出。替换完整步骤与真实输出见 `docs/adr/evidence/phase1/demo.txt`（Phase 1 交付时归档）。
 
-## 本地一键部署（两个前端 + 后端 + Postgres，空环境可重现）
+## 本地一键部署（compose 两个前端 + 后端 + Postgres，空环境可重现）
 
 前置：Docker（Compose v2）、Bun `1.4.5`、Node `26.15.1`。宿主端口仅绑定 `127.0.0.1`，不与其它仓端口冲突：
 
@@ -84,24 +88,48 @@ bun run demo
 | api | `8010` | 容器入口自动 `migrate` → `seed` → 启动 HTTP（含 outbox relay），`/health/ready` |
 | operator（运营端） | `8011` | <http://127.0.0.1:8011>，nginx 静态站 + `/api/` 反代 `api:8080` |
 | tenant（商户端） | `8012` | <http://127.0.0.1:8012>，同上 |
+| storefront（消费者商城，本地 dev） | `8013` | <http://127.0.0.1:8013>，`bun run dev:storefront`（Vite，`/api` 代理 8010）；`compose.yaml` 本轮不新增静态站 |
 
 ```bash
 docker compose up -d --build --wait
 curl http://127.0.0.1:8010/health/ready        # {"status":"ready","database":true}
 ```
 
-- 商户端 <http://127.0.0.1:8012>：`/login`、`/apply`（提交入驻申请）、`/products`（商品/SKU/多仓库存）、`/orders`（列表/详情、发货、退款）。
-- 运营端 <http://127.0.0.1:8011>：`/login`、`/onboarding`（入驻审核）、`/merchants`（商户/资质 + 费率/政策配置）、`/products`（全局商品审核）、`/reconciliation`（日终对账/异常队列/结算预览 + 数据导出）。
-- 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员通过 `/apply` 申请，运营端审核通过后即可登录。
+- 商户端 <http://127.0.0.1:8012>：`/login`、`/apply`（提交入驻申请）、`/products`（商品/SKU/多仓库存/二级类目/编辑）、`/orders`（列表/详情、发货、退款）、`/refund-requests`（售后退款申请审核）、`/finance`（余额/结算单/提现申请与记录）、`/shop-profile`（店铺资料）。
+- 运营端 <http://127.0.0.1:8011>：`/login`、`/onboarding`（入驻审核）、`/merchants`（商户/资质/店铺资料 + 费率/政策配置）、`/products`（全局商品审核）、`/reconciliation`（日终对账/异常队列/结算预览 + 数据导出）、`/categories`（两级类目管理）、`/content`（banner/推荐位/活动专区运营位）、`/settlements`（结算单确认）、`/withdrawals`（提现审批/拒绝）。
+- 消费者商城 <http://127.0.0.1:8013>：`/`（banner 轮播、两级类目、推荐位、活动专区）、`/products`（关键词/类目/价格区间/排序/分页）、`/products/:id`（SKU/收藏/加购/评价分页）、`/shops` 与 `/shops/:slug`、`/activities/:id`、`/login`、`/register`、`/cart`（跨商户分组/每商户一张券/改量/删除）、`/checkout`（地址选择/新增、按商户券与应付、拆单）、`/pay/:tenantId/:orderId/:paymentId`（模拟收银台）、`/orders` 与 `/orders/:tenantId/:orderId`（支付/取消未支付/确认收货/退款申请/评价）、`/favorites`、`/addresses`。
+- 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员通过 `/apply` 申请，运营端审核通过后即可登录；消费者在商城 `/register` 自助注册（角色 `customer`）。
 - 可选 `.env` 覆盖端口/密钥（模板见 `.env.example`，不创建时使用全部默认值）。重置本地数据、本地 dev、排障见 `docs/runbook.md` 第 0 节。
-- 前端与后端同源：浏览器只访问各自前端端口的 `/api/*`，nginx 去前缀反代到 `api:8080`，无需后端 CORS。
+- 前端与后端同源：浏览器只访问各自前端端口的 `/api/*`，nginx（或 Vite dev 代理）去前缀反代到 `api:8080` / `127.0.0.1:8010`，无需后端 CORS。
+- 三端前端本地开发（后端用 compose 或 PGlite 起在 8010）：
 
-### 两个前端如何接入后端
+```bash
+bun run dev:storefront   # 商城 8013
+bun run dev:tenant       # 商户端 8012
+bun run dev:operator     # 运营端 8011
+```
+
+### 三个前端如何接入后端
 
 - 类型化客户端：`docs/openapi.json` → `bun run gen:client`（`openapi-typescript`）生成 `packages/web-core/src/api/schema.d.ts`（已提交），运行时用 `openapi-fetch` 请求同源 `/api`；错误统一映射 `ApiRequestError(status, message)`；无 `any`。
-- 鉴权：`POST /auth/login`（mock OIDC）→ 会话令牌存 `localStorage`（按端分 key），请求头 `Authorization: Bearer <token>`；`SessionProvider` 启动时以 `GET /auth/me` 复核、401 自动清理；按端限制角色（运营端 `platform_admin`/`platform_support`，商户端 `merchant_admin`/`merchant_support`）。
-- 登录封面：保留左封面（`linear-gradient(180deg,#0D2040 0%,#08172D 42%,#040A16 100%)`）+ 右 584px 表单；封面图形为无 `<text>` 的内联 SVG（`packages/web-core/src/assets/auth-cover-art-*.svg`），徽标/品牌/大标语/说明句/底角均为 HTML 元素（`AuthCover.tsx`）；商户端沿用「开店卖货，就这么简单」，运营端沿用「全局一屏，尽在掌握」。
-- 编码规范：根 `tsconfig.base.json` strict 系列（`strict` / `noUncheckedIndexedAccess` / `exactOptionalPropertyTypes` 等）对三个前端包与 `e2e` 生效；oxlint 禁止 `any`；依赖精确 pin。
+- 鉴权：商户端/运营端 `POST /auth/login`（mock OIDC）；商城注册 `POST /storefront/auth/register`、登录 `POST /storefront/auth/login`（`SessionProvider` 的 `loginEndpoint` 可配置）。会话令牌存 `localStorage`（按端分 key：`fox-mall.session.storefront|tenant|operator`），请求头 `Authorization: Bearer <token>`；`SessionProvider` 启动时以 `GET /auth/me` 复核、401 自动清理；按端限制角色（商城 `customer`，商户端 `merchant_admin`/`merchant_support`，运营端 `platform_admin`/`platform_support`）。
+- 会话通过 store 按端隔离，退出登录调用 `logout()` 清 localStorage 并回 `/login`（商城回 `/` 或 `/login`）；受保护路由由 `RequireAuth`（商户/运营）或商城 `CustomerGuard`（重定向 `/login`）守卫。
+- 登录封面：保留左封面（`linear-gradient(180deg,#0D2040 0%,#08172D 42%,#040A16 100%)`）+ 右 584px 表单；封面图形为无 `<text>` 的内联 SVG（`packages/web-core/src/assets/auth-cover-art-*.svg`），徽标/品牌/大标语/说明句/底角均为 HTML 元素（`AuthCover.tsx`）；商户端沿用「开店卖货，就这么简单」，运营端沿用「全局一屏，尽在掌握」；商城复用 `AuthCover` 的 `storefront` 变体（同一品牌视觉，文案「好物精选，一站购齐」）与 `AuthLayout`/`AuthLoginPanel`。
+- 编码规范：根 `tsconfig.base.json` strict 系列（`strict` / `noUncheckedIndexedAccess` / `exactOptionalPropertyTypes` 等）对三个前端包与 `e2e` 生效；oxlint 禁止 `any`；依赖精确 pin；金额一律整数最小货币单位 + `formatCents`；时间用 `formatDateTime`/`formatDate`；写操作使用 `makeIdempotencyKey` 并禁用提交中按钮；错误展示统一 `messageOfError`/`ApiRequestError`。
+- 共享与商城组件：`packages/web-core` 提供 UI 原语、`SessionProvider`、`AuthCover`/`AuthLayout`/`AuthLoginPanel`、`AppShell`/`RequireAuth`、类型化客户端与 `docs/openapi.json` 派生类型别名（`StorefrontProduct`、`CustomerOrder`、`PlatformCategory`、`MerchantBalance` 等，见 `web-core/src/api/types.ts`）。商城专属展示组件位于 `packages/web-storefront/src/components`：`StorefrontLayout`（顶栏/导航/购物车角标/退出）、`ProductCard`、`Price`、`Rating`/`RatingInput`、`ProductImage`、`BannerCarousel`、`Section`、`ShopHeader`、`Stepper`、`Tabs`、`OrderStatusBadge`。`packages/web-storefront/src/lib/labels.ts` 集中订单/退款申请/发货状态与操作能力判断（`canPayOrder`/`canCancelOrder`/`canConfirmReceipt`/`canRequestRefund`/`canReviewOrder`）、banner 链接与地址格式化；`lib/search.ts` 解析商品列表查询参数。
+- 三端页面均具备加载/空/错误（可重试）状态；商户端/运营端对非管理员角色（客服）禁用写操作并提示「仅管理员可操作」，服务端 RBAC 仍强制 403。商城所有页面真实接通后端 API（无 mock 数据/占位页）；商品无图片字段处使用渐变占位 `ProductImage`，banner 图片加载失败时降级为渐变背景。
+
+## W5 三端前端（页面 / 路由 / 验证）
+
+| 端（包 / 端口） | 路由 | 关键交互 |
+|---|---|---|
+| 消费者商城 `packages/web-storefront`（8013，本地 dev） | `/`、`/products`、`/products/$productId`、`/shops`、`/shops/$slug`、`/activities/$activityId`、`/login`、`/register`、`/cart`、`/checkout`、`/pay/$tenantId/$orderId/$paymentId`、`/orders`、`/orders/$tenantId/$orderId`、`/favorites`、`/addresses` | 公开只读首页/搜索（类目、关键词、价格区间、排序、分页）/详情（SKU、收藏、加购、评价分页）/店铺/活动；消费者注册登录（`customer`）；跨商户购物车按商户分组、每商户一张券试算、改量/删除；结算选/新增地址、按商户展示券与应付、拆单；每单一次 mock 支付（模拟收银台确认）；订单列表/详情（`shipped`、取消未支付、确认收货、退款申请、已完成订单逐项 1–5 星+文字评价、承运商/运单号、地址快照、退款申请/退款记录）；收藏；地址簿 CRUD 与设默认 |
+| 商户端 `packages/web-tenant`（8012） | 原有 `/login`、`/apply`、`/products`、`/orders`、`/orders/$orderId` + 新增 `/refund-requests`、`/finance`、`/shop-profile` | 商品表单两级类目（拉取 `/storefront/categories` 二级类目，默认首个，创建/编辑均带 `categoryId`，新增商品编辑 `PUT /merchant/products/:id`）；发货对话框承运商+运单号与 `shipped` 展示（W4 已适配，本轮复核）；退款申请审核（筛选/详情/同意/拒绝填必填原因）；资金页（可用余额、结算单、提现申请与记录）；店铺资料编辑（displayName/logoUrl/announcement） |
+| 运营端 `packages/web-operator`（8011） | 原有 `/login`、`/onboarding`、`/merchants`、`/products`、`/reconciliation` + 新增 `/categories`、`/content`、`/settlements`、`/withdrawals` | 两级类目树 CRUD 与校验错误展示；运营位管理（banner CRUD、推荐位与已审核商品关联、活动专区 CRUD + 标签/排序/时间窗/上下线）；结算单按商户/状态筛选与确认结算；提现列表、同意 mock 打款、拒绝填原因；`/merchants` 展示店铺资料（logo/名称/公告） |
+
+- 新增/修改的自动化测试：`packages/web-storefront/src/lib/labels.test.ts`（订单/退款/发货标签与能力判断、banner 链接、地址格式化、查询解析）、`packages/web-tenant/src/lib/labels.test.ts`、`packages/web-operator/src/lib/labels.test.ts`；`bun run typecheck`、`bun run lint`、`bun run build:web`、`bun run test`、`bun run verify:openapi`、`bun run ci` 全绿。
+- 页面截图与冒烟记录归档在 `docs/adr/evidence/closed-loop-web/`（商城首页/商品详情/购物车/结算/模拟收银台/订单详情/评价/收藏/地址，运营端类目/运营位/结算/提现，商户端退款审核/资金/店铺资料/商品类目与编辑）；W3 黑盒用例保持原有路由与关键文案/封面不变，三端完整黑盒链路留待 W6。
+- 后端接口无缺口，本轮未修改 `docs/openapi.json`、`packages/web-core/src/api/schema.d.ts` 与 `compose.yaml`；`bun run verify:openapi` 通过。
 
 ## 黑盒测试（Playwright）
 
@@ -233,8 +261,9 @@ bun install
 bun run ci              # typecheck（后端 + 三个前端包 + e2e）→ lint → build:web → test → acceptance
 bun run typecheck       # strict + noUncheckedIndexedAccess + exactOptionalPropertyTypes 等；含 e2e
 bun run lint            # oxlint：no-restricted-imports 强制分层边界 + 禁止 any；覆盖后端/前端/e2e
-bun run build:web       # 构建 web-tenant / web-operator（Vite 8 + Tailwind v4）
-bun run test            # vitest（PGlite + 真 Postgres 迁移）+ bun test（web-core 会话/格式化、两端标签映射）
+bun run build:web       # 构建 web-storefront / web-tenant / web-operator（Vite 8 + Tailwind v4）
+bun run test            # vitest（PGlite + 真 Postgres 迁移）+ bun test（web-core 会话/格式化、三端标签映射与商城检索解析）
+bun run dev:storefront  # 商城本地 Vite 8013（/api 代理 8010）
 bun run acceptance      # 验收脚本（每个脚本独立启动随机端口 Postgres + 真实服务子进程）
 bun run verify:openapi  # 重新生成 docs/openapi.json 与前端类型客户端并检查无 diff（CI 执行）
 bun run e2e:blackbox    # Playwright 黑盒（需先 docker compose up；不在 bun run ci 内）
@@ -271,7 +300,7 @@ cd experiments/e1-version-compat && bun install && bun run <script>
 
 ## 已知边界与待 owner 决定
 
-- 不接真实支付渠道（仅 mock 适配器）；不包含 K8s/云清单；W4 已补齐消费者商城后端 API（公开只读/账户/地址收藏评价/购物车拆单/收货/售后/结算提现），但消费者端前端页面未做（W5），黑盒 e2e 仍以 API 模拟消费者下单/支付；商户端/运营端仅做最小适配（商品创建默认类目、发货承运商/运单号输入、`shipped` 标签）。
+- 不接真实支付渠道（仅 mock 适配器）；不包含 K8s/云清单；W5 已交付消费者商城前端（`packages/web-storefront`，8013 本地 dev）并补齐商户端/运营端页面；`compose.yaml` 本轮不改，商城静态站未纳入 compose；W3 黑盒 e2e 仍以 API 模拟消费者下单/支付（三端完整浏览器闭环留待 W6）；商品无图片字段（商城用渐变占位，banner 使用运营配置的 `imageUrl`），评价无图片/退货物流。
 - `MERCHANT_OF_RECORD` 当前仅实现 `platform`（平台收钱再分账）；`merchant` 模式影响与改动点见 `docs/choices-for-owner.md` 第 5 节。
 - 对账异常处理为人工核对流程（Phase 1 不提供自动冲正接口）；详见 `docs/runbook.md`。
 - 其余 owner 待决事项与当前占位见 `docs/choices-for-owner.md`。

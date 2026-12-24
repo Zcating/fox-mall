@@ -53,7 +53,7 @@ interface CoverCopy {
   readonly footer: string
 }
 
-const COVERS: Record<"operator" | "tenant", CoverCopy> = {
+const COVERS: Record<"operator" | "tenant" | "storefront", CoverCopy> = {
   operator: {
     art: operatorArt,
     logoTop: 35,
@@ -78,6 +78,19 @@ const COVERS: Record<"operator" | "tenant", CoverCopy> = {
     brand: "fox-mall · 多商户电商平台",
     headline: "开店卖货，就这么简单",
     description: "商家入驻、商品上架、订单履约与结算，一站式完成。",
+    footer: "fox-mall"
+  },
+  storefront: {
+    art: tenantArt,
+    logoTop: 40,
+    brandBaseline: 70.5,
+    stripOneTop: 79.4,
+    stripTwoTop: 101,
+    headlineBaseline: 157,
+    descriptionBaseline: 195,
+    brand: "fox-mall · 品质商城",
+    headline: "好物精选，一站购齐",
+    description: "多店好物、安心下单、售后无忧，一站完成购物全流程。",
     footer: "fox-mall"
   }
 }

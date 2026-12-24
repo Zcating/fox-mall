@@ -8,3 +8,6 @@ const toMs = (value: EncodedMs): number =>
 export const formatDateTimeValue = (value: EncodedMs): string => formatDateTime(toMs(value))
 
 export const formatDateValue = (value: EncodedMs): string => formatDate(toMs(value))
+
+export const shortId = (id: string, maxLength = 12): string =>
+  id.length <= maxLength ? id : `${id.slice(0, maxLength)}…`

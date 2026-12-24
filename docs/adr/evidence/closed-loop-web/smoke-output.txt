@@ -1,0 +1,65 @@
+[w5-smoke] phase 1: API fixture setup
+[w5-smoke] checkout1 orders ORD-1798120212616-01575662 ORD-1798120212597-8c101d8e
+[w5-smoke] B2 order refunded ORD-1798120213001-a5268422
+[w5-smoke] pending payment order ORD-1798120213251-620577e1 422e77aa-faaf-4f2e-a646-e8aa593dc848
+[w5-smoke] phase 2: operator UI (categories, content, merchants)
+[w5-smoke] screenshot operator-01b-category-validation-error.png
+[w5-smoke] screenshot operator-01-categories.png
+[w5-smoke] screenshot operator-02-content-banners.png
+[w5-smoke] screenshot operator-02b-content-banner-created.png
+[w5-smoke] screenshot operator-03-content-recommendations.png
+[w5-smoke] screenshot operator-04-content-activities.png
+[w5-smoke] screenshot operator-05-merchants-shop-profile.png
+[w5-smoke] phase 2: storefront screenshots with fixture customer
+[w5-smoke] screenshot storefront-07-login.png
+[w5-smoke] screenshot storefront-08-register.png
+[w5-smoke] screenshot storefront-01-home.png
+[w5-smoke] screenshot storefront-02-products.png
+[w5-smoke] screenshot storefront-02b-products-filtered.png
+[w5-smoke] screenshot storefront-03-product-detail.png
+[w5-smoke] screenshot storefront-04-shops.png
+[w5-smoke] screenshot storefront-05-shop-detail.png
+[w5-smoke] screenshot storefront-06-activity.png
+[w5-smoke] screenshot storefront-09-cart.png
+[w5-smoke] screenshot storefront-10-checkout.png
+[w5-smoke] screenshot storefront-16-favorites.png
+[w5-smoke] screenshot storefront-17-addresses.png
+[w5-smoke] screenshot storefront-12-orders.png
+[w5-smoke] screenshot storefront-13-order-detail-completed.png
+[w5-smoke] screenshot storefront-14-order-detail-shipped.png
+[w5-smoke] screenshot storefront-15-order-detail-refunded.png
+[w5-smoke] screenshot storefront-11-cashier.png
+[w5-smoke] screenshot storefront-11b-cashier-success.png
+[w5-smoke] screenshot storefront-11c-order-detail-fulfilling.png
+[w5-smoke] screenshot storefront-01b-home-mobile.png
+[w5-smoke] phase 3: customer UI end-to-end (register -> checkout -> cashier -> receipt -> review -> refund)
+[w5-smoke] screenshot storefront-18-checkout-success.png
+[w5-smoke] UI order created ORD-1798120240837-cc178690
+[w5-smoke] phase 3: merchant UI (product category/edit, deliver, refund decisions, profile)
+[w5-smoke] screenshot tenant-01-products-category.png
+[w5-smoke] screenshot tenant-02-products-edit-dialog.png
+[w5-smoke] screenshot tenant-03-order-detail-shipped.png
+[w5-smoke] screenshot tenant-04-refund-requests.png
+[w5-smoke] screenshot tenant-08-shop-profile.png
+[w5-smoke] phase 3: customer UI receipt, review, refund request after delivery
+[w5-smoke] screenshot storefront-19-order-detail-ui-flow.png
+[w5-smoke] phase 3: merchant UI refund approval on UI flow request
+[w5-smoke] screenshot tenant-04c-refund-detail-dialog.png
+[w5-smoke] screenshot tenant-05-refund-approve-dialog.png
+[w5-smoke] screenshot tenant-04b-refund-requests-decided.png
+[w5-smoke] phase 4: reconciliation via API, then operator settlement confirm
+[w5-smoke] reconciliation runs 9009520e-a862-4a83-ac88-4441e61b3c79:matched, 61756a2f-fba3-48cd-b5a1-2a3e70b5cfa8:matched
+[w5-smoke] screenshot operator-06-settlements.png
+[w5-smoke] screenshot operator-06b-settlement-confirm-dialog.png
+[w5-smoke] screenshot operator-06c-settlements-confirmed.png
+[w5-smoke] screenshot operator-08-reconciliation.png
+[w5-smoke] phase 4: merchant UI withdrawals
+[w5-smoke] screenshot tenant-06-finance.png
+[w5-smoke] screenshot tenant-07-finance-withdrawals.png
+[w5-smoke] phase 4: operator withdrawals approve and reject
+[w5-smoke] screenshot operator-07-withdrawals.png
+[w5-smoke] screenshot operator-07b-withdrawal-approve-dialog.png
+[w5-smoke] screenshot operator-07c-withdrawals-decided.png
+[w5-smoke] screenshot tenant-06b-finance-final.png
+[w5-smoke] screenshot storefront-20-product-detail-reviewed.png
+[w5-smoke] smoke complete {"short":"fsctj","merchants":{"a":{"tenantId":"9009520e-a862-4a83-ac88-4441e61b3c79","slug":"xinghe-fsctj","email":"xinghe-fsctj@w5.test","password":"merchant-pass-123","companyName":"鏄熸渤浼橀€夎锤鏄撴湁闄愬叕鍙?},"b":{"tenantId":"61756a2f-fba3-48cd-b5a1-2a3e70b5cfa8","slug":"shanye-fsctj","email":"shanye-fsctj@w5.test","password":"merchant-pass-123","companyName":"灞遍噹椋庣墿鍟嗚锤鏈夐檺鍏徃"}},"products":{"a1":"d4eb4ba7-92d5-4e8d-bad6-42c7409bd9ec","a2":"41a21996-375e-4d1b-bbee-0383448bc153","a3":"f135f479-d1cd-4e57-8535-2b50922c96af","a4":"69375222-b1f3-4e93-8606-a0f325d549ed","b1":"0e5dae6c-0948-4ffe-8ebc-418a6b3c2e4c","b2":"4a2a5862-66d1-4325-955e-e663ef41691f","a3Sku":"76a4d07c-1654-4093-835d-8e225326fc27","a3Title":"鍘熸湪妗岄潰鏀剁撼鐩?},"activityId":"f2307923-1a01-4a9b-8a53-f61faa4c76f9","customer1":{"email":"linxi-fsctj@w5.test","password":"customer-pass-123"},"orders":{"a1":{"tenantId":"9009520e-a862-4a83-ac88-4441e61b3c79","orderId":"7f865e89-cd94-40f0-96bf-f2533d73e8bc","orderNo":"ORD-1798120212616-01575662"},"b1":{"tenantId":"61756a2f-fba3-48cd-b5a1-2a3e70b5cfa8","orderId":"a97e6272-a940-41a3-8933-caa233d9b6d1","orderNo":"ORD-1798120212597-8c101d8e"},"b2":{"tenantId":"61756a2f-fba3-48cd-b5a1-2a3e70b5cfa8","orderId":"1f14ccba-fb9a-4cda-a271-8cf495beaa52","orderNo":"ORD-1798120213001-a5268422"},"pending":{"tenantId":"9009520e-a862-4a83-ac88-4441e61b3c79","orderId":"bd5a3cf4-60fb-4880-b21b-5d3ba4dd8d28","orderNo":"ORD-1798120213251-620577e1","paymentId":"422e77aa-faaf-4f2e-a646-e8aa593dc848"}}}

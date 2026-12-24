@@ -1,0 +1,237 @@
+bun : $ bun run typecheck && bun run lint && bun run build:web && bun run test && bun run acceptance
+所在位置 行:1 字符: 1
++ bun run ci *> docs/adr/evidence/closed-loop-web/ci-output.txt; "CI_EX ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ bun run typec... run acceptance:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ bun run --filter './packages/*' typecheck && bun run typecheck:e2e
+effect-ts typecheck: Exited with code 0
+@fox-mall/web-core typecheck: Exited with code 0
+@fox-mall/web-operator typecheck: Exited with code 0
+@fox-mall/web-tenant typecheck: Exited with code 0
+@fox-mall/web-storefront typecheck: Exited with code 0
+$ tsc -p e2e/tsconfig.json --noEmit
+$ oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-storefront
+/src packages/web-tenant/src packages/web-operator/src e2e
+packages/effect-ts/src/infra/repos/orders.ts:108:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/orders.ts:439:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/orders.ts:747:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/orders.ts:967:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/orders.ts:1078:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/onboarding.ts:106:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/identity.ts:77:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/identity.ts:186:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/identity.ts:243:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/core.ts:42:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/core.ts:95:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/core.ts:298:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/core.ts:481:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/core.ts:594:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/catalog.ts:121:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/catalog.ts:377:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/reconciliation.ts:492:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+packages/effect-ts/src/infra/repos/reconciliation.ts:656:14: warning eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
+$ bun run --filter './packages/web-*' build
+@fox-mall/web-core build: web-core is bundled by its consumers
+@fox-mall/web-core build: Exited with code 0
+@fox-mall/web-operator build: vite v8.4.6 building client environment for production...
+@fox-mall/web-tenant build: vite v8.4.6 building client environment for production...
+@fox-mall/web-storefront build: vite v8.4.6 building client environment for production...
+@fox-mall/web-storefront build: transforming...
+@fox-mall/web-tenant build: transforming...
+@fox-mall/web-operator build: transforming...
+@fox-mall/web-operator build: 鉁?2983 modules transformed.
+@fox-mall/web-tenant build: 鉁?2981 modules transformed.
+@fox-mall/web-storefront build: 鉁?2997 modules transformed.
+@fox-mall/web-tenant build: rendering chunks...
+@fox-mall/web-operator build: rendering chunks...
+@fox-mall/web-storefront build: rendering chunks...
+@fox-mall/web-storefront build: computing gzip size...
+@fox-mall/web-storefront build: dist/index.html                                              0.51 kB 鈹?gzip:   0.36 kB
+@fox-mall/web-storefront build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+@fox-mall/web-storefront build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+@fox-mall/web-storefront build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+@fox-mall/web-storefront build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+@fox-mall/web-storefront build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+@fox-mall/web-storefront build: dist/assets/index-CcmXCCTm.css                              79.81 kB 鈹?gzip:  13.72 kB
+@fox-mall/web-storefront build: dist/assets/index-dMFdQ3dL.js                              804.51 kB 鈹?gzip: 208.54 kB
+@fox-mall/web-storefront build: 
+@fox-mall/web-storefront build: [plugin builtin:vite-reporter] 
+@fox-mall/web-storefront build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@fox-mall/web-storefront build: - Using dynamic import() to code-split the application
+@fox-mall/web-storefront build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@fox-mall/web-storefront build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@fox-mall/web-tenant build: computing gzip size...
+@fox-mall/web-operator build: computing gzip size...
+@fox-mall/web-storefront build: 鉁?built in 3.94s
+@fox-mall/web-operator build: dist/index.html                                              0.61 kB 鈹?gzip:   0.41 kB
+@fox-mall/web-operator build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+@fox-mall/web-operator build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+@fox-mall/web-operator build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+@fox-mall/web-operator build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+@fox-mall/web-operator build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+@fox-mall/web-operator build: dist/assets/index-CPM4f61C.css                              43.19 kB 鈹?gzip:   8.58 kB
+@fox-mall/web-operator build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB 鈹?gzip:   0.35 kB
+@fox-mall/web-operator build: dist/assets/measure-C5QXQ319.js                              2.83 kB 鈹?gzip:   1.27 kB
+@fox-mall/web-operator build: dist/assets/drag-measure-R115OHZA.js                        14.60 kB 鈹?gzip:   5.12 kB
+@fox-mall/web-operator build: dist/assets/layout-fetched-DNfQucTV.js                      36.45 kB 鈹?gzip:  11.62 kB
+@fox-mall/web-operator build: dist/assets/index-DMOsBvgT.js                              841.01 kB 鈹?gzip: 230.91 kB
+@fox-mall/web-operator build: 
+@fox-mall/web-tenant build: dist/index.html                                              0.59 kB 鈹?gzip:   0.38 kB
+@fox-mall/web-tenant build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+@fox-mall/web-tenant build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+@fox-mall/web-tenant build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+@fox-mall/web-tenant build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+@fox-mall/web-tenant build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+@fox-mall/web-tenant build: dist/assets/index-CuOQb0nU.css                              42.14 kB 鈹?gzip:   8.48 kB
+@fox-mall/web-tenant build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB 鈹?gzip:   0.35 kB
+@fox-mall/web-tenant build: dist/assets/measure-zK7cXb-3.js                              2.83 kB 鈹?gzip:   1.27 kB
+@fox-mall/web-tenant build: dist/assets/drag-measure-oO0q760z.js                        14.60 kB 鈹?gzip:   5.11 kB
+@fox-mall/web-tenant build: dist/assets/layout-fetched-vfbKRNbp.js                      36.45 kB 鈹?gzip:  11.62 kB
+@fox-mall/web-tenant build: dist/assets/index-tZtdirKA.js                              827.85 kB 鈹?gzip: 229.08 kB
+@fox-mall/web-tenant build: 
+@fox-mall/web-operator build: [plugin builtin:vite-reporter] 
+@fox-mall/web-operator build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@fox-mall/web-operator build: - Using dynamic import() to code-split the application
+@fox-mall/web-operator build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@fox-mall/web-operator build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@fox-mall/web-tenant build: [plugin builtin:vite-reporter] 
+@fox-mall/web-tenant build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@fox-mall/web-tenant build: - Using dynamic import() to code-split the application
+@fox-mall/web-tenant build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@fox-mall/web-tenant build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@fox-mall/web-operator build: 鉁?built in 3.96s
+@fox-mall/web-tenant build: 鉁?built in 3.96s
+@fox-mall/web-tenant build: [PLUGIN_TIMINGS] JavaScript callbacks ran for 1.1s of the 3.9s build (28%).
+@fox-mall/web-tenant build: 
+@fox-mall/web-tenant build:   total  %build  calls  avg  max  callback
+@fox-mall/web-tenant build:       -       -      2    -    -  plugin vite:asset 路 load
+@fox-mall/web-tenant build: 
+@fox-mall/web-tenant build: A "-" means calls of that hook overlapped, so their times include other work.
+@fox-mall/web-tenant build: To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+@fox-mall/web-tenant build: 
+@fox-mall/web-tenant build: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+@fox-mall/web-tenant build: 
+@fox-mall/web-storefront build: Exited with code 0
+@fox-mall/web-operator build: Exited with code 0
+@fox-mall/web-tenant build: Exited with code 0
+$ bun run --filter './packages/*' test
+@fox-mall/web-core test: bun test v1.4.5 (a7733435c)
+@fox-mall/web-core test: 
+@fox-mall/web-core test:  9 pass
+@fox-mall/web-core test:  0 fail
+@fox-mall/web-core test:  32 expect() calls
+@fox-mall/web-core test: Ran 9 tests across 2 files. [54.00ms]
+@fox-mall/web-core test: Exited with code 0
+@fox-mall/web-storefront test: bun test v1.4.5 (a7733435c)
+@fox-mall/web-operator test: bun test v1.4.5 (a7733435c)
+@fox-mall/web-tenant test: bun test v1.4.5 (a7733435c)
+@fox-mall/web-storefront test: 
+@fox-mall/web-storefront test:  6 pass
+@fox-mall/web-storefront test:  0 fail
+@fox-mall/web-storefront test:  37 expect() calls
+@fox-mall/web-storefront test: Ran 6 tests across 1 file. [14.00ms]
+@fox-mall/web-operator test: 
+@fox-mall/web-operator test:  3 pass
+@fox-mall/web-operator test:  0 fail
+@fox-mall/web-operator test:  32 expect() calls
+@fox-mall/web-operator test: Ran 3 tests across 1 file. [14.00ms]
+@fox-mall/web-tenant test: 
+@fox-mall/web-tenant test:  4 pass
+@fox-mall/web-tenant test:  0 fail
+@fox-mall/web-tenant test:  29 expect() calls
+@fox-mall/web-tenant test: Ran 4 tests across 1 file. [13.00ms]
+@fox-mall/web-operator test: Exited with code 0
+@fox-mall/web-storefront test: Exited with code 0
+@fox-mall/web-tenant test: Exited with code 0
+effect-ts test: 
+effect-ts test:  RUN  v5.1.2 C:/Users/zcati/orca/workspaces/fox-mall/closed-loop-web/packages/effect-ts
+effect-ts test: 
+effect-ts test: 
+effect-ts test:  Test Files  12 passed (12)
+effect-ts test:       Tests  72 passed (72)
+effect-ts test:    Start at  22:46:44
+effect-ts test:    Duration  34.10s (import 56%, tests 42%, transform 1%)
+effect-ts test: 
+effect-ts test: Exited with code 0
+$ bun run scripts/acceptance/run-all.ts
+=== running inventory-concurrency (scripts/acceptance/inventory-concurrency.ts) ===
+[inventory] provisioning merchant race-my1oe5hkoqn1
+[inventory] stock before race: {"onHand":1,"reserved":0,"available":1}
+[inventory] registering 100 customers and preparing carts
+[inventory] prepared 100 carts; firing concurrent checkouts
+[inventory] checkout status counts: {"200":1,"422":99}
+ACCEPTANCE_RESULT inventory-concurrency {"scenario":"100 concurrent checkouts for last unit via HTTP","concurrency":100,"successes":1,"rejected":99,"statusCounts":{"200":1,"422":99},"stockBefore":{"onHand":1,"reserved":0,"available":1},"stockAfter":{"onHand":1,"reserved":1,"available":0},"negativeStock":false,"ordersCreated":1,"movementsCount":2,"invariantOk":true}
+=== finished inventory-concurrency exitCode=0 ===
+=== running cross-tenant-isolation (scripts/acceptance/cross-tenant-isolation.ts) ===
+[isolation] provisioning merchant iso-a-my1oeh7lpb4y
+[isolation] merchant a ready: tenant=4d4cdf66-670c-4d02-8b81-7c97b49eba75 order=9516c990-1c9b-4c82-a2e5-5fbbd4604648 status=fulfilling
+[isolation] provisioning merchant iso-b-my1oeh7lpb4y
+[isolation] merchant b ready: tenant=79e37717-565b-4ef2-9861-f324f9454fee order=0aa6a42f-93d0-4390-b1a7-4462516d2e8b status=fulfilling
+[isolation] running reconciliation for 2026-12-24
+[isolation] executed 22 cross-tenant cases
+[isolation] verifying no partial writes to tenant B
+[isolation] running non-leak aggregate checks for tenant A
+[isolation] 30 non-leak checks passed
+ACCEPTANCE_RESULT cross-tenant-isolation {"scenario":"cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP","casesTotal":22,"rejectedCount":22,"allRejected":true,"cases":[{"case":"read_cross_tenant_order_by_id","method":"GET","path":"/merchant/orders/0aa6a42f-93d0-4390-b1a7-4462516d2e8b","status":404,"rejected":true},{"case":"list_cross_tenant_orders_via_header","method":"GET","path":"/merchant/orders","status":403,"rejected":true},{"case":"read_cross_tenant_product_by_id","method":"GET","path":"/merchant/products/79ec5d95-0cdf-40d0-9cc7-94391e59119c","status":404,"rejected":true},{"case":"list_cross_tenant_products_via_header","method":"GET","path":"/merchant/products","status":403,"rejected":true},{"case":"submit_cross_tenant_product","method":"POST","path":"/merchant/products/79ec5d95-0cdf-40d0-9cc7-94391e59119c/submit","status":404,"rejected":true},{"case":"create_product_in_tenant_b_via_header","method":"POST","path":"/merchant/products","status":403,"rejected":true},{"case":"add_sku_to_cross_tenant_product","method":"POST","path":"/merchant/products/79ec5d95-0cdf-40d0-9cc7-94391e59119c/skus","status":404,"rejected":true},{"case":"receive_stock_into_cross_tenant_inventory","method":"POST","path":"/merchant/inventory/receive","status":404,"rejected":true},{"case":"list_cross_tenant_inventory_via_header","method":"GET","path":"/merchant/inventory","status":403,"rejected":true},{"case":"list_cross_tenant_reconciliation_runs_via_header","method":"GET","path":"/merchant/reconciliation/runs","status":403,"rejected":true},{"case":"read_cross_tenant_reconciliation_run_by_id","method":"GET","path":"/merchant/reconciliation/runs/8008267f-1bed-46f7-a2e9-53ebc3d6e831","status":404,"rejected":true},{"case":"list_cross_tenant_outbox_via_header","method":"GET","path":"/merchant/outbox","status":403,"rejected":true},{"case":"read_cross_tenant_config_via_header","method":"GET","path":"/merchant/config","status":403,"rejected":true},{"case":"write_cross_tenant_config_via_header","method":"PUT","path":"/merchant/config/commission_bps","status":403,"rejected":true},{"case":"export_cross_tenant_bundle_via_header","method":"GET","path":"/merchant/export?from=0&to=1798123723682","status":403,"rejected":true},{"case":"refund_cross_tenant_order","method":"POST","path":"/merchant/orders/0aa6a42f-93d0-4390-b1a7-4462516d2e8b/refund","status":404,"rejected":true},{"case":"deliver_cross_tenant_order","method":"POST","path":"/merchant/orders/0aa6a42f-93d0-4390-b1a7-4462516d2e8b/deliver","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_merchant_route","method":"GET","path":"/merchant/orders/0aa6a42f-93d0-4390-b1a7-4462516d2e8b","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_customer_route","method":"GET","path":"/orders/0aa6a42f-93d0-4390-b1a7-4462516d2e8b","status":404,"rejected":true},{"case":"merchant_admin_read_platform_audit_logs","method":"GET","path":"/platform/audit-logs?limit=10","status":403,"rejected":true},{"case":"support_run_platform_reconciliation_rbac_denied","method":"POST","path":"/platform/reconciliation/run","status":403,"rejected":true},{"case":"support_provision_tenant_rbac_denied","method":"POST","path":"/platform/tenants","status":403,"rejected":true}],"crossTenantAllowed":false,"leakChecks":30,"leaks":[],"setup":{"aTenantId":"4d4cdf66-670c-4d02-8b81-7c97b49eba75","bTenantId":"79e37717-565b-4ef2-9861-f324f9454fee","orderAId":"9516c990-1c9b-4c82-a2e5-5fbbd4604648","orderBId":"0aa6a42f-93d0-4390-b1a7-4462516d2e8b","runAId":"dd473b86-cd80-4162-9533-d38ac5097330","runBId":"8008267f-1bed-46f7-a2e9-53ebc3d6e831","businessDate":"2026-12-24"}}
+=== finished cross-tenant-isolation exitCode=0 ===
+=== running payment-callback (scripts/acceptance/payment-callback.ts) ===
+[payment-callback] provisioning merchant paycb-my1oepfe395n
+[payment-callback] order=99801c60-4803-418f-af5d-bae145be70d3 payment=fd19b40d-b6b8-4977-bfe1-17869aec2265 amount=10000
+[payment-callback] sending bad-signature and missing-signature callbacks
+[payment-callback] building 100 shuffled duplicate/out-of-order callback deliveries
+[payment-callback] delivery status counts: {"200":100}
+[payment-callback] outcomes: {"applied":3,"duplicate":97}
+ACCEPTANCE_RESULT payment-callback {"scenario":"100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP","callbackDeliveries":100,"badSignatureRejected":true,"missingSignatureRejected":true,"badSignatureStatus":422,"missingSignatureStatus":422,"allAccepted":true,"deliveryStatusCounts":{"200":100},"outcomes":{"applied":3,"duplicate":97},"appliedEvents":3,"ledgerPostings":1,"ledgerBalanced":true,"amountCents":10000,"commissionCents":500,"receivableCents":9500,"shipmentCount":1,"channelPaymentTxns":1,"orderStatus":"fulfilling","paymentStatus":"captured"}
+=== finished payment-callback exitCode=0 ===
+=== running ledger-property (scripts/acceptance/ledger-property.ts) ===
+=== ledger-property: pure conversation property over randomized operations ===
+pure property complete: ops=120000 orders=17689 payments=17689 refunds=102311 checks=4972027
+=== ledger-property: real-stack payment/refund reconciliation parity ===
+real-stack reconciliation parity complete
+ACCEPTANCE_RESULT ledger-property {"randomOps":120000,"simulatedOrders":17689,"simulatedPayments":17689,"simulatedRefunds":102311,"conservationChecks":4972027,"violations":0,"reconciliation":{"status":"matched","exceptions":0,"channelNetCents":9000,"ledgerNetCents":9000,"ordersNetCents":9000,"settlement":{"settlementCycle":"T+1","businessDate":"2026-12-24","nextSettlementDate":"2026-12-25","merchantNetCents":8550,"commissionCents":450,"refundCents":6000}}}
+=== finished ledger-property exitCode=0 ===
+=== running refund-consistency (scripts/acceptance/refund-consistency.ts) ===
+=== refund-consistency: initial stock after 3 captured orders ===
+=== refund-consistency: C timeout refund blocked before deadline ===
+=== refund-consistency: A full refund restocks and reverses ledger ===
+=== refund-consistency: B partial refunds then full refund ===
+=== refund-consistency: C timeout refund succeeds after deadline ===
+=== refund-consistency: final aggregate ledger and channel checks ===
+ACCEPTANCE_RESULT refund-consistency {"ordersTested":3,"fullRefund":{"orderId":"10b49ebf-269b-42bd-89a7-11c109f159df","refundId":"6c4bf4d7-db0f-4c11-9213-43a7267112d8","amountCents":5000,"commissionReversalCents":250,"receivableReversalCents":4750,"orderStatus":"refunded","restocked":true,"channelNetCents":0,"ledgerNetCents":0},"partialRefunds":{"orderId":"294fd7e3-5266-4303-9ab0-650ae8dfcb25","count":2,"amountsCents":[1000,1000],"commissionReversalsCents":[50,50],"receivableReversalsCents":[950,950],"cumulativeRefundedCents":2000,"cumulativeCommissionCents":100,"cumulativeReceivableCents":1900,"noRestockOnPartial":true,"finalFullRefundAmountCents":3000,"finalOrderStatus":"refunded"},"timeoutRefund":{"orderId":"fe15b8f6-42f4-40e6-957b-fe82311173b1","blockedBeforeDeadline":true,"blockedStatus":422,"succeededAfterDeadline":true,"refundAmountCents":5000,"orderStatus":"refunded"},"stockTimeline":[{"step":"after 3 captured orders","onHand":7,"reserved":0,"available":7},{"step":"after C timeout rejected","onHand":7,"reserved":0,"available":7},{"step":"after A full refund","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 1","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 2","onHand":8,"reserved":0,"available":8},{"step":"after B full refund","onHand":9,"reserved":0,"available":9},{"step":"after C timeout refund","onHand":10,"reserved":0,"available":10}],"ledgerBalanced":true,"channelNetZeroForRefundedOrders":true,"inventoryRestored":true,"accountTotals":{"platformCommissionNet":0,"merchantReceivableNet":0,"userPaymentNet":15000,"refundBalanceSigned":-15000,"refundCredits":15000,"totalDebit":30000,"totalCredit":30000},"totalRefundedCents":15000,"violations":0}
+=== finished refund-consistency exitCode=0 ===
+=== running config-behavior (scripts/acceptance/config-behavior.ts) ===
+=== config-behavior: commission precedence and validation ===
+=== config-behavior: refund policy toggles partial refunds and restocking ===
+=== config-behavior: settlement cycle changes preview dates ===
+=== config-behavior: coupon rules enable and disable discounts ===
+=== config-behavior: restoring platform defaults ===
+ACCEPTANCE_RESULT config-behavior {"commission":{"defaultBps":500,"platformChangedBps":800,"merchantOverrideBps":1200,"clearedBps":800,"orderCommissions":[800,1200,800],"ledgerCommissionCredits":[800,1200,800],"ledgerReceivableCredits":[9200,8800,9200],"invalidValueStatus":400,"invalidValueRejected":true},"refundPolicy":{"partialAllowedBefore":true,"effectivePartialAllowedAfter":false,"effectiveRestockOnFullAfter":false,"partialRejectedAfter":true,"partialRejectedStatus":422,"fullRefundSucceeded":true,"fullRefundAmountCents":10000,"restockSkippedAfterDisable":true,"inventoryBefore":{"onHand":17,"reserved":0,"available":17},"inventoryAfter":{"onHand":17,"reserved":0,"available":17}},"settlement":{"default":{"cycle":"T+1","businessDate":"2026-12-24","nextSettlementDate":"2026-12-25","merchantNetCents":18000,"commissionCents":2000,"refundCents":10000},"afterT0":{"cycle":"T+0","nextSettlementDate":"2026-12-24"},"afterWeekly":{"cycle":"weekly","nextSettlementDate":"2026-12-28"},"afterClear":{"cycle":"T+1","nextSettlementDate":"2026-12-25"}},"coupon":{"appliedDiscountCents":1000,"payableCents":9000,"subtotalCents":10000,"couponCode":"SAVE1000","disabledCheckoutStatus":400,"disabledOrderCreated":false},"violations":0}
+=== finished config-behavior exitCode=0 ===
+=== running closed-loop (scripts/acceptance/closed-loop.ts) ===
+=== closed-loop: step 1 onboarding two merchants and catalog setup ===
+=== closed-loop: step 2 public storefront reads and visibility ===
+=== closed-loop: step 3 customer auth, profile, addresses, favorites ===
+=== closed-loop: step 4 cross-merchant cart and coupon preview ===
+=== closed-loop: step 5 checkout split, idempotency, reservation, coupon errors ===
+=== closed-loop: step 6 pay, mock confirm, outbox shipment and commission ===
+=== closed-loop: step 7 shipped state machine and confirm receipt ===
+=== closed-loop: step 8 review on completed order ===
+=== closed-loop: step 9 refund request approve, reject, restock ===
+=== closed-loop: step 10 reconciliation, settlement, ledger and withdrawals ===
+=== closed-loop: step 11 platform content and shop profile ===
+=== closed-loop summary: merchants=2 orders=3 shippedOrders=1 completedOrders=1 refundRequestsApproved=1 refundRequestsRejected=1 settlementsConfirmed=1 withdrawalsPaid=1 withdrawalsRejected=1 merchantABalanceCents=3563 ledgerChecked=true allPassed=true ===
+ACCEPTANCE_RESULT closed-loop {"merchants":2,"orders":3,"paidOrders":3,"shippedOrders":1,"completedOrders":1,"reviewCount":1,"refundRequests":2,"refundRequestsApproved":1,"refundRequestsRejected":1,"refundRequestsPending":0,"settlementsConfirmed":1,"withdrawalsPaid":1,"withdrawalsRejected":1,"ledgerChecked":true,"allPassed":true,"violations":0,"amounts":{"orderA":{"id":"71cbc5fe-8632-499e-b658-16ae243e7c09","subtotalCents":8000,"discountCents":500,"payableCents":7500,"commissionCents":375,"receivableCents":7125},"orderB":{"id":"988dc87c-2ef8-467a-8ef3-57f6c1314667","subtotalCents":3000,"discountCents":0,"payableCents":3000,"commissionCents":150,"refundedCents":3000,"refundId":"406adbde-fe60-4517-b427-c135ae15b3b9"},"orderB2":{"id":"2725cfc4-d84a-4820-86bd-10b4da86404a","subtotalCents":3000,"payableCents":3000,"commissionCents":150,"receivableCents":2850},"settlementA":7125,"settlementB":2850,"withdrawalPaid":3562,"withdrawalRejected":1000},"reconciliation":{"businessDate":"2026-12-24","runA":{"id":"98ea444c-f2a5-4e47-9f5e-75546c158b17","status":"matched","exceptionCount":0,"netCents":7500},"runB":{"id":"9688f146-aff4-4a73-a16f-f7a6cafbec70","status":"matched","exceptionCount":0,"netCents":3000}},"balances":{"merchantABeforeSettlement":{"receivableCents":7125,"balanceCents":0,"pendingSettlementCents":7125,"pendingWithdrawalCents":0,"availableCents":0},"merchantAAfterSettlement":{"receivableCents":0,"balanceCents":7125,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":7125},"merchantAAfterWithdrawalPaid":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantAAfterWithdrawalRejected":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantB":{"receivableCents":2850,"balanceCents":0,"pendingSettlementCents":2850,"pendingWithdrawalCents":0,"availableCents":0}},"ledger":{"paymentTransactionId":"4b14bbbd-739d-4992-8488-bbe0e54b1ea9","settlementTransactionId":"9350adce-2b35-46f8-b429-48f0f9662805","withdrawalTransactionId":"3ed1cef0-c349-4a32-9184-4847e10b5526","invariantsHold":true},"rbac":{"supportSettlementConfirmStatus":403,"supportWithdrawalApproveStatus":403,"supportBannerCreateStatus":403},"content":{"bannerId":"e3fd9eb1-8342-4f5a-b79c-ff7d49b3e802","recommendationSlotKey":"home-my1ogy0fhmna","activityId":"99f6597e-54c8-4ea3-88ae-fb1679495be0"}}
+=== finished closed-loop exitCode=0 ===
+=== acceptance summary ===
+- inventory-concurrency.ts: exit=0 status=PASS scenario=100 concurrent checkouts for last unit via HTTP, concurrency=100, successes=1, rejected=99, negativeStock=false, ordersCreated=1, movementsCount=2, invariantOk=true
+- cross-tenant-isolation.ts: exit=0 status=PASS scenario=cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP, casesTotal=22, rejectedCount=22, allRejected=true, cases=[22], crossTenantAllowed=false, leakChecks=30, leaks=[0]
+- payment-callback.ts: exit=0 status=PASS scenario=100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP, callbackDeliveries=100, badSignatureRejected=true, missingSignatureRejected=true, badSignatureStatus=422, missingSignatureStatus=422, allAccepted=true, appliedEvents=3, ledgerPostings=1, ledgerBalanced=true, amountCents=10000, commissionCents=500, receivableCents=9500, shipmentCount=1, channelPaymentTxns=1, orderStatus=fulfilling, paymentStatus=captured
+- ledger-property.ts: exit=0 status=PASS randomOps=120000, simulatedOrders=17689, simulatedPayments=17689, simulatedRefunds=102311, conservationChecks=4972027, violations=0
+- refund-consistency.ts: exit=0 status=PASS ordersTested=3, stockTimeline=[7], ledgerBalanced=true, channelNetZeroForRefundedOrders=true, inventoryRestored=true, totalRefundedCents=15000, violations=0
+- config-behavior.ts: exit=0 status=PASS violations=0
+- closed-loop.ts: exit=0 status=PASS merchants=2, orders=3, paidOrders=3, shippedOrders=1, completedOrders=1, reviewCount=1, refundRequests=2, refundRequestsApproved=1, refundRequestsRejected=1, refundRequestsPending=0, settlementsConfirmed=1, withdrawalsPaid=1, withdrawalsRejected=1, ledgerChecked=true, allPassed=true, violations=0
+allPassed=true
+summary written to C:\Users\zcati\orca\workspaces\fox-mall\closed-loop-web\docs\adr\evidence\phase1\summary.json
+summary written to C:\Users\zcati\orca\workspaces\fox-mall\closed-loop-web\docs\adr\evidence\phase1\summary.md

@@ -7,7 +7,7 @@ import { Button } from "../ui/button"
 import { Field, Input } from "../ui/field"
 
 export interface AuthLoginPanelProps {
-  readonly variant: "operator" | "tenant"
+  readonly variant: "operator" | "tenant" | "storefront"
   readonly appName: string
   readonly title: string
   readonly description: string
@@ -16,9 +16,10 @@ export interface AuthLoginPanelProps {
   readonly onSuccess: () => void
 }
 
-const APP_BADGE: Record<"operator" | "tenant", string> = {
+const APP_BADGE: Record<"operator" | "tenant" | "storefront", string> = {
   operator: "运营端",
-  tenant: "商户端"
+  tenant: "商户端",
+  storefront: "商城"
 }
 
 export const AuthLoginPanel = ({

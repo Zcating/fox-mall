@@ -74,6 +74,54 @@ const parseJson = (text: string): ParseResult => {
   }
 }
 
+const ShopLogo = ({
+  name,
+  logoUrl
+}: {
+  readonly name: string
+  readonly logoUrl: string | null
+}) => {
+  const [failed, setFailed] = useState(false)
+  const initial = name.trim().slice(0, 1).toUpperCase()
+  if (logoUrl === null || logoUrl.trim() === "" || failed) {
+    return (
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-sm font-semibold text-muted-foreground">
+        {initial === "" ? "店" : initial}
+      </span>
+    )
+  }
+  return (
+    <img
+      src={logoUrl}
+      alt={name}
+      onError={() => setFailed(true)}
+      className="size-9 shrink-0 rounded-lg border border-border bg-muted object-cover"
+    />
+  )
+}
+
+const ShopProfile = ({ shop }: { readonly shop: MerchantSummary["shop"] }) => {
+  if (shop === null) {
+    return <span className="text-xs text-muted-foreground">未设置店铺资料</span>
+  }
+  const announcement =
+    shop.announcement === null || shop.announcement.trim() === ""
+      ? "暂无店铺公告"
+      : shop.announcement
+  return (
+    <div className="flex items-start gap-2">
+      <ShopLogo name={shop.displayName} logoUrl={shop.logoUrl} />
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium text-foreground">{shop.displayName}</p>
+        <p className="max-w-56 text-xs text-muted-foreground">{announcement}</p>
+        <p className="mt-0.5 text-[11px] text-muted-foreground">
+          更新于 {formatDateTimeValue(shop.updatedAtMs)}
+        </p>
+      </div>
+    </div>
+  )
+}
+
 type QualificationVariables = {
   readonly tenantId: string
   readonly tenantName: string
@@ -238,6 +286,7 @@ export const MerchantsPage = () => {
               <TableHeader>
                 <TableRow>
                   <TableHead>商户</TableHead>
+                  <TableHead>店铺资料</TableHead>
                   <TableHead>租户状态</TableHead>
                   <TableHead>资质</TableHead>
                   <TableHead>佣金比例</TableHead>
@@ -262,6 +311,9 @@ export const MerchantsPage = () => {
                         <p className="text-xs text-muted-foreground">
                           {merchant.tenant.slug} · {merchant.tenant.id}
                         </p>
+                      </TableCell>
+                      <TableCell>
+                        <ShopProfile shop={merchant.shop} />
                       </TableCell>
                       <TableCell>
                         <Badge variant="secondary">

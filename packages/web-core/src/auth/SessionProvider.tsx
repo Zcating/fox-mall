@@ -32,6 +32,7 @@ export interface SessionProviderProps {
   readonly api: FoxApiClient
   readonly sessionStore: SessionStore
   readonly allowedRoles: ReadonlyArray<Role>
+  readonly loginEndpoint?: "/auth/login" | "/storefront/auth/login" | undefined
   readonly children: ReactNode
 }
 
@@ -42,6 +43,7 @@ export const SessionProvider = ({
   api,
   sessionStore,
   allowedRoles,
+  loginEndpoint = "/auth/login",
   children
 }: SessionProviderProps) => {
   const [session, setSession] = useState<Session | undefined>(() => {
@@ -92,7 +94,10 @@ export const SessionProvider = ({
 
   const login = useCallback(
     async (username: string, password: string): Promise<Session> => {
-      const result = await api.POST("/auth/login", { body: { username, password } })
+      const result =
+        loginEndpoint === "/storefront/auth/login"
+          ? await api.POST("/storefront/auth/login", { body: { username, password } })
+          : await api.POST("/auth/login", { body: { username, password } })
       const data = expectData(result)
       const next = sessionFromLogin(data)
       if (next === undefined) {
@@ -105,7 +110,7 @@ export const SessionProvider = ({
       setSession(next)
       return next
     },
-    [api, allowedRoles, sessionStore]
+    [api, allowedRoles, loginEndpoint, sessionStore]
   )
 
   const value = useMemo<SessionContextValue>(

@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "../../web-core/src/theme.css";
+@source "../../web-core/src";

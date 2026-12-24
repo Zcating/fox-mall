@@ -43,8 +43,9 @@ curl http://127.0.0.1:8010/health/ready      # {"status":"ready","database":true
 curl http://127.0.0.1:8012/api/health/ready  # 经前端 nginx 代理同样可达
 ```
 
-- 商户端：<http://127.0.0.1:8012>（`/login`、`/apply` 入驻申请、`/products`、`/orders`）
-- 运营端：<http://127.0.0.1:8011>（`/login`、`/onboarding`、`/merchants`、`/products`、`/reconciliation`）
+- 商户端：<http://127.0.0.1:8012>（`/login`、`/apply` 入驻申请、`/products` 商品/类目/编辑、`/orders`、`/refund-requests`、`/finance`、`/shop-profile`）
+- 运营端：<http://127.0.0.1:8011>（`/login`、`/onboarding`、`/merchants`、`/products`、`/reconciliation`、`/categories`、`/content`、`/settlements`、`/withdrawals`）
+- 消费者商城：本地 dev <http://127.0.0.1:8013>（`packages/web-storefront`：`/`、`/products`、`/products/:id`、`/shops`、`/shops/:slug`、`/activities/:id`、`/login`、`/register`、`/cart`、`/checkout`、`/pay/:tenantId/:orderId/:paymentId`、`/orders`、`/orders/:tenantId/:orderId`、`/favorites`、`/addresses`；本轮 `compose.yaml` 未新增商城静态站）
 - 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员通过 `/apply` 入驻申请并由平台审核后开通。
 - 空卷首次启动约 20–40 秒（等待 postgres healthy → api 健康检查 → 两个前端就绪）。
 - 浏览器不直接跨域访问 8010：前端统一请求同源 `/api/*`，由 nginx 去掉 `/api` 前缀反代到后端，因此无需后端 CORS。
@@ -66,7 +67,10 @@ bun install
 docker compose up -d postgres api      # 后端 8010
 bun run dev:tenant                     # Vite 8012，/api 代理到 127.0.0.1:8010
 bun run dev:operator                   # Vite 8011，/api 代理到 127.0.0.1:8010
+bun run dev:storefront                 # Vite 8013，/api 代理到 127.0.0.1:8010
 ```
+
+PGlite 模式（无需 Docker）同样可配合三端前端：先 `bun run --cwd packages/effect-ts seed`，再 `PORT=8010 bun run --cwd packages/effect-ts dev`，随后按需启动 `dev:storefront` / `dev:tenant` / `dev:operator`（默认代理目标均为 `http://127.0.0.1:8010`）。
 
 如果 compose 的前端容器已占用 8011/8012，先 `docker compose stop web-tenant web-operator`。改后端代码后重建：`docker compose up -d --build api`。
 
@@ -163,6 +167,7 @@ curl http://127.0.0.1:8080/health/ready
 - **店铺资料与内容**：`GET/PUT /merchant/shop-profile`（`storefront.manage`）；平台运营端 `GET/POST/PUT/DELETE /platform/categories`、`/platform/banners`、`/platform/recommendation-slots`、`/platform/activity-sections`（`storefront.manage`，平台客服只读、写 403）。
 - **售后退款申请**：消费者 `POST /storefront/orders/:tenantId/:orderId/refund-requests`（`refund.request`，不改订单状态）；商户 `GET /merchant/refund-requests`、`POST /merchant/refund-requests/:id/approve|reject`（`refund.decide`，仅商户管理员）；同意时调用既有退款服务（走退款政策/库存回补/账本冲回），拒绝需 `note` 且不动账本/库存。既有商户直退 `/merchant/orders/:id/refund` 保持不变。
 - **结算与提现**：对账 run 为 `matched` 时自动生成 pending 结算单（金额 = 商户应收账本净额 − pending 结算单合计，≤0 不建）；平台 `GET /platform/finance/settlements`、`POST /platform/finance/settlements/:id/confirm`（`finance.manage`，过账 借 `merchant_receivable` / 贷 `merchant_balance`）、`GET /platform/finance/withdrawals`、`POST /platform/finance/withdrawals/:id/approve|reject`（同意 mock 打款 `MOCK-PAYOUT-<id>` 并过账 借 `merchant_balance` / 贷 `merchant_payout`）；商户 `GET /merchant/finance/balance`、`GET /merchant/finance/settlements`、`GET /merchant/finance/withdrawals`、`POST /merchant/finance/withdrawals`（`finance.manage`，可用余额 = 商户余额 − pending 提现合计）。
+- **前端入口（W5）**：消费者商城 `packages/web-storefront`（8013，`/login`、`/register` 走 `/storefront/auth/*`，`customer` 角色）覆盖首页/类目/搜索/商品详情/店铺/活动/购物车/结算/模拟收银台/订单/退款申请/评价/收藏/地址簿；商户端补齐 `/refund-requests`、`/finance`、`/shop-profile` 与商品类目/编辑；运营端补齐 `/categories`、`/content`（banner/推荐位/活动专区）、`/settlements`、`/withdrawals` 与商户店铺资料展示。平台客服/商户客服在前端对写操作只读（按钮禁用并提示，服务端仍强制 403）。
 - **权限**：新增 `storefront.read`、`storefront.manage`、`finance.read`、`finance.manage`、`refund.decide`、`customer.profile`；`platform_admin`/`merchant_admin` 可写，`platform_support`/`merchant_support` 对相应组只读（写 403），`customer` 仅本人数据与商城操作。详见 `docs/adr/0009-closed-loop.md`。
 
 ## 7.2 对账异常与结算、PGlite 排障
@@ -179,10 +184,10 @@ curl http://127.0.0.1:8080/health/ready
 |---|---|
 | `bun run ci` | typecheck（后端 + 三个前端包 + e2e）→ lint → 前端 build → 单元/集成测试（PGlite + 真 Postgres）→ 验收脚本 |
 | `bun run test` | 仅 vitest / bun test（含 `test/migrations.postgres.test.ts`，需 Docker；前端纯函数测试） |
-| `bun run build:web` | 构建 `packages/web-tenant`、`packages/web-operator`（`dist/`） |
+| `bun run build:web` | 构建 `packages/web-storefront`、`packages/web-tenant`、`packages/web-operator`（`dist/`） |
 | `bun run gen:client` | 由 `docs/openapi.json` 生成 `packages/web-core/src/api/schema.d.ts`（`openapi-typescript`，需 web-core 内 TS 5.9.3 供生成器使用） |
 | `bun run verify:openapi` | 重新生成 OpenAPI 与前端类型客户端并 `git diff --exit-code`（CI 防漂移） |
-| `bun run dev:tenant` / `bun run dev:operator` | 前端本地 Vite 开发（8012 / 8011，`/api` 代理到 `VITE_API_PROXY_TARGET`，默认 `http://127.0.0.1:8010`） |
+| `bun run dev:storefront` / `bun run dev:tenant` / `bun run dev:operator` | 前端本地 Vite 开发（8013 / 8012 / 8011，`/api` 代理到 `VITE_API_PROXY_TARGET`，默认 `http://127.0.0.1:8010`） |
 | `bun run e2e:blackbox` | 对已部署本地栈（compose）跑 Playwright 黑盒测试；证据写入 `docs/adr/evidence/blackbox/` |
 | `bun run seed`（或 `bun run --cwd packages/effect-ts seed`） | 对 `DATABASE_URL`（Postgres 模式）或 `PGLITE_DATA_DIR`（PGlite 模式）先重放迁移，再幂等写入平台租户、平台管理员/客服 mock IdP 身份（密码 sha256）、默认 `platform_settings`（不覆盖已有修改）并补齐商户 `shop_profiles` |
 | `bun run --cwd packages/effect-ts dev` | 启动 API；PGlite 模式（无 `DATABASE_URL` 或 `DB_DRIVER=pglite`）使用 `.data/pglite` 持久化单连接（先 `seed` 一次），Postgres 模式保持 `app_user` + RLS 双连接 |
@@ -198,7 +203,7 @@ curl http://127.0.0.1:8080/health/ready
 - compose 端口被占用：改 `.env` 的 `FOX_API_PORT` / `FOX_OPERATOR_PORT` / `FOX_TENANT_PORT` / `FOX_POSTGRES_PORT`（或 `.env.example` 对应默认值），重新 `docker compose up -d`；e2e 可用 `E2E_API_URL` / `E2E_TENANT_URL` / `E2E_OPERATOR_URL` 指向改后的地址。
 - `api` 容器不 healthy：`docker compose logs api`。入口依次执行 `src/infra/db/migrate.ts` → `scripts/seed.ts` → `src/main.ts`；常见原因是 postgres 尚未 ready、`DATABASE_URL`/`APP_DATABASE_URL` 写错、或 `MERCHANT_OF_RECORD` 非法。
 - 前端打开但 `/api/*` 502：`api` 容器未 healthy 或 nginx 反代目标不是 `api:8080`（compose 网络内服务名）。`curl http://127.0.0.1:8010/health/ready` 与 `docker compose logs web-tenant web-operator` 定位。
-- 前端构建找不到 `tw-animate-css` / `@fontsource-variable/geist`：执行 `bun install`（两个前端各自声明了这两个依赖；Bun 隔离 node_modules 不会把 web-core 的依赖借给应用）。
+- 前端构建找不到 `tw-animate-css` / `@fontsource-variable/geist`：执行 `bun install`（三个前端各自声明了这两个依赖；Bun 隔离 node_modules 不会把 web-core 的依赖借给应用）。
 - e2e 报浏览器缺失：`bunx playwright install chromium`；截图/报告/下载文件位于 `docs/adr/evidence/blackbox/`（`screenshots/`、`html-report/`、`playwright-report.json`、`export/`）。若环境无法下载对应 Chromium 版本，可设置 `E2E_CHROMIUM_EXECUTABLE=<本机 chrome.exe 绝对路径>` 复用已有 Chromium（`playwright.config.ts` 仅在设置该变量时传 `launchOptions.executablePath`）。
 - 黑盒数据残留：e2e 每次使用随机后缀创建商户/商品/消费者，可重复运行；需要干净数据时按第 0 节重置卷。
 
