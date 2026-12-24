@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-24",
+  "measuredAt": "2026-12-24T07:40:50.818Z",
+  "bun": "1.4.5",
+  "checks": {
+    "effect-v4-sql-vitest5": {
+      "variant": "effect-v4-sql",
+      "tool": "vitest 5.1.2 + @effect/vitest 4.2.2",
+      "command": "bun run test",
+      "note": "package script: vitest run",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 5096.3,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v4-sql-vitest5.log",
+      "summaryLines": [
+        "RUN  v5.1.2 C:/Users/zcati/orca/workspaces/fox-mall/effect-phase0/experiments/e1-version-compat/variants/effect-v4-sql",
+        "Test Files  1 passed (1)",
+        "Tests  3 passed (3)",
+        "Start at  15:40:52",
+        "Duration  2.55s (import 90%, transform 7%, tests 2%, worker 1%)",
+        "$ vitest run"
+      ]
+    },
+    "effect-v4-sql-bun-test": {
+      "variant": "effect-v4-sql",
+      "tool": "bun test (Bun 1.4.5)",
+      "command": "bun test test/compat.test.ts",
+      "note": "same @effect/vitest test file executed by bun test",
+      "exitCode": 1,
+      "passed": false,
+      "durationMs": 1011.4,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v4-sql-bun-test.log",
+      "summaryLines": [
+        "bun test v1.4.5 (a7733435c)",
+        "test\\compat.test.ts:",
+        "# Unhandled error between tests",
+        "-------------------------------",
+        "SyntaxError: Export named 'assert' not found in module 'C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-phase0\\experiments\\e1-version-compat\\variants\\effect-v4-sql\\node_modules\\@effect\\vitest\\dist\\index.js'.",
+        "-------------------------------",
+        "0 pass",
+        "1 fail",
+        "1 error",
+        "Ran 1 test across 1 file. [789.00ms]"
+      ]
+    },
+    "effect-v4-drizzle-vitest5": {
+      "variant": "effect-v4-drizzle",
+      "tool": "vitest 5.1.2 + @effect/vitest 4.2.2",
+      "command": "bun run test",
+      "note": "package script: vitest run",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 4731.2,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v4-drizzle-vitest5.log",
+      "summaryLines": [
+        "RUN  v5.1.2 C:/Users/zcati/orca/workspaces/fox-mall/effect-phase0/experiments/e1-version-compat/variants/effect-v4-drizzle",
+        "Test Files  1 passed (1)",
+        "Tests  1 passed (1)",
+        "Start at  15:40:58",
+        "Duration  2.74s (import 84%, worker 10%, transform 4%, tests 2%)",
+        "$ vitest run"
+      ]
+    },
+    "effect-v4-drizzle-bun-test": {
+      "variant": "effect-v4-drizzle",
+      "tool": "bun test (Bun 1.4.5)",
+      "command": "bun test test/compat.test.ts",
+      "note": "same @effect/vitest test file executed by bun test",
+      "exitCode": 1,
+      "passed": false,
+      "durationMs": 386.5,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v4-drizzle-bun-test.log",
+      "summaryLines": [
+        "bun test v1.4.5 (a7733435c)",
+        "test\\compat.test.ts:",
+        "# Unhandled error between tests",
+        "-------------------------------",
+        "SyntaxError: Export named 'assert' not found in module 'C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-phase0\\experiments\\e1-version-compat\\variants\\effect-v4-drizzle\\node_modules\\@effect\\vitest\\dist\\index.js'.",
+        "-------------------------------",
+        "0 pass",
+        "1 fail",
+        "1 error",
+        "Ran 1 test across 1 file. [295.00ms]"
+      ]
+    },
+    "effect-v4-pglite-vitest5": {
+      "variant": "effect-v4-pglite",
+      "tool": "vitest 5.1.2 + @effect/vitest 4.2.2",
+      "command": "bun run test",
+      "note": "package script: vitest run",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 4360.6,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v4-pglite-vitest5.log",
+      "summaryLines": [
+        "RUN  v5.1.2 C:/Users/zcati/orca/workspaces/fox-mall/effect-phase0/experiments/e1-version-compat/variants/effect-v4-pglite",
+        "Test Files  1 passed (1)",
+        "Tests  1 passed (1)",
+        "Start at  15:41:03",
+        "Duration  2.31s (import 85%, transform 9%, tests 4%, worker 1%)",
+        "$ vitest run"
+      ]
+    },
+    "effect-v4-pglite-bun-test": {
+      "variant": "effect-v4-pglite",
+      "tool": "bun test (Bun 1.4.5)",
+      "command": "bun test test/compat.test.ts",
+      "note": "same @effect/vitest test file executed by bun test",
+      "exitCode": 1,
+      "passed": false,
+      "durationMs": 1100.7,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v4-pglite-bun-test.log",
+      "summaryLines": [
+        "bun test v1.4.5 (a7733435c)",
+        "test\\compat.test.ts:",
+        "# Unhandled error between tests",
+        "-------------------------------",
+        "SyntaxError: Export named 'assert' not found in module 'C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-phase0\\experiments\\e1-version-compat\\variants\\effect-v4-pglite\\node_modules\\@effect\\vitest\\dist\\index.js'.",
+        "-------------------------------",
+        "0 pass",
+        "1 fail",
+        "1 error",
+        "Ran 1 test across 1 file. [630.00ms]"
+      ]
+    },
+    "fastify-pg-vitest5": {
+      "variant": "fastify-pg",
+      "tool": "vitest 5.1.2",
+      "command": "bun run test",
+      "note": "package script: vitest run test/vitest.test.ts",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 5418.6,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-fastify-pg-vitest5.log",
+      "summaryLines": [
+        "RUN  v5.1.2 C:/Users/zcati/orca/workspaces/fox-mall/effect-phase0/experiments/e1-version-compat/variants/fastify-pg",
+        "Test Files  1 passed (1)",
+        "Tests  2 passed (2)",
+        "Start at  15:41:09",
+        "Duration  3.28s (tests 52%, import 43%, transform 4%, worker 1%)",
+        "$ vitest run test/vitest.test.ts"
+      ]
+    },
+    "fastify-pg-bun-test": {
+      "variant": "fastify-pg",
+      "tool": "bun test (Bun 1.4.5)",
+      "command": "bun test test/bun.test.ts",
+      "note": "package script: bun test test/bun.test.ts",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 2193.8,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-fastify-pg-bun-test.log",
+      "summaryLines": [
+        "bun test v1.4.5 (a7733435c)",
+        "1 pass",
+        "0 fail",
+        "2 expect() calls",
+        "Ran 1 test across 1 file. [2.03s]"
+      ]
+    },
+    "effect-v3-vitest4": {
+      "variant": "effect-v3",
+      "tool": "vitest 4.1.12 + @effect/vitest 0.30.1",
+      "command": "bun run test",
+      "note": "package script: vitest run (pinned per @effect/vitest 0.30.1 peer range ^3.2 || ^4.0.0)",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 6120.5,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v3-vitest4.log",
+      "summaryLines": [
+        "RUN  v4.1.12 C:/Users/zcati/orca/workspaces/fox-mall/effect-phase0/experiments/e1-version-compat/variants/effect-v3",
+        "Test Files  1 passed (1)",
+        "Tests  2 passed (2)",
+        "Start at  15:41:17",
+        "Duration  4.06s (transform 104ms, setup 0ms, import 3.07s, tests 114ms, environment 0ms)",
+        "$ vitest run"
+      ]
+    },
+    "effect-v3-vitest5-probe": {
+      "variant": "effect-v3",
+      "tool": "vitest 5.1.2 (bunx temporary) + @effect/vitest 0.30.1",
+      "command": "bun x vitest@5.1.2 run",
+      "note": "probe whether v3 @effect/vitest runs on repo-standard vitest 5.1.2 (outside declared peer range)",
+      "exitCode": 1,
+      "passed": false,
+      "durationMs": 5040.9,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v3-vitest5-probe.log",
+      "summaryLines": [
+        "RUN  v5.1.2 C:/Users/zcati/orca/workspaces/fox-mall/effect-phase0/experiments/e1-version-compat/variants/effect-v3",
+        "❯ test/compat.test.ts (0 test)",
+        "Test Files  1 failed (1)",
+        "Tests  no tests",
+        "Start at  15:41:22",
+        "Duration  3.50s (worker 96%, environment 4%)",
+        "⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "FAIL  test/compat.test.ts [ test/compat.test.ts ]",
+        "TypeError: Cannot read properties of undefined (reading 'config')",
+        "❯ test/compat.test.ts:5:1",
+        "3| import { CreateOrderPayload } from \"../src/domain.ts\"",
+        "4|",
+        "5| describe(\"effect-v3 schemas\", () => {",
+        "| ^"
+      ]
+    },
+    "effect-v3-bun-test": {
+      "variant": "effect-v3",
+      "tool": "bun test (Bun 1.4.5)",
+      "command": "bun test test/compat.test.ts",
+      "note": "same @effect/vitest test file executed by bun test",
+      "exitCode": 1,
+      "passed": false,
+      "durationMs": 740.1,
+      "logFile": "docs/adr/evidence/e1-version-compat/logs/test-effect-v3-bun-test.log",
+      "summaryLines": [
+        "bun test v1.4.5 (a7733435c)",
+        "test\\compat.test.ts:",
+        "# Unhandled error between tests",
+        "-------------------------------",
+        "SyntaxError: Export named 'assert' not found in module 'C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-phase0\\experiments\\e1-version-compat\\variants\\effect-v3\\node_modules\\@effect\\vitest\\dist\\esm\\index.js'.",
+        "-------------------------------",
+        "0 pass",
+        "1 fail",
+        "1 error",
+        "Ran 1 test across 1 file. [536.00ms]"
+      ]
+    }
+  }
+}
