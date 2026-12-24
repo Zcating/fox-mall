@@ -1,0 +1,11 @@
+command: bun run scripts/acceptance/inventory-concurrency.ts
+exitCode: 0
+--- stdout ---
+[inventory] provisioning merchant race-my1ciarea5el
+[inventory] stock before race: {"onHand":1,"reserved":0,"available":1}
+[inventory] registering 100 customers and preparing carts
+[inventory] prepared 100 carts; firing concurrent checkouts
+[inventory] checkout status counts: {"200":1,"422":99}
+ACCEPTANCE_RESULT inventory-concurrency {"scenario":"100 concurrent checkouts for last unit via HTTP","concurrency":100,"successes":1,"rejected":99,"statusCounts":{"200":1,"422":99},"stockBefore":{"onHand":1,"reserved":0,"available":1},"stockAfter":{"onHand":1,"reserved":1,"available":0},"negativeStock":false,"ordersCreated":1,"movementsCount":2,"invariantOk":true}
+
+--- stderr ---

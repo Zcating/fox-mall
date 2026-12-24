@@ -1,0 +1,175 @@
+{
+  "name": "cross-tenant-isolation",
+  "scenario": "cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP",
+  "casesTotal": 22,
+  "rejectedCount": 22,
+  "allRejected": true,
+  "cases": [
+    {
+      "case": "read_cross_tenant_order_by_id",
+      "method": "GET",
+      "path": "/merchant/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "list_cross_tenant_orders_via_header",
+      "method": "GET",
+      "path": "/merchant/orders",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "read_cross_tenant_product_by_id",
+      "method": "GET",
+      "path": "/merchant/products/f97cc50f-7a6a-4ca1-bf18-985ae42bfb4b",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "list_cross_tenant_products_via_header",
+      "method": "GET",
+      "path": "/merchant/products",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "submit_cross_tenant_product",
+      "method": "POST",
+      "path": "/merchant/products/f97cc50f-7a6a-4ca1-bf18-985ae42bfb4b/submit",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "create_product_in_tenant_b_via_header",
+      "method": "POST",
+      "path": "/merchant/products",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "add_sku_to_cross_tenant_product",
+      "method": "POST",
+      "path": "/merchant/products/f97cc50f-7a6a-4ca1-bf18-985ae42bfb4b/skus",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "receive_stock_into_cross_tenant_inventory",
+      "method": "POST",
+      "path": "/merchant/inventory/receive",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "list_cross_tenant_inventory_via_header",
+      "method": "GET",
+      "path": "/merchant/inventory",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "list_cross_tenant_reconciliation_runs_via_header",
+      "method": "GET",
+      "path": "/merchant/reconciliation/runs",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "read_cross_tenant_reconciliation_run_by_id",
+      "method": "GET",
+      "path": "/merchant/reconciliation/runs/32021d5a-aa86-41b8-9704-214fe6b26f08",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "list_cross_tenant_outbox_via_header",
+      "method": "GET",
+      "path": "/merchant/outbox",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "read_cross_tenant_config_via_header",
+      "method": "GET",
+      "path": "/merchant/config",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "write_cross_tenant_config_via_header",
+      "method": "PUT",
+      "path": "/merchant/config/commission_bps",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "export_cross_tenant_bundle_via_header",
+      "method": "GET",
+      "path": "/merchant/export?from=0&to=1798103752807",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "refund_cross_tenant_order",
+      "method": "POST",
+      "path": "/merchant/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c/refund",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "deliver_cross_tenant_order",
+      "method": "POST",
+      "path": "/merchant/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c/deliver",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "customer_read_cross_tenant_order_merchant_route",
+      "method": "GET",
+      "path": "/merchant/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "customer_read_cross_tenant_order_customer_route",
+      "method": "GET",
+      "path": "/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c",
+      "status": 404,
+      "rejected": true
+    },
+    {
+      "case": "merchant_admin_read_platform_audit_logs",
+      "method": "GET",
+      "path": "/platform/audit-logs?limit=10",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "support_run_platform_reconciliation_rbac_denied",
+      "method": "POST",
+      "path": "/platform/reconciliation/run",
+      "status": 403,
+      "rejected": true
+    },
+    {
+      "case": "support_provision_tenant_rbac_denied",
+      "method": "POST",
+      "path": "/platform/tenants",
+      "status": 403,
+      "rejected": true
+    }
+  ],
+  "crossTenantAllowed": false,
+  "leakChecks": 30,
+  "leaks": [],
+  "setup": {
+    "aTenantId": "a2fd9d8e-cdea-406b-8479-53686e92b566",
+    "bTenantId": "7b323e65-12eb-49f5-9eda-9848d163be4c",
+    "orderAId": "fd98a73f-afb3-4f01-8949-9d0bb0f0ad2b",
+    "orderBId": "026f88e2-d194-480b-a4e8-9f4e2b84511c",
+    "runAId": "47d88b10-a79f-4835-9a84-10aff1f21770",
+    "runBId": "32021d5a-aa86-41b8-9704-214fe6b26f08",
+    "businessDate": "2026-12-24"
+  }
+}

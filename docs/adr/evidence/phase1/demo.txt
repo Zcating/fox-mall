@@ -1,0 +1,53 @@
+infra: starting postgres container fox-mall-demo-17280-255cd8
+infra: postgres ready on 127.0.0.1:55936
+infra: [17:01:55.837] INFO (#2): seed: platform tenant + admin + support + 4 settings ready (migrations applied: 2)
+infra: server ready at http://127.0.0.1:55954
+
+[1/12] Platform admin login
+platform admin -> actor=platform-admin@foxmall.test roles=platform_admin tenant=platform
+
+[2/12] Merchant onboarding apply
+application cc13b99f-478f-4ec1-b8a5-244d5051a73d status=pending slug=demo-shop-7c2c8a
+
+[3/12] Platform approves merchant application
+platform pending applications -> 1 (includes cc13b99f-478f-4ec1-b8a5-244d5051a73d)
+approved application cc13b99f-478f-4ec1-b8a5-244d5051a73d -> tenant demo-shop-7c2c8a status=active
+
+[4/12] Merchant admin login + warehouse
+merchant admin -> actor=merchant-admin-7c2c8a@demo.test tenant=c600a7e1-208a-4832-9242-7f51afaf3571
+warehouse d784ddb3-ec0a-4b29-8c3c-44348f165866 code=WH-DEMO
+
+[5/12] Product + SKU + submit + platform review
+product d71aec98-d6dd-41c5-9596-96cdf96e6a08 sku 620bec53-81a7-4bef-9523-1aa97864c82b code=SKU-DEMO-7c2c8a priceCents=19900
+product submitted -> status=pending_review
+platform review -> status=approved
+
+[6/12] Merchant receives stock
+inventory -> onHand=20 available=20
+
+[7/12] Customer register + login
+customer registered -> actor=customer-7c2c8a@demo.test roles=customer
+customer login -> actor=customer-7c2c8a@demo.test roles=customer tenant=demo-shop-7c2c8a
+
+[8/12] Cart + checkout with WELCOME coupon
+cart 6773e6ab-e487-4b73-9547-dc132e63e4ab subtotalCents=39800
+order 2da3d7f9-9966-408d-83fd-54bc02a572a5 status=pending_payment subtotal=39800 discount=500 payable=39300
+
+[9/12] Payment + mock confirm + shipment + commission split
+payment 7f48da85-da6a-4bc1-854e-f3ceb6367ce9 status=initiated amountCents=39300 providerPaymentId=mockpay_7f48da85-da6a-4bc1-854e-f3ceb6367ce9
+mock confirm -> payment.status=captured outcomes=applied,applied,applied
+order status=fulfilling paidCents=39300 commissionCents=1965 receivableCents=37335 shipment=pending
+
+[10/12] Merchant delivers order
+order 2da3d7f9-9966-408d-83fd-54bc02a572a5 status=completed shipment=delivered
+
+[11/12] Full refund + inventory restock
+refund a6078d21-bf69-41bc-87a7-4bb89a4bd3ba status=succeeded amountCents=39300 order.status=refunded
+inventory after refund -> onHand=20 reserved=0 available=20
+
+[12/12] Daily reconciliation + settlement preview
+reconciliation run 227d2764-3005-45a2-ad6f-ae3b2e4beaa5 for 2026-12-24 status=matched exceptions=0
+reconciliation detail -> status=matched exceptionCount=0 channelNet=0 ledgerNet=0 ordersNet=0
+settlement preview -> cycle=T+1 next=2026-12-25 merchantNetCents=0 commissionCents=0 refundCents=39300
+
+demo ok: onboarding -> catalog -> cart/order -> payment -> commission split -> fulfillment -> full refund -> reconciliation matched

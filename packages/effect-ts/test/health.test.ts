@@ -3,8 +3,11 @@ import { Effect, Layer } from "effect"
 import { HttpRouter, HttpServer } from "effect/http"
 import { HttpApiTest } from "effect/http-api"
 import { Readiness } from "../src/application/Readiness.ts"
-import { Api, HealthHandlers } from "../src/transport/http/HealthApi.ts"
+import { appLayersFor } from "../src/infra/appLayers.ts"
+import { Api } from "../src/transport/http/Api.ts"
 import { HttpApiLive } from "../src/transport/http/HttpApp.ts"
+import { HealthHandlers } from "../src/transport/http/handlers/HealthHandlers.ts"
+import { TestAppConfigLive, TestDbLive } from "./support/testLayers.ts"
 
 const makeClient = HttpApiTest.groups(Api, ["health"])
 
@@ -50,7 +53,11 @@ layer(
 
 describe("http routes via web handler", () => {
   const web = HttpRouter.toWebHandler(
-    HttpApiLive.pipe(Layer.provide(Layer.merge(ReadinessReady, HttpServer.layerServices))),
+    HttpApiLive.pipe(
+      Layer.provideMerge(appLayersFor(TestDbLive)),
+      Layer.provide(TestAppConfigLive),
+      Layer.provide(HttpServer.layerServices)
+    ),
     { disableLogger: true }
   )
 

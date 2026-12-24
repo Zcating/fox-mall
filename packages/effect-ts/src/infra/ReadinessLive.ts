@@ -1,16 +1,15 @@
 import { Effect, Layer } from "effect"
-import { SqlClient } from "effect/sql"
 import { Readiness } from "../application/Readiness.ts"
-import { DatabaseLive } from "./db/Database.ts"
+import { PlatformDb } from "./db/Database.ts"
 
 export const ReadinessLive = Layer.effect(
   Readiness,
   Effect.gen(function*() {
-    const sql = yield* SqlClient.SqlClient
+    const db = yield* PlatformDb
 
     const check = Effect.fn("Readiness.check")(function*() {
       yield* Effect.annotateCurrentSpan({ "db.system": "postgresql" })
-      return yield* sql<{ readonly ok: number }>`SELECT 1 AS ok`.pipe(
+      return yield* db.sql`SELECT 1 AS ok`.pipe(
         Effect.match({
           onFailure: () => ({ status: "not_ready" as const, database: false }),
           onSuccess: () => ({ status: "ready" as const, database: true })
@@ -20,4 +19,4 @@ export const ReadinessLive = Layer.effect(
 
     return Readiness.of({ check })
   })
-).pipe(Layer.provide(DatabaseLive))
+)

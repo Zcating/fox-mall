@@ -51,3 +51,28 @@ _Avoid_: 店主、selller admin
 
 **Merchant of Record**:
 法律上向消费者收款的一方：平台（平台收款再分账）或商户（商户直收）。差异见 `docs/choices-for-owner.md`。
+
+**RLS（Row-Level Security，行级安全）**:
+Postgres 行级策略；Phase 1 对全部租户表启用 `ENABLE` + `FORCE ROW LEVEL SECURITY`，应用角色通过事务内 `set_config('app.tenant_id', ..., true)` 声明当前租户。
+
+**Schema / 迁移（Migration）**:
+`packages/effect-ts/migrations/<id>_<name>.ts` 中的 DDL 步骤，启动或 `migrate` 时按 id 重放，已应用则跳过。
+
+**Effective Config（有效配置）**:
+平台默认 ← 平台覆盖 ← 商户覆盖合并后的配置；键包括 `commission_bps`、`settlement_cycle`、`refund_policy`、`coupon_rules`。
+
+**Settlement Preview（结算预览）**:
+按结算周期从对账区间账本汇总推导出的应结金额与日期，不产生资金移动。
+
+**Reconciliation Exception（对账异常）**:
+日终对账中渠道净额、账本净额、订单净额不一致（或缺单/多单）时进入异常队列的记录，等待人工核对。
+
+**Dead Letter（死信）**:
+outbox 事件在最大尝试次数后仍投递失败的状态；平台管理员可 redrive 重放。
+
+**Readiness（就绪探针）**:
+`GET /health/ready` 检查数据库连通与迁移状态；未就绪返回 503。`GET /health/live` 仅检查进程存活。
+
+**Idempotency Key（幂等键）**:
+客户端或事件携带的唯一键；写入以唯一约束/查重保证重复请求返回一致结果，冲突时明确报错（如 `IdempotencyConflictError`）。
+

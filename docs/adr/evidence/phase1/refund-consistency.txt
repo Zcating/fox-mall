@@ -1,0 +1,12 @@
+command: bun run scripts/acceptance/refund-consistency.ts
+exitCode: 0
+--- stdout ---
+=== refund-consistency: initial stock after 3 captured orders ===
+=== refund-consistency: C timeout refund blocked before deadline ===
+=== refund-consistency: A full refund restocks and reverses ledger ===
+=== refund-consistency: B partial refunds then full refund ===
+=== refund-consistency: C timeout refund succeeds after deadline ===
+=== refund-consistency: final aggregate ledger and channel checks ===
+ACCEPTANCE_RESULT refund-consistency {"ordersTested":3,"fullRefund":{"orderId":"abf2ebd2-e3c3-4d45-a7c5-dec42c44bd8e","refundId":"3daf95e5-6c0c-41d8-99c2-bbf0daab384f","amountCents":5000,"commissionReversalCents":250,"receivableReversalCents":4750,"orderStatus":"refunded","restocked":true,"channelNetCents":0,"ledgerNetCents":0},"partialRefunds":{"orderId":"22450f2b-f373-4345-918f-2f6f60bdb163","count":2,"amountsCents":[1000,1000],"commissionReversalsCents":[50,50],"receivableReversalsCents":[950,950],"cumulativeRefundedCents":2000,"cumulativeCommissionCents":100,"cumulativeReceivableCents":1900,"noRestockOnPartial":true,"finalFullRefundAmountCents":3000,"finalOrderStatus":"refunded"},"timeoutRefund":{"orderId":"ccd956ef-f978-49c8-8f93-2d0ef0d2d9f4","blockedBeforeDeadline":true,"blockedStatus":422,"succeededAfterDeadline":true,"refundAmountCents":5000,"orderStatus":"refunded"},"stockTimeline":[{"step":"after 3 captured orders","onHand":7,"reserved":0,"available":7},{"step":"after C timeout rejected","onHand":7,"reserved":0,"available":7},{"step":"after A full refund","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 1","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 2","onHand":8,"reserved":0,"available":8},{"step":"after B full refund","onHand":9,"reserved":0,"available":9},{"step":"after C timeout refund","onHand":10,"reserved":0,"available":10}],"ledgerBalanced":true,"channelNetZeroForRefundedOrders":true,"inventoryRestored":true,"accountTotals":{"platformCommissionNet":0,"merchantReceivableNet":0,"userPaymentNet":15000,"refundBalanceSigned":-15000,"refundCredits":15000,"totalDebit":30000,"totalCredit":30000},"totalRefundedCents":15000,"violations":0}
+
+--- stderr ---

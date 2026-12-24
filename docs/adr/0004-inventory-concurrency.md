@@ -111,3 +111,11 @@
 - **从 C 换回 A（悲观锁）**：需要单事务原子锁多行/多 SKU/多仓（按固定顺序加锁防死锁）；或业务要求请求排队等待而非直接失败；或低争用且不想承担预占表/清理/迁移复杂度；或唯一索引冲突等待导致输家延迟被赢家长事务拖高且不可接受。注意高争用下 A 的 p95 随并发上升（本实验 624.256 ms）。
 - **从 C/A 换 B（乐观版本号）**：争用低（冲突率远低于本实验的 99/100）、读多写少、希望避免行锁与长事务，并愿意实现带抖动/退避的有限重试与幂等 `request_id`；若冲突重试率升高或开始出现重试耗尽，应换回 A 或 C。
 - **扩展 C 或换其他方案**：库存单位数 >1 时，把 C 扩展为槽位/分片模型；若单行/单索引热点超出单 Postgres 的承受能力，或出现多仓、分库分表、跨地域等新约束，再评估数据库条件扣减单语句、按库存分片、队列串行化等方案，并用同一 E3 方法重新实测后另开 ADR。
+
+## 实施后修订（Phase 1）
+
+- 结论不变：高争用最后一件仍以 C 的 fail-fast 思路为目标；Phase 1 采用本 ADR「推荐」中明确允许的**保底策略 A（事务内固定顺序 `FOR UPDATE` 行锁 + 条件扣减 + `CHECK (available >= 0)`）**。
+- 采用 A 的原因：Phase 1 通用下单需要支持多 SKU、多件数、多仓库合并扣减（预占表 `inventory_reservations` 记录 `sku_id + warehouse_id + quantity`），C 的 `UNIQUE (sku_id) WHERE status IN ('active','confirmed')` 单活跃预占模型无法表达多单位/多仓。
+- 实现事实：`packages/effect-ts/src/infra/repos/catalog.ts` 与 `src/infra/catalog.ts` 在下单事务内按 `(sku_id, warehouse_id)` 排序 `SELECT ... FOR UPDATE`，检查 `available - reserved >= quantity` 后条件扣减并写入 `inventory_movements`；库存不足返回 `InsufficientStockError`（由订单用例映射为售罄/拒绝下单）。
+- 证据：Phase 1 验收脚本 `scripts/acceptance/inventory-concurrency.ts` 在真实 Postgres + 真实 HTTP API 上以 100 并发抢最后 1 件：HTTP 200×1、422×99，恰好 1 单成功、0 超卖、库存 `onHand=1, reserved=1, available=0`（非负），库存流水无负值；结构化结果与原始输出归档于 `docs/adr/evidence/phase1/inventory-concurrency.json` 与 `inventory-concurrency.txt`（汇总见 `docs/adr/evidence/phase1/summary.md`）。
+- 何时回到 C：若产品接受 fail-fast 且只需单 SKU 单件高争用，或引入槽位/分片模型后按本 ADR 方法重新实测。

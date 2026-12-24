@@ -1,0 +1,12 @@
+command: bun run scripts/acceptance/payment-callback.ts
+exitCode: 0
+--- stdout ---
+[payment-callback] provisioning merchant paycb-my1cik0mcnaq
+[payment-callback] order=e42560c5-f13d-4496-8d25-a71481495aae payment=bf785f49-eed1-49a4-82b6-1ad1b94feb07 amount=10000
+[payment-callback] sending bad-signature and missing-signature callbacks
+[payment-callback] building 100 shuffled duplicate/out-of-order callback deliveries
+[payment-callback] delivery status counts: {"200":100}
+[payment-callback] outcomes: {"applied":3,"duplicate":97}
+ACCEPTANCE_RESULT payment-callback {"scenario":"100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP","callbackDeliveries":100,"badSignatureRejected":true,"missingSignatureRejected":true,"badSignatureStatus":422,"missingSignatureStatus":422,"allAccepted":true,"deliveryStatusCounts":{"200":100},"outcomes":{"applied":3,"duplicate":97},"appliedEvents":3,"ledgerPostings":1,"ledgerBalanced":true,"amountCents":10000,"commissionCents":500,"receivableCents":9500,"shipmentCount":1,"channelPaymentTxns":1,"orderStatus":"fulfilling","paymentStatus":"captured"}
+
+--- stderr ---

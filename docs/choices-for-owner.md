@@ -6,6 +6,7 @@
 ## 1. 是否做前端与视觉设计
 
 - 现状（owner 2026-12-24 指定）：本轮做两个可运行前端骨架 + 最小业务页（登录、商品/订单列表、商户审核、对账），不做视觉设计；保留原登录封面。
+- 当前 Phase 1 后端交付：`packages/effect-ts` 提供 OpenAPI（`docs/openapi.json`）与类型化客户端指引（见 `README.md`），前端由后续 worker 实现。
 - 待 owner 决定：后续是否投入完整前端与视觉设计、页面范围与优先级。
 - 占位：无（前端按最小业务页交付）。
 
@@ -13,24 +14,40 @@
 
 - 现状：只做支付适配器接口 + mock/沙箱实现；不接真实渠道。
 - 待 owner 决定：微信支付 / 支付宝 / Stripe 等；商户进件模式；手续费承担方；结算币种与周期。
-- 占位：`packages/effect-ts` 内 mock/sandbox 支付适配器，配置项 `PAYMENT_PROVIDER=mock`；真实渠道实现预留适配器接口。
+- 占位：`packages/effect-ts` 内 mock/sandbox 支付适配器，配置项 `PAYMENT_PROVIDER=mock`；真实渠道实现预留适配器接口（`PaymentGateway` / `MockPaymentChannel`，`src/application/orders.ts`）。
+- 改哪里：新增 `PaymentGateway` 的渠道实现并在 `src/infra/appLayers.ts` 替换 `MockPaymentsLive`；回调仍走 `POST /payments/webhook` 与同一状态机，不改订单/账本状态机。
 
 ## 3. 佣金比例、结算周期、退款政策、优惠券规则
 
 - 现状：全部配置化（DB 配置 + 管理 API），改配置不改代码；默认值只用于演示。
+- 当前占位（`DEFAULT_CONFIG`，`src/domain/config.ts`）：
+  - `commission_bps = 500`（5% 平台佣金；有效范围 0–10000，按 `floor(amount * bps / 10000)` 计）
+  - `settlement_cycle = T+1`（可选 `T+0` / `T+1` / `weekly`；仅影响对账结算预览日期）
+  - `refund_policy = { allowPartialRefund: true, restockOnFullRefund: true, restockOnPartialRefund: false, fulfillmentTimeoutSeconds: 86400, paymentTimeoutSeconds: 1800 }`
+  - `coupon_rules = { enabled: true, coupons: [{ code: "WELCOME", minSubtotalCents: 5000, discountCents: 500, validUntilMs: <默认有效期末尾 2027-01-01> }] }`
+- 配置层级：平台默认（`platform_settings`）+ 商户级覆盖（`tenant_settings`），有效值 = 默认 ← 平台覆盖 ← 商户覆盖；商户可读取本租户有效配置，平台管理员可读写默认值并可查看任意商户。
+- API：`GET/PUT /platform/config`、`GET /platform/config?tenantId=`（平台）；`GET/PUT/DELETE /merchant/config`（商户管理员）。每次配置变更写审计。
 - 待 owner 决定：各类目佣金、结算周期（T+0/T+1/周结…）、退款政策（全额/部分/超时/谁承担费用）、优惠券规则（叠加、门槛、有效期）。
-- 占位：平台默认配置 + 商户级覆盖；优惠券只留规则引擎入口与占位规则。
+- 改哪里：默认值改 `DEFAULT_CONFIG`，线上值通过配置 API / `seed` 写入；优惠券只支持单张规则匹配（`coupon_rules`），叠加/多张需扩展 `src/domain/orders.ts` 的折扣计算。
 
 ## 4. 部署目标
 
-- 现状：只做本地 docker compose 部署（本地演示 + 黑盒测试）。
+- 现状：只做本地 docker 部署（本地演示 + 黑盒测试）；无 `compose.yaml`、无 K8s/云清单。
 - 待 owner 决定：云 / 自建 / K8s；托管 Postgres 与对象存储；GitHub Actions 之外的发布方式。
-- 占位：`compose.yaml` + `.env.example`；无 K8s/云清单。
+- 占位：`.env.example` + `docs/runbook.md`；无 K8s/云清单。
+- 改哪里：新增 `compose.yaml` / 部署清单；应用只需 `DATABASE_URL`、`APP_DATABASE_URL` 与 `.env.example` 中其余变量。
 
 ## 5. 谁做 Merchant of Record（平台收钱再分账 vs 商户直收）
 
-- 现状：切片默认按「平台收钱再分账」占位跑通（`MERCHANT_OF_RECORD=platform`），账本账户：用户支付 / 平台佣金 / 商户应收 / 退款。
+- 现状：Phase 1 仅按「平台收钱再分账」占位跑通（`MERCHANT_OF_RECORD=platform`）；账本账户：`user_payment` / `platform_commission` / `merchant_receivable` / `refund`；`MERCHANT_OF_RECORD=merchant` 目前会启动失败并给出明确提示（未实现，避免静默错账）。
 - 待 owner 决定：选哪种模式；切换方式按配置 + 支付适配器，不改核心状态机。
+- 若选商户直收（Merchant MoR），对当前实现的影响：
+  - 支付适配器：每商户独立进件/凭证/回调路由（回调需按 channel + merchant 定位密钥），`PaymentGateway` 需增加商户级配置来源。
+  - 账本：收款进入商户自有账户，平台只记佣金应收；需新增账户（如 `merchant_payment` / `platform_commission_receivable`）并改 `LedgerService.postPayment`/`refundReversal` 的过账模板。
+  - 分账与结算：平台不再代收代付，结算预览与对账范围改为「单商户渠道流水 ↔ 商户账本 ↔ 订单净额」，平台只对佣金对账。
+  - 订单：跨商户购物车需按商户拆单支付（当前单订单单支付）。
+  - 合规/运营：拒付与收款合规责任转移到商户，平台端审核需增加商户支付资质（进件）字段。
+  - 状态机（订单/支付/退款/outbox）不变，改动集中在渠道适配器、账本模板与对账口径。
 
 | 维度 | 平台收钱再分账（Platform MoR） | 商户直收（Merchant MoR） |
 |---|---|---|
@@ -45,5 +62,3 @@
 | 账本主账户 | 用户支付 / 平台佣金 / 商户应收 / 退款 | 商户收款 / 平台佣金应收 / 退款 |
 | 跨商户订单 | 单次支付由平台统一收款后分账 | 需按商户拆单支付 |
 | 实施复杂度 | 高（分账、结算、余额、提现） | 中（商户进件与凭证管理） |
-
-_（最终版由 Phase 1 交付时补全差异细节与对实现的影响。）_

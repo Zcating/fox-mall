@@ -1,0 +1,10 @@
+command: bun run scripts/acceptance/ledger-property.ts
+exitCode: 0
+--- stdout ---
+=== ledger-property: pure conversation property over randomized operations ===
+pure property complete: ops=120000 orders=17689 payments=17689 refunds=102311 checks=4972027
+=== ledger-property: real-stack payment/refund reconciliation parity ===
+real-stack reconciliation parity complete
+ACCEPTANCE_RESULT ledger-property {"randomOps":120000,"simulatedOrders":17689,"simulatedPayments":17689,"simulatedRefunds":102311,"conservationChecks":4972027,"violations":0,"reconciliation":{"status":"matched","exceptions":0,"channelNetCents":9000,"ledgerNetCents":9000,"ordersNetCents":9000,"settlement":{"settlementCycle":"T+1","businessDate":"2026-12-24","nextSettlementDate":"2026-12-25","merchantNetCents":8550,"commissionCents":450,"refundCents":6000}}}
+
+--- stderr ---
