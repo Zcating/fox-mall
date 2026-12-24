@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-24T07:31:09.858Z",
+  "appMethod": "OmissionService.listRecentWithoutTenantFilter(limit)",
+  "sql": "SELECT id, tenant_id, customer_id, order_no, contact_email, status, amount_cents, created_at FROM orders ORDER BY id DESC LIMIT 50",
+  "invokedAsTenant": "tenant-a",
+  "limit": 50,
+  "rls": {
+    "returned": 50,
+    "actorRows": 50,
+    "foreignRows": 0,
+    "firstIds": [
+      100000,
+      99999,
+      99998
+    ]
+  },
+  "app": {
+    "returned": 50,
+    "actorRows": 0,
+    "foreignRows": 50,
+    "firstIds": [
+      200000,
+      199999,
+      199998
+    ]
+  },
+  "conclusion": "same unfiltered repository query leaks tenant-b rows in app-layer scheme when one WHERE is forgotten; RLS still restricts rows to tenant-a"
+}

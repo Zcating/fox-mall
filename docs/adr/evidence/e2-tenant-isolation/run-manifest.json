@@ -1,0 +1,390 @@
+{
+  "experiment": "E2 tenant isolation",
+  "startedAt": "2026-12-24T07:29:33.680Z",
+  "finishedAt": "2026-12-24T07:31:10.913Z",
+  "recordedDate": "2026-12-24",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "osVersion": "Windows 11 Home",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "logicalCores": 12,
+    "totalMemoryBytes": 34180374528,
+    "totalMemoryGiB": 31.83,
+    "bunVersion": "1.4.5",
+    "nodeVersion": "v26.3.0",
+    "nodeCliVersion": "v26.15.1",
+    "dockerVersion": "Docker version 29.1.2, build 890dcca",
+    "runtimeVersions": {
+      "node": "26.3.0",
+      "bun": "1.4.5",
+      "boringssl": "fe703e9faa3bfd22b04eb192066856557b7e015c",
+      "openssl": "1.1.0",
+      "llhttp": "9.4.4",
+      "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+      "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+      "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+      "uwebsockets": "a7733435cf40429e3b35c36072769df2052b80f1",
+      "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+      "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+      "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+      "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+      "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+      "ares": "0b88066f79ac9745d6819899f1794df91b73c873",
+      "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+      "usockets": "a7733435cf40429e3b35c36072769df2052b80f1",
+      "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+      "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "v8": "14.6.202.34-node.20",
+      "uv": "1.51.1-dev",
+      "napi": "10",
+      "icu": "78.3",
+      "unicode": "17.0",
+      "sqlite": "3.54.1",
+      "typescript": "7.0.2",
+      "modules": "147"
+    }
+  },
+  "postgres": {
+    "image": "postgres:16.13-alpine",
+    "imageId": "sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50",
+    "containerName": "fox-mall-e2-tenant-my18r16w-27692",
+    "mappedHost": "127.0.0.1",
+    "mappedPort": 53367,
+    "version": "PostgreSQL 16.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "label": "fox-mall.e2.tenant-isolation=1",
+    "appRole": "app_user",
+    "appPassword": "app_user_pw",
+    "adminConnections": {
+      "postgres": "postgres://postgres:postgres@127.0.0.1:53367/postgres",
+      "e2_rls": "postgres://postgres:postgres@127.0.0.1:53367/e2_rls",
+      "e2_app": "postgres://postgres:postgres@127.0.0.1:53367/e2_app"
+    },
+    "appConnections": {
+      "e2_rls": "postgres://app_user:app_user_pw@127.0.0.1:53367/e2_rls",
+      "e2_app": "postgres://app_user:app_user_pw@127.0.0.1:53367/e2_app"
+    }
+  },
+  "clusterBootstrapMs": 159.48320000000058,
+  "seed": {
+    "method": "set-based INSERT ... SELECT FROM generate_series; tables created without PK/identity, PK/identity/indexes added after seed, then ANALYZE, then grants (and RLS policies only in e2_rls)",
+    "rowsPerDatabase": {
+      "orders": 200000,
+      "ordersPerTenant": 100000,
+      "customers": 2000,
+      "customersPerTenant": 1000
+    },
+    "databases": [
+      {
+        "database": "e2_rls",
+        "rlsEnabled": true,
+        "timingsMs": {
+          "schemaMs": 74.72019999999975,
+          "seedCustomersMs": 9.664099999999962,
+          "seedOrdersMs": 631.1192000000001,
+          "constraintsAndIndexesMs": 654.2442000000001,
+          "analyzeMs": 138.10129999999936,
+          "grantsMs": 3.3802999999998065,
+          "rlsMs": 2.8760999999994965,
+          "totalSqlMs": 1514.2514
+        },
+        "seedWallMs": 1514.7179999999998,
+        "baseline": {
+          "tenants": [
+            {
+              "tenantId": "tenant-a",
+              "orderCount": 100000,
+              "orderAmountSum": 2509950000,
+              "customerCount": 1000
+            },
+            {
+              "tenantId": "tenant-b",
+              "orderCount": 100000,
+              "orderAmountSum": 2519950000,
+              "customerCount": 1000
+            }
+          ],
+          "totalOrders": 200000,
+          "totalAmount": 5029900000,
+          "totalCustomers": 2000
+        }
+      },
+      {
+        "database": "e2_app",
+        "rlsEnabled": false,
+        "timingsMs": {
+          "schemaMs": 39.840400000000045,
+          "seedCustomersMs": 10.679600000000391,
+          "seedOrdersMs": 614.1741999999995,
+          "constraintsAndIndexesMs": 539.4123999999993,
+          "analyzeMs": 166.42849999999999,
+          "grantsMs": 2.8926000000001295,
+          "rlsMs": 0.007000000000516593,
+          "totalSqlMs": 1373.5157
+        },
+        "seedWallMs": 1373.5365999999995,
+        "baseline": {
+          "tenants": [
+            {
+              "tenantId": "tenant-a",
+              "orderCount": 100000,
+              "orderAmountSum": 2509950000,
+              "customerCount": 1000
+            },
+            {
+              "tenantId": "tenant-b",
+              "orderCount": 100000,
+              "orderAmountSum": 2519950000,
+              "customerCount": 1000
+            }
+          ],
+          "totalOrders": 200000,
+          "totalAmount": 5029900000,
+          "totalCustomers": 2000
+        }
+      }
+    ]
+  },
+  "roleVerification": {
+    "rls": {
+      "database": "e2_rls",
+      "currentUser": "app_user",
+      "isSuperuser": false,
+      "bypassRls": false,
+      "ordersOwner": "postgres",
+      "ordersRlsEnabled": true,
+      "ordersRlsForced": true,
+      "customersRlsEnabled": true,
+      "customersRlsForced": true,
+      "ordersPolicies": "{orders_tenant_isolation}",
+      "customersPolicies": "{customers_tenant_isolation}"
+    },
+    "app": {
+      "database": "e2_app",
+      "currentUser": "app_user",
+      "isSuperuser": false,
+      "bypassRls": false,
+      "ordersOwner": "postgres",
+      "ordersRlsEnabled": false,
+      "ordersRlsForced": false,
+      "customersRlsEnabled": false,
+      "customersRlsForced": false,
+      "ordersPolicies": "{}",
+      "customersPolicies": "{}"
+    }
+  },
+  "privilegeMatrix": {
+    "durationMs": 3913.7268999999997,
+    "caseIds": [
+      "read_by_id_foreign",
+      "control_read_own",
+      "list_no_filter_relies_on_mechanism",
+      "list_forged_tenant_param",
+      "pagination_order_by_foreign_cursor",
+      "aggregate_count_sum_unfiltered",
+      "aggregate_forged_tenant_filter",
+      "join_customers_cross_tenant_leak",
+      "update_by_id_foreign",
+      "delete_by_id_foreign",
+      "insert_forged_tenant_id",
+      "update_own_row_change_tenant_id",
+      "upsert_foreign_id",
+      "batch_update_id_in_foreign",
+      "batch_delete_id_in_foreign",
+      "pool_reuse_session_residue"
+    ],
+    "summary": {
+      "totalCasesIncludingControl": 16,
+      "attackCases": 15,
+      "rls": {
+        "blocked": 16,
+        "leaked": 0,
+        "leakedCaseIds": []
+      },
+      "app": {
+        "blocked": 16,
+        "leaked": 0,
+        "leakedCaseIds": []
+      }
+    }
+  },
+  "omissionDemo": {
+    "appMethod": "OmissionService.listRecentWithoutTenantFilter(limit)",
+    "sql": "SELECT id, tenant_id, customer_id, order_no, contact_email, status, amount_cents, created_at FROM orders ORDER BY id DESC LIMIT 50",
+    "invokedAsTenant": "tenant-a",
+    "limit": 50,
+    "rls": {
+      "returned": 50,
+      "actorRows": 50,
+      "foreignRows": 0,
+      "firstIds": [
+        100000,
+        99999,
+        99998
+      ]
+    },
+    "app": {
+      "returned": 50,
+      "actorRows": 0,
+      "foreignRows": 50,
+      "firstIds": [
+        200000,
+        199999,
+        199998
+      ]
+    },
+    "conclusion": "same unfiltered repository query leaks tenant-b rows in app-layer scheme when one WHERE is forgotten; RLS still restricts rows to tenant-a"
+  },
+  "benchmark": {
+    "durationMs": 84845.0198,
+    "config": {
+      "warmupPerQueryPerScheme": 100,
+      "samplesPerQueryPerScheme": 1000,
+      "seed": 20261224,
+      "percentileMethod": "nearest-rank: sort ascending, index = ceil(p/100 * n) - 1; warmup per query per scheme then interleaved measurement with alternating scheme order"
+    },
+    "summaries": [
+      {
+        "query": "point_read_by_id",
+        "scheme": "rls",
+        "samples": 1000,
+        "minMs": 1.9618,
+        "p50Ms": 3.9472,
+        "p95Ms": 8.0436,
+        "p99Ms": 13.0985,
+        "maxMs": 25.6324,
+        "meanMs": 4.3673
+      },
+      {
+        "query": "point_read_by_id",
+        "scheme": "app",
+        "samples": 1000,
+        "minMs": 0.6552,
+        "p50Ms": 1.4584,
+        "p95Ms": 2.8189,
+        "p99Ms": 5.8308,
+        "maxMs": 12.8387,
+        "meanMs": 1.6114
+      },
+      {
+        "query": "list_page_20",
+        "scheme": "rls",
+        "samples": 1000,
+        "minMs": 1.7563,
+        "p50Ms": 3.2571,
+        "p95Ms": 5.5638,
+        "p99Ms": 9.7295,
+        "maxMs": 37.5736,
+        "meanMs": 3.5393
+      },
+      {
+        "query": "list_page_20",
+        "scheme": "app",
+        "samples": 1000,
+        "minMs": 0.6127,
+        "p50Ms": 1.2279,
+        "p95Ms": 2.1298,
+        "p99Ms": 3.6695,
+        "maxMs": 7.0051,
+        "meanMs": 1.3365
+      },
+      {
+        "query": "aggregate_count_sum",
+        "scheme": "rls",
+        "samples": 1000,
+        "minMs": 20.6434,
+        "p50Ms": 35.0168,
+        "p95Ms": 74.179,
+        "p99Ms": 94.1018,
+        "maxMs": 139.4727,
+        "meanMs": 40.4987
+      },
+      {
+        "query": "aggregate_count_sum",
+        "scheme": "app",
+        "samples": 1000,
+        "minMs": 13.0121,
+        "p50Ms": 22.2693,
+        "p95Ms": 43.1308,
+        "p99Ms": 55.0081,
+        "maxMs": 76.7245,
+        "meanMs": 24.7197
+      }
+    ],
+    "verification": {
+      "pointReadMatch": true,
+      "pointReadDetail": "id=50000/50000 tenant=tenant-a/tenant-a amount=100/100",
+      "listRowsMatch": true,
+      "listDetail": "rlsCount=20 appCount=20 rlsFirst=501 appFirst=501 idsEqual=true",
+      "aggregateMatch": true,
+      "aggregateDetail": "rls={count:100000,sum:2509950000,tenants:tenant-a..tenant-a} app={count:100000,sum:2509950000,tenants:tenant-a..tenant-a} expected={count:100000,sum:2509950000}",
+      "expectedA": {
+        "orderCount": 100000,
+        "orderAmountSum": 2509950000,
+        "customerCount": 1000
+      }
+    },
+    "rawSamplesFile": "benchmark-samples.csv",
+    "rawSamplesCount": 6000
+  },
+  "baselineAfterMatrix": {
+    "rls": {
+      "tenants": [
+        {
+          "tenantId": "tenant-a",
+          "orderCount": 100000,
+          "orderAmountSum": 2509950000,
+          "customerCount": 1000
+        },
+        {
+          "tenantId": "tenant-b",
+          "orderCount": 100000,
+          "orderAmountSum": 2519950000,
+          "customerCount": 1000
+        }
+      ],
+      "totalOrders": 200000,
+      "totalAmount": 5029900000,
+      "totalCustomers": 2000
+    },
+    "app": {
+      "tenants": [
+        {
+          "tenantId": "tenant-a",
+          "orderCount": 100000,
+          "orderAmountSum": 2509950000,
+          "customerCount": 1000
+        },
+        {
+          "tenantId": "tenant-b",
+          "orderCount": 100000,
+          "orderAmountSum": 2519950000,
+          "customerCount": 1000
+        }
+      ],
+      "totalOrders": 200000,
+      "totalAmount": 5029900000,
+      "totalCustomers": 2000
+    }
+  },
+  "baselineRestored": true,
+  "cleanup": {
+    "containerName": "fox-mall-e2-tenant-my18r16w-27692",
+    "removed": true,
+    "remaining": "",
+    "error": null
+  },
+  "disposalErrors": [],
+  "runLogFile": "run.log",
+  "evidenceFiles": [
+    "run-manifest.json",
+    "run.log",
+    "privilege-matrix.json",
+    "privilege-matrix.csv",
+    "omission-demo.json",
+    "benchmark-summary.json",
+    "benchmark-samples.csv"
+  ]
+}
