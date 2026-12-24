@@ -1,17 +1,34 @@
 import { Navigate, Outlet, createRootRoute, createRoute, createRouter } from "@tanstack/react-router"
 import { AppShell, RequireAuth, type ShellNavItem } from "@fox-mall/web-core"
-import { Building2, ListChecks, Package, Scale } from "lucide-react"
+import {
+  Banknote,
+  Building2,
+  FolderTree,
+  Landmark,
+  LayoutGrid,
+  ListChecks,
+  Package,
+  Scale
+} from "lucide-react"
+import { CategoriesPage } from "./pages/categories"
+import { ContentPage } from "./pages/content"
 import { LoginPage } from "./pages/login"
 import { MerchantsPage } from "./pages/merchants"
 import { OnboardingPage } from "./pages/onboarding"
 import { ProductsPage } from "./pages/products"
 import { ReconciliationPage } from "./pages/reconciliation"
+import { SettlementsPage } from "./pages/settlements"
+import { WithdrawalsPage } from "./pages/withdrawals"
 
 const NAV: ReadonlyArray<ShellNavItem> = [
   { to: "/onboarding", label: "入驻审核", icon: ListChecks },
   { to: "/merchants", label: "商户与配置", icon: Building2 },
   { to: "/products", label: "商品审核", icon: Package },
-  { to: "/reconciliation", label: "对账与导出", icon: Scale }
+  { to: "/reconciliation", label: "对账与导出", icon: Scale },
+  { to: "/categories", label: "类目管理", icon: FolderTree },
+  { to: "/content", label: "运营位管理", icon: LayoutGrid },
+  { to: "/settlements", label: "结算管理", icon: Landmark },
+  { to: "/withdrawals", label: "提现管理", icon: Banknote }
 ]
 
 const OperatorLayout = () => (
@@ -66,9 +83,43 @@ const reconciliationRoute = createRoute({
   component: ReconciliationPage
 })
 
+const categoriesRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/categories",
+  component: CategoriesPage
+})
+
+const contentRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/content",
+  component: ContentPage
+})
+
+const settlementsRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/settlements",
+  component: SettlementsPage
+})
+
+const withdrawalsRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/withdrawals",
+  component: WithdrawalsPage
+})
+
 const routeTree = rootRoute.addChildren([
   loginRoute,
-  appRoute.addChildren([indexRoute, onboardingRoute, merchantsRoute, productsRoute, reconciliationRoute])
+  appRoute.addChildren([
+    indexRoute,
+    onboardingRoute,
+    merchantsRoute,
+    productsRoute,
+    reconciliationRoute,
+    categoriesRoute,
+    contentRoute,
+    settlementsRoute,
+    withdrawalsRoute
+  ])
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: "intent" })

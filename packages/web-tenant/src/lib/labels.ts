@@ -1,4 +1,13 @@
-import type { BadgeProps, Order, ProductWithSkus, Refund, Role } from "@fox-mall/web-core"
+import type {
+  BadgeProps,
+  MerchantRefundRequest,
+  MerchantSettlement,
+  MerchantWithdrawal,
+  Order,
+  ProductWithSkus,
+  Refund,
+  Role
+} from "@fox-mall/web-core"
 
 export type BadgeTone = NonNullable<BadgeProps["variant"]>
 
@@ -7,6 +16,9 @@ export type OrderStatusValue = OrderStatus | "shipped"
 export type ProductStatus = ProductWithSkus["status"]
 export type RefundStatus = Refund["status"]
 export type RefundReason = Refund["reason"]
+export type RefundRequestStatus = MerchantRefundRequest["status"]
+export type SettlementStatus = MerchantSettlement["status"]
+export type WithdrawalStatus = MerchantWithdrawal["status"]
 
 export const roleLabels: Readonly<Record<Role, string>> = {
   platform_admin: "平台管理员",
@@ -70,4 +82,38 @@ export const refundReasonLabels: Readonly<Record<RefundReason, string>> = {
   full: "全额退款",
   partial: "部分退款",
   timeout: "超时退款"
+}
+
+export const refundRequestStatusLabels: Readonly<Record<RefundRequestStatus, string>> = {
+  pending: "待审核",
+  approved: "已同意",
+  rejected: "已拒绝"
+}
+
+export const refundRequestStatusTone: Readonly<Record<RefundRequestStatus, BadgeTone>> = {
+  pending: "warning",
+  approved: "success",
+  rejected: "destructive"
+}
+
+export const settlementStatusLabels: Readonly<Record<SettlementStatus, string>> = {
+  pending: "待确认",
+  confirmed: "已确认"
+}
+
+export const settlementStatusTone: Readonly<Record<SettlementStatus, BadgeTone>> = {
+  pending: "warning",
+  confirmed: "success"
+}
+
+export const withdrawalStatusLabels: Readonly<Record<WithdrawalStatus, string>> = {
+  requested: "处理中",
+  paid: "已打款",
+  rejected: "已拒绝"
+}
+
+export const withdrawalStatusTone: Readonly<Record<WithdrawalStatus, BadgeTone>> = {
+  requested: "warning",
+  paid: "success",
+  rejected: "destructive"
 }

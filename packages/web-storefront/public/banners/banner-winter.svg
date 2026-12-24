@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 480" width="1440" height="480">
+  <defs>
+    <linearGradient id="w-bg" x1="0" y1="0" x2="1" y2="0.85">
+      <stop offset="0" stop-color="#071A33"/>
+      <stop offset="0.46" stop-color="#0C3254"/>
+      <stop offset="0.8" stop-color="#0F5D7B"/>
+      <stop offset="1" stop-color="#0E9F9B"/>
+    </linearGradient>
+    <radialGradient id="w-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7DD3FC" stop-opacity="0.4"/>
+      <stop offset="0.55" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="w-moon" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#EDFBFF" stop-opacity="0.92"/>
+      <stop offset="0.42" stop-color="#A5E0FF" stop-opacity="0.46"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0.05"/>
+    </radialGradient>
+    <radialGradient id="w-teal" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="w-wind" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#BAE6FD" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#BAE6FD" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#E0F7FF" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="w-drift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6F8FF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E6F8FF" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="480" fill="url(#w-bg)"/>
+  <circle cx="1310" cy="392" r="300" fill="url(#w-teal)"/>
+  <circle cx="968" cy="150" r="330" fill="url(#w-halo)"/>
+
+  <circle cx="968" cy="150" r="238" fill="none" stroke="#D6F2FF" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="1.5 13" stroke-linecap="round"/>
+  <circle cx="968" cy="150" r="190" fill="none" stroke="#D6F2FF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <circle cx="968" cy="150" r="158" fill="url(#w-moon)"/>
+
+  <path d="M672 106 C838 24 1016 20 1172 90 C1264 130 1352 162 1440 152" fill="none" stroke="url(#w-wind)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M744 144 C888 78 1042 74 1176 128 C1262 164 1352 186 1432 168" fill="none" stroke="url(#w-wind)" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+
+  <circle cx="1232" cy="290" r="88" fill="#FFFFFF" opacity="0.045"/>
+  <circle cx="1232" cy="290" r="114" fill="none" stroke="#D6F2FF" stroke-opacity="0.1" stroke-width="1.2"/>
+
+  <g transform="translate(1238 88)" fill="none" stroke="#E4F7FF" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round">
+    <path d="M-26 0 H26 M-13 -22.5 L13 22.5 M-13 22.5 L13 -22.5"/>
+    <path d="M15 0 L21 -6 M15 0 L21 6 M-15 0 L-21 -6 M-15 0 L-21 6"/>
+    <path d="M7.5 13 L4.5 18.2 M7.5 13 L13.5 13 M-7.5 -13 L-4.5 -18.2 M-7.5 -13 L-13.5 -13"/>
+    <path d="M-7.5 13 L-13.5 13 M-7.5 13 L-4.5 18.2 M7.5 -13 L13.5 -13 M7.5 -13 L4.5 -18.2"/>
+  </g>
+  <g transform="translate(848 268) scale(0.52)" fill="none" stroke="#E4F7FF" stroke-opacity="0.34" stroke-width="2.8" stroke-linecap="round">
+    <path d="M-26 0 H26 M-13 -22.5 L13 22.5 M-13 22.5 L13 -22.5"/>
+    <path d="M15 0 L21 -6 M15 0 L21 6 M-15 0 L-21 -6 M-15 0 L-21 6"/>
+    <path d="M7.5 13 L4.5 18.2 M7.5 13 L13.5 13 M-7.5 -13 L-4.5 -18.2 M-7.5 -13 L-13.5 -13"/>
+    <path d="M-7.5 13 L-13.5 13 M-7.5 13 L-4.5 18.2 M7.5 -13 L13.5 -13 M7.5 -13 L4.5 -18.2"/>
+  </g>
+
+  <g fill="#F2FBFF">
+    <path d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" transform="translate(1120 62) scale(1.15)" opacity="0.72"/>
+    <path d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" transform="translate(1296 180) scale(0.85)" opacity="0.55"/>
+    <path d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" transform="translate(908 44) scale(0.7)" opacity="0.55"/>
+    <path d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" transform="translate(1350 292) scale(0.95)" opacity="0.4"/>
+    <path d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" transform="translate(778 128) scale(0.55)" opacity="0.45"/>
+  </g>
+
+  <g fill="#EAF9FF">
+    <circle cx="836" cy="58" r="3" opacity="0.5"/>
+    <circle cx="892" cy="112" r="2" opacity="0.4"/>
+    <circle cx="934" cy="46" r="2.4" opacity="0.5"/>
+    <circle cx="1044" cy="78" r="3.4" opacity="0.5"/>
+    <circle cx="1104" cy="48" r="2.2" opacity="0.45"/>
+    <circle cx="1138" cy="176" r="2.8" opacity="0.4"/>
+    <circle cx="1188" cy="64" r="4" opacity="0.55"/>
+    <circle cx="1252" cy="150" r="2.4" opacity="0.45"/>
+    <circle cx="1318" cy="78" r="3" opacity="0.5"/>
+    <circle cx="1352" cy="212" r="3.6" opacity="0.35"/>
+    <circle cx="1280" cy="334" r="2.6" opacity="0.32"/>
+    <circle cx="1162" cy="342" r="2" opacity="0.28"/>
+    <circle cx="822" cy="224" r="2.4" opacity="0.32"/>
+    <circle cx="1078" cy="266" r="1.8" opacity="0.3"/>
+    <circle cx="1382" cy="122" r="2.2" opacity="0.4"/>
+  </g>
+
+  <path d="M842 480 C958 430 1090 442 1214 408 C1318 380 1392 392 1440 372 L1440 480 Z" fill="url(#w-drift)"/>
+</svg>

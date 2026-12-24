@@ -1,10 +1,24 @@
-import type { Application, BadgeProps, MerchantSummary, ProductWithSkus, ReconciliationRun, Role } from "@fox-mall/web-core"
+import type {
+  Application,
+  BadgeProps,
+  MerchantSummary,
+  PlatformBanner,
+  PlatformSettlement,
+  PlatformWithdrawal,
+  ProductWithSkus,
+  ReconciliationRun,
+  Role
+} from "@fox-mall/web-core"
 
 export type BadgeTone = NonNullable<BadgeProps["variant"]>
 export type ApplicationStatus = Application["status"]
 export type ProductStatus = ProductWithSkus["status"]
 export type ReconciliationStatus = ReconciliationRun["status"]
 export type QualificationStatus = NonNullable<MerchantSummary["qualification"]>["status"]
+export type BannerLinkType = PlatformBanner["linkType"]
+export type SettlementStatus = PlatformSettlement["status"]
+export type WithdrawalStatus = PlatformWithdrawal["status"]
+export type ActiveStatus = "active" | "inactive"
 
 export const roleLabels: Readonly<Record<Role, string>> = {
   platform_admin: "平台管理员",
@@ -67,4 +81,49 @@ export const exceptionKindLabels: Readonly<Record<string, string>> = {
   missing_in_ledger: "账本缺失",
   missing_in_orders: "订单缺失",
   net_mismatch: "净额不一致"
+}
+
+export const activeStatusLabels: Readonly<Record<ActiveStatus, string>> = {
+  active: "启用",
+  inactive: "停用"
+}
+
+export const activeStatusTone: Readonly<Record<ActiveStatus, BadgeTone>> = {
+  active: "success",
+  inactive: "secondary"
+}
+
+export const categoryStatusLabels: Readonly<Record<ActiveStatus, string>> = activeStatusLabels
+export const categoryStatusTone: Readonly<Record<ActiveStatus, BadgeTone>> = activeStatusTone
+export const contentStatusLabels: Readonly<Record<ActiveStatus, string>> = activeStatusLabels
+export const contentStatusTone: Readonly<Record<ActiveStatus, BadgeTone>> = activeStatusTone
+
+export const bannerLinkTypeLabels: Readonly<Record<BannerLinkType, string>> = {
+  none: "无跳转",
+  category: "类目",
+  product: "商品",
+  shop: "店铺",
+  search: "搜索"
+}
+
+export const settlementStatusLabels: Readonly<Record<SettlementStatus, string>> = {
+  pending: "待确认",
+  confirmed: "已确认"
+}
+
+export const settlementStatusTone: Readonly<Record<SettlementStatus, BadgeTone>> = {
+  pending: "warning",
+  confirmed: "success"
+}
+
+export const withdrawalStatusLabels: Readonly<Record<WithdrawalStatus, string>> = {
+  requested: "处理中",
+  paid: "已打款",
+  rejected: "已拒绝"
+}
+
+export const withdrawalStatusTone: Readonly<Record<WithdrawalStatus, BadgeTone>> = {
+  requested: "warning",
+  paid: "success",
+  rejected: "destructive"
 }
