@@ -1,0 +1,19 @@
+{
+  "name": "e2-tenant-isolation",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "start": "bun run src/run.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "effect": "4.2.2",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "typescript": "7.1.2"
+  }
+}

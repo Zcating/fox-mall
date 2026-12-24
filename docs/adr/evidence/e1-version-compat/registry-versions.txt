@@ -1,0 +1,172 @@
+# E1 registry version checks (2026-12-24)
+# repository: fox-mall effect-phase0 worktree
+# command prefix: bun pm view <args> for registry queries; bun/node runtime checks executed directly
+
+## effect v4 latest
+$ bun pm view effect@4.2.2 version
+exit=0
+4.2.2
+
+## effect dist-tags
+$ bun pm view effect dist-tags --json
+exit=0
+{
+  "beta": "4.0.0-beta.107",
+  "latest": "4.2.2",
+  "prev": "3.22.6",
+  "rc": "4.0.0-rc.118",
+  "snapshot": "0.0.0-snapshot-6ebc752baf28354006ca2a0ae783a5bccf5de9ad",
+  "staging": "4.2.2"
+}
+
+## @effect/platform-bun v4
+$ bun pm view @effect/platform-bun@4.2.2 version
+exit=0
+4.2.2
+
+## @effect/platform-node v4
+$ bun pm view @effect/platform-node@4.2.2 version
+exit=0
+4.2.2
+
+## @effect/sql-pg v4
+$ bun pm view @effect/sql-pg@4.2.2 version
+exit=0
+4.2.2
+
+## @effect/sql-pglite v4
+$ bun pm view @effect/sql-pglite@4.2.2 version
+exit=0
+4.2.2
+
+## @effect/vitest v4 + peers
+$ bun pm view @effect/vitest@4.2.2 peerDependencies --json
+exit=0
+{
+  "effect": "^4.2.2",
+  "vitest": ">=5.0.0 <6.0.0"
+}
+
+## effect v3 (prev tag)
+$ bun pm view effect@3.22.6 version
+exit=0
+3.22.6
+
+## @effect/platform v3 + peers
+$ bun pm view @effect/platform@0.97.4 peerDependencies --json
+exit=0
+{
+  "effect": "^3.22.5"
+}
+
+## @effect/sql v3 + peers
+$ bun pm view @effect/sql@0.52.2 peerDependencies --json
+exit=0
+{
+  "effect": "^3.22.4",
+  "@effect/platform": "^0.97.3",
+  "@effect/experimental": "^0.61.2"
+}
+
+## @effect/sql-pg v3 + peers
+$ bun pm view @effect/sql-pg@0.53.1 peerDependencies --json
+exit=0
+{
+  "effect": "^3.22.3",
+  "@effect/sql": "^0.52.1",
+  "@effect/platform": "^0.97.2",
+  "@effect/experimental": "^0.61.1"
+}
+
+## @effect/platform-node v3 + peers
+$ bun pm view @effect/platform-node@0.108.5 peerDependencies --json
+exit=0
+{
+  "effect": "^3.22.6",
+  "@effect/rpc": "^0.76.4",
+  "@effect/sql": "^0.52.2",
+  "@effect/cluster": "^0.60.5",
+  "@effect/platform": "^0.97.4"
+}
+
+## @effect/experimental v3
+$ bun pm view @effect/experimental@0.61.3 version
+exit=0
+0.61.3
+
+## @effect/vitest v3 + peers
+$ bun pm view @effect/vitest@0.30.1 peerDependencies --json
+exit=0
+{
+  "effect": "^3.22.4",
+  "vitest": "^3.2.0 || ^4.0.0"
+}
+
+## @effect/platform latest tag
+$ bun pm view @effect/platform dist-tags --json
+exit=0
+{
+  "latest": "0.97.2",
+  "prev": "0.97.4",
+  "snapshot": "0.0.0-snapshot-6ebc752baf28354006ca2a0ae783a5bccf5de9ad"
+}
+
+## @effect/sql latest tag
+$ bun pm view @effect/sql dist-tags --json
+exit=0
+{
+  "latest": "0.52.1",
+  "prev": "0.52.2",
+  "snapshot": "0.0.0-snapshot-6ebc752baf28354006ca2a0ae783a5bccf5de9ad"
+}
+
+## drizzle-orm
+$ bun pm view drizzle-orm@0.45.4 version
+exit=0
+0.45.4
+
+## pg
+$ bun pm view pg@8.23.1 version
+exit=0
+8.23.1
+
+## fastify
+$ bun pm view fastify@5.12.10 version
+exit=0
+5.12.10
+
+## @fastify/swagger
+$ bun pm view @fastify/swagger@9.10.0 version
+exit=0
+9.10.0
+
+## openapi-typescript
+$ bun pm view openapi-typescript@7.13.0 version
+exit=0
+7.13.0
+
+## @electric-sql/pglite
+$ bun pm view @electric-sql/pglite@0.6.4 version
+exit=0
+0.6.4
+
+## vitest v5
+$ bun pm view vitest@5.1.2 version
+exit=0
+5.1.2
+
+## vitest v4 (for @effect/vitest 0.30.1)
+$ bun pm view vitest@4.1.12 version
+exit=0
+4.1.12
+
+## bun
+$ bun --version
+exit=0
+1.4.5
+
+## node
+$ node --version
+exit=0
+v26.15.1
+

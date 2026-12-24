@@ -1,0 +1,9 @@
+date_utc=2026-12-24T15:18:58.7512222+08:00
+os=Microsoft Windows NT 10.0.26300.0
+cpu=12th Gen Intel(R) Core(TM) i5-12400F | cores=6 | logical=12
+host=帅哥
+git_head=bd60e03a
+bun=1.4.5
+bun_platform=win32 x64 node=26.3.0 bun=1.4.5
+root_bun_lock_sha256=7DC184A25083E35743430565A79EB18CBB2BA769B2F5D0B407CF1CF4DD765D92
+experiment_bun_lock_sha256=6F6F9A7937BBBCB449B3F9D6FE095222D80C89B0DB850C3DFABE9003120D3843

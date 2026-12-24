@@ -1,0 +1,14 @@
+{
+  "name": "e1-version-compat",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "bench": "bun run bench/run-bench.ts",
+    "lines": "bun run bench/count-lines.ts",
+    "compat": "bun run bench/test-compat.ts",
+    "versions": "bun run bench/collect-versions.ts",
+    "all": "bun run bench/collect-versions.ts && bun run bench/count-lines.ts && bun run bench/run-bench.ts && bun run bench/test-compat.ts"
+  }
+}

@@ -1,0 +1,1570 @@
+{
+  "metadata": {
+    "experiment": "E6 event delivery: direct call baselines vs transactional outbox",
+    "date": "2026-12-24",
+    "measuredAt": "2026-12-24T07:51:00.563Z",
+    "runtime": {
+      "bun": "1.4.5",
+      "node": "v26.15.1",
+      "bunNodeCompat": "v26.3.0",
+      "docker": "Docker version 29.1.2, build 890dcca"
+    },
+    "machine": {
+      "os": "win32 10.0.26300",
+      "version": "Windows 11 Home",
+      "arch": "x64",
+      "cpuModel": "12th Gen Intel(R) Core(TM) i5-12400F",
+      "logicalCores": 12,
+      "totalMemBytes": 34180374528,
+      "totalMemGiB": 31.8
+    },
+    "postgresImage": "postgres:16.13-alpine",
+    "sampleSize": 1000,
+    "warmupSampleSize": 100,
+    "roundsPerScenario": 3,
+    "config": {
+      "businessConcurrency": 8,
+      "dispatchWorkers": 4,
+      "dispatchBatchSize": 8,
+      "dispatchPollMs": 5,
+      "drainPollMs": 2,
+      "providerLatencyMs": 2,
+      "backoffBaseMs": 25,
+      "maxAttempts": 3,
+      "businessMaxConnections": 32,
+      "providerMaxConnections": 24
+    },
+    "faultPlan": {
+      "cycle": 20,
+      "persistentOutageFirstAttempts": 3,
+      "slots": {
+        "0": "provider fail_before on attempts 1..3 (persistent outage window; outbox dead_letter -> redrive after recovery)",
+        "1": "first business write transaction fails before commit (rollback); outbox retries business write once",
+        "2-5": "provider fail_before on first provider call only",
+        "6-7": "provider applies side effect then returns timeout (fail_after) on first call only",
+        "8-19": "clean"
+      }
+    },
+    "measurement": {
+      "latencySource": "Postgres clock_timestamp() at outbox insert (inside business tx) and at successful provider ack update",
+      "latencyIncludes": "commit tail, polling, backoff, retries, redrive wait, provider mock latency (2ms); dispatcher runs concurrently with business writes",
+      "clock": "live Effect Clock in dispatcher claim due-time; real time sleep; TestClock covered in unit test only",
+      "percentiles": "linear interpolation, equivalent to percentile_cont, computed in JS over all delivered outbox rows",
+      "provider": "mock provider writes provider_effects/provider_calls through an independent PgClient pool; idempotency_key optional per call"
+    }
+  },
+  "warmup": {
+    "baseline-in-tx": {
+      "scenario": "baseline-in-tx",
+      "sampleSize": 100,
+      "dbWriteFailures": 5,
+      "consistency": {
+        "businessAttempts": 100,
+        "ordersCommitted": 90,
+        "ordersNotCommitted": 10,
+        "sideEffectRows": 105,
+        "eventsWithSideEffect": 90,
+        "consistentOrders": 80,
+        "lostEvents": 0,
+        "duplicatedOrderIds": 10,
+        "duplicateSideEffects": 10,
+        "orphanOrderIds": 5,
+        "orphanSideEffects": 5,
+        "inconsistentIds": 15
+      },
+      "providerCalls": {
+        "total": 135,
+        "failedBefore": 30,
+        "applied": 95,
+        "deduped": 0,
+        "failedAfter": 10,
+        "failedAfterDeduped": 0
+      },
+      "providerEffects": {
+        "total": 105,
+        "distinctEvents": 95,
+        "distinctOrders": 95
+      },
+      "wallMs": 1115
+    },
+    "baseline-after-commit": {
+      "scenario": "baseline-after-commit",
+      "sampleSize": 100,
+      "dbWriteFailures": 5,
+      "consistency": {
+        "businessAttempts": 100,
+        "ordersCommitted": 95,
+        "ordersNotCommitted": 5,
+        "sideEffectRows": 100,
+        "eventsWithSideEffect": 90,
+        "consistentOrders": 80,
+        "lostEvents": 5,
+        "duplicatedOrderIds": 10,
+        "duplicateSideEffects": 10,
+        "orphanOrderIds": 0,
+        "orphanSideEffects": 0,
+        "inconsistentIds": 15
+      },
+      "providerCalls": {
+        "total": 130,
+        "failedBefore": 30,
+        "applied": 90,
+        "deduped": 0,
+        "failedAfter": 10,
+        "failedAfterDeduped": 0
+      },
+      "providerEffects": {
+        "total": 100,
+        "distinctEvents": 90,
+        "distinctOrders": 90
+      },
+      "wallMs": 615
+    },
+    "outbox": {
+      "scenario": "outbox",
+      "sampleSize": 100,
+      "dbWriteFailures": 5,
+      "consistency": {
+        "businessAttempts": 100,
+        "ordersCommitted": 100,
+        "ordersNotCommitted": 0,
+        "sideEffectRows": 100,
+        "eventsWithSideEffect": 100,
+        "consistentOrders": 100,
+        "lostEvents": 0,
+        "duplicatedOrderIds": 0,
+        "duplicateSideEffects": 0,
+        "orphanOrderIds": 0,
+        "orphanSideEffects": 0,
+        "inconsistentIds": 0
+      },
+      "providerCalls": {
+        "total": 145,
+        "failedBefore": 35,
+        "applied": 90,
+        "deduped": 10,
+        "failedAfter": 10,
+        "failedAfterDeduped": 0
+      },
+      "providerEffects": {
+        "total": 100,
+        "distinctEvents": 100,
+        "distinctOrders": 100
+      },
+      "outbox": {
+        "invariantsAfterBusinessWrites": {
+          "outboxRows": 100,
+          "ordersWithoutOutbox": 0,
+          "outboxWithoutOrders": 0,
+          "duplicateOutboxPerOrder": 0
+        },
+        "statusAfterFirstDrain": {
+          "dead_letter": 5,
+          "delivered": 95
+        },
+        "deadLettered": 5,
+        "manualReviewParked": 5,
+        "redriven": 5,
+        "statusAfterRedrive": {
+          "delivered": 100
+        },
+        "finalDeadLetter": 0,
+        "recoveredViaRedrive": 5,
+        "attemptsAfterRedrive": {
+          "1": 70,
+          "2": 30
+        },
+        "replayDistributionAfterRedrive": {
+          "0": 95,
+          "1": 5
+        },
+        "attemptLogBeforeFullReplay": {
+          "redriven": 5,
+          "delivered": 100,
+          "retry_scheduled": 40,
+          "dead_lettered": 5
+        },
+        "latency": {
+          "overall": {
+            "count": 100,
+            "minMs": 117.079,
+            "p50Ms": 332.523,
+            "p95Ms": 664.279,
+            "maxMs": 1500.025,
+            "meanMs": 380.039
+          },
+          "clean": {
+            "count": 60,
+            "minMs": 117.079,
+            "p50Ms": 293.445,
+            "p95Ms": 391.17,
+            "maxMs": 410.468,
+            "meanMs": 269.533
+          },
+          "providerTransientRetry": {
+            "count": 20,
+            "minMs": 365.066,
+            "p50Ms": 520.786,
+            "p95Ms": 615.6,
+            "maxMs": 661.773,
+            "meanMs": 505.614
+          },
+          "providerTimeoutDeduped": {
+            "count": 10,
+            "minMs": 292.158,
+            "p50Ms": 464.498,
+            "p95Ms": 612.961,
+            "maxMs": 629.291,
+            "meanMs": 478.754
+          },
+          "dbWriteRetried": {
+            "count": 5,
+            "minMs": 118.275,
+            "p50Ms": 259.516,
+            "p95Ms": 320.79,
+            "maxMs": 332.848,
+            "meanMs": 233.55
+          },
+          "parkedAndRedriven": {
+            "count": 5,
+            "minMs": 711.886,
+            "p50Ms": 1214.017,
+            "p95Ms": 1484.422,
+            "maxMs": 1500.025,
+            "meanMs": 1152.874
+          }
+        },
+        "fullReplay": {
+          "replayedEvents": 100,
+          "providerCallsDelta": 100,
+          "dedupedDelta": 100,
+          "appliedDelta": 0,
+          "failedBeforeDelta": 0,
+          "failedAfterDelta": 0,
+          "newEffectsDelta": 0,
+          "uniqueEffectsBefore": 100,
+          "uniqueEffectsAfter": 100,
+          "statusAfterReplay": {
+            "delivered": 100
+          },
+          "lostEventsAfterReplay": 0,
+          "duplicateSideEffectsAfterReplay": 0
+        }
+      },
+      "wallMs": 2043
+    }
+  },
+  "rounds": {
+    "baseline-in-tx": [
+      {
+        "scenario": "baseline-in-tx",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 900,
+          "ordersNotCommitted": 100,
+          "sideEffectRows": 1050,
+          "eventsWithSideEffect": 900,
+          "consistentOrders": 800,
+          "lostEvents": 0,
+          "duplicatedOrderIds": 100,
+          "duplicateSideEffects": 100,
+          "orphanOrderIds": 50,
+          "orphanSideEffects": 50,
+          "inconsistentIds": 150
+        },
+        "providerCalls": {
+          "total": 1350,
+          "failedBefore": 300,
+          "applied": 950,
+          "deduped": 0,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1050,
+          "distinctEvents": 950,
+          "distinctOrders": 950
+        },
+        "wallMs": 6427
+      },
+      {
+        "scenario": "baseline-in-tx",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 900,
+          "ordersNotCommitted": 100,
+          "sideEffectRows": 1050,
+          "eventsWithSideEffect": 900,
+          "consistentOrders": 800,
+          "lostEvents": 0,
+          "duplicatedOrderIds": 100,
+          "duplicateSideEffects": 100,
+          "orphanOrderIds": 50,
+          "orphanSideEffects": 50,
+          "inconsistentIds": 150
+        },
+        "providerCalls": {
+          "total": 1350,
+          "failedBefore": 300,
+          "applied": 950,
+          "deduped": 0,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1050,
+          "distinctEvents": 950,
+          "distinctOrders": 950
+        },
+        "wallMs": 7395
+      },
+      {
+        "scenario": "baseline-in-tx",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 900,
+          "ordersNotCommitted": 100,
+          "sideEffectRows": 1050,
+          "eventsWithSideEffect": 900,
+          "consistentOrders": 800,
+          "lostEvents": 0,
+          "duplicatedOrderIds": 100,
+          "duplicateSideEffects": 100,
+          "orphanOrderIds": 50,
+          "orphanSideEffects": 50,
+          "inconsistentIds": 150
+        },
+        "providerCalls": {
+          "total": 1350,
+          "failedBefore": 300,
+          "applied": 950,
+          "deduped": 0,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1050,
+          "distinctEvents": 950,
+          "distinctOrders": 950
+        },
+        "wallMs": 6600
+      }
+    ],
+    "baseline-after-commit": [
+      {
+        "scenario": "baseline-after-commit",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 950,
+          "ordersNotCommitted": 50,
+          "sideEffectRows": 1000,
+          "eventsWithSideEffect": 900,
+          "consistentOrders": 800,
+          "lostEvents": 50,
+          "duplicatedOrderIds": 100,
+          "duplicateSideEffects": 100,
+          "orphanOrderIds": 0,
+          "orphanSideEffects": 0,
+          "inconsistentIds": 150
+        },
+        "providerCalls": {
+          "total": 1300,
+          "failedBefore": 300,
+          "applied": 900,
+          "deduped": 0,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1000,
+          "distinctEvents": 900,
+          "distinctOrders": 900
+        },
+        "wallMs": 6669
+      },
+      {
+        "scenario": "baseline-after-commit",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 950,
+          "ordersNotCommitted": 50,
+          "sideEffectRows": 1000,
+          "eventsWithSideEffect": 900,
+          "consistentOrders": 800,
+          "lostEvents": 50,
+          "duplicatedOrderIds": 100,
+          "duplicateSideEffects": 100,
+          "orphanOrderIds": 0,
+          "orphanSideEffects": 0,
+          "inconsistentIds": 150
+        },
+        "providerCalls": {
+          "total": 1300,
+          "failedBefore": 300,
+          "applied": 900,
+          "deduped": 0,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1000,
+          "distinctEvents": 900,
+          "distinctOrders": 900
+        },
+        "wallMs": 4575
+      },
+      {
+        "scenario": "baseline-after-commit",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 950,
+          "ordersNotCommitted": 50,
+          "sideEffectRows": 1000,
+          "eventsWithSideEffect": 900,
+          "consistentOrders": 800,
+          "lostEvents": 50,
+          "duplicatedOrderIds": 100,
+          "duplicateSideEffects": 100,
+          "orphanOrderIds": 0,
+          "orphanSideEffects": 0,
+          "inconsistentIds": 150
+        },
+        "providerCalls": {
+          "total": 1300,
+          "failedBefore": 300,
+          "applied": 900,
+          "deduped": 0,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1000,
+          "distinctEvents": 900,
+          "distinctOrders": 900
+        },
+        "wallMs": 6224
+      }
+    ],
+    "outbox": [
+      {
+        "scenario": "outbox",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 1000,
+          "ordersNotCommitted": 0,
+          "sideEffectRows": 1000,
+          "eventsWithSideEffect": 1000,
+          "consistentOrders": 1000,
+          "lostEvents": 0,
+          "duplicatedOrderIds": 0,
+          "duplicateSideEffects": 0,
+          "orphanOrderIds": 0,
+          "orphanSideEffects": 0,
+          "inconsistentIds": 0
+        },
+        "providerCalls": {
+          "total": 1450,
+          "failedBefore": 350,
+          "applied": 900,
+          "deduped": 100,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1000,
+          "distinctEvents": 1000,
+          "distinctOrders": 1000
+        },
+        "outbox": {
+          "invariantsAfterBusinessWrites": {
+            "outboxRows": 1000,
+            "ordersWithoutOutbox": 0,
+            "outboxWithoutOrders": 0,
+            "duplicateOutboxPerOrder": 0
+          },
+          "statusAfterFirstDrain": {
+            "dead_letter": 50,
+            "delivered": 950
+          },
+          "deadLettered": 50,
+          "manualReviewParked": 50,
+          "redriven": 50,
+          "statusAfterRedrive": {
+            "delivered": 1000
+          },
+          "finalDeadLetter": 0,
+          "recoveredViaRedrive": 50,
+          "attemptsAfterRedrive": {
+            "1": 700,
+            "2": 300
+          },
+          "replayDistributionAfterRedrive": {
+            "0": 950,
+            "1": 50
+          },
+          "attemptLogBeforeFullReplay": {
+            "redriven": 50,
+            "delivered": 1000,
+            "retry_scheduled": 400,
+            "dead_lettered": 50
+          },
+          "latency": {
+            "overall": {
+              "count": 1000,
+              "minMs": 33.963,
+              "p50Ms": 161.466,
+              "p95Ms": 844.605,
+              "maxMs": 6848.229,
+              "meanMs": 387.877
+            },
+            "dbWriteRetried": {
+              "count": 50,
+              "minMs": 41.971,
+              "p50Ms": 112.571,
+              "p95Ms": 357.395,
+              "maxMs": 568.176,
+              "meanMs": 149.591
+            },
+            "clean": {
+              "count": 600,
+              "minMs": 33.963,
+              "p50Ms": 128.95,
+              "p95Ms": 366.529,
+              "maxMs": 559.995,
+              "meanMs": 147.906
+            },
+            "providerTransientRetry": {
+              "count": 200,
+              "minMs": 98.006,
+              "p50Ms": 229.856,
+              "p95Ms": 733.679,
+              "maxMs": 876.307,
+              "meanMs": 294.409
+            },
+            "providerTimeoutDeduped": {
+              "count": 100,
+              "minMs": 81.181,
+              "p50Ms": 219.094,
+              "p95Ms": 633.636,
+              "maxMs": 844.679,
+              "meanMs": 298.546
+            },
+            "parkedAndRedriven": {
+              "count": 50,
+              "minMs": 676.411,
+              "p50Ms": 4292.305,
+              "p95Ms": 6556.365,
+              "maxMs": 6848.229,
+              "meanMs": 4058.356
+            }
+          },
+          "fullReplay": {
+            "replayedEvents": 1000,
+            "providerCallsDelta": 1000,
+            "dedupedDelta": 1000,
+            "appliedDelta": 0,
+            "failedBeforeDelta": 0,
+            "failedAfterDelta": 0,
+            "newEffectsDelta": 0,
+            "uniqueEffectsBefore": 1000,
+            "uniqueEffectsAfter": 1000,
+            "statusAfterReplay": {
+              "delivered": 1000
+            },
+            "lostEventsAfterReplay": 0,
+            "duplicateSideEffectsAfterReplay": 0
+          }
+        },
+        "wallMs": 11807
+      },
+      {
+        "scenario": "outbox",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 1000,
+          "ordersNotCommitted": 0,
+          "sideEffectRows": 1000,
+          "eventsWithSideEffect": 1000,
+          "consistentOrders": 1000,
+          "lostEvents": 0,
+          "duplicatedOrderIds": 0,
+          "duplicateSideEffects": 0,
+          "orphanOrderIds": 0,
+          "orphanSideEffects": 0,
+          "inconsistentIds": 0
+        },
+        "providerCalls": {
+          "total": 1450,
+          "failedBefore": 350,
+          "applied": 900,
+          "deduped": 100,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1000,
+          "distinctEvents": 1000,
+          "distinctOrders": 1000
+        },
+        "outbox": {
+          "invariantsAfterBusinessWrites": {
+            "outboxRows": 1000,
+            "ordersWithoutOutbox": 0,
+            "outboxWithoutOrders": 0,
+            "duplicateOutboxPerOrder": 0
+          },
+          "statusAfterFirstDrain": {
+            "dead_letter": 50,
+            "delivered": 950
+          },
+          "deadLettered": 50,
+          "manualReviewParked": 50,
+          "redriven": 50,
+          "statusAfterRedrive": {
+            "delivered": 1000
+          },
+          "finalDeadLetter": 0,
+          "recoveredViaRedrive": 50,
+          "attemptsAfterRedrive": {
+            "1": 700,
+            "2": 300
+          },
+          "replayDistributionAfterRedrive": {
+            "0": 950,
+            "1": 50
+          },
+          "attemptLogBeforeFullReplay": {
+            "redriven": 50,
+            "delivered": 1000,
+            "retry_scheduled": 400,
+            "dead_lettered": 50
+          },
+          "latency": {
+            "overall": {
+              "count": 1000,
+              "minMs": 31.656,
+              "p50Ms": 164.266,
+              "p95Ms": 883.605,
+              "maxMs": 7564.213,
+              "meanMs": 383.921
+            },
+            "clean": {
+              "count": 600,
+              "minMs": 31.656,
+              "p50Ms": 124.635,
+              "p95Ms": 276.562,
+              "maxMs": 704.352,
+              "meanMs": 143.761
+            },
+            "providerTransientRetry": {
+              "count": 200,
+              "minMs": 129.357,
+              "p50Ms": 273.664,
+              "p95Ms": 550.04,
+              "maxMs": 923.886,
+              "meanMs": 311.269
+            },
+            "providerTimeoutDeduped": {
+              "count": 100,
+              "minMs": 121.532,
+              "p50Ms": 277.457,
+              "p95Ms": 509.459,
+              "maxMs": 880.84,
+              "meanMs": 305.699
+            },
+            "dbWriteRetried": {
+              "count": 50,
+              "minMs": 35.483,
+              "p50Ms": 123.344,
+              "p95Ms": 282.492,
+              "maxMs": 332.835,
+              "meanMs": 140.56
+            },
+            "parkedAndRedriven": {
+              "count": 50,
+              "minMs": 586.916,
+              "p50Ms": 3630.073,
+              "p95Ms": 7330.144,
+              "maxMs": 7564.213,
+              "meanMs": 3956.263
+            }
+          },
+          "fullReplay": {
+            "replayedEvents": 1000,
+            "providerCallsDelta": 1000,
+            "dedupedDelta": 1000,
+            "appliedDelta": 0,
+            "failedBeforeDelta": 0,
+            "failedAfterDelta": 0,
+            "newEffectsDelta": 0,
+            "uniqueEffectsBefore": 1000,
+            "uniqueEffectsAfter": 1000,
+            "statusAfterReplay": {
+              "delivered": 1000
+            },
+            "lostEventsAfterReplay": 0,
+            "duplicateSideEffectsAfterReplay": 0
+          }
+        },
+        "wallMs": 11103
+      },
+      {
+        "scenario": "outbox",
+        "sampleSize": 1000,
+        "dbWriteFailures": 50,
+        "consistency": {
+          "businessAttempts": 1000,
+          "ordersCommitted": 1000,
+          "ordersNotCommitted": 0,
+          "sideEffectRows": 1000,
+          "eventsWithSideEffect": 1000,
+          "consistentOrders": 1000,
+          "lostEvents": 0,
+          "duplicatedOrderIds": 0,
+          "duplicateSideEffects": 0,
+          "orphanOrderIds": 0,
+          "orphanSideEffects": 0,
+          "inconsistentIds": 0
+        },
+        "providerCalls": {
+          "total": 1450,
+          "failedBefore": 350,
+          "applied": 900,
+          "deduped": 100,
+          "failedAfter": 100,
+          "failedAfterDeduped": 0
+        },
+        "providerEffects": {
+          "total": 1000,
+          "distinctEvents": 1000,
+          "distinctOrders": 1000
+        },
+        "outbox": {
+          "invariantsAfterBusinessWrites": {
+            "outboxRows": 1000,
+            "ordersWithoutOutbox": 0,
+            "outboxWithoutOrders": 0,
+            "duplicateOutboxPerOrder": 0
+          },
+          "statusAfterFirstDrain": {
+            "dead_letter": 50,
+            "delivered": 950
+          },
+          "deadLettered": 50,
+          "manualReviewParked": 50,
+          "redriven": 50,
+          "statusAfterRedrive": {
+            "delivered": 1000
+          },
+          "finalDeadLetter": 0,
+          "recoveredViaRedrive": 50,
+          "attemptsAfterRedrive": {
+            "1": 700,
+            "2": 300
+          },
+          "replayDistributionAfterRedrive": {
+            "0": 950,
+            "1": 50
+          },
+          "attemptLogBeforeFullReplay": {
+            "redriven": 50,
+            "delivered": 1000,
+            "retry_scheduled": 400,
+            "dead_lettered": 50
+          },
+          "latency": {
+            "overall": {
+              "count": 1000,
+              "minMs": 31.584,
+              "p50Ms": 178.934,
+              "p95Ms": 860.525,
+              "maxMs": 7409.233,
+              "meanMs": 392.728
+            },
+            "clean": {
+              "count": 600,
+              "minMs": 31.584,
+              "p50Ms": 132.331,
+              "p95Ms": 273.641,
+              "maxMs": 476.381,
+              "meanMs": 151.703
+            },
+            "dbWriteRetried": {
+              "count": 50,
+              "minMs": 52.838,
+              "p50Ms": 118.776,
+              "p95Ms": 269.478,
+              "maxMs": 395.906,
+              "meanMs": 142.267
+            },
+            "providerTimeoutDeduped": {
+              "count": 100,
+              "minMs": 149.805,
+              "p50Ms": 295.785,
+              "p95Ms": 551.418,
+              "maxMs": 889.928,
+              "meanMs": 318.268
+            },
+            "providerTransientRetry": {
+              "count": 200,
+              "minMs": 134.152,
+              "p50Ms": 275.834,
+              "p95Ms": 682.997,
+              "maxMs": 918.624,
+              "meanMs": 296.215
+            },
+            "parkedAndRedriven": {
+              "count": 50,
+              "minMs": 534.036,
+              "p50Ms": 4255.745,
+              "p95Ms": 7186.859,
+              "maxMs": 7409.233,
+              "meanMs": 4070.447
+            }
+          },
+          "fullReplay": {
+            "replayedEvents": 1000,
+            "providerCallsDelta": 1000,
+            "dedupedDelta": 1000,
+            "appliedDelta": 0,
+            "failedBeforeDelta": 0,
+            "failedAfterDelta": 0,
+            "newEffectsDelta": 0,
+            "uniqueEffectsBefore": 1000,
+            "uniqueEffectsAfter": 1000,
+            "statusAfterReplay": {
+              "delivered": 1000
+            },
+            "lostEventsAfterReplay": 0,
+            "duplicateSideEffectsAfterReplay": 0
+          }
+        },
+        "wallMs": 11433
+      }
+    ]
+  },
+  "aggregate": {
+    "baseline-in-tx": {
+      "sampleSize": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "dbWriteFailures": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "consistency.businessAttempts": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "consistency.ordersCommitted": {
+        "median": 900,
+        "min": 900,
+        "max": 900
+      },
+      "consistency.ordersNotCommitted": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "consistency.sideEffectRows": {
+        "median": 1050,
+        "min": 1050,
+        "max": 1050
+      },
+      "consistency.eventsWithSideEffect": {
+        "median": 900,
+        "min": 900,
+        "max": 900
+      },
+      "consistency.consistentOrders": {
+        "median": 800,
+        "min": 800,
+        "max": 800
+      },
+      "consistency.lostEvents": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.duplicatedOrderIds": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "consistency.duplicateSideEffects": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "consistency.orphanOrderIds": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "consistency.orphanSideEffects": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "consistency.inconsistentIds": {
+        "median": 150,
+        "min": 150,
+        "max": 150
+      },
+      "providerCalls.total": {
+        "median": 1350,
+        "min": 1350,
+        "max": 1350
+      },
+      "providerCalls.failedBefore": {
+        "median": 300,
+        "min": 300,
+        "max": 300
+      },
+      "providerCalls.applied": {
+        "median": 950,
+        "min": 950,
+        "max": 950
+      },
+      "providerCalls.deduped": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "providerCalls.failedAfter": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "providerCalls.failedAfterDeduped": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "providerEffects.total": {
+        "median": 1050,
+        "min": 1050,
+        "max": 1050
+      },
+      "providerEffects.distinctEvents": {
+        "median": 950,
+        "min": 950,
+        "max": 950
+      },
+      "providerEffects.distinctOrders": {
+        "median": 950,
+        "min": 950,
+        "max": 950
+      },
+      "wallMs": {
+        "median": 6600,
+        "min": 6427,
+        "max": 7395
+      }
+    },
+    "baseline-after-commit": {
+      "sampleSize": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "dbWriteFailures": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "consistency.businessAttempts": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "consistency.ordersCommitted": {
+        "median": 950,
+        "min": 950,
+        "max": 950
+      },
+      "consistency.ordersNotCommitted": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "consistency.sideEffectRows": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "consistency.eventsWithSideEffect": {
+        "median": 900,
+        "min": 900,
+        "max": 900
+      },
+      "consistency.consistentOrders": {
+        "median": 800,
+        "min": 800,
+        "max": 800
+      },
+      "consistency.lostEvents": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "consistency.duplicatedOrderIds": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "consistency.duplicateSideEffects": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "consistency.orphanOrderIds": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.orphanSideEffects": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.inconsistentIds": {
+        "median": 150,
+        "min": 150,
+        "max": 150
+      },
+      "providerCalls.total": {
+        "median": 1300,
+        "min": 1300,
+        "max": 1300
+      },
+      "providerCalls.failedBefore": {
+        "median": 300,
+        "min": 300,
+        "max": 300
+      },
+      "providerCalls.applied": {
+        "median": 900,
+        "min": 900,
+        "max": 900
+      },
+      "providerCalls.deduped": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "providerCalls.failedAfter": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "providerCalls.failedAfterDeduped": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "providerEffects.total": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "providerEffects.distinctEvents": {
+        "median": 900,
+        "min": 900,
+        "max": 900
+      },
+      "providerEffects.distinctOrders": {
+        "median": 900,
+        "min": 900,
+        "max": 900
+      },
+      "wallMs": {
+        "median": 6224,
+        "min": 4575,
+        "max": 6669
+      }
+    },
+    "outbox": {
+      "sampleSize": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "dbWriteFailures": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "consistency.businessAttempts": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "consistency.ordersCommitted": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "consistency.ordersNotCommitted": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.sideEffectRows": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "consistency.eventsWithSideEffect": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "consistency.consistentOrders": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "consistency.lostEvents": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.duplicatedOrderIds": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.duplicateSideEffects": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.orphanOrderIds": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.orphanSideEffects": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "consistency.inconsistentIds": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "providerCalls.total": {
+        "median": 1450,
+        "min": 1450,
+        "max": 1450
+      },
+      "providerCalls.failedBefore": {
+        "median": 350,
+        "min": 350,
+        "max": 350
+      },
+      "providerCalls.applied": {
+        "median": 900,
+        "min": 900,
+        "max": 900
+      },
+      "providerCalls.deduped": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "providerCalls.failedAfter": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "providerCalls.failedAfterDeduped": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "providerEffects.total": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "providerEffects.distinctEvents": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "providerEffects.distinctOrders": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.invariantsAfterBusinessWrites.outboxRows": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.invariantsAfterBusinessWrites.ordersWithoutOutbox": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.invariantsAfterBusinessWrites.outboxWithoutOrders": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.invariantsAfterBusinessWrites.duplicateOutboxPerOrder": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.statusAfterFirstDrain.dead_letter": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.statusAfterFirstDrain.delivered": {
+        "median": 950,
+        "min": 950,
+        "max": 950
+      },
+      "outbox.deadLettered": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.manualReviewParked": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.redriven": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.statusAfterRedrive.delivered": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.finalDeadLetter": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.recoveredViaRedrive": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.attemptsAfterRedrive.1": {
+        "median": 700,
+        "min": 700,
+        "max": 700
+      },
+      "outbox.attemptsAfterRedrive.2": {
+        "median": 300,
+        "min": 300,
+        "max": 300
+      },
+      "outbox.replayDistributionAfterRedrive.0": {
+        "median": 950,
+        "min": 950,
+        "max": 950
+      },
+      "outbox.replayDistributionAfterRedrive.1": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.attemptLogBeforeFullReplay.redriven": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.attemptLogBeforeFullReplay.delivered": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.attemptLogBeforeFullReplay.retry_scheduled": {
+        "median": 400,
+        "min": 400,
+        "max": 400
+      },
+      "outbox.attemptLogBeforeFullReplay.dead_lettered": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.latency.overall.count": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.latency.overall.minMs": {
+        "median": 31.656,
+        "min": 31.584,
+        "max": 33.963
+      },
+      "outbox.latency.overall.p50Ms": {
+        "median": 164.266,
+        "min": 161.466,
+        "max": 178.934
+      },
+      "outbox.latency.overall.p95Ms": {
+        "median": 860.525,
+        "min": 844.605,
+        "max": 883.605
+      },
+      "outbox.latency.overall.maxMs": {
+        "median": 7409.233,
+        "min": 6848.229,
+        "max": 7564.213
+      },
+      "outbox.latency.overall.meanMs": {
+        "median": 387.877,
+        "min": 383.921,
+        "max": 392.728
+      },
+      "outbox.latency.dbWriteRetried.count": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.latency.dbWriteRetried.minMs": {
+        "median": 41.971,
+        "min": 35.483,
+        "max": 52.838
+      },
+      "outbox.latency.dbWriteRetried.p50Ms": {
+        "median": 118.776,
+        "min": 112.571,
+        "max": 123.344
+      },
+      "outbox.latency.dbWriteRetried.p95Ms": {
+        "median": 282.492,
+        "min": 269.478,
+        "max": 357.395
+      },
+      "outbox.latency.dbWriteRetried.maxMs": {
+        "median": 395.906,
+        "min": 332.835,
+        "max": 568.176
+      },
+      "outbox.latency.dbWriteRetried.meanMs": {
+        "median": 142.267,
+        "min": 140.56,
+        "max": 149.591
+      },
+      "outbox.latency.clean.count": {
+        "median": 600,
+        "min": 600,
+        "max": 600
+      },
+      "outbox.latency.clean.minMs": {
+        "median": 31.656,
+        "min": 31.584,
+        "max": 33.963
+      },
+      "outbox.latency.clean.p50Ms": {
+        "median": 128.95,
+        "min": 124.635,
+        "max": 132.331
+      },
+      "outbox.latency.clean.p95Ms": {
+        "median": 276.562,
+        "min": 273.641,
+        "max": 366.529
+      },
+      "outbox.latency.clean.maxMs": {
+        "median": 559.995,
+        "min": 476.381,
+        "max": 704.352
+      },
+      "outbox.latency.clean.meanMs": {
+        "median": 147.906,
+        "min": 143.761,
+        "max": 151.703
+      },
+      "outbox.latency.providerTransientRetry.count": {
+        "median": 200,
+        "min": 200,
+        "max": 200
+      },
+      "outbox.latency.providerTransientRetry.minMs": {
+        "median": 129.357,
+        "min": 98.006,
+        "max": 134.152
+      },
+      "outbox.latency.providerTransientRetry.p50Ms": {
+        "median": 273.664,
+        "min": 229.856,
+        "max": 275.834
+      },
+      "outbox.latency.providerTransientRetry.p95Ms": {
+        "median": 682.997,
+        "min": 550.04,
+        "max": 733.679
+      },
+      "outbox.latency.providerTransientRetry.maxMs": {
+        "median": 918.624,
+        "min": 876.307,
+        "max": 923.886
+      },
+      "outbox.latency.providerTransientRetry.meanMs": {
+        "median": 296.215,
+        "min": 294.409,
+        "max": 311.269
+      },
+      "outbox.latency.providerTimeoutDeduped.count": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "outbox.latency.providerTimeoutDeduped.minMs": {
+        "median": 121.532,
+        "min": 81.181,
+        "max": 149.805
+      },
+      "outbox.latency.providerTimeoutDeduped.p50Ms": {
+        "median": 277.457,
+        "min": 219.094,
+        "max": 295.785
+      },
+      "outbox.latency.providerTimeoutDeduped.p95Ms": {
+        "median": 551.418,
+        "min": 509.459,
+        "max": 633.636
+      },
+      "outbox.latency.providerTimeoutDeduped.maxMs": {
+        "median": 880.84,
+        "min": 844.679,
+        "max": 889.928
+      },
+      "outbox.latency.providerTimeoutDeduped.meanMs": {
+        "median": 305.699,
+        "min": 298.546,
+        "max": 318.268
+      },
+      "outbox.latency.parkedAndRedriven.count": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "outbox.latency.parkedAndRedriven.minMs": {
+        "median": 586.916,
+        "min": 534.036,
+        "max": 676.411
+      },
+      "outbox.latency.parkedAndRedriven.p50Ms": {
+        "median": 4255.745,
+        "min": 3630.073,
+        "max": 4292.305
+      },
+      "outbox.latency.parkedAndRedriven.p95Ms": {
+        "median": 7186.859,
+        "min": 6556.365,
+        "max": 7330.144
+      },
+      "outbox.latency.parkedAndRedriven.maxMs": {
+        "median": 7409.233,
+        "min": 6848.229,
+        "max": 7564.213
+      },
+      "outbox.latency.parkedAndRedriven.meanMs": {
+        "median": 4058.356,
+        "min": 3956.263,
+        "max": 4070.447
+      },
+      "outbox.fullReplay.replayedEvents": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.fullReplay.providerCallsDelta": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.fullReplay.dedupedDelta": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.fullReplay.appliedDelta": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.fullReplay.failedBeforeDelta": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.fullReplay.failedAfterDelta": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.fullReplay.newEffectsDelta": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.fullReplay.uniqueEffectsBefore": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.fullReplay.uniqueEffectsAfter": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.fullReplay.statusAfterReplay.delivered": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000
+      },
+      "outbox.fullReplay.lostEventsAfterReplay": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "outbox.fullReplay.duplicateSideEffectsAfterReplay": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "wallMs": {
+        "median": 11433,
+        "min": 11103,
+        "max": 11807
+      }
+    }
+  }
+}

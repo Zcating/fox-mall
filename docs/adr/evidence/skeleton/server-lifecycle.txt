@@ -1,0 +1,24 @@
+﻿$ bun run scripts/lifecycle-check.ts
+[15:13:16.097] INFO (#14): Listening on http://0.0.0.0:8081
+[15:13:16.111] INFO (#15): fox-mall HTTP server listening on http://0.0.0.0:8081
+[15:13:16.117] INFO (#16) http.span=3ms: Sent HTTP response {
+  "http.method": "GET",
+  "http.url": "/health/live",
+  "http.status": 200,
+}
+[15:13:16.119] INFO (#2): GET /health/live -> 200 {"status":"ok"}
+[15:13:16.124] INFO (#17) http.span=5ms: Sent HTTP response {
+  "http.method": "GET",
+  "http.url": "/health/ready",
+  "http.status": 200,
+}
+[15:13:16.124] INFO (#2): GET /health/ready -> 200 {"status":"ready","database":true}
+[15:13:16.138] INFO (#18) http.span=13ms: Sent HTTP response {
+  "http.method": "GET",
+  "http.url": "/openapi.json",
+  "http.status": 200,
+}
+[15:13:16.140] INFO (#2): GET /openapi.json -> 200 bytes=1246
+[15:13:16.142] INFO (#19): fox-mall HTTP server stopped
+[15:13:16.152] INFO (#2): server fiber interrupted; scope closed
+[15:13:16.155] INFO (#2): GET /health/live after shutdown -> refused (no response from http://127.0.0.1:8081/health/live)

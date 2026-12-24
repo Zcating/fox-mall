@@ -1,0 +1,18 @@
+$ bun run src/bench.ts
+[15:49:41.119] INFO (#2): postgres container ready on 127.0.0.1:32814
+[15:49:42.662] INFO (#2): warmup done: baseline-in-tx (1115ms)
+[15:49:43.448] INFO (#2): warmup done: baseline-after-commit (615ms)
+[15:49:45.775] INFO (#2): warmup done: outbox (2043ms)
+[15:49:52.376] INFO (#2): round 1 done: baseline-in-tx (6427ms)
+[15:49:59.369] INFO (#2): round 1 done: baseline-after-commit (6669ms)
+[15:50:11.533] INFO (#2): round 1 done: outbox (11807ms)
+[15:50:19.324] INFO (#2): round 2 done: baseline-in-tx (7395ms)
+[15:50:24.125] INFO (#2): round 2 done: baseline-after-commit (4575ms)
+[15:50:35.590] INFO (#2): round 2 done: outbox (11103ms)
+[15:50:42.370] INFO (#2): round 3 done: baseline-in-tx (6600ms)
+[15:50:48.884] INFO (#2): round 3 done: baseline-after-commit (6224ms)
+[15:51:00.524] INFO (#2): round 3 done: outbox (11433ms)
+[15:51:01.021] INFO (#2): E6 complete: evidence written to C:\Users\zcati\orca\workspaces\fox-mall\effect-phase0\docs\adr\evidence\e6-event-delivery
+direct-in-tx: lost=0 dup=100 orphan=50 inconsistent=150
+direct-after-commit: lost=50 dup=100 inconsistent=150
+outbox: lost=0 dup=0 inconsistent=0 p50=164.27 (161.47–178.93)ms p95=860.53 (844.61–883.61)ms redriven=50

@@ -1,0 +1,17 @@
+# E6 event delivery experiment environment
+date: 2026-12-24
+measuredAt: 2026-12-24T07:51:00.563Z
+os: win32 10.0.26300
+osVersion: Windows 11 Home
+arch: x64
+cpu: 12th Gen Intel(R) Core(TM) i5-12400F
+logicalCores: 12
+ramGiB: 31.8
+bun: 1.4.5
+node: v26.15.1
+bunProcessVersion: v26.3.0
+docker: Docker version 29.1.2, build 890dcca
+postgresImage: postgres:16.13-alpine
+sampleSize: 1000
+warmupSampleSize: 100
+rounds: 3

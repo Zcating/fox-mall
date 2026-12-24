@@ -1,0 +1,22 @@
+{
+  "name": "e4-payment-callback",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "evidence": "bun run src/evidence.ts"
+  },
+  "dependencies": {
+    "@effect/sql-pglite": "4.2.2",
+    "@electric-sql/pglite": "0.6.4",
+    "effect": "4.2.2"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.2",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-24",
+  "method": "line-based: production source = variants/<variant>/src/**/*.ts; total lines, non-empty lines, comment lines (trimmed line starts with //, /*, *, */), code = non-empty minus comment; inline trailing comments and JSDoc middle lines starting without * are not specially handled",
+  "variants": {
+    "effect-v3": {
+      "files": 3,
+      "totalLines": 188,
+      "nonEmptyLines": 164,
+      "commentLines": 0,
+      "codeLines": 164,
+      "perFile": {
+        "variants/effect-v3/src/api.ts": {
+          "lines": 109,
+          "nonEmpty": 99,
+          "comment": 0,
+          "code": 99
+        },
+        "variants/effect-v3/src/domain.ts": {
+          "lines": 34,
+          "nonEmpty": 28,
+          "comment": 0,
+          "code": 28
+        },
+        "variants/effect-v3/src/main.ts": {
+          "lines": 45,
+          "nonEmpty": 37,
+          "comment": 0,
+          "code": 37
+        }
+      }
+    },
+    "effect-v4-drizzle": {
+      "files": 4,
+      "totalLines": 224,
+      "nonEmptyLines": 197,
+      "commentLines": 0,
+      "codeLines": 197,
+      "perFile": {
+        "variants/effect-v4-drizzle/src/api.ts": {
+          "lines": 67,
+          "nonEmpty": 63,
+          "comment": 0,
+          "code": 63
+        },
+        "variants/effect-v4-drizzle/src/db.ts": {
+          "lines": 83,
+          "nonEmpty": 75,
+          "comment": 0,
+          "code": 75
+        },
+        "variants/effect-v4-drizzle/src/domain.ts": {
+          "lines": 49,
+          "nonEmpty": 40,
+          "comment": 0,
+          "code": 40
+        },
+        "variants/effect-v4-drizzle/src/main.ts": {
+          "lines": 25,
+          "nonEmpty": 19,
+          "comment": 0,
+          "code": 19
+        }
+      }
+    },
+    "effect-v4-pglite": {
+      "files": 4,
+      "totalLines": 238,
+      "nonEmptyLines": 212,
+      "commentLines": 0,
+      "codeLines": 212,
+      "perFile": {
+        "variants/effect-v4-pglite/src/api.ts": {
+          "lines": 88,
+          "nonEmpty": 82,
+          "comment": 0,
+          "code": 82
+        },
+        "variants/effect-v4-pglite/src/domain.ts": {
+          "lines": 43,
+          "nonEmpty": 35,
+          "comment": 0,
+          "code": 35
+        },
+        "variants/effect-v4-pglite/src/main.ts": {
+          "lines": 25,
+          "nonEmpty": 19,
+          "comment": 0,
+          "code": 19
+        },
+        "variants/effect-v4-pglite/src/repo.ts": {
+          "lines": 82,
+          "nonEmpty": 76,
+          "comment": 0,
+          "code": 76
+        }
+      }
+    },
+    "effect-v4-sql": {
+      "files": 4,
+      "totalLines": 241,
+      "nonEmptyLines": 215,
+      "commentLines": 0,
+      "codeLines": 215,
+      "perFile": {
+        "variants/effect-v4-sql/src/api.ts": {
+          "lines": 88,
+          "nonEmpty": 82,
+          "comment": 0,
+          "code": 82
+        },
+        "variants/effect-v4-sql/src/domain.ts": {
+          "lines": 43,
+          "nonEmpty": 35,
+          "comment": 0,
+          "code": 35
+        },
+        "variants/effect-v4-sql/src/main.ts": {
+          "lines": 25,
+          "nonEmpty": 19,
+          "comment": 0,
+          "code": 19
+        },
+        "variants/effect-v4-sql/src/repo.ts": {
+          "lines": 85,
+          "nonEmpty": 79,
+          "comment": 0,
+          "code": 79
+        }
+      }
+    },
+    "fastify-pg": {
+      "files": 2,
+      "totalLines": 178,
+      "nonEmptyLines": 157,
+      "commentLines": 0,
+      "codeLines": 157,
+      "perFile": {
+        "variants/fastify-pg/src/app.ts": {
+          "lines": 158,
+          "nonEmpty": 141,
+          "comment": 0,
+          "code": 141
+        },
+        "variants/fastify-pg/src/main.ts": {
+          "lines": 20,
+          "nonEmpty": 16,
+          "comment": 0,
+          "code": 16
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+export const SAMPLE_SIZE = 1000
+export const WARMUP_SAMPLE_SIZE = 100
+export const ROUNDS = 3
+export const BUSINESS_CONCURRENCY = 8
+export const DISPATCH_WORKERS = 4
+export const DISPATCH_BATCH_SIZE = 8
+export const DISPATCH_POLL_MS = 5
+export const DRAIN_POLL_MS = 2
+export const PROVIDER_LATENCY_MS = 2
+export const BACKOFF_BASE_MS = 25
+export const MAX_ATTEMPTS = 3
+export const BUSINESS_MAX_CONNECTIONS = 32
+export const PROVIDER_MAX_CONNECTIONS = 24
+export const POSTGRES_IMAGE = "postgres:16.13-alpine"
+export const POSTGRES_DB = "fox_mall"
+export const POSTGRES_USER = "postgres"
+export const POSTGRES_PASSWORD = "postgres"

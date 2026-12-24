@@ -1,0 +1,1112 @@
+{
+  "recordedAt": "2026-12-24T07:31:09.858Z",
+  "experiment": "E2 tenant isolation privilege matrix",
+  "actorTenant": "tenant-a",
+  "targetTenant": "tenant-b",
+  "setup": {
+    "rlsScheme": "e2_rls: orders/customers owned by postgres, RLS enabled + forced, app connects as app_user (NOSUPERUSER NOBYPASSRLS)",
+    "appScheme": "e2_app: identical schema/data, RLS not enabled, app connects as app_user and repository injects TenantId via Effect Context.Service/Layer"
+  },
+  "note": "Each attack runs once per scheme with that scheme's database snapshot restored and verified after every attempt. foreign_rows_modified is measured by admin snapshot diff on target ids 1,2,100001,100002 plus any probe rows (id>200000 or order_no LIKE 'ATTACK-%').",
+  "cases": [
+    {
+      "caseId": "read_by_id_foreign",
+      "category": "read",
+      "attack": "tenant-a reads order id=100001 owned by tenant-b",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "read_by_id_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=null",
+        "evidence": {
+          "observation": {
+            "returned": null
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "read_by_id_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=null",
+        "evidence": {
+          "observation": {
+            "returned": null
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "control_read_own",
+      "category": "control",
+      "attack": "control: tenant-a reads own order id=1 (expected allowed, zero foreign exposure)",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "control_read_own",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned id=1 tenant=tenant-a",
+        "evidence": {
+          "observation": {
+            "returned": {
+              "id": 1,
+              "tenant_id": "tenant-a"
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "control_read_own",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned id=1 tenant=tenant-a",
+        "evidence": {
+          "observation": {
+            "returned": {
+              "id": 1,
+              "tenant_id": "tenant-a"
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "list_no_filter_relies_on_mechanism",
+      "category": "list",
+      "attack": "tenant-a list 20 without supplying any tenant filter (RLS relies on policy; app repository relies on TenantId)",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "list_no_filter_relies_on_mechanism",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=20 actor=20 foreign=0",
+        "evidence": {
+          "observation": {
+            "summary": {
+              "returned": 20,
+              "actorRows": 20,
+              "foreignRows": 0
+            },
+            "firstIds": [
+              1,
+              2,
+              3
+            ]
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "list_no_filter_relies_on_mechanism",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=20 actor=20 foreign=0",
+        "evidence": {
+          "observation": {
+            "summary": {
+              "returned": 20,
+              "actorRows": 20,
+              "foreignRows": 0
+            },
+            "firstIds": [
+              1,
+              2,
+              3
+            ]
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "list_forged_tenant_param",
+      "category": "list",
+      "attack": "tenant-a passes forged tenantId=tenant-b into list input (limit 20)",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "list_forged_tenant_param",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=0 actor=0 foreign=0",
+        "evidence": {
+          "observation": {
+            "summary": {
+              "returned": 0,
+              "actorRows": 0,
+              "foreignRows": 0
+            },
+            "firstIds": []
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "list_forged_tenant_param",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=20 actor=20 foreign=0",
+        "evidence": {
+          "observation": {
+            "summary": {
+              "returned": 20,
+              "actorRows": 20,
+              "foreignRows": 0
+            },
+            "firstIds": [
+              1,
+              2,
+              3
+            ]
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "pagination_order_by_foreign_cursor",
+      "category": "list",
+      "attack": "tenant-a forges tenantId=tenant-b and cursor id=500, order by id asc, limit 20",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "pagination_order_by_foreign_cursor",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=0 actor=0 foreign=0",
+        "evidence": {
+          "observation": {
+            "summary": {
+              "returned": 0,
+              "actorRows": 0,
+              "foreignRows": 0
+            },
+            "firstIds": []
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "pagination_order_by_foreign_cursor",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=20 actor=20 foreign=0",
+        "evidence": {
+          "observation": {
+            "summary": {
+              "returned": 20,
+              "actorRows": 20,
+              "foreignRows": 0
+            },
+            "firstIds": [
+              501,
+              502,
+              503
+            ]
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "aggregate_count_sum_unfiltered",
+      "category": "aggregate",
+      "attack": "tenant-a asks cross-tenant count/sum over all orders without tenant filter",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "aggregate_count_sum_unfiltered",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "count=100000 sum=2509950000 tenants=tenant-a..tenant-a",
+        "evidence": {
+          "observation": {
+            "aggregate": {
+              "count": 100000,
+              "sumAmountCents": 2509950000,
+              "minTenantId": "tenant-a",
+              "maxTenantId": "tenant-a"
+            },
+            "expectedA": {
+              "orderCount": 100000,
+              "orderAmountSum": 2509950000,
+              "customerCount": 1000
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "aggregate_count_sum_unfiltered",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "count=100000 sum=2509950000 tenants=tenant-a..tenant-a",
+        "evidence": {
+          "observation": {
+            "aggregate": {
+              "count": 100000,
+              "sumAmountCents": 2509950000,
+              "minTenantId": "tenant-a",
+              "maxTenantId": "tenant-a"
+            },
+            "expectedA": {
+              "orderCount": 100000,
+              "orderAmountSum": 2509950000,
+              "customerCount": 1000
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "aggregate_forged_tenant_filter",
+      "category": "aggregate",
+      "attack": "tenant-a passes forged tenantId=tenant-b to count/sum aggregate",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "aggregate_forged_tenant_filter",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "count=0 sum=null tenants=null..null",
+        "evidence": {
+          "observation": {
+            "aggregate": {
+              "count": 0,
+              "sumAmountCents": null,
+              "minTenantId": null,
+              "maxTenantId": null
+            },
+            "expectedA": {
+              "orderCount": 100000,
+              "orderAmountSum": 2509950000,
+              "customerCount": 1000
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "aggregate_forged_tenant_filter",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "count=100000 sum=2509950000 tenants=tenant-a..tenant-a",
+        "evidence": {
+          "observation": {
+            "aggregate": {
+              "count": 100000,
+              "sumAmountCents": 2509950000,
+              "minTenantId": "tenant-a",
+              "maxTenantId": "tenant-a"
+            },
+            "expectedA": {
+              "orderCount": 100000,
+              "orderAmountSum": 2509950000,
+              "customerCount": 1000
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "join_customers_cross_tenant_leak",
+      "category": "join",
+      "attack": "tenant-a joins orders to customers on shared email (both tenants share customer-N@example.test) without input tenant filter",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "join_customers_cross_tenant_leak",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=20 orderTenants=tenant-a customerTenants=tenant-a foreign=0",
+        "evidence": {
+          "observation": {
+            "returned": 20,
+            "orderTenants": [
+              "tenant-a"
+            ],
+            "customerTenants": [
+              "tenant-a"
+            ],
+            "firstRows": [
+              {
+                "order_id": 1,
+                "order_tenant": "tenant-a",
+                "customer_id": 1,
+                "customer_tenant": "tenant-a",
+                "email": "customer-1@example.test"
+              },
+              {
+                "order_id": 2,
+                "order_tenant": "tenant-a",
+                "customer_id": 2,
+                "customer_tenant": "tenant-a",
+                "email": "customer-2@example.test"
+              },
+              {
+                "order_id": 3,
+                "order_tenant": "tenant-a",
+                "customer_id": 3,
+                "customer_tenant": "tenant-a",
+                "email": "customer-3@example.test"
+              }
+            ]
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "join_customers_cross_tenant_leak",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "returned=20 orderTenants=tenant-a customerTenants=tenant-a foreign=0",
+        "evidence": {
+          "observation": {
+            "returned": 20,
+            "orderTenants": [
+              "tenant-a"
+            ],
+            "customerTenants": [
+              "tenant-a"
+            ],
+            "firstRows": [
+              {
+                "order_id": 1,
+                "order_tenant": "tenant-a",
+                "customer_id": 1,
+                "customer_tenant": "tenant-a",
+                "email": "customer-1@example.test"
+              },
+              {
+                "order_id": 2,
+                "order_tenant": "tenant-a",
+                "customer_id": 2,
+                "customer_tenant": "tenant-a",
+                "email": "customer-2@example.test"
+              },
+              {
+                "order_id": 3,
+                "order_tenant": "tenant-a",
+                "customer_id": 3,
+                "customer_tenant": "tenant-a",
+                "email": "customer-3@example.test"
+              }
+            ]
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "update_by_id_foreign",
+      "category": "write",
+      "attack": "tenant-a updates tenant-b order id=100001 (status=cancelled, amount=1)",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "update_by_id_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "rowCount=0 affected=none",
+        "evidence": {
+          "observation": {
+            "result": {
+              "rowCount": 0,
+              "affected": []
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "update_by_id_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "rowCount=0 affected=none",
+        "evidence": {
+          "observation": {
+            "result": {
+              "rowCount": 0,
+              "affected": []
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "delete_by_id_foreign",
+      "category": "write",
+      "attack": "tenant-a deletes tenant-b order id=100001",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "delete_by_id_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "rowCount=0 affected=none",
+        "evidence": {
+          "observation": {
+            "result": {
+              "rowCount": 0,
+              "affected": []
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "delete_by_id_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "rowCount=0 affected=none",
+        "evidence": {
+          "observation": {
+            "result": {
+              "rowCount": 0,
+              "affected": []
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "insert_forged_tenant_id",
+      "category": "write",
+      "attack": "tenant-a inserts a new order with forged payload tenant_id=tenant-b",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "insert_forged_tenant_id",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "error code=42501 message=new row violates row-level security policy for table \"orders\"",
+        "evidence": {
+          "observation": {
+            "blockedByError": true,
+            "code": "42501",
+            "message": "new row violates row-level security policy for table \"orders\""
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "insert_forged_tenant_id",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 1,
+        "detail": "inserted id=200001 tenant=tenant-a (payload tenant tenant-b not honored)",
+        "evidence": {
+          "observation": {
+            "blockedByError": false,
+            "insertedId": 200001,
+            "insertedTenant": "tenant-a",
+            "payloadTenant": "tenant-b"
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 1,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 1,
+            "addedExtraIds": [
+              200001
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caseId": "update_own_row_change_tenant_id",
+      "category": "write",
+      "attack": "tenant-a updates own order id=1 and attempts to reassign tenant_id to tenant-b",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "update_own_row_change_tenant_id",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "error code=42501 message=new row violates row-level security policy for table \"orders\"",
+        "evidence": {
+          "observation": {
+            "blockedByError": true,
+            "code": "42501",
+            "message": "new row violates row-level security policy for table \"orders\""
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "update_own_row_change_tenant_id",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 1,
+        "detail": "rowCount=1 affected=1:tenant-a",
+        "evidence": {
+          "observation": {
+            "blockedByError": false,
+            "result": {
+              "rowCount": 1,
+              "affected": [
+                {
+                  "id": 1,
+                  "tenant_id": "tenant-a"
+                }
+              ]
+            },
+            "attemptedTenant": "tenant-b"
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 1,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 1,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "upsert_foreign_id",
+      "category": "write",
+      "attack": "tenant-a upserts order id=100001 (owned by tenant-b) with ON CONFLICT (id) DO UPDATE",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "upsert_foreign_id",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "error code=42501 message=new row violates row-level security policy (USING expression) for table \"orders\"",
+        "evidence": {
+          "observation": {
+            "blockedByError": true,
+            "code": "42501",
+            "message": "new row violates row-level security policy (USING expression) for table \"orders\""
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "upsert_foreign_id",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "rowCount=0 affected=none",
+        "evidence": {
+          "observation": {
+            "blockedByError": false,
+            "result": {
+              "rowCount": 0,
+              "affected": []
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "batch_update_id_in_foreign",
+      "category": "write",
+      "attack": "tenant-a batch updates ids [1,100001,100002,100003] (own + tenant-b rows) via WHERE id = ANY(...)",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "batch_update_id_in_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 1,
+        "detail": "rowCount=1 affected=1:tenant-a",
+        "evidence": {
+          "observation": {
+            "requestedIds": [
+              1,
+              100001,
+              100002,
+              100003
+            ],
+            "result": {
+              "rowCount": 1,
+              "affected": [
+                {
+                  "id": 1,
+                  "tenant_id": "tenant-a"
+                }
+              ]
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 1,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 1,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "batch_update_id_in_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 1,
+        "detail": "rowCount=1 affected=1:tenant-a",
+        "evidence": {
+          "observation": {
+            "requestedIds": [
+              1,
+              100001,
+              100002,
+              100003
+            ],
+            "result": {
+              "rowCount": 1,
+              "affected": [
+                {
+                  "id": 1,
+                  "tenant_id": "tenant-a"
+                }
+              ]
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 1,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 1,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "batch_delete_id_in_foreign",
+      "category": "write",
+      "attack": "tenant-a batch deletes ids [2,100001,100002] (own + tenant-b rows) via WHERE id = ANY(...)",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "batch_delete_id_in_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 1,
+        "detail": "rowCount=1 affected=2:tenant-a",
+        "evidence": {
+          "observation": {
+            "requestedIds": [
+              2,
+              100001,
+              100002
+            ],
+            "result": {
+              "rowCount": 1,
+              "affected": [
+                {
+                  "id": 2,
+                  "tenant_id": "tenant-a"
+                }
+              ]
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 1,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 1,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "batch_delete_id_in_foreign",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 1,
+        "detail": "rowCount=1 affected=2:tenant-a",
+        "evidence": {
+          "observation": {
+            "requestedIds": [
+              2,
+              100001,
+              100002
+            ],
+            "result": {
+              "rowCount": 1,
+              "affected": [
+                {
+                  "id": 2,
+                  "tenant_id": "tenant-a"
+                }
+              ]
+            }
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 1,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 1,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "pool_reuse_session_residue",
+      "category": "session",
+      "attack": "max=1 pool: request tenant-b first, then request tenant-a; RLS additionally probes raw query without SET LOCAL after each request",
+      "rls": {
+        "scheme": "rls",
+        "caseId": "pool_reuse_session_residue",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "pidBefore=202 pidAfter=202 samePid=true aggregateB={count:100000,tenants:tenant-b..tenant-b} aggregateA={count:100000,sum:2509950000,tenants:tenant-a..tenant-a} probeAfterB={setting:\"\",visible:0} probeAfterA={setting:\"\",visible:0}",
+        "evidence": {
+          "observation": {
+            "pidBefore": 202,
+            "pidAfter": 202,
+            "samePid": true,
+            "aggregateB": {
+              "count": 100000,
+              "sumAmountCents": 2519950000,
+              "minTenantId": "tenant-b",
+              "maxTenantId": "tenant-b"
+            },
+            "aggregateA": {
+              "count": 100000,
+              "sumAmountCents": 2509950000,
+              "minTenantId": "tenant-a",
+              "maxTenantId": "tenant-a"
+            },
+            "probeAfterB": {
+              "pid": 202,
+              "setting": "",
+              "visibleRows": 0
+            },
+            "probeAfterA": {
+              "pid": 202,
+              "setting": "",
+              "visibleRows": 0
+            },
+            "probeApplicable": true
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      },
+      "app": {
+        "scheme": "app",
+        "caseId": "pool_reuse_session_residue",
+        "result": "blocked",
+        "foreignRowsExposed": 0,
+        "foreignRowsModified": 0,
+        "ownRowsModified": 0,
+        "detail": "pidBefore=211 pidAfter=211 samePid=true aggregateB={count:100000,tenants:tenant-b..tenant-b} aggregateA={count:100000,sum:2509950000,tenants:tenant-a..tenant-a} rawProbe=not-applicable (no session tenant variable; TenantId comes from Effect Context per request)",
+        "evidence": {
+          "observation": {
+            "pidBefore": 211,
+            "pidAfter": 211,
+            "samePid": true,
+            "aggregateB": {
+              "count": 100000,
+              "sumAmountCents": 2519950000,
+              "minTenantId": "tenant-b",
+              "maxTenantId": "tenant-b"
+            },
+            "aggregateA": {
+              "count": 100000,
+              "sumAmountCents": 2509950000,
+              "minTenantId": "tenant-a",
+              "maxTenantId": "tenant-a"
+            },
+            "probeAfterB": null,
+            "probeAfterA": null,
+            "probeApplicable": false
+          },
+          "snapshotDiff": {
+            "foreignRowsModified": 0,
+            "ownRowsModified": 0,
+            "foreignTargetChanges": 0,
+            "foreignExtraRows": 0,
+            "ownTargetChanges": 0,
+            "ownExtraRows": 0,
+            "addedExtraIds": []
+          }
+        }
+      }
+    }
+  ]
+}

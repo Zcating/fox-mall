@@ -1,0 +1,34 @@
+# E4 支付回调：版本与环境核对（2026-12-24）
+
+## 版本核对命令与输出
+
+在 `experiments/e4-payment-callback` 下执行 `bun pm view <pkg> version`：
+
+```text
+effect => 4.2.2
+@effect/vitest => 4.2.2
+@effect/sql-pglite => 4.2.2
+@electric-sql/pglite => 0.6.4
+@effect/platform-node => 4.2.2
+vitest => 5.1.2
+@effect/sql => 0.52.1
+@types/node => 26.6.12
+typescript => 7.1.2
+```
+
+- 本实验安装并 pin：`effect@4.2.2`、`@effect/sql-pglite@4.2.2`、`@electric-sql/pglite@0.6.4`、`@effect/vitest@4.2.2`、`vitest@5.1.2`、`@types/node@26.6.12`、`typescript@7.1.2`（全部精确版本，无 `^`/`~`）。
+- `@effect/sql@0.52.1` 是 v3 时代包，未安装；SQL 统一从 `effect/sql` 引入。
+- `@effect/platform-node@4.2.2` 当日版本已核对，但最终实现不需要它（PGlite 与服务层在 Node/vitest 与 Bun 下均可运行），因此未列入依赖。
+
+## 运行环境
+
+- 日期：2026-12-24
+- 机器：Windows 11 家庭中文版 10.0.26300（64 位），`Microsoft Windows [Version 10.0.26300.10251]`
+- CPU：12th Gen Intel(R) Core(TM) i5-12400F，6 物理核 / 12 逻辑核
+- 内存：34,180,374,528 bytes（约 31.84 GiB）
+- Bun：1.4.5（`package.json` 中 `packageManager: bun@1.4.5`）
+- Node（系统 / vitest 运行）：v26.15.1；Bun 内置 Node 兼容版本：v26.3.0
+- Docker：29.1.2（本实验未使用容器，PGlite 为进程内持久化替身）
+- Git：2.48.1.windows.1
+
+环境字段由 `src/evidence.ts` 在运行时读取 `node:os`、`node:process`、`node:child_process` 生成，保存在 `evidence.json` 的 `meta.environment`。
