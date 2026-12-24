@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v5.1.2 C:/Users/zcati/orca/workspaces/fox-mall/effect-phase0/experiments/e4-payment-callback
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:29:02
+   Duration  20.80s (tests 94%, import 4%, transform 1%)
+

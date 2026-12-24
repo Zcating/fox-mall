@@ -1,0 +1,127 @@
+{
+  "duplicate100": {
+    "runs": 100,
+    "outcomeCounts": {
+      "accepted:applied": 1,
+      "duplicate": 99
+    },
+    "shipments": 1,
+    "ledgerTransactions": 1,
+    "ledgerEntries": 3,
+    "debitTotal": 10000,
+    "creditTotal": 10000,
+    "balanced": true,
+    "finalState": "captured"
+  },
+  "outOfOrder": {
+    "arrivalOutcomes": [
+      "1_refund_before_paid:buffered:initiated",
+      "2_captured_before_created:buffered:initiated",
+      "3_duplicate_captured_while_buffered:duplicate:initiated",
+      "4_paid_before_created:buffered:initiated",
+      "5_created_triggers_cascade:applied:refunded",
+      "6_stale_paid_after_final:stale_ignored:refunded",
+      "7_duplicate_captured_after_final:duplicate:refunded"
+    ],
+    "finalState": "refunded",
+    "stateTrail": [
+      "initiated->created(evt_ooo_created)",
+      "created->paid(evt_ooo_paid)",
+      "paid->captured(evt_ooo_captured)",
+      "captured->refunded(evt_ooo_refunded)"
+    ],
+    "ledgerTransactions": 2,
+    "ledgerBalanced": true,
+    "shipments": 1
+  },
+  "badSignature": {
+    "totalAttempts": 6,
+    "rejectedCount": 6,
+    "errorCounts": {
+      "InvalidSignature": 6
+    },
+    "stateChanged": false,
+    "sideEffectDelta": {
+      "callbacks": 0,
+      "transitions": 0,
+      "ledgerTransactions": 0,
+      "ledgerEntries": 0,
+      "outboxEvents": 0,
+      "shipments": 0
+    },
+    "totalSideEffectsAfter": 0
+  },
+  "providerOutage": {
+    "outageMinutes": 30,
+    "outageStartMs": 1798070400000,
+    "outageEndMs": 1798072200000,
+    "tickAttempts": [
+      {
+        "label": "t+0m",
+        "nowMs": 1798070400000,
+        "failed": 1,
+        "delivered": 0
+      },
+      {
+        "label": "t+1m",
+        "nowMs": 1798070460000,
+        "failed": 1,
+        "delivered": 0
+      },
+      {
+        "label": "t+3m",
+        "nowMs": 1798070580000,
+        "failed": 1,
+        "delivered": 0
+      },
+      {
+        "label": "t+7m",
+        "nowMs": 1798070820000,
+        "failed": 1,
+        "delivered": 0
+      },
+      {
+        "label": "t+15m",
+        "nowMs": 1798071300000,
+        "failed": 1,
+        "delivered": 0
+      },
+      {
+        "label": "t+30m",
+        "nowMs": 1798072200000,
+        "failed": 0,
+        "delivered": 1
+      }
+    ],
+    "finalDeliveredAtMs": 1798072200000,
+    "elapsedToDeliveredMs": 1800000,
+    "deliveryAttempts": 6,
+    "shipments": 1,
+    "ledgerTransactions": 1,
+    "ledgerBalanced": true,
+    "providerStatsAfterDelivery": {
+      "calls": 6,
+      "accepted": 1,
+      "deduped": 0,
+      "rejectedUnavailable": 5,
+      "ackLost": 0
+    },
+    "redelivery": {
+      "receipt": {
+        "shipmentId": "shp_pay_provider_outage",
+        "deduped": true
+      },
+      "shipmentsAfterRedelivery": 1,
+      "statsAfterRedelivery": {
+        "calls": 7,
+        "accepted": 1,
+        "deduped": 1,
+        "rejectedUnavailable": 5,
+        "ackLost": 0
+      },
+      "ledgerTransactionCountAfterRedelivery": 1
+    }
+  }
+}
+
+Evidence JSON written: ..\..\docs\adr\evidence\e4-payment-callback\evidence.json

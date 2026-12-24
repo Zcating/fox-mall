@@ -1,0 +1,8 @@
+date=2026-12-24
+run1_propertyElapsedMs=2421
+run2_propertyElapsedMs=1943.5
+run1_digest=674fcf5482eb9113
+run2_digest=674fcf5482eb9113
+identical_excluding_elapsed=True
+run1_summary={"experiment":"e5-ledger","date":"2026-12-24","fastCheckVersion":"5.0.1","seed":20261224,"numRuns":100000,"scenarios":100000,"orders":148428,"acceptedTransactions":314945,"payments":148428,"refunds":166517,"partialRefunds":55381,"fullRefunds":55355,"timeoutRefunds":55781,"entriesPosted":939161,"rejectedAttempts":278752,"probeOverRefundRejections":74959,"totalAttempts":593697,"invariantChecks":2535403,"digest":"674fcf5482eb9113","propertyElapsedMs":0,"boundaryChecks":164,"faultCaught":true,"faultUnbalancedReported":true,"faultObservedViolations":["transaction_debit_equals_credit","balances_match_transactions"],"status":"PASS"}
+run2_summary={"experiment":"e5-ledger","date":"2026-12-24","fastCheckVersion":"5.0.1","seed":20261224,"numRuns":100000,"scenarios":100000,"orders":148428,"acceptedTransactions":314945,"payments":148428,"refunds":166517,"partialRefunds":55381,"fullRefunds":55355,"timeoutRefunds":55781,"entriesPosted":939161,"rejectedAttempts":278752,"probeOverRefundRejections":74959,"totalAttempts":593697,"invariantChecks":2535403,"digest":"674fcf5482eb9113","propertyElapsedMs":0,"boundaryChecks":164,"faultCaught":true,"faultUnbalancedReported":true,"faultObservedViolations":["transaction_debit_equals_credit","balances_match_transactions"],"status":"PASS"}

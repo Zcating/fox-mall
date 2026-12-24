@@ -1,0 +1,17 @@
+evidence_date=2026-12-24
+workdir=experiments/e5-ledger
+
+# 鐗堟湰鏍稿锛坆un pm view锛?bun pm view fast-check version
+bun pm view typescript version
+bun pm view @types/bun version
+
+# 瀹夎涓庣被鍨嬫鏌?bun install --frozen-lockfile
+bun run typecheck
+
+# 灞炴€ф祴璇曪紙涓ゆ鐙珛杩愯锛岄獙璇佸彲閲嶈窇涓庣‘瀹氭€ф憳瑕侊級
+bun run verify
+
+# 鍘熷杈撳嚭閲囬泦鏂瑰紡锛圥owerShell 缁?cmd 閲嶅畾鍚?stdout/stderr锛夛細
+# cmd /c "bun run typecheck 1> ..\..\docs\adr\evidence\e5-ledger\typecheck.stdout.txt 2> ..\..\docs\adr\evidence\e5-ledger\typecheck.stderr.txt"
+# cmd /c "bun run verify 1> ..\..\docs\adr\evidence\e5-ledger\verify-run1.stdout.txt 2> ..\..\docs\adr\evidence\e5-ledger\verify-run1.stderr.txt"
+# cmd /c "bun run verify 1> ..\..\docs\adr\evidence\e5-ledger\verify-run2.stdout.txt 2> ..\..\docs\adr\evidence\e5-ledger\verify-run2.stderr.txt"

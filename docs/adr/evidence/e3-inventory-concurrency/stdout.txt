@@ -1,0 +1,50 @@
+E3 库存并发实验 2026-12-24T07:28:58.452Z
+环境：Windows_NT 10.0.26300 (Windows 11 Home); 12th Gen Intel(R) Core(TM) i5-12400F x12; RAM 31.83 GiB
+运行时：bun 1.4.5; node v26.15.1; node(compat in bun) v26.3.0; Docker version 29.1.2, build 890dcca
+Postgres：postgres:16.13-alpine (sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50); server 16.13; max_connections=200
+参数：rounds=10 concurrency=100 warmupRounds=1 maxAttempts=5 poolMax=100 initialStock=1
+[A] warmup: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=321.609ms p95=433.400ms max=449.075ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] warmup: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=157.607ms p95=252.583ms max=266.578ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] warmup: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=49.918ms p95=51.915ms max=56.646ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 01: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=153.601ms p95=353.093ms max=369.876ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 01: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=161.870ms p95=265.172ms max=273.863ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 01: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=52.862ms p95=56.620ms max=58.583ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 02: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=141.248ms p95=216.334ms max=225.219ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 02: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=248.940ms p95=518.197ms max=531.648ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 02: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=35.599ms p95=38.713ms max=41.167ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 03: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=219.138ms p95=388.415ms max=399.081ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 03: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=144.666ms p95=242.726ms max=252.190ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 03: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=38.277ms p95=40.756ms max=45.935ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 04: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=256.785ms p95=547.970ms max=558.546ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 04: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=188.572ms p95=290.753ms max=300.547ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 04: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=50.825ms p95=54.527ms max=55.077ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 05: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=163.663ms p95=267.839ms max=279.724ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 05: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=177.221ms p95=330.277ms max=339.011ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 05: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=38.883ms p95=41.603ms max=43.031ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 06: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=169.935ms p95=314.392ms max=336.224ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 06: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=376.088ms p95=596.935ms max=663.228ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 06: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=81.449ms p95=87.509ms max=88.270ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 07: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=377.283ms p95=761.815ms max=868.235ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 07: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=333.784ms p95=526.688ms max=543.580ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 07: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=59.004ms p95=64.503ms max=75.185ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 08: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=428.663ms p95=713.335ms max=750.080ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 08: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=456.400ms p95=670.578ms max=688.064ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 08: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=48.057ms p95=57.437ms max=61.708ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 09: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=326.938ms p95=680.037ms max=694.102ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 09: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=312.138ms p95=607.933ms max=629.963ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 09: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=41.712ms p95=44.817ms max=45.366ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+[A] round 10: success=1 sold_out=99 conflicts=0 conflict_requests=0 errors=0 oversell=0 attempts=100 p50=131.297ms p95=253.700ms max=274.438ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[B] round 10: success=1 sold_out=99 conflicts=99 conflict_requests=0 errors=0 oversell=0 attempts=199 p50=202.039ms p95=311.052ms max=323.657ms available=0 orders=1 confirmed_res=0 active_res=0 invariant=PASS
+[C] round 10: success=1 sold_out=0 conflicts=99 conflict_requests=99 errors=0 oversell=0 attempts=100 p50=43.329ms p95=46.737ms max=47.625ms available=0 orders=1 confirmed_res=1 active_res=0 invariant=PASS
+
+汇总（仅测量轮，warmup 排除）：
+| 策略 | 测量轮数 | 每轮请求 | 成功总数 | 成功/轮均值 | 超卖单数 | 冲突总数(含重试) | 终止冲突请求 | 错误 | p50 ms | p95 ms | p99 ms | max ms | 每轮 p95 范围 ms | 不变式 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| A | 10 | 100 | 10 | 1 | 0 | 0 | 0 | 0 | 199.182 | 624.256 | 746.792 | 868.235 | 216.334–761.815 (中位 353.093) | PASS |
+| B | 10 | 100 | 10 | 1 | 0 | 990 | 0 | 0 | 227.034 | 576.063 | 648.184 | 688.064 | 242.726–670.578 (中位 330.277) | PASS |
+| C | 10 | 100 | 10 | 1 | 0 | 990 | 990 | 0 | 45.827 | 81.449 | 85.473 | 88.270 | 38.713–87.509 (中位 46.737) | PASS |
+
+参数：rounds=10，concurrency=100，warmupRounds=1，maxAttempts=5，poolMax=100，initialStock=1。
+
+样本：每策略 1000 个测量样本（10 轮 × 100 请求），另加 1 轮 warmup/策略。
+不变式：全部通过

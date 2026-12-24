@@ -1,0 +1,798 @@
+{
+  "meta": {
+    "experiment": "E4 支付回调",
+    "runDate": "2026-12-24T07:29:30.641Z",
+    "startTimeMs": 1798070400000,
+    "orderAmountMinor": 10000,
+    "commissionBps": 500,
+    "environment": {
+      "os": "Windows_NT 10.0.26300 (win32/x64)",
+      "osVersion": "Microsoft Windows [Version 10.0.26300.10251]",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+      "cpuCores": 12,
+      "totalMemoryBytes": 34180374528,
+      "bun": "1.4.5",
+      "node": "v26.15.1",
+      "bunEmbeddedNode": "v26.3.0",
+      "docker": "Docker version 29.1.2, build 890dcca",
+      "git": "git version 2.48.1.windows.1"
+    },
+    "method": {
+      "persistence": "PGlite (@effect/sql-pglite 4.2.2, in-memory per scenario)",
+      "clock": "Effect Clock + effect/testing TestClock (TestClock.setTime / adjust)",
+      "duplicateConcurrency": "100 identical captured callbacks via Effect.all concurrency=100",
+      "providerOutage": "TestClock.adjust 1+2+4+8+15 minutes = 30 minutes, relay tick after each advance"
+    }
+  },
+  "scenarios": {
+    "duplicate100": {
+      "runs": 100,
+      "seedOutcomes": {
+        "created": "applied",
+        "paid": "applied"
+      },
+      "outcomeCounts": {
+        "accepted:applied": 1,
+        "duplicate": 99
+      },
+      "acceptedApplied": 1,
+      "appliedEventIds": [
+        "evt_dup_captured"
+      ],
+      "paymentState": "captured",
+      "callbacksStored": 3,
+      "callbacks": [
+        {
+          "eventId": "evt_dup_created",
+          "eventType": "created",
+          "applyState": "applied",
+          "receivedAt": 1798070400000,
+          "settledAt": 1798070400000
+        },
+        {
+          "eventId": "evt_dup_paid",
+          "eventType": "paid",
+          "applyState": "applied",
+          "receivedAt": 1798070400000,
+          "settledAt": 1798070400000
+        },
+        {
+          "eventId": "evt_dup_captured",
+          "eventType": "captured",
+          "applyState": "applied",
+          "receivedAt": 1798070400000,
+          "settledAt": 1798070400000
+        }
+      ],
+      "transitions": [
+        {
+          "fromStatus": "initiated",
+          "toStatus": "created",
+          "triggerEventId": "evt_dup_created",
+          "appliedAt": 1798070400000
+        },
+        {
+          "fromStatus": "created",
+          "toStatus": "paid",
+          "triggerEventId": "evt_dup_paid",
+          "appliedAt": 1798070400000
+        },
+        {
+          "fromStatus": "paid",
+          "toStatus": "captured",
+          "triggerEventId": "evt_dup_captured",
+          "appliedAt": 1798070400000
+        }
+      ],
+      "stateTrail": [
+        "initiated->created(evt_dup_created)",
+        "created->paid(evt_dup_paid)",
+        "paid->captured(evt_dup_captured)"
+      ],
+      "shipmentsCount": 1,
+      "shipments": [
+        {
+          "shipmentId": "shp_pay_dup_100",
+          "paymentId": "pay_dup_100",
+          "orderId": "ord_e4_0001",
+          "outboxId": 1,
+          "createdAt": 1798070400000
+        }
+      ],
+      "relayTick": {
+        "dueCount": 1,
+        "deliveredCount": 1,
+        "failedCount": 0,
+        "results": [
+          {
+            "outboxId": 1,
+            "eventKey": "shipment.requested:pay_dup_100",
+            "attemptNo": 1,
+            "attemptedAt": 1798070400000,
+            "result": "delivered",
+            "errorTag": null,
+            "nextAvailableAt": null
+          }
+        ]
+      },
+      "ledgerTransactionCount": 1,
+      "ledgerEntryCount": 3,
+      "ledgerDebitTotal": 10000,
+      "ledgerCreditTotal": 10000,
+      "ledgerBalanced": true,
+      "ledger": {
+        "transactionCount": 1,
+        "entryCount": 3,
+        "debitTotal": 10000,
+        "creditTotal": 10000,
+        "balanced": true,
+        "transactions": [
+          {
+            "id": 1,
+            "paymentId": "pay_dup_100",
+            "kind": "capture",
+            "idempotencyKey": "payment:pay_dup_100:capture",
+            "amountMinor": 10000,
+            "occurredAt": 1798070400000
+          }
+        ],
+        "entries": [
+          {
+            "id": 1,
+            "transactionId": 1,
+            "account": "user_payment",
+            "direction": "debit",
+            "amountMinor": 10000
+          },
+          {
+            "id": 2,
+            "transactionId": 1,
+            "account": "merchant_receivable",
+            "direction": "credit",
+            "amountMinor": 9500
+          },
+          {
+            "id": 3,
+            "transactionId": 1,
+            "account": "platform_commission",
+            "direction": "credit",
+            "amountMinor": 500
+          }
+        ]
+      },
+      "outboxEventsCount": 1,
+      "outbox": [
+        {
+          "id": 1,
+          "eventKey": "shipment.requested:pay_dup_100",
+          "topic": "shipment.requested",
+          "status": "delivered",
+          "attempts": 1,
+          "deliveredAt": 1798070400000,
+          "createdAt": 1798070400000,
+          "availableAt": 1798070400000
+        }
+      ]
+    },
+    "outOfOrder": {
+      "paymentId": "pay_out_of_order",
+      "arrivals": [
+        {
+          "step": "1_refund_before_paid",
+          "eventId": "evt_ooo_refunded",
+          "type": "refunded",
+          "kind": "accepted",
+          "outcome": "buffered",
+          "paymentState": "initiated",
+          "appliedEventIds": []
+        },
+        {
+          "step": "2_captured_before_created",
+          "eventId": "evt_ooo_captured",
+          "type": "captured",
+          "kind": "accepted",
+          "outcome": "buffered",
+          "paymentState": "initiated",
+          "appliedEventIds": []
+        },
+        {
+          "step": "3_duplicate_captured_while_buffered",
+          "eventId": "evt_ooo_captured",
+          "type": "captured",
+          "kind": "duplicate",
+          "outcome": "duplicate",
+          "paymentState": "initiated",
+          "appliedEventIds": []
+        },
+        {
+          "step": "4_paid_before_created",
+          "eventId": "evt_ooo_paid",
+          "type": "paid",
+          "kind": "accepted",
+          "outcome": "buffered",
+          "paymentState": "initiated",
+          "appliedEventIds": []
+        },
+        {
+          "step": "5_created_triggers_cascade",
+          "eventId": "evt_ooo_created",
+          "type": "created",
+          "kind": "accepted",
+          "outcome": "applied",
+          "paymentState": "refunded",
+          "appliedEventIds": [
+            "evt_ooo_created",
+            "evt_ooo_paid",
+            "evt_ooo_captured",
+            "evt_ooo_refunded"
+          ]
+        },
+        {
+          "step": "6_stale_paid_after_final",
+          "eventId": "evt_ooo_stale_paid",
+          "type": "paid",
+          "kind": "accepted",
+          "outcome": "stale_ignored",
+          "paymentState": "refunded",
+          "appliedEventIds": []
+        },
+        {
+          "step": "7_duplicate_captured_after_final",
+          "eventId": "evt_ooo_captured",
+          "type": "captured",
+          "kind": "duplicate",
+          "outcome": "duplicate",
+          "paymentState": "refunded",
+          "appliedEventIds": []
+        }
+      ],
+      "finalState": "refunded",
+      "transitions": [
+        {
+          "fromStatus": "initiated",
+          "toStatus": "created",
+          "triggerEventId": "evt_ooo_created",
+          "appliedAt": 1798070400000
+        },
+        {
+          "fromStatus": "created",
+          "toStatus": "paid",
+          "triggerEventId": "evt_ooo_paid",
+          "appliedAt": 1798070400000
+        },
+        {
+          "fromStatus": "paid",
+          "toStatus": "captured",
+          "triggerEventId": "evt_ooo_captured",
+          "appliedAt": 1798070400000
+        },
+        {
+          "fromStatus": "captured",
+          "toStatus": "refunded",
+          "triggerEventId": "evt_ooo_refunded",
+          "appliedAt": 1798070400000
+        }
+      ],
+      "stateTrail": [
+        "initiated->created(evt_ooo_created)",
+        "created->paid(evt_ooo_paid)",
+        "paid->captured(evt_ooo_captured)",
+        "captured->refunded(evt_ooo_refunded)"
+      ],
+      "callbacks": [
+        {
+          "eventId": "evt_ooo_refunded",
+          "eventType": "refunded",
+          "applyState": "applied",
+          "settledAt": 1798070400000
+        },
+        {
+          "eventId": "evt_ooo_captured",
+          "eventType": "captured",
+          "applyState": "applied",
+          "settledAt": 1798070400000
+        },
+        {
+          "eventId": "evt_ooo_paid",
+          "eventType": "paid",
+          "applyState": "applied",
+          "settledAt": 1798070400000
+        },
+        {
+          "eventId": "evt_ooo_created",
+          "eventType": "created",
+          "applyState": "applied",
+          "settledAt": 1798070400000
+        },
+        {
+          "eventId": "evt_ooo_stale_paid",
+          "eventType": "paid",
+          "applyState": "stale",
+          "settledAt": 1798070400000
+        }
+      ],
+      "shipmentsCount": 1,
+      "shipments": [
+        {
+          "shipmentId": "shp_pay_out_of_order",
+          "paymentId": "pay_out_of_order",
+          "orderId": "ord_e4_0001",
+          "outboxId": 1,
+          "createdAt": 1798070400000
+        }
+      ],
+      "relayTick": {
+        "dueCount": 1,
+        "deliveredCount": 1,
+        "failedCount": 0,
+        "results": [
+          {
+            "outboxId": 1,
+            "eventKey": "shipment.requested:pay_out_of_order",
+            "attemptNo": 1,
+            "attemptedAt": 1798070400000,
+            "result": "delivered",
+            "errorTag": null,
+            "nextAvailableAt": null
+          }
+        ]
+      },
+      "ledgerTransactionCount": 2,
+      "ledgerEntryCount": 6,
+      "ledgerDebitTotal": 20000,
+      "ledgerCreditTotal": 20000,
+      "ledgerBalanced": true,
+      "ledger": {
+        "transactionCount": 2,
+        "entryCount": 6,
+        "debitTotal": 20000,
+        "creditTotal": 20000,
+        "balanced": true,
+        "transactions": [
+          {
+            "id": 1,
+            "paymentId": "pay_out_of_order",
+            "kind": "capture",
+            "idempotencyKey": "payment:pay_out_of_order:capture",
+            "amountMinor": 10000,
+            "occurredAt": 1798070400000
+          },
+          {
+            "id": 2,
+            "paymentId": "pay_out_of_order",
+            "kind": "refund",
+            "idempotencyKey": "payment:pay_out_of_order:refund",
+            "amountMinor": 10000,
+            "occurredAt": 1798070400000
+          }
+        ],
+        "entries": [
+          {
+            "id": 1,
+            "transactionId": 1,
+            "account": "user_payment",
+            "direction": "debit",
+            "amountMinor": 10000
+          },
+          {
+            "id": 2,
+            "transactionId": 1,
+            "account": "merchant_receivable",
+            "direction": "credit",
+            "amountMinor": 9500
+          },
+          {
+            "id": 3,
+            "transactionId": 1,
+            "account": "platform_commission",
+            "direction": "credit",
+            "amountMinor": 500
+          },
+          {
+            "id": 4,
+            "transactionId": 2,
+            "account": "merchant_receivable",
+            "direction": "debit",
+            "amountMinor": 9500
+          },
+          {
+            "id": 5,
+            "transactionId": 2,
+            "account": "platform_commission",
+            "direction": "debit",
+            "amountMinor": 500
+          },
+          {
+            "id": 6,
+            "transactionId": 2,
+            "account": "user_payment",
+            "direction": "credit",
+            "amountMinor": 10000
+          }
+        ]
+      },
+      "outboxEventsCount": 1,
+      "outbox": [
+        {
+          "id": 1,
+          "eventKey": "shipment.requested:pay_out_of_order",
+          "status": "delivered",
+          "attempts": 1,
+          "deliveredAt": 1798070400000
+        }
+      ]
+    },
+    "badSignature": {
+      "forgedAttempts": 5,
+      "tamperedAttempts": 1,
+      "totalAttempts": 6,
+      "rejectedCount": 6,
+      "errorCounts": {
+        "InvalidSignature": 6
+      },
+      "probes": [
+        {
+          "probe": "wrong_secret",
+          "rejected": true,
+          "errorTag": "InvalidSignature"
+        },
+        {
+          "probe": "wrong_secret",
+          "rejected": true,
+          "errorTag": "InvalidSignature"
+        },
+        {
+          "probe": "wrong_secret",
+          "rejected": true,
+          "errorTag": "InvalidSignature"
+        },
+        {
+          "probe": "wrong_secret",
+          "rejected": true,
+          "errorTag": "InvalidSignature"
+        },
+        {
+          "probe": "wrong_secret",
+          "rejected": true,
+          "errorTag": "InvalidSignature"
+        },
+        {
+          "probe": "tampered_body",
+          "rejected": true,
+          "errorTag": "InvalidSignature"
+        }
+      ],
+      "stateBefore": {
+        "status": "initiated",
+        "updatedAt": 1798070400000,
+        "callbacks": 0,
+        "transitions": 0,
+        "ledgerTransactions": 0,
+        "ledgerEntries": 0,
+        "ledgerBalanced": true,
+        "outboxEvents": 0,
+        "shipments": 0
+      },
+      "stateAfter": {
+        "status": "initiated",
+        "updatedAt": 1798070400000,
+        "callbacks": 0,
+        "transitions": 0,
+        "ledgerTransactions": 0,
+        "ledgerEntries": 0,
+        "ledgerBalanced": true,
+        "outboxEvents": 0,
+        "shipments": 0
+      },
+      "stateChanged": false,
+      "sideEffectDelta": {
+        "callbacks": 0,
+        "transitions": 0,
+        "ledgerTransactions": 0,
+        "ledgerEntries": 0,
+        "outboxEvents": 0,
+        "shipments": 0
+      },
+      "totalSideEffectsBefore": 0,
+      "totalSideEffectsAfter": 0
+    },
+    "providerOutage": {
+      "paymentId": "pay_provider_outage",
+      "outageMinutes": 30,
+      "outageStartMs": 1798070400000,
+      "outageEndMs": 1798072200000,
+      "adjustScheduleMinutes": [
+        1,
+        2,
+        4,
+        8,
+        15
+      ],
+      "totalAdjustedMinutes": 30,
+      "beforeDelivery": {
+        "nowMs": 1798070400000,
+        "paymentState": "captured",
+        "shipmentsCount": 0,
+        "outbox": [
+          {
+            "id": 1,
+            "eventKey": "shipment.requested:pay_provider_outage",
+            "status": "pending",
+            "attempts": 0,
+            "availableAt": 1798070400000,
+            "deliveredAt": null
+          }
+        ],
+        "ledgerTransactionCount": 1,
+        "ledgerBalanced": true
+      },
+      "ticks": [
+        {
+          "label": "t+0m",
+          "nowMs": 1798070400000,
+          "elapsedMs": 0,
+          "dueCount": 1,
+          "deliveredCount": 0,
+          "failedCount": 1,
+          "results": [
+            {
+              "outboxId": 1,
+              "eventKey": "shipment.requested:pay_provider_outage",
+              "attemptNo": 1,
+              "attemptedAt": 1798070400000,
+              "result": "failed",
+              "errorTag": "ProviderUnavailable",
+              "nextAvailableAt": 1798070460000
+            }
+          ]
+        },
+        {
+          "label": "t+1m",
+          "nowMs": 1798070460000,
+          "elapsedMs": 60000,
+          "dueCount": 1,
+          "deliveredCount": 0,
+          "failedCount": 1,
+          "results": [
+            {
+              "outboxId": 1,
+              "eventKey": "shipment.requested:pay_provider_outage",
+              "attemptNo": 2,
+              "attemptedAt": 1798070460000,
+              "result": "failed",
+              "errorTag": "ProviderUnavailable",
+              "nextAvailableAt": 1798070580000
+            }
+          ]
+        },
+        {
+          "label": "t+3m",
+          "nowMs": 1798070580000,
+          "elapsedMs": 180000,
+          "dueCount": 1,
+          "deliveredCount": 0,
+          "failedCount": 1,
+          "results": [
+            {
+              "outboxId": 1,
+              "eventKey": "shipment.requested:pay_provider_outage",
+              "attemptNo": 3,
+              "attemptedAt": 1798070580000,
+              "result": "failed",
+              "errorTag": "ProviderUnavailable",
+              "nextAvailableAt": 1798070820000
+            }
+          ]
+        },
+        {
+          "label": "t+7m",
+          "nowMs": 1798070820000,
+          "elapsedMs": 420000,
+          "dueCount": 1,
+          "deliveredCount": 0,
+          "failedCount": 1,
+          "results": [
+            {
+              "outboxId": 1,
+              "eventKey": "shipment.requested:pay_provider_outage",
+              "attemptNo": 4,
+              "attemptedAt": 1798070820000,
+              "result": "failed",
+              "errorTag": "ProviderUnavailable",
+              "nextAvailableAt": 1798071300000
+            }
+          ]
+        },
+        {
+          "label": "t+15m",
+          "nowMs": 1798071300000,
+          "elapsedMs": 900000,
+          "dueCount": 1,
+          "deliveredCount": 0,
+          "failedCount": 1,
+          "results": [
+            {
+              "outboxId": 1,
+              "eventKey": "shipment.requested:pay_provider_outage",
+              "attemptNo": 5,
+              "attemptedAt": 1798071300000,
+              "result": "failed",
+              "errorTag": "ProviderUnavailable",
+              "nextAvailableAt": 1798072200000
+            }
+          ]
+        },
+        {
+          "label": "t+30m",
+          "nowMs": 1798072200000,
+          "elapsedMs": 1800000,
+          "dueCount": 1,
+          "deliveredCount": 1,
+          "failedCount": 0,
+          "results": [
+            {
+              "outboxId": 1,
+              "eventKey": "shipment.requested:pay_provider_outage",
+              "attemptNo": 6,
+              "attemptedAt": 1798072200000,
+              "result": "delivered",
+              "errorTag": null,
+              "nextAvailableAt": null
+            }
+          ]
+        }
+      ],
+      "outboxAtRecovery": [
+        {
+          "status": "pending",
+          "attempts": 5,
+          "availableAt": 1798072200000,
+          "deliveredAt": null,
+          "lastError": "ProviderUnavailable"
+        }
+      ],
+      "shipmentsAtRecovery": 0,
+      "providerStatsBeforeRecovery": {
+        "calls": 5,
+        "accepted": 0,
+        "deduped": 0,
+        "rejectedUnavailable": 5,
+        "ackLost": 0
+      },
+      "providerStatsAfterDelivery": {
+        "calls": 6,
+        "accepted": 1,
+        "deduped": 0,
+        "rejectedUnavailable": 5,
+        "ackLost": 0
+      },
+      "final": {
+        "nowMs": 1798072200000,
+        "elapsedMs": 1800000,
+        "paymentState": "captured",
+        "shipmentsCount": 1,
+        "shipments": [
+          {
+            "shipmentId": "shp_pay_provider_outage",
+            "paymentId": "pay_provider_outage",
+            "orderId": "ord_e4_0001",
+            "outboxId": 1,
+            "createdAt": 1798072200000
+          }
+        ],
+        "outbox": [
+          {
+            "status": "delivered",
+            "attempts": 6,
+            "availableAt": 1798072200000,
+            "deliveredAt": 1798072200000,
+            "lastError": null
+          }
+        ],
+        "attempts": [
+          {
+            "attemptNo": 1,
+            "attemptedAtMs": 1798070400000,
+            "elapsedMs": 0,
+            "result": "failed",
+            "error": "ProviderUnavailable"
+          },
+          {
+            "attemptNo": 2,
+            "attemptedAtMs": 1798070460000,
+            "elapsedMs": 60000,
+            "result": "failed",
+            "error": "ProviderUnavailable"
+          },
+          {
+            "attemptNo": 3,
+            "attemptedAtMs": 1798070580000,
+            "elapsedMs": 180000,
+            "result": "failed",
+            "error": "ProviderUnavailable"
+          },
+          {
+            "attemptNo": 4,
+            "attemptedAtMs": 1798070820000,
+            "elapsedMs": 420000,
+            "result": "failed",
+            "error": "ProviderUnavailable"
+          },
+          {
+            "attemptNo": 5,
+            "attemptedAtMs": 1798071300000,
+            "elapsedMs": 900000,
+            "result": "failed",
+            "error": "ProviderUnavailable"
+          },
+          {
+            "attemptNo": 6,
+            "attemptedAtMs": 1798072200000,
+            "elapsedMs": 1800000,
+            "result": "delivered",
+            "error": null
+          }
+        ],
+        "deliveryAttemptCount": 6,
+        "ledgerTransactionCount": 1,
+        "ledgerEntryCount": 3,
+        "ledgerBalanced": true,
+        "ledger": {
+          "transactionCount": 1,
+          "entryCount": 3,
+          "debitTotal": 10000,
+          "creditTotal": 10000,
+          "balanced": true,
+          "transactions": [
+            {
+              "id": 1,
+              "paymentId": "pay_provider_outage",
+              "kind": "capture",
+              "idempotencyKey": "payment:pay_provider_outage:capture",
+              "amountMinor": 10000,
+              "occurredAt": 1798070400000
+            }
+          ],
+          "entries": [
+            {
+              "id": 1,
+              "transactionId": 1,
+              "account": "user_payment",
+              "direction": "debit",
+              "amountMinor": 10000
+            },
+            {
+              "id": 2,
+              "transactionId": 1,
+              "account": "merchant_receivable",
+              "direction": "credit",
+              "amountMinor": 9500
+            },
+            {
+              "id": 3,
+              "transactionId": 1,
+              "account": "platform_commission",
+              "direction": "credit",
+              "amountMinor": 500
+            }
+          ]
+        }
+      },
+      "redelivery": {
+        "receipt": {
+          "shipmentId": "shp_pay_provider_outage",
+          "deduped": true
+        },
+        "shipmentsAfterRedelivery": 1,
+        "statsAfterRedelivery": {
+          "calls": 7,
+          "accepted": 1,
+          "deduped": 1,
+          "rejectedUnavailable": 5,
+          "ackLost": 0
+        },
+        "ledgerTransactionCountAfterRedelivery": 1
+      }
+    }
+  }
+}

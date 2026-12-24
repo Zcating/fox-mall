@@ -1,0 +1,4 @@
+strategy,rounds_measured,requests_per_round,samples_measured,total_successes,mean_successes_per_round,total_sold_out,total_conflicts,total_conflict_requests,total_errors,total_oversold_orders,mean_ms,p50_ms,p95_ms,p99_ms,max_ms,round_p95_min_ms,round_p95_median_ms,round_p95_max_ms,invariants_hold
+A,10,100,1000,10,1,990,0,0,0,0,248.993,199.182,624.256,746.792,868.235,216.334,353.093,761.815,true
+B,10,100,1000,10,1,990,990,0,0,0,261.399,227.034,576.063,648.184,688.064,242.726,330.277,670.578,true
+C,10,100,1000,10,1,0,990,990,0,0,48.956,45.827,81.449,85.473,88.27,38.713,46.737,87.509,true
