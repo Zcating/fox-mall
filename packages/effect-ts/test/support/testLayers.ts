@@ -12,6 +12,8 @@ export const TestAppConfigLive = Layer.succeed(
     server: { host: "127.0.0.1", port: 0 },
     databaseUrl: Redacted.make("postgres://postgres:postgres@127.0.0.1:5432/fox_mall"),
     appDatabaseUrl: Redacted.make("postgres://app_user:app_user@127.0.0.1:5432/fox_mall"),
+    dbDriver: "postgres",
+    pgliteDataDir: ".data/test-pglite",
     paymentProvider: "mock",
     paymentWebhookSecret: Redacted.make("mock-webhook-secret"),
     sessionSecret: Redacted.make("test-session-secret"),

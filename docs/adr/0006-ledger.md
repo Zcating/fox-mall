@@ -108,3 +108,14 @@ SUMMARY_JSON {"experiment":"e5-ledger","date":"2026-12-24","fastCheckVersion":"5
 - **改用外部账本/数据库强约束主导**：并发写入、审计或合规要求数据库层不可绕过，或需要专门账本引擎（如 TigerBeetle/事件溯源账本服务）时，把 `postTransaction` 的规则落到数据库延迟约束触发器/存储过程或外部复式引擎，本实验的 `checkLedgerInvariants` 与生成器保留为契约测试与迁移对照。
 - **改退款/佣金策略**：owner 在 `docs/choices-for-owner.md` 对退款政策、手续费承担方、佣金率与舍入规则做出决定后，替换 `postRefund` 策略配置；若策略需要按分录/批次（lot）而非订单累计金额追踪，升级为批次级或事件溯源模型并重跑 100,000+ 随机操作验证。
 - **退回单边流水**：只有在资金守恒、多方分账、退款冲回不再是核心要求（例如纯展示型原型或仅单方记账）时才考虑单边流水/余额表；只要平台仍代收并分账，不退回。
+
+## 追加修订（2026-12-24，W4 / ADR-0009）
+
+W4 在既有四账户与三类交易（`payment`/`refund`）之上扩展结算与提现闭环，仍保持复式账本与每笔交易借贷平衡：
+
+1. **新账户**：`merchant_balance`（商户可用余额）、`merchant_payout`（已打款给商户的累计，平台视角支出科目）；纳入 `balancesFromEntries` 与全局守恒（`user_payment + platform_commission + merchant_receivable + merchant_balance + merchant_payout + refund = 0` 的带符号借贷净额），`merchant_balance`/`merchant_payout`/`platform_commission` 不得为正向净借方；`merchant_receivable` 允许为负（已结算后退款代表商户对平台欠款）。
+2. **新交易种类与模板**：`ledger_transactions.kind` 新增 `settlement`、`withdrawal`，非订单类交易 `order_id`/`payment_id` 写空字符串，对账统计仅取 `kind IN ('payment','refund')`：
+   - 结算确认：借 `merchant_receivable` / 贷 `merchant_balance`，幂等键 `settlement:<statementId>`。
+   - 提现打款：借 `merchant_balance` / 贷 `merchant_payout`，幂等键 `withdrawal:<withdrawalId>`，mock 打款参考号 `MOCK-PAYOUT-<id>`。
+3. **存量规则不变**：佣金率 `commissionBps`、退款按累计比例向下取整冲回佣金/应收、唯一过账入口 `postTransaction`、数据库延迟约束触发器（`sum(debit)=sum(credit)`）全部沿用；`Checkout` 支付与 `RefundService` 退款模板不改账户。已结算后发生退款仍只冲回 `merchant_receivable`，不自动扣减 `merchant_balance`、不自动冻结提现；后续结算按「`merchant_receivable` 账本净额 − pending 结算单合计」计算，≤0 不建单并留待未来应收抵消。
+4. **代码位置**：`packages/effect-ts/src/domain/ledger.ts`、`domain/finance.ts`、`infra/finance.ts`；完整口径与边界见 `docs/adr/0009-closed-loop.md`。真实支付渠道/商户直收上线时按上文「何时换」重评账户模型。

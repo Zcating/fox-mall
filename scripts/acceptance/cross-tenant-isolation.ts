@@ -229,6 +229,7 @@ const setupMerchant = async (input: {
     body: {
       title: productTitle,
       description: `product for ${label}`,
+      categoryId: "cat-general-default",
       idempotencyKey: `prod-${label}-${slug}`
     }
   })
@@ -525,6 +526,7 @@ const main = async (): Promise<void> => {
         body: {
           title: "hack",
           description: "cross tenant write attempt",
+          categoryId: "cat-general-default",
           idempotencyKey: `hack-prod-${suffix}`
         }
       },
@@ -611,7 +613,8 @@ const main = async (): Promise<void> => {
         name: "deliver_cross_tenant_order",
         method: "POST",
         path: `/merchant/orders/${sideB.orderId}/deliver`,
-        token: sideA.adminToken
+        token: sideA.adminToken,
+        body: { carrier: "SF Express", trackingNo: "SF-CROSS-1" }
       },
       {
         name: "customer_read_cross_tenant_order_merchant_route",

@@ -110,8 +110,12 @@ export const ProductsPage = () => {
   })
 
   const createProductMutation = useMutation({
-    mutationFn: async (input: { title: string; description: string; idempotencyKey: string }) =>
-      expectData(await api.POST("/merchant/products", { body: input })),
+    mutationFn: async (input: {
+      title: string
+      description: string
+      categoryId: string
+      idempotencyKey: string
+    }) => expectData(await api.POST("/merchant/products", { body: input })),
     onSuccess: (product) => {
       void queryClient.invalidateQueries({ queryKey: ["tenant", "products"] })
       setCreateOpen(false)
@@ -242,7 +246,12 @@ export const ProductsPage = () => {
       setCreateFormError("请填写商品名称与商品描述。")
       return
     }
-    createProductMutation.mutate({ title, description, idempotencyKey: createKey })
+    createProductMutation.mutate({
+      title,
+      description,
+      categoryId: "cat-general-default",
+      idempotencyKey: createKey
+    })
   }
 
   const openAddSku = (product: ProductWithSkus) => {

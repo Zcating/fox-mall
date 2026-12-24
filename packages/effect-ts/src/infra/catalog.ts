@@ -31,7 +31,8 @@ import {
   type ReceiveStockInput,
   type ReservedLine,
   type ReviewProductInput,
-  type Sku
+  type Sku,
+  type UpdateProductInput
 } from "../domain/catalog.ts"
 import type { RequestContext, TenantScope } from "../domain/identity.ts"
 import { CurrentSql } from "./db/Database.ts"
@@ -137,6 +138,30 @@ const groupProductsWithSkus = (
 
 const isNonEmpty = (value: string): boolean => value.trim().length > 0
 
+const loadActiveLeafCategory = (
+  categoryId: string
+): Effect.Effect<{ readonly id: string; readonly slug: string; readonly name: string } | undefined, AppError> =>
+  withSql((sql) =>
+    sql
+      .unsafe<{
+        readonly id: string
+        readonly slug: string
+        readonly name: string
+        readonly parent_id: string | null
+        readonly active: boolean
+      }>(
+        `SELECT id, slug, name, parent_id, active FROM categories WHERE id = $1`,
+        [categoryId]
+      )
+      .pipe(
+        Effect.map((rows) => {
+          const row = rows[0]
+          if (row === undefined || !row.active || row.parent_id === null) return undefined
+          return { id: row.id, slug: row.slug, name: row.name }
+        })
+      )
+  )
+
 export const CatalogServiceLive = Layer.effect(
   CatalogService,
   Effect.gen(function*() {
@@ -237,6 +262,10 @@ export const CatalogServiceLive = Layer.effect(
         if (!isNonEmpty(input.idempotencyKey)) {
           return yield* new ValidationError({ message: "idempotencyKey is required" })
         }
+        if (input.categoryId === undefined || input.categoryId.trim().length === 0) {
+          return yield* new ValidationError({ message: "categoryId is required" })
+        }
+        const categoryId = input.categoryId.trim()
         return yield* tenantTx.run(
           ctx.tenant.id,
           Effect.gen(function*() {
@@ -244,6 +273,12 @@ export const CatalogServiceLive = Layer.effect(
             if (existing !== undefined) {
               const skus = yield* repo.listSkus(ctx.tenant.id, existing.id)
               return attachSkus(existing, skus)
+            }
+            const category = yield* loadActiveLeafCategory(categoryId)
+            if (category === undefined) {
+              return yield* new ValidationError({
+                message: "categoryId must reference an active leaf category"
+              })
             }
             const nowMs = yield* Clock.currentTimeMillis
             const product: Product = {
@@ -253,6 +288,8 @@ export const CatalogServiceLive = Layer.effect(
               description: input.description,
               status: "draft",
               reviewNote: null,
+              categoryId: category.id,
+              category,
               idempotencyKey: input.idempotencyKey,
               createdAtMs: nowMs,
               updatedAtMs: nowMs
@@ -264,9 +301,79 @@ export const CatalogServiceLive = Layer.effect(
               objectType: "product",
               objectId: product.id,
               result: "success",
-              details: { title: product.title }
+              details: { title: product.title, categoryId: category.id }
             })
             return attachSkus(product, [])
+          })
+        )
+      })
+
+    const updateProduct = (
+      ctx: RequestContext,
+      productId: string,
+      input: UpdateProductInput
+    ): Effect.Effect<ProductWithSkus, AppError> =>
+      Effect.gen(function*() {
+        yield* authorize(audit, ctx, "catalog.manage", {
+          action: "catalog.update_product",
+          objectType: "product",
+          objectId: productId
+        })
+        if (input.title === undefined && input.description === undefined && input.categoryId === undefined) {
+          return yield* new ValidationError({ message: "no fields to update" })
+        }
+        if (input.title !== undefined && !isNonEmpty(input.title)) {
+          return yield* new ValidationError({ message: "title is required" })
+        }
+        const categoryId = input.categoryId === undefined ? undefined : input.categoryId.trim()
+        if (categoryId !== undefined && categoryId.length === 0) {
+          return yield* new ValidationError({ message: "categoryId must not be empty" })
+        }
+        return yield* tenantTx.run(
+          ctx.tenant.id,
+          Effect.gen(function*() {
+            const product = yield* repo.findProduct(ctx.tenant.id, productId)
+            if (product === undefined) {
+              return yield* new NotFoundError({ resource: "product", id: productId })
+            }
+            if (categoryId !== undefined) {
+              const category = yield* loadActiveLeafCategory(categoryId)
+              if (category === undefined) {
+                return yield* new ValidationError({
+                  message: "categoryId must reference an active leaf category"
+                })
+              }
+            }
+            if (product.status === "approved" || product.status === "pending_review") {
+              return yield* new PolicyRejectedError({
+                code: "product_locked",
+                message: `product cannot be edited while ${product.status}`
+              })
+            }
+            const nowMs = yield* Clock.currentTimeMillis
+            yield* repo.updateProductDetails(ctx.tenant.id, productId, {
+              title: input.title === undefined ? undefined : input.title.trim(),
+              description: input.description,
+              categoryId,
+              updatedAtMs: nowMs
+            })
+            yield* audit.recordFor(ctx, {
+              tenantId: ctx.tenant.id,
+              action: "catalog.update_product",
+              objectType: "product",
+              objectId: productId,
+              result: "success",
+              details: {
+                title: input.title,
+                description: input.description,
+                categoryId
+              }
+            })
+            const updated = yield* loadProductWithSkus(repo, ctx.tenant.id, productId)
+            if (updated === undefined) {
+              return yield* new NotFoundError({ resource: "product", id: productId })
+            }
+            return updated
           })
         )
       })
@@ -501,6 +608,7 @@ export const CatalogServiceLive = Layer.effect(
       listPlatformProducts,
       getMerchantProduct,
       createProduct,
+      updateProduct,
       addSku,
       submitProduct,
       reviewProduct,

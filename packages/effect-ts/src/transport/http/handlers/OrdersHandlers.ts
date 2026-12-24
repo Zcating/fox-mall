@@ -12,6 +12,7 @@ const orderStatuses: ReadonlyArray<OrderStatus> = [
   "pending_payment",
   "paid",
   "fulfilling",
+  "shipped",
   "completed",
   "cancelled",
   "refunding",
@@ -108,7 +109,7 @@ export const OrdersHandlers = HttpApiBuilder.group(
       )
     })
 
-    const deliverOrder = listMerchantOrders.handle("deliverOrder", ({ request, params }) => {
+    const deliverOrder = listMerchantOrders.handle("deliverOrder", ({ request, params, payload }) => {
       const meta = readRequestMeta(request)
       return annotateRequest(
         meta,
@@ -117,7 +118,7 @@ export const OrdersHandlers = HttpApiBuilder.group(
         handleApi(
           Effect.gen(function*() {
             const ctx = yield* auth.authenticate(meta, { homeTenantOnly: false })
-            return yield* orders.deliverOrder(ctx, params.id)
+            return yield* orders.deliverOrder(ctx, params.id, payload)
           })
         )
       )

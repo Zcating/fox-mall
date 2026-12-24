@@ -39,6 +39,9 @@ const productRowSchema = Schema.Struct({
   description: Schema.String,
   status: ProductStatus,
   review_note: Schema.NullOr(Schema.String),
+  category_id: Schema.NullOr(Schema.String),
+  category_slug: Schema.NullOr(Schema.String),
+  category_name: Schema.NullOr(Schema.String),
   idempotency_key: Schema.String,
   created_at_ms: Schema.Number,
   updated_at_ms: Schema.Number
@@ -53,6 +56,13 @@ const decodeProductRow = (row: unknown): Product => {
     description: decoded.description,
     status: decoded.status,
     reviewNote: decoded.review_note,
+    categoryId: decoded.category_id,
+    category:
+      decoded.category_id === null ||
+      decoded.category_slug === null ||
+      decoded.category_name === null
+        ? null
+        : { id: decoded.category_id, slug: decoded.category_slug, name: decoded.category_name },
     idempotencyKey: decoded.idempotency_key,
     createdAtMs: decoded.created_at_ms,
     updatedAtMs: decoded.updated_at_ms
@@ -60,9 +70,15 @@ const decodeProductRow = (row: unknown): Product => {
 }
 
 const productColumns = `
-  id, tenant_id, title, description, status, review_note, idempotency_key,
-  created_at_ms::double precision AS created_at_ms,
-  updated_at_ms::double precision AS updated_at_ms
+  p.id, p.tenant_id, p.title, p.description, p.status, p.review_note, p.category_id,
+  c.slug AS category_slug, c.name AS category_name,
+  p.idempotency_key,
+  p.created_at_ms::double precision AS created_at_ms,
+  p.updated_at_ms::double precision AS updated_at_ms
+`
+
+const productFrom = `
+  products p LEFT JOIN categories c ON c.id = p.category_id
 `
 
 const skuRowSchema = Schema.Struct({
@@ -107,10 +123,12 @@ export const CatalogRepoLive = Layer.effect(
       withSql((sql) =>
         sql`
           INSERT INTO products (
-            id, tenant_id, title, description, status, review_note, idempotency_key, created_at_ms, updated_at_ms
+            id, tenant_id, title, description, status, review_note, category_id,
+            idempotency_key, created_at_ms, updated_at_ms
           ) VALUES (
             ${product.id}, ${product.tenantId}, ${product.title}, ${product.description}, ${product.status},
-            ${product.reviewNote}, ${product.idempotencyKey}, ${product.createdAtMs}, ${product.updatedAtMs}
+            ${product.reviewNote}, ${product.categoryId}, ${product.idempotencyKey},
+            ${product.createdAtMs}, ${product.updatedAtMs}
           )
         `.pipe(Effect.asVoid)
       )
@@ -118,7 +136,7 @@ export const CatalogRepoLive = Layer.effect(
     const findProduct: CatalogRepo["Service"]["findProduct"] = (tenantId, id) =>
       withSql((sql) =>
         sql.unsafe<Record<string, unknown>>(
-          `SELECT ${productColumns} FROM products WHERE tenant_id = $1 AND id = $2`,
+          `SELECT ${productColumns} FROM ${productFrom} WHERE p.tenant_id = $1 AND p.id = $2`,
           [tenantId, id]
         ).pipe(Effect.map((rows) => (rows[0] === undefined ? undefined : decodeProductRow(rows[0]))))
       )
@@ -126,7 +144,7 @@ export const CatalogRepoLive = Layer.effect(
     const findProductGlobal: CatalogRepo["Service"]["findProductGlobal"] = (id) =>
       withSql((sql) =>
         sql.unsafe<Record<string, unknown>>(
-          `SELECT ${productColumns} FROM products WHERE id = $1`,
+          `SELECT ${productColumns} FROM ${productFrom} WHERE p.id = $1`,
           [id]
         ).pipe(Effect.map((rows) => (rows[0] === undefined ? undefined : decodeProductRow(rows[0]))))
       )
@@ -134,7 +152,7 @@ export const CatalogRepoLive = Layer.effect(
     const findProductByIdempotency: CatalogRepo["Service"]["findProductByIdempotency"] = (tenantId, key) =>
       withSql((sql) =>
         sql.unsafe<Record<string, unknown>>(
-          `SELECT ${productColumns} FROM products WHERE tenant_id = $1 AND idempotency_key = $2`,
+          `SELECT ${productColumns} FROM ${productFrom} WHERE p.tenant_id = $1 AND p.idempotency_key = $2`,
           [tenantId, key]
         ).pipe(Effect.map((rows) => (rows[0] === undefined ? undefined : decodeProductRow(rows[0]))))
       )
@@ -142,9 +160,9 @@ export const CatalogRepoLive = Layer.effect(
     const listProducts: CatalogRepo["Service"]["listProducts"] = (tenantId, status) =>
       withSql((sql) =>
         sql.unsafe<Record<string, unknown>>(
-          `SELECT ${productColumns} FROM products
-           WHERE tenant_id = $1 AND ($2::text IS NULL OR status = $2)
-           ORDER BY created_at_ms ASC, id ASC`,
+          `SELECT ${productColumns} FROM ${productFrom}
+           WHERE p.tenant_id = $1 AND ($2::text IS NULL OR p.status = $2)
+           ORDER BY p.created_at_ms ASC, p.id ASC`,
           [tenantId, status ?? null]
         ).pipe(Effect.map((rows) => rows.map(decodeProductRow)))
       )
@@ -152,9 +170,9 @@ export const CatalogRepoLive = Layer.effect(
     const listAllProducts: CatalogRepo["Service"]["listAllProducts"] = (status) =>
       withSql((sql) =>
         sql.unsafe<Record<string, unknown>>(
-          `SELECT ${productColumns} FROM products
-           WHERE ($1::text IS NULL OR status = $1)
-           ORDER BY created_at_ms ASC, id ASC`,
+          `SELECT ${productColumns} FROM ${productFrom}
+           WHERE ($1::text IS NULL OR p.status = $1)
+           ORDER BY p.created_at_ms ASC, p.id ASC`,
           [status ?? null]
         ).pipe(Effect.map((rows) => rows.map(decodeProductRow)))
       )
@@ -164,6 +182,18 @@ export const CatalogRepoLive = Layer.effect(
         sql`
           UPDATE products
           SET status = ${patch.status}, review_note = ${patch.reviewNote}, updated_at_ms = ${patch.updatedAtMs}
+          WHERE tenant_id = ${tenantId} AND id = ${id}
+        `.pipe(Effect.asVoid)
+      )
+
+    const updateProductDetails: CatalogRepo["Service"]["updateProductDetails"] = (tenantId, id, patch) =>
+      withSql((sql) =>
+        sql`
+          UPDATE products
+          SET title = COALESCE(${patch.title ?? null}, title),
+              description = COALESCE(${patch.description ?? null}, description),
+              category_id = COALESCE(${patch.categoryId ?? null}, category_id),
+              updated_at_ms = ${patch.updatedAtMs}
           WHERE tenant_id = ${tenantId} AND id = ${id}
         `.pipe(Effect.asVoid)
       )
@@ -236,6 +266,7 @@ export const CatalogRepoLive = Layer.effect(
       listProducts,
       listAllProducts,
       updateProduct,
+      updateProductDetails,
       insertSku,
       findSku,
       findSkuByCode,

@@ -527,7 +527,14 @@ export const LedgerRepoLive = Layer.effect(
       id: Schema.String,
       tenant_id: Schema.String,
       transaction_id: Schema.String,
-      account: Schema.Literals(["user_payment", "platform_commission", "merchant_receivable", "refund"]),
+      account: Schema.Literals([
+        "user_payment",
+        "platform_commission",
+        "merchant_receivable",
+        "merchant_balance",
+        "merchant_payout",
+        "refund"
+      ]),
       direction: Schema.Literals(["debit", "credit"]),
       amount_cents: Schema.Number,
       created_at_ms: Schema.Number

@@ -13,6 +13,7 @@ import {
 import { AuditService } from "./audit.ts"
 import { authorize } from "./authorize.ts"
 import { ConfigService } from "./configService.ts"
+import { FinanceService } from "./finance.ts"
 import { TenantDirectory } from "./identity.ts"
 import { ExportRepo, PlatformTx, ReconciliationRepo, TenantTx } from "./ports.ts"
 import { ReconciliationService } from "./reconciliation.ts"
@@ -47,6 +48,7 @@ export const ReconciliationServiceLive = Layer.effect(
     const config = yield* ConfigService
     const audit = yield* AuditService
     const directory = yield* TenantDirectory
+    const finance = yield* FinanceService
 
     const detailFor = (tenantId: string, runId: string): Effect.Effect<ReconciliationDetail, AppError> =>
       Effect.gen(function*() {
@@ -139,6 +141,14 @@ export const ReconciliationServiceLive = Layer.effect(
                   status: run.status
                 }
               })
+              if (run.status === "matched") {
+                yield* finance.issueSettlementForRun({
+                  tenantId: merchant.id,
+                  runId,
+                  businessDate: date,
+                  nowMs: now
+                })
+              }
               return run
             })
           ),

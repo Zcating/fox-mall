@@ -76,6 +76,21 @@ export const MerchantCatalogHandlers = HttpApiBuilder.group(
             )
           )
         }),
+      updateProduct: ({ request, params, payload }) =>
+        Effect.gen(function*() {
+          const meta = readRequestMeta(request)
+          return yield* annotateRequest(
+            meta,
+            undefined,
+            params.id,
+            handleApi(
+              Effect.gen(function*() {
+                const ctx = yield* auth.authenticate(meta, { homeTenantOnly: false })
+                return yield* catalog.updateProduct(ctx, params.id, payload)
+              })
+            )
+          )
+        }),
       getProduct: ({ request, params }) =>
         Effect.gen(function*() {
           const meta = readRequestMeta(request)

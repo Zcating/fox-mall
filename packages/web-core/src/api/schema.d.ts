@@ -84,6 +84,454 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/storefront/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["storefrontAuth.register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["storefrontAuth.login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["storefront.home"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["storefront.categories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["storefront.listProducts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/products/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["storefront.getProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/shops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["storefront.listShops"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/shops/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["storefront.getShop"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["storefront.listActivities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/activities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["storefront.getActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/addresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["customer.listAddresses"];
+        put?: never;
+        post: operations["customer.createAddress"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/addresses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["customer.updateAddress"];
+        post?: never;
+        delete: operations["customer.deleteAddress"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/addresses/{id}/default": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.setDefaultAddress"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/favorites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["customer.listFavorites"];
+        put?: never;
+        post: operations["customer.addFavorite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/favorites/{productId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["customer.removeFavorite"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/cart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["customer.getCart"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/cart/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.addCartItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/cart/items/{skuId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["customer.updateCartItem"];
+        post?: never;
+        delete: operations["customer.removeCartItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.checkout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["customer.listOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/orders/{tenantId}/{orderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["customer.getOrder"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/orders/{tenantId}/{orderId}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.payOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/orders/{tenantId}/{orderId}/payments/{paymentId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.confirmMockPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/orders/{tenantId}/{orderId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.cancelOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/orders/{tenantId}/{orderId}/confirm-receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.confirmReceipt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/orders/{tenantId}/{orderId}/refund-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.createRefundRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/refund-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["customer.listRefundRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/storefront/orders/{tenantId}/{orderId}/items/{itemId}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["customer.createReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/platform/tenants": {
         parameters: {
             query?: never;
@@ -396,7 +844,7 @@ export interface paths {
             cookie?: never;
         };
         get: operations["merchantCatalog.getProduct"];
-        put?: never;
+        put: operations["merchantCatalog.updateProduct"];
         post?: never;
         delete?: never;
         options?: never;
@@ -478,6 +926,134 @@ export interface paths {
         get: operations["merchantCatalog.listMovements"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant/shop-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchantStorefront.getShopProfile"];
+        put: operations["merchantStorefront.updateShopProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant/refund-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchantStorefront.listRefundRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant/refund-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchantStorefront.getRefundRequest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant/refund-requests/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["merchantStorefront.approveRefundRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant/refund-requests/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["merchantStorefront.rejectRefundRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant/finance/balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchantFinance.getBalance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant/finance/settlements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchantFinance.listSettlements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant/finance/withdrawals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchantFinance.listWithdrawals"];
+        put?: never;
+        post: operations["merchantFinance.createWithdrawal"];
         delete?: never;
         options?: never;
         head?: never;
@@ -868,6 +1444,214 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/platform/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["platformContent.listCategories"];
+        put?: never;
+        post: operations["platformContent.createCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["platformContent.updateCategory"];
+        post?: never;
+        delete: operations["platformContent.deleteCategory"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/banners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["platformContent.listBanners"];
+        put?: never;
+        post: operations["platformContent.createBanner"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/banners/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["platformContent.updateBanner"];
+        post?: never;
+        delete: operations["platformContent.deleteBanner"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/recommendation-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["platformContent.listRecommendationSlots"];
+        put?: never;
+        post: operations["platformContent.createRecommendationSlot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/recommendation-slots/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["platformContent.updateRecommendationSlot"];
+        post?: never;
+        delete: operations["platformContent.deleteRecommendationSlot"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/activity-sections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["platformContent.listActivitySections"];
+        put?: never;
+        post: operations["platformContent.createActivitySection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/activity-sections/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["platformContent.updateActivitySection"];
+        post?: never;
+        delete: operations["platformContent.deleteActivitySection"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/finance/settlements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["platformFinance.listSettlements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/finance/settlements/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["platformFinance.confirmSettlement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/finance/withdrawals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["platformFinance.listWithdrawals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/finance/withdrawals/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["platformFinance.approveWithdrawal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/finance/withdrawals/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["platformFinance.rejectWithdrawal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1205,6 +1989,3994 @@ export interface operations {
                         email: string;
                         name: string;
                         roles: ("platform_admin" | "platform_support" | "merchant_admin" | "merchant_support" | "customer")[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefrontAuth.register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    email: string;
+                    name: string;
+                    password: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        userId: string;
+                        tenantId: string;
+                        email: string;
+                        name: string;
+                        roles: ("platform_admin" | "platform_support" | "merchant_admin" | "merchant_support" | "customer")[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefrontAuth.login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    username: string;
+                    password: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        token: string;
+                        expiresAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        actor: {
+                            userId: string;
+                            tenantId: string;
+                            email: string;
+                            name: string;
+                            roles: ("platform_admin" | "platform_support" | "merchant_admin" | "merchant_support" | "customer")[];
+                        };
+                        tenant: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                            /** @enum {string} */
+                            kind: "platform" | "merchant";
+                            /** @enum {string} */
+                            status: "pending" | "active" | "suspended" | "rejected";
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        };
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefront.home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        banners: {
+                            id: string;
+                            title: string;
+                            imageUrl: string;
+                            /** @enum {string} */
+                            linkType: "none" | "category" | "product" | "shop" | "search";
+                            linkTarget: string | null;
+                            sort: number;
+                            active: boolean;
+                            startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        categories: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                            sort: number;
+                            active: boolean;
+                            children: {
+                                id: string;
+                                parentId: string | null;
+                                slug: string;
+                                name: string;
+                                sort: number;
+                                active: boolean;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                        }[];
+                        recommendations: {
+                            key: string;
+                            title: string;
+                            sort: number;
+                            products: {
+                                id: string;
+                                tenantId: string;
+                                title: string;
+                                description: string;
+                                categoryId: string | null;
+                                category: {
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                } | null;
+                                priceMinCents: number;
+                                priceMaxCents: number;
+                                currency: string;
+                                totalAvailable: number;
+                                inStock: boolean;
+                                salesCount: number;
+                                rating: {
+                                    average: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                    count: number;
+                                };
+                                shop: {
+                                    tenantId: string;
+                                    slug: string;
+                                    name: string;
+                                    displayName: string;
+                                    logoUrl: string | null;
+                                    announcement: string | null;
+                                };
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                        }[];
+                        activities: {
+                            id: string;
+                            title: string;
+                            tag: string;
+                            description: string;
+                            sort: number;
+                            startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefront.categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        categories: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                            sort: number;
+                            active: boolean;
+                            children: {
+                                id: string;
+                                parentId: string | null;
+                                slug: string;
+                                name: string;
+                                sort: number;
+                                active: boolean;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefront.listProducts": {
+        parameters: {
+            query?: {
+                category?: string;
+                q?: string;
+                sort?: string;
+                minPrice?: string;
+                maxPrice?: string;
+                page?: string;
+                pageSize?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            id: string;
+                            tenantId: string;
+                            title: string;
+                            description: string;
+                            categoryId: string | null;
+                            category: {
+                                id: string;
+                                slug: string;
+                                name: string;
+                            } | null;
+                            priceMinCents: number;
+                            priceMaxCents: number;
+                            currency: string;
+                            totalAvailable: number;
+                            inStock: boolean;
+                            salesCount: number;
+                            rating: {
+                                average: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                count: number;
+                            };
+                            shop: {
+                                tenantId: string;
+                                slug: string;
+                                name: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                            };
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        total: number;
+                        page: number;
+                        pageSize: number;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefront.getProduct": {
+        parameters: {
+            query?: {
+                page?: string;
+                pageSize?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        title: string;
+                        description: string;
+                        categoryId: string | null;
+                        category: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        } | null;
+                        priceMinCents: number;
+                        priceMaxCents: number;
+                        currency: string;
+                        totalAvailable: number;
+                        inStock: boolean;
+                        salesCount: number;
+                        rating: {
+                            average: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            count: number;
+                        };
+                        shop: {
+                            tenantId: string;
+                            slug: string;
+                            name: string;
+                            displayName: string;
+                            logoUrl: string | null;
+                            announcement: string | null;
+                        };
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        skus: {
+                            id: string;
+                            name: string;
+                            priceCents: number;
+                            currency: string;
+                            available: number;
+                        }[];
+                        categoryPath: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        }[];
+                        reviews: {
+                            items: {
+                                id: string;
+                                authorName: string;
+                                rating: number;
+                                content: string;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                            total: number;
+                            page: number;
+                            pageSize: number;
+                        };
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefront.listShops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        shops: {
+                            tenantId: string;
+                            slug: string;
+                            name: string;
+                            displayName: string;
+                            logoUrl: string | null;
+                            announcement: string | null;
+                            productCount: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefront.getShop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        shop: {
+                            tenantId: string;
+                            slug: string;
+                            name: string;
+                            displayName: string;
+                            logoUrl: string | null;
+                            announcement: string | null;
+                            productCount: number;
+                        };
+                        products: {
+                            id: string;
+                            tenantId: string;
+                            title: string;
+                            description: string;
+                            categoryId: string | null;
+                            category: {
+                                id: string;
+                                slug: string;
+                                name: string;
+                            } | null;
+                            priceMinCents: number;
+                            priceMaxCents: number;
+                            currency: string;
+                            totalAvailable: number;
+                            inStock: boolean;
+                            salesCount: number;
+                            rating: {
+                                average: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                count: number;
+                            };
+                            shop: {
+                                tenantId: string;
+                                slug: string;
+                                name: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                            };
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefront.listActivities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sections: {
+                            id: string;
+                            title: string;
+                            tag: string;
+                            description: string;
+                            sort: number;
+                            startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "storefront.getActivity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        section: {
+                            id: string;
+                            title: string;
+                            tag: string;
+                            description: string;
+                            sort: number;
+                            startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        };
+                        products: {
+                            id: string;
+                            tenantId: string;
+                            title: string;
+                            description: string;
+                            categoryId: string | null;
+                            category: {
+                                id: string;
+                                slug: string;
+                                name: string;
+                            } | null;
+                            priceMinCents: number;
+                            priceMaxCents: number;
+                            currency: string;
+                            totalAvailable: number;
+                            inStock: boolean;
+                            salesCount: number;
+                            rating: {
+                                average: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                count: number;
+                            };
+                            shop: {
+                                tenantId: string;
+                                slug: string;
+                                name: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                            };
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.listAddresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        addresses: {
+                            id: string;
+                            tenantId: string;
+                            customerId: string;
+                            recipientName: string;
+                            phone: string;
+                            province: string;
+                            city: string;
+                            district: string;
+                            detail: string;
+                            isDefault: boolean;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.createAddress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    recipientName: string;
+                    phone: string;
+                    province: string;
+                    city: string;
+                    district: string;
+                    detail: string;
+                    isDefault: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        customerId: string;
+                        recipientName: string;
+                        phone: string;
+                        province: string;
+                        city: string;
+                        district: string;
+                        detail: string;
+                        isDefault: boolean;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.updateAddress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    recipientName: string;
+                    phone: string;
+                    province: string;
+                    city: string;
+                    district: string;
+                    detail: string;
+                    isDefault: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        customerId: string;
+                        recipientName: string;
+                        phone: string;
+                        province: string;
+                        city: string;
+                        district: string;
+                        detail: string;
+                        isDefault: boolean;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.deleteAddress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.setDefaultAddress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        customerId: string;
+                        recipientName: string;
+                        phone: string;
+                        province: string;
+                        city: string;
+                        district: string;
+                        detail: string;
+                        isDefault: boolean;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.listFavorites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        favorites: {
+                            id: string;
+                            tenantId: string;
+                            title: string;
+                            description: string;
+                            categoryId: string | null;
+                            category: {
+                                id: string;
+                                slug: string;
+                                name: string;
+                            } | null;
+                            priceMinCents: number;
+                            priceMaxCents: number;
+                            currency: string;
+                            totalAvailable: number;
+                            inStock: boolean;
+                            salesCount: number;
+                            rating: {
+                                average: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                count: number;
+                            };
+                            shop: {
+                                tenantId: string;
+                                slug: string;
+                                name: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                            };
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.addFavorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    productId: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        customerId: string;
+                        productId: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.removeFavorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.getCart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        cartId: string;
+                        groups: {
+                            tenantId: string;
+                            shop: {
+                                tenantId: string;
+                                slug: string;
+                                name: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                            };
+                            items: {
+                                tenantId: string;
+                                skuId: string;
+                                productId: string;
+                                productTitle: string;
+                                skuName: string;
+                                unitPriceCents: number;
+                                qty: number;
+                                lineTotalCents: number;
+                                available: number;
+                                inStock: boolean;
+                            }[];
+                            subtotalCents: number;
+                            couponsEnabled: boolean;
+                            coupons: {
+                                code: string;
+                                minSubtotalCents: number;
+                                discountCents: number;
+                                validUntilMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                eligible: boolean;
+                                applicableDiscountCents: number;
+                                reason: string | null;
+                            }[];
+                        }[];
+                        totalSubtotalCents: number;
+                        totalItems: number;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.addCartItem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    skuId: string;
+                    qty: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        cartId: string;
+                        groups: {
+                            tenantId: string;
+                            shop: {
+                                tenantId: string;
+                                slug: string;
+                                name: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                            };
+                            items: {
+                                tenantId: string;
+                                skuId: string;
+                                productId: string;
+                                productTitle: string;
+                                skuName: string;
+                                unitPriceCents: number;
+                                qty: number;
+                                lineTotalCents: number;
+                                available: number;
+                                inStock: boolean;
+                            }[];
+                            subtotalCents: number;
+                            couponsEnabled: boolean;
+                            coupons: {
+                                code: string;
+                                minSubtotalCents: number;
+                                discountCents: number;
+                                validUntilMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                eligible: boolean;
+                                applicableDiscountCents: number;
+                                reason: string | null;
+                            }[];
+                        }[];
+                        totalSubtotalCents: number;
+                        totalItems: number;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.updateCartItem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skuId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    qty: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        cartId: string;
+                        groups: {
+                            tenantId: string;
+                            shop: {
+                                tenantId: string;
+                                slug: string;
+                                name: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                            };
+                            items: {
+                                tenantId: string;
+                                skuId: string;
+                                productId: string;
+                                productTitle: string;
+                                skuName: string;
+                                unitPriceCents: number;
+                                qty: number;
+                                lineTotalCents: number;
+                                available: number;
+                                inStock: boolean;
+                            }[];
+                            subtotalCents: number;
+                            couponsEnabled: boolean;
+                            coupons: {
+                                code: string;
+                                minSubtotalCents: number;
+                                discountCents: number;
+                                validUntilMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                eligible: boolean;
+                                applicableDiscountCents: number;
+                                reason: string | null;
+                            }[];
+                        }[];
+                        totalSubtotalCents: number;
+                        totalItems: number;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.removeCartItem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skuId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        cartId: string;
+                        groups: {
+                            tenantId: string;
+                            shop: {
+                                tenantId: string;
+                                slug: string;
+                                name: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                            };
+                            items: {
+                                tenantId: string;
+                                skuId: string;
+                                productId: string;
+                                productTitle: string;
+                                skuName: string;
+                                unitPriceCents: number;
+                                qty: number;
+                                lineTotalCents: number;
+                                available: number;
+                                inStock: boolean;
+                            }[];
+                            subtotalCents: number;
+                            couponsEnabled: boolean;
+                            coupons: {
+                                code: string;
+                                minSubtotalCents: number;
+                                discountCents: number;
+                                validUntilMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                eligible: boolean;
+                                applicableDiscountCents: number;
+                                reason: string | null;
+                            }[];
+                        }[];
+                        totalSubtotalCents: number;
+                        totalItems: number;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    idempotencyKey: string;
+                    addressId: string;
+                    coupons: {
+                        tenantId: string;
+                        code: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        orders: {
+                            order: {
+                                id: string;
+                                tenantId: string;
+                                orderNo: string;
+                                customerId: string;
+                                cartId: string | null;
+                                /** @enum {string} */
+                                status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
+                                currency: string;
+                                subtotalCents: number;
+                                discountCents: number;
+                                payableCents: number;
+                                paidCents: number;
+                                commissionCents: number;
+                                refundedCents: number;
+                                refundedCommissionCents: number;
+                                refundedReceivableCents: number;
+                                couponCode: string | null;
+                                preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                                cancelReason: string | null;
+                                idempotencyKey: string;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                shippingAddress: {
+                                    recipientName: string;
+                                    phone: string;
+                                    province: string;
+                                    city: string;
+                                    district: string;
+                                    detail: string;
+                                } | null;
+                            };
+                            items: {
+                                id: string;
+                                tenantId: string;
+                                orderId: string;
+                                skuId: string;
+                                warehouseId: string;
+                                qty: number;
+                                unitPriceCents: number;
+                                productTitle: string;
+                                skuName: string;
+                                restocked: boolean;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                            payment: {
+                                id: string;
+                                status: string;
+                                provider: string;
+                                providerPaymentId: string;
+                                amountCents: number;
+                            } | null;
+                            shipment: {
+                                id: string;
+                                tenantId: string;
+                                orderId: string;
+                                paymentId: string;
+                                /** @enum {string} */
+                                status: "pending" | "shipped" | "delivered";
+                                carrier: string | null;
+                                trackingNo: string | null;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            } | null;
+                            refunds: {
+                                id: string;
+                                tenantId: string;
+                                orderId: string;
+                                paymentId: string;
+                                amountCents: number;
+                                /** @enum {string} */
+                                reason: "full" | "partial" | "timeout";
+                                /** @enum {string} */
+                                status: "requested" | "succeeded" | "failed";
+                                providerRefundId: string | null;
+                                commissionReversalCents: number;
+                                receivableReversalCents: number;
+                                idempotencyKey: string;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.listOrders": {
+        parameters: {
+            query?: {
+                status?: string;
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        orders: {
+                            order: {
+                                id: string;
+                                tenantId: string;
+                                orderNo: string;
+                                customerId: string;
+                                cartId: string | null;
+                                /** @enum {string} */
+                                status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
+                                currency: string;
+                                subtotalCents: number;
+                                discountCents: number;
+                                payableCents: number;
+                                paidCents: number;
+                                commissionCents: number;
+                                refundedCents: number;
+                                refundedCommissionCents: number;
+                                refundedReceivableCents: number;
+                                couponCode: string | null;
+                                preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                                cancelReason: string | null;
+                                idempotencyKey: string;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                shippingAddress: {
+                                    recipientName: string;
+                                    phone: string;
+                                    province: string;
+                                    city: string;
+                                    district: string;
+                                    detail: string;
+                                } | null;
+                            };
+                            items: {
+                                id: string;
+                                tenantId: string;
+                                orderId: string;
+                                skuId: string;
+                                warehouseId: string;
+                                qty: number;
+                                unitPriceCents: number;
+                                productTitle: string;
+                                skuName: string;
+                                restocked: boolean;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                            payment: {
+                                id: string;
+                                status: string;
+                                provider: string;
+                                providerPaymentId: string;
+                                amountCents: number;
+                            } | null;
+                            shipment: {
+                                id: string;
+                                tenantId: string;
+                                orderId: string;
+                                paymentId: string;
+                                /** @enum {string} */
+                                status: "pending" | "shipped" | "delivered";
+                                carrier: string | null;
+                                trackingNo: string | null;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            } | null;
+                            refunds: {
+                                id: string;
+                                tenantId: string;
+                                orderId: string;
+                                paymentId: string;
+                                amountCents: number;
+                                /** @enum {string} */
+                                reason: "full" | "partial" | "timeout";
+                                /** @enum {string} */
+                                status: "requested" | "succeeded" | "failed";
+                                providerRefundId: string | null;
+                                commissionReversalCents: number;
+                                receivableReversalCents: number;
+                                idempotencyKey: string;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                            refundRequests: {
+                                id: string;
+                                tenantId: string;
+                                orderId: string;
+                                customerId: string;
+                                amountCents: number;
+                                reason: string;
+                                /** @enum {string} */
+                                status: "pending" | "approved" | "rejected";
+                                decisionNote: string | null;
+                                decidedBy: string | null;
+                                decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                refundId: string | null;
+                                idempotencyKey: string;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                            reviews: {
+                                id: string;
+                                tenantId: string;
+                                customerId: string;
+                                orderId: string;
+                                orderItemId: string;
+                                productId: string;
+                                merchantTenantId: string;
+                                rating: number;
+                                content: string;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                            reviewableItemIds: string[];
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.getOrder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: string;
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        order: {
+                            id: string;
+                            tenantId: string;
+                            orderNo: string;
+                            customerId: string;
+                            cartId: string | null;
+                            /** @enum {string} */
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
+                            currency: string;
+                            subtotalCents: number;
+                            discountCents: number;
+                            payableCents: number;
+                            paidCents: number;
+                            commissionCents: number;
+                            refundedCents: number;
+                            refundedCommissionCents: number;
+                            refundedReceivableCents: number;
+                            couponCode: string | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            cancelReason: string | null;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
+                        };
+                        items: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            skuId: string;
+                            warehouseId: string;
+                            qty: number;
+                            unitPriceCents: number;
+                            productTitle: string;
+                            skuName: string;
+                            restocked: boolean;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        payment: {
+                            id: string;
+                            status: string;
+                            provider: string;
+                            providerPaymentId: string;
+                            amountCents: number;
+                        } | null;
+                        shipment: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            paymentId: string;
+                            /** @enum {string} */
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        } | null;
+                        refunds: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            paymentId: string;
+                            amountCents: number;
+                            /** @enum {string} */
+                            reason: "full" | "partial" | "timeout";
+                            /** @enum {string} */
+                            status: "requested" | "succeeded" | "failed";
+                            providerRefundId: string | null;
+                            commissionReversalCents: number;
+                            receivableReversalCents: number;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        refundRequests: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            customerId: string;
+                            amountCents: number;
+                            reason: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "rejected";
+                            decisionNote: string | null;
+                            decidedBy: string | null;
+                            decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            refundId: string | null;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        reviews: {
+                            id: string;
+                            tenantId: string;
+                            customerId: string;
+                            orderId: string;
+                            orderItemId: string;
+                            productId: string;
+                            merchantTenantId: string;
+                            rating: number;
+                            content: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        reviewableItemIds: string[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.payOrder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: string;
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    idempotencyKey: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        orderId: string;
+                        provider: string;
+                        providerPaymentId: string;
+                        amountCents: number;
+                        currency: string;
+                        /** @enum {string} */
+                        status: "initiated" | "created" | "paid" | "captured" | "refunded";
+                        idempotencyKey: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        capturedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.confirmMockPayment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: string;
+                orderId: string;
+                paymentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        payment: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            provider: string;
+                            providerPaymentId: string;
+                            amountCents: number;
+                            currency: string;
+                            /** @enum {string} */
+                            status: "initiated" | "created" | "paid" | "captured" | "refunded";
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            capturedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        };
+                        outcomes: {
+                            /** @enum {string} */
+                            outcome: "applied" | "buffered" | "stale" | "duplicate";
+                            /** @enum {string} */
+                            paymentStatus: "initiated" | "created" | "paid" | "captured" | "refunded";
+                            appliedEventIds: string[];
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.cancelOrder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: string;
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        order: {
+                            id: string;
+                            tenantId: string;
+                            orderNo: string;
+                            customerId: string;
+                            cartId: string | null;
+                            /** @enum {string} */
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
+                            currency: string;
+                            subtotalCents: number;
+                            discountCents: number;
+                            payableCents: number;
+                            paidCents: number;
+                            commissionCents: number;
+                            refundedCents: number;
+                            refundedCommissionCents: number;
+                            refundedReceivableCents: number;
+                            couponCode: string | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            cancelReason: string | null;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
+                        };
+                        items: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            skuId: string;
+                            warehouseId: string;
+                            qty: number;
+                            unitPriceCents: number;
+                            productTitle: string;
+                            skuName: string;
+                            restocked: boolean;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        payment: {
+                            id: string;
+                            status: string;
+                            provider: string;
+                            providerPaymentId: string;
+                            amountCents: number;
+                        } | null;
+                        shipment: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            paymentId: string;
+                            /** @enum {string} */
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        } | null;
+                        refunds: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            paymentId: string;
+                            amountCents: number;
+                            /** @enum {string} */
+                            reason: "full" | "partial" | "timeout";
+                            /** @enum {string} */
+                            status: "requested" | "succeeded" | "failed";
+                            providerRefundId: string | null;
+                            commissionReversalCents: number;
+                            receivableReversalCents: number;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        refundRequests: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            customerId: string;
+                            amountCents: number;
+                            reason: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "rejected";
+                            decisionNote: string | null;
+                            decidedBy: string | null;
+                            decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            refundId: string | null;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        reviews: {
+                            id: string;
+                            tenantId: string;
+                            customerId: string;
+                            orderId: string;
+                            orderItemId: string;
+                            productId: string;
+                            merchantTenantId: string;
+                            rating: number;
+                            content: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        reviewableItemIds: string[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.confirmReceipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: string;
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        order: {
+                            id: string;
+                            tenantId: string;
+                            orderNo: string;
+                            customerId: string;
+                            cartId: string | null;
+                            /** @enum {string} */
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
+                            currency: string;
+                            subtotalCents: number;
+                            discountCents: number;
+                            payableCents: number;
+                            paidCents: number;
+                            commissionCents: number;
+                            refundedCents: number;
+                            refundedCommissionCents: number;
+                            refundedReceivableCents: number;
+                            couponCode: string | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            cancelReason: string | null;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
+                        };
+                        items: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            skuId: string;
+                            warehouseId: string;
+                            qty: number;
+                            unitPriceCents: number;
+                            productTitle: string;
+                            skuName: string;
+                            restocked: boolean;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        payment: {
+                            id: string;
+                            status: string;
+                            provider: string;
+                            providerPaymentId: string;
+                            amountCents: number;
+                        } | null;
+                        shipment: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            paymentId: string;
+                            /** @enum {string} */
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        } | null;
+                        refunds: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            paymentId: string;
+                            amountCents: number;
+                            /** @enum {string} */
+                            reason: "full" | "partial" | "timeout";
+                            /** @enum {string} */
+                            status: "requested" | "succeeded" | "failed";
+                            providerRefundId: string | null;
+                            commissionReversalCents: number;
+                            receivableReversalCents: number;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        refundRequests: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            customerId: string;
+                            amountCents: number;
+                            reason: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "rejected";
+                            decisionNote: string | null;
+                            decidedBy: string | null;
+                            decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            refundId: string | null;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        reviews: {
+                            id: string;
+                            tenantId: string;
+                            customerId: string;
+                            orderId: string;
+                            orderItemId: string;
+                            productId: string;
+                            merchantTenantId: string;
+                            rating: number;
+                            content: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                        reviewableItemIds: string[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.createRefundRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: string;
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    amountCents: number;
+                    reason: string;
+                    idempotencyKey: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        orderId: string;
+                        customerId: string;
+                        amountCents: number;
+                        reason: string;
+                        /** @enum {string} */
+                        status: "pending" | "approved" | "rejected";
+                        decisionNote: string | null;
+                        decidedBy: string | null;
+                        decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        refundId: string | null;
+                        idempotencyKey: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.listRefundRequests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        refundRequests: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            customerId: string;
+                            amountCents: number;
+                            reason: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "rejected";
+                            decisionNote: string | null;
+                            decidedBy: string | null;
+                            decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            refundId: string | null;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "customer.createReview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: string;
+                orderId: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    rating: number;
+                    content: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        customerId: string;
+                        orderId: string;
+                        orderItemId: string;
+                        productId: string;
+                        merchantTenantId: string;
+                        rating: number;
+                        content: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                     };
                 };
             };
@@ -2177,6 +6949,14 @@ export interface operations {
                             commissionBps: number;
                             /** @enum {string} */
                             settlementCycle: "T+0" | "T+1" | "weekly";
+                            shop: {
+                                tenantId: string;
+                                displayName: string;
+                                logoUrl: string | null;
+                                announcement: string | null;
+                                updatedBy: string;
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            } | null;
                         }[];
                     };
                 };
@@ -2373,6 +7153,12 @@ export interface operations {
                             /** @enum {string} */
                             status: "draft" | "pending_review" | "approved" | "rejected";
                             reviewNote: string | null;
+                            categoryId: string | null;
+                            category: {
+                                id: string;
+                                slug: string;
+                                name: string;
+                            } | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -2491,6 +7277,12 @@ export interface operations {
                         /** @enum {string} */
                         status: "draft" | "pending_review" | "approved" | "rejected";
                         reviewNote: string | null;
+                        categoryId: string | null;
+                        category: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        } | null;
                         idempotencyKey: string;
                         createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -3156,6 +7948,12 @@ export interface operations {
                             /** @enum {string} */
                             status: "draft" | "pending_review" | "approved" | "rejected";
                             reviewNote: string | null;
+                            categoryId: string | null;
+                            category: {
+                                id: string;
+                                slug: string;
+                                name: string;
+                            } | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -3266,6 +8064,12 @@ export interface operations {
                         /** @enum {string} */
                         status: "draft" | "pending_review" | "approved" | "rejected";
                         reviewNote: string | null;
+                        categoryId: string | null;
+                        category: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        } | null;
                         idempotencyKey: string;
                         createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -3561,6 +8365,12 @@ export interface operations {
                             /** @enum {string} */
                             status: "draft" | "pending_review" | "approved" | "rejected";
                             reviewNote: string | null;
+                            categoryId: string | null;
+                            category: {
+                                id: string;
+                                slug: string;
+                                name: string;
+                            } | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -3658,6 +8468,7 @@ export interface operations {
                 "application/json": {
                     title: string;
                     description: string;
+                    categoryId?: string | null;
                     idempotencyKey: string;
                 };
             };
@@ -3677,6 +8488,12 @@ export interface operations {
                         /** @enum {string} */
                         status: "draft" | "pending_review" | "approved" | "rejected";
                         reviewNote: string | null;
+                        categoryId: string | null;
+                        category: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        } | null;
                         idempotencyKey: string;
                         createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -3786,6 +8603,135 @@ export interface operations {
                         /** @enum {string} */
                         status: "draft" | "pending_review" | "approved" | "rejected";
                         reviewNote: string | null;
+                        categoryId: string | null;
+                        category: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        } | null;
+                        idempotencyKey: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        skus: {
+                            id: string;
+                            tenantId: string;
+                            productId: string;
+                            code: string;
+                            name: string;
+                            priceCents: number;
+                            currency: string;
+                            /** @enum {string} */
+                            status: "active" | "inactive";
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantCatalog.updateProduct": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title?: string | null;
+                    description?: string | null;
+                    categoryId?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        title: string;
+                        description: string;
+                        /** @enum {string} */
+                        status: "draft" | "pending_review" | "approved" | "rejected";
+                        reviewNote: string | null;
+                        categoryId: string | null;
+                        category: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        } | null;
                         idempotencyKey: string;
                         createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -3904,6 +8850,12 @@ export interface operations {
                         /** @enum {string} */
                         status: "draft" | "pending_review" | "approved" | "rejected";
                         reviewNote: string | null;
+                        categoryId: string | null;
+                        category: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        } | null;
                         idempotencyKey: string;
                         createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -4013,6 +8965,12 @@ export interface operations {
                         /** @enum {string} */
                         status: "draft" | "pending_review" | "approved" | "rejected";
                         reviewNote: string | null;
+                        categoryId: string | null;
+                        category: {
+                            id: string;
+                            slug: string;
+                            name: string;
+                        } | null;
                         idempotencyKey: string;
                         createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
@@ -4321,6 +9279,1009 @@ export interface operations {
                             idempotencyKey: string | null;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantStorefront.getShopProfile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        tenantId: string;
+                        displayName: string;
+                        logoUrl: string | null;
+                        announcement: string | null;
+                        updatedBy: string;
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantStorefront.updateShopProfile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    displayName: string;
+                    logoUrl: string | null;
+                    announcement: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        tenantId: string;
+                        displayName: string;
+                        logoUrl: string | null;
+                        announcement: string | null;
+                        updatedBy: string;
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantStorefront.listRefundRequests": {
+        parameters: {
+            query?: {
+                status?: string;
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        refundRequests: {
+                            id: string;
+                            tenantId: string;
+                            orderId: string;
+                            customerId: string;
+                            amountCents: number;
+                            reason: string;
+                            /** @enum {string} */
+                            status: "pending" | "approved" | "rejected";
+                            decisionNote: string | null;
+                            decidedBy: string | null;
+                            decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            refundId: string | null;
+                            idempotencyKey: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantStorefront.getRefundRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        orderId: string;
+                        customerId: string;
+                        amountCents: number;
+                        reason: string;
+                        /** @enum {string} */
+                        status: "pending" | "approved" | "rejected";
+                        decisionNote: string | null;
+                        decidedBy: string | null;
+                        decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        refundId: string | null;
+                        idempotencyKey: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantStorefront.approveRefundRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    note: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        orderId: string;
+                        customerId: string;
+                        amountCents: number;
+                        reason: string;
+                        /** @enum {string} */
+                        status: "pending" | "approved" | "rejected";
+                        decisionNote: string | null;
+                        decidedBy: string | null;
+                        decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        refundId: string | null;
+                        idempotencyKey: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantStorefront.rejectRefundRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    note: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        orderId: string;
+                        customerId: string;
+                        amountCents: number;
+                        reason: string;
+                        /** @enum {string} */
+                        status: "pending" | "approved" | "rejected";
+                        decisionNote: string | null;
+                        decidedBy: string | null;
+                        decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        refundId: string | null;
+                        idempotencyKey: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantFinance.getBalance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        tenantId: string;
+                        receivableCents: number;
+                        balanceCents: number;
+                        pendingSettlementCents: number;
+                        pendingWithdrawalCents: number;
+                        availableCents: number;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantFinance.listSettlements": {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        settlements: {
+                            id: string;
+                            tenantId: string;
+                            reconciliationRunId: string;
+                            businessDate: string;
+                            amountCents: number;
+                            /** @enum {string} */
+                            status: "pending" | "confirmed";
+                            confirmedBy: string | null;
+                            confirmedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            ledgerTransactionId: string | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantFinance.listWithdrawals": {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        withdrawals: {
+                            id: string;
+                            tenantId: string;
+                            amountCents: number;
+                            /** @enum {string} */
+                            status: "requested" | "paid" | "rejected";
+                            payoutRef: string | null;
+                            decisionNote: string | null;
+                            decidedBy: string | null;
+                            decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            ledgerTransactionId: string | null;
+                            idempotencyKey: string;
+                            requestedBy: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "merchantFinance.createWithdrawal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    amountCents: number;
+                    idempotencyKey: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        amountCents: number;
+                        /** @enum {string} */
+                        status: "requested" | "paid" | "rejected";
+                        payoutRef: string | null;
+                        decisionNote: string | null;
+                        decidedBy: string | null;
+                        decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        ledgerTransactionId: string | null;
+                        idempotencyKey: string;
+                        requestedBy: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                     };
                 };
             };
@@ -4743,7 +10704,7 @@ export interface operations {
                         customerId: string;
                         cartId: string | null;
                         /** @enum {string} */
-                        status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                        status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                         currency: string;
                         subtotalCents: number;
                         discountCents: number;
@@ -4754,12 +10715,20 @@ export interface operations {
                         refundedCommissionCents: number;
                         refundedReceivableCents: number;
                         couponCode: string | null;
-                        preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                        preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                         cancelReason: string | null;
                         idempotencyKey: string;
                         createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        shippingAddress: {
+                            recipientName: string;
+                            phone: string;
+                            province: string;
+                            city: string;
+                            district: string;
+                            detail: string;
+                        } | null;
                     };
                 };
             };
@@ -4853,7 +10822,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -4864,12 +10833,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         };
                         items: {
                             id: string;
@@ -4897,7 +10874,9 @@ export interface operations {
                             orderId: string;
                             paymentId: string;
                             /** @enum {string} */
-                            status: "pending" | "delivered";
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         } | null;
@@ -5012,7 +10991,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -5023,12 +11002,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         }[];
                     };
                 };
@@ -5228,7 +11215,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -5239,12 +11226,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         };
                         items: {
                             id: string;
@@ -5272,7 +11267,9 @@ export interface operations {
                             orderId: string;
                             paymentId: string;
                             /** @enum {string} */
-                            status: "pending" | "delivered";
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         } | null;
@@ -5387,7 +11384,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -5398,12 +11395,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         }[];
                     };
                 };
@@ -5482,7 +11487,14 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": {
+                    carrier: string;
+                    trackingNo: string;
+                };
+            };
+        };
         responses: {
             /** @description Success */
             200: {
@@ -5498,7 +11510,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -5509,12 +11521,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         };
                         items: {
                             id: string;
@@ -5542,7 +11562,9 @@ export interface operations {
                             orderId: string;
                             paymentId: string;
                             /** @enum {string} */
-                            status: "pending" | "delivered";
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         } | null;
@@ -5656,7 +11678,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -5667,12 +11689,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         };
                         items: {
                             id: string;
@@ -5700,7 +11730,9 @@ export interface operations {
                             orderId: string;
                             paymentId: string;
                             /** @enum {string} */
-                            status: "pending" | "delivered";
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         } | null;
@@ -5840,7 +11872,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -5851,12 +11883,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         };
                     };
                 };
@@ -7021,7 +13061,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -7032,12 +13072,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         }[];
                         orderItems: {
                             id: string;
@@ -7090,7 +13138,9 @@ export interface operations {
                             orderId: string;
                             paymentId: string;
                             /** @enum {string} */
-                            status: "pending" | "delivered";
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];
@@ -7098,7 +13148,7 @@ export interface operations {
                             id: string;
                             tenantId: string;
                             /** @enum {string} */
-                            kind: "payment" | "refund";
+                            kind: "payment" | "refund" | "settlement" | "withdrawal";
                             orderId: string;
                             paymentId: string;
                             refundId: string | null;
@@ -7111,7 +13161,7 @@ export interface operations {
                             tenantId: string;
                             transactionId: string;
                             /** @enum {string} */
-                            account: "user_payment" | "platform_commission" | "merchant_receivable" | "refund";
+                            account: "user_payment" | "platform_commission" | "merchant_receivable" | "merchant_balance" | "merchant_payout" | "refund";
                             /** @enum {string} */
                             direction: "debit" | "credit";
                             amountCents: number;
@@ -7243,7 +13293,7 @@ export interface operations {
                             customerId: string;
                             cartId: string | null;
                             /** @enum {string} */
-                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded";
+                            status: "created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded";
                             currency: string;
                             subtotalCents: number;
                             discountCents: number;
@@ -7254,12 +13304,20 @@ export interface operations {
                             refundedCommissionCents: number;
                             refundedReceivableCents: number;
                             couponCode: string | null;
-                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "completed" | "cancelled" | "refunding" | "refunded") | null;
+                            preRefundStatus: ("created" | "pending_payment" | "paid" | "fulfilling" | "shipped" | "completed" | "cancelled" | "refunding" | "refunded") | null;
                             cancelReason: string | null;
                             idempotencyKey: string;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             paidAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            shippingAddress: {
+                                recipientName: string;
+                                phone: string;
+                                province: string;
+                                city: string;
+                                district: string;
+                                detail: string;
+                            } | null;
                         }[];
                         orderItems: {
                             id: string;
@@ -7312,7 +13370,9 @@ export interface operations {
                             orderId: string;
                             paymentId: string;
                             /** @enum {string} */
-                            status: "pending" | "delivered";
+                            status: "pending" | "shipped" | "delivered";
+                            carrier: string | null;
+                            trackingNo: string | null;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];
@@ -7320,7 +13380,7 @@ export interface operations {
                             id: string;
                             tenantId: string;
                             /** @enum {string} */
-                            kind: "payment" | "refund";
+                            kind: "payment" | "refund" | "settlement" | "withdrawal";
                             orderId: string;
                             paymentId: string;
                             refundId: string | null;
@@ -7333,7 +13393,7 @@ export interface operations {
                             tenantId: string;
                             transactionId: string;
                             /** @enum {string} */
-                            account: "user_payment" | "platform_commission" | "merchant_receivable" | "refund";
+                            account: "user_payment" | "platform_commission" | "merchant_receivable" | "merchant_balance" | "merchant_payout" | "refund";
                             /** @enum {string} */
                             direction: "debit" | "credit";
                             amountCents: number;
@@ -7367,6 +13427,2141 @@ export interface operations {
                             amountCents: number;
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.listCategories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        categories: {
+                            id: string;
+                            parentId: string | null;
+                            slug: string;
+                            name: string;
+                            sort: number;
+                            active: boolean;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.createCategory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    parentId: string | null;
+                    slug: string;
+                    name: string;
+                    sort: number;
+                    active: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        parentId: string | null;
+                        slug: string;
+                        name: string;
+                        sort: number;
+                        active: boolean;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.updateCategory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    slug?: string | null;
+                    name?: string | null;
+                    sort?: number | null;
+                    active?: boolean | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        parentId: string | null;
+                        slug: string;
+                        name: string;
+                        sort: number;
+                        active: boolean;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.deleteCategory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.listBanners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        banners: {
+                            id: string;
+                            title: string;
+                            imageUrl: string;
+                            /** @enum {string} */
+                            linkType: "none" | "category" | "product" | "shop" | "search";
+                            linkTarget: string | null;
+                            sort: number;
+                            active: boolean;
+                            startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.createBanner": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title: string;
+                    imageUrl: string;
+                    /** @enum {string} */
+                    linkType: "none" | "category" | "product" | "shop" | "search";
+                    linkTarget: string | null;
+                    sort: number;
+                    active: boolean;
+                    startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                    endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        title: string;
+                        imageUrl: string;
+                        /** @enum {string} */
+                        linkType: "none" | "category" | "product" | "shop" | "search";
+                        linkTarget: string | null;
+                        sort: number;
+                        active: boolean;
+                        startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.updateBanner": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title?: string | null;
+                    imageUrl?: string | null;
+                    linkType?: ("none" | "category" | "product" | "shop" | "search") | null;
+                    linkTarget?: string | null;
+                    sort?: number | null;
+                    active?: boolean | null;
+                    startAtMs?: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                    endAtMs?: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        title: string;
+                        imageUrl: string;
+                        /** @enum {string} */
+                        linkType: "none" | "category" | "product" | "shop" | "search";
+                        linkTarget: string | null;
+                        sort: number;
+                        active: boolean;
+                        startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.deleteBanner": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.listRecommendationSlots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        slots: {
+                            slot: {
+                                id: string;
+                                key: string;
+                                title: string;
+                                sort: number;
+                                active: boolean;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            };
+                            items: {
+                                slotId: string;
+                                productId: string;
+                                sort: number;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.createRecommendationSlot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    key: string;
+                    title: string;
+                    sort: number;
+                    active: boolean;
+                    productIds: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        slot: {
+                            id: string;
+                            key: string;
+                            title: string;
+                            sort: number;
+                            active: boolean;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        };
+                        items: {
+                            slotId: string;
+                            productId: string;
+                            sort: number;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.updateRecommendationSlot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    key?: string | null;
+                    title?: string | null;
+                    sort?: number | null;
+                    active?: boolean | null;
+                    productIds?: string[] | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        slot: {
+                            id: string;
+                            key: string;
+                            title: string;
+                            sort: number;
+                            active: boolean;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        };
+                        items: {
+                            slotId: string;
+                            productId: string;
+                            sort: number;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.deleteRecommendationSlot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.listActivitySections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sections: {
+                            section: {
+                                id: string;
+                                title: string;
+                                tag: string;
+                                description: string;
+                                sort: number;
+                                active: boolean;
+                                startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                                updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            };
+                            items: {
+                                sectionId: string;
+                                productId: string;
+                                sort: number;
+                                createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.createActivitySection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title: string;
+                    tag: string;
+                    description: string;
+                    sort: number;
+                    active: boolean;
+                    startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                    endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                    productIds: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        section: {
+                            id: string;
+                            title: string;
+                            tag: string;
+                            description: string;
+                            sort: number;
+                            active: boolean;
+                            startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        };
+                        items: {
+                            sectionId: string;
+                            productId: string;
+                            sort: number;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.updateActivitySection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title?: string | null;
+                    tag?: string | null;
+                    description?: string | null;
+                    sort?: number | null;
+                    active?: boolean | null;
+                    startAtMs?: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                    endAtMs?: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                    productIds?: string[] | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        section: {
+                            id: string;
+                            title: string;
+                            tag: string;
+                            description: string;
+                            sort: number;
+                            active: boolean;
+                            startAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            endAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        };
+                        items: {
+                            sectionId: string;
+                            productId: string;
+                            sort: number;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformContent.deleteActivitySection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformFinance.listSettlements": {
+        parameters: {
+            query?: {
+                status?: string;
+                tenantId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        settlements: {
+                            id: string;
+                            tenantId: string;
+                            reconciliationRunId: string;
+                            businessDate: string;
+                            amountCents: number;
+                            /** @enum {string} */
+                            status: "pending" | "confirmed";
+                            confirmedBy: string | null;
+                            confirmedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            ledgerTransactionId: string | null;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformFinance.confirmSettlement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        reconciliationRunId: string;
+                        businessDate: string;
+                        amountCents: number;
+                        /** @enum {string} */
+                        status: "pending" | "confirmed";
+                        confirmedBy: string | null;
+                        confirmedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        ledgerTransactionId: string | null;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformFinance.listWithdrawals": {
+        parameters: {
+            query?: {
+                status?: string;
+                tenantId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        withdrawals: {
+                            id: string;
+                            tenantId: string;
+                            amountCents: number;
+                            /** @enum {string} */
+                            status: "requested" | "paid" | "rejected";
+                            payoutRef: string | null;
+                            decisionNote: string | null;
+                            decidedBy: string | null;
+                            decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                            ledgerTransactionId: string | null;
+                            idempotencyKey: string;
+                            requestedBy: string;
+                            createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                            updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        }[];
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformFinance.approveWithdrawal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    note: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        amountCents: number;
+                        /** @enum {string} */
+                        status: "requested" | "paid" | "rejected";
+                        payoutRef: string | null;
+                        decisionNote: string | null;
+                        decidedBy: string | null;
+                        decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        ledgerTransactionId: string | null;
+                        idempotencyKey: string;
+                        requestedBy: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                    };
+                };
+            };
+            /** @description ApiBadRequest */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiBadRequestEncoded"];
+                };
+            };
+            /** @description ApiUnauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnauthorizedEncoded"];
+                };
+            };
+            /** @description ApiForbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiForbiddenEncoded"];
+                };
+            };
+            /** @description ApiNotFound */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiNotFoundEncoded"];
+                };
+            };
+            /** @description ApiConflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConflictEncoded"];
+                };
+            };
+            /** @description ApiUnprocessable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiUnprocessableEncoded"];
+                };
+            };
+            /** @description ApiInternal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiInternalEncoded"];
+                };
+            };
+        };
+    };
+    "platformFinance.rejectWithdrawal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    note: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        tenantId: string;
+                        amountCents: number;
+                        /** @enum {string} */
+                        status: "requested" | "paid" | "rejected";
+                        payoutRef: string | null;
+                        decisionNote: string | null;
+                        decidedBy: string | null;
+                        decidedAtMs: number | ("Infinity" | "-Infinity" | "NaN") | null;
+                        ledgerTransactionId: string | null;
+                        idempotencyKey: string;
+                        requestedBy: string;
+                        createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
+                        updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                     };
                 };
             };

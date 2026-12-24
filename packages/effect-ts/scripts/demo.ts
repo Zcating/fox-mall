@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto"
 import { fileURLToPath } from "node:url"
 import { Schema } from "effect"
 import { InventoryLevel, ProductWithSkus, Warehouse } from "../src/domain/catalog.ts"
+import { DEFAULT_LEAF_CATEGORY_ID } from "../src/domain/commerce.ts"
 import { Actor, LoginResponse } from "../src/domain/identity.ts"
 import { MerchantApplication, ReviewApplicationResult } from "../src/domain/onboarding.ts"
 import { CartView, Order, OrderView, RefundResult } from "../src/domain/orders.ts"
@@ -479,6 +480,7 @@ const main = async (): Promise<void> => {
           body: {
             title: "Demo Widget",
             description: "Phase 1 demo product",
+            categoryId: DEFAULT_LEAF_CATEGORY_ID,
             idempotencyKey: `product-${suffix}`
           }
         }),
@@ -640,19 +642,29 @@ const main = async (): Promise<void> => {
       )
     })
 
-    await step(10, "Merchant delivers order", async () => {
+    await step(10, "Merchant ships order", async () => {
       const res = expectOk(
         await api(baseUrl, "POST", `/merchant/orders/${orderId}/deliver`, {
-          token: merchantToken
+          token: merchantToken,
+          body: { carrier: "SF Express", trackingNo: "SF123456789" }
         }),
         "deliver order"
       )
       const view = decode(OrderView, res.json, "deliver order")
+      const shipment = view.shipment
       console.log(
-        `order ${view.order.id} status=${view.order.status} shipment=${view.shipment?.status ?? "none"}`
+        `order ${view.order.id} status=${view.order.status} shipment=${shipment?.status ?? "none"} carrier=${shipment?.carrier ?? "none"} trackingNo=${shipment?.trackingNo ?? "none"}`
       )
-      if (view.order.status !== "completed") {
-        throw new Error(`expected completed, got ${view.order.status}`)
+      if (view.order.status !== "shipped") {
+        throw new Error(`expected shipped, got ${view.order.status}`)
+      }
+      if (shipment === null || shipment.status !== "shipped") {
+        throw new Error(`expected shipment shipped, got ${shipment?.status ?? "none"}`)
+      }
+      if (shipment.carrier !== "SF Express" || shipment.trackingNo !== "SF123456789") {
+        throw new Error(
+          `expected shipment carrier/trackingNo, got ${shipment.carrier ?? "none"}/${shipment.trackingNo ?? "none"}`
+        )
       }
     })
 
@@ -747,7 +759,7 @@ const main = async (): Promise<void> => {
 
     currentStep = "summary"
     console.log(
-      "\ndemo ok: onboarding -> catalog -> cart/order -> payment -> commission split -> fulfillment -> full refund -> reconciliation matched"
+      "\ndemo ok: onboarding -> catalog -> cart/order -> payment -> commission split -> fulfillment -> shipment -> full refund -> reconciliation matched"
     )
   } finally {
     await stopServer()

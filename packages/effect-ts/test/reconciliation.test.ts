@@ -3,6 +3,7 @@ import { Clock, Effect, Layer } from "effect"
 import { TestClock } from "effect/testing"
 import { AuditServiceLive } from "../src/application/audit.ts"
 import { ConfigServiceLive } from "../src/application/configService.ts"
+import { FinanceService } from "../src/application/finance.ts"
 import { TenantDirectory } from "../src/application/identity.ts"
 import { OutboxConsumer, OutboxService } from "../src/application/outboxService.ts"
 import { OutboxServiceLayer } from "../src/infra/core.ts"
@@ -65,6 +66,10 @@ const TenantDirectoryMock = Layer.mock(TenantDirectory, {
   listActiveMerchants: () => Effect.succeed([merchantT1])
 })
 
+const FinanceServiceMock = Layer.mock(FinanceService, {
+  issueSettlementForRun: () => Effect.succeed(undefined)
+})
+
 const TestCoreFixed = Layer.mergeAll(
   AuditServiceLive,
   ConfigServiceLive.pipe(Layer.provide(AuditServiceLive))
@@ -73,6 +78,7 @@ const TestCoreFixed = Layer.mergeAll(
 const ReconciliationTestLayer = ReconciliationLive.pipe(
   Layer.provideMerge(TestCoreFixed),
   Layer.provideMerge(TenantDirectoryMock),
+  Layer.provideMerge(FinanceServiceMock),
   Layer.orDie
 )
 

@@ -36,7 +36,13 @@ export const Permission = Schema.Literals([
   "outbox.read",
   "outbox.manage",
   "qualification.read",
-  "qualification.manage"
+  "qualification.manage",
+  "storefront.read",
+  "storefront.manage",
+  "finance.read",
+  "finance.manage",
+  "refund.decide",
+  "customer.profile"
 ])
 export type Permission = typeof Permission.Type
 
@@ -63,7 +69,11 @@ const platformAdminPermissions: ReadonlyArray<Permission> = [
   "outbox.read",
   "outbox.manage",
   "qualification.read",
-  "qualification.manage"
+  "qualification.manage",
+  "storefront.read",
+  "storefront.manage",
+  "finance.read",
+  "finance.manage"
 ]
 
 const platformSupportPermissions: ReadonlyArray<Permission> = [
@@ -77,7 +87,9 @@ const platformSupportPermissions: ReadonlyArray<Permission> = [
   "export.run",
   "audit.read",
   "outbox.read",
-  "qualification.read"
+  "qualification.read",
+  "storefront.read",
+  "finance.read"
 ]
 
 const merchantAdminPermissions: ReadonlyArray<Permission> = [
@@ -91,10 +103,13 @@ const merchantAdminPermissions: ReadonlyArray<Permission> = [
   "order.read.tenant",
   "order.manage",
   "refund.request",
+  "refund.decide",
   "reconciliation.read",
   "export.run",
   "audit.read",
-  "outbox.read"
+  "outbox.read",
+  "finance.read",
+  "finance.manage"
 ]
 
 const merchantSupportPermissions: ReadonlyArray<Permission> = [
@@ -105,7 +120,8 @@ const merchantSupportPermissions: ReadonlyArray<Permission> = [
   "order.read.tenant",
   "reconciliation.read",
   "export.run",
-  "outbox.read"
+  "outbox.read",
+  "finance.read"
 ]
 
 const customerPermissions: ReadonlyArray<Permission> = [
@@ -113,7 +129,9 @@ const customerPermissions: ReadonlyArray<Permission> = [
   "cart.use",
   "order.create",
   "order.read.own",
-  "payment.initiate"
+  "payment.initiate",
+  "refund.request",
+  "customer.profile"
 ]
 
 export const rolePermissions: Readonly<Record<Role, ReadonlyArray<Permission>>> = {

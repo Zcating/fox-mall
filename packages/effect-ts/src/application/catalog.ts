@@ -12,6 +12,7 @@ import type {
   ReservedLine,
   ReviewProductInput,
   Sku,
+  UpdateProductInput,
   Warehouse
 } from "../domain/catalog.ts"
 import type { ProductStatus } from "../domain/catalog.ts"
@@ -29,6 +30,7 @@ export class CatalogService extends Context.Service<
     ): Effect.Effect<ReadonlyArray<ProductWithSkus>, AppError>
     getMerchantProduct(ctx: RequestContext, productId: string): Effect.Effect<ProductWithSkus, AppError>
     createProduct(ctx: RequestContext, input: CreateProductInput): Effect.Effect<ProductWithSkus, AppError>
+    updateProduct(ctx: RequestContext, productId: string, input: UpdateProductInput): Effect.Effect<ProductWithSkus, AppError>
     addSku(ctx: RequestContext, productId: string, input: AddSkuInput): Effect.Effect<ProductWithSkus, AppError>
     submitProduct(ctx: RequestContext, productId: string): Effect.Effect<ProductWithSkus, AppError>
     reviewProduct(ctx: RequestContext, productId: string, input: ReviewProductInput): Effect.Effect<ProductWithSkus, AppError>

@@ -160,6 +160,7 @@ const main = async (): Promise<void> => {
       body: {
         title: `Last Unit Product ${suffix}`,
         description: "inventory race product",
+        categoryId: "cat-general-default",
         idempotencyKey: `prod-${suffix}`
       }
     })

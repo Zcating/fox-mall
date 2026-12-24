@@ -1,24 +1,15 @@
 import { createHash } from "node:crypto"
 import { BunRuntime, BunServices } from "@effect/platform-bun"
 import { PgClient } from "@effect/sql-pg"
-import { Clock, Effect, Layer } from "effect"
+import { Clock, Effect } from "effect"
 import { SqlClient } from "effect/sql"
-import { AppConfig } from "../src/config/AppConfig.ts"
+import { AppConfig, type AppConfigService } from "../src/config/AppConfig.ts"
 import { defaultSettingEntries } from "../src/domain/config.ts"
-import { runPgMigrations } from "../src/infra/db/Migrations.ts"
+import { runPgMigrations, runPgliteMigrations } from "../src/infra/db/Migrations.ts"
+import { pgliteClientLayer } from "../src/infra/db/Database.ts"
 
 const hashPassword = (password: string): string =>
   createHash("sha256").update(password).digest("hex")
-
-const layer = Layer.unwrap(
-  Effect.map(AppConfig, (config) =>
-    PgClient.layer({ url: config.databaseUrl, applicationName: "fox-mall-seed" })
-  )
-).pipe(
-  Layer.orDie,
-  Layer.provide(AppConfig.layer),
-  Layer.provideMerge(BunServices.layer)
-)
 
 interface SeedUser {
   readonly userId: string
@@ -54,8 +45,7 @@ const seedUsers: ReadonlyArray<SeedUser> = [
   }
 ]
 
-const program = Effect.gen(function*() {
-  const applied = yield* runPgMigrations
+const seedData = Effect.gen(function*() {
   const sql = yield* SqlClient.SqlClient
   const nowMs = yield* Clock.currentTimeMillis
 
@@ -94,9 +84,49 @@ const program = Effect.gen(function*() {
     `
   }
 
-  yield* Effect.log(
-    `seed: platform tenant + admin + support + ${settings.length} settings ready (migrations applied: ${applied.length})`
-  )
+  yield* sql`
+    INSERT INTO shop_profiles (tenant_id, display_name, logo_url, announcement, updated_by, created_at_ms, updated_at_ms)
+    SELECT id, name, NULL, NULL, 'seed', created_at_ms, updated_at_ms
+    FROM tenants
+    WHERE kind = 'merchant'
+    ON CONFLICT (tenant_id) DO NOTHING
+  `
+
+  return settings.length
 })
 
-program.pipe(Effect.provide(layer), BunRuntime.runMain)
+const logSeed = (settingsCount: number, appliedCount: number) =>
+  Effect.log(
+    `seed: platform tenant + admin + support + ${settingsCount} settings ready (migrations applied: ${appliedCount})`
+  )
+
+const seedPglite = (config: AppConfigService) =>
+  Effect.gen(function*() {
+    const applied = yield* runPgliteMigrations
+    const settingsCount = yield* seedData
+    yield* logSeed(settingsCount, applied.length)
+  }).pipe(Effect.provide(pgliteClientLayer(config.pgliteDataDir)))
+
+const seedPostgres = (config: AppConfigService) =>
+  Effect.gen(function*() {
+    const applied = yield* runPgMigrations
+    const settingsCount = yield* seedData
+    yield* logSeed(settingsCount, applied.length)
+  }).pipe(
+    Effect.provide(
+      PgClient.layer({ url: config.databaseUrl, applicationName: "fox-mall-seed" })
+    )
+  )
+
+const program = Effect.gen(function*() {
+  const config = yield* AppConfig
+  if (config.dbDriver === "pglite") {
+    return yield* seedPglite(config)
+  }
+  return yield* seedPostgres(config)
+}).pipe(
+  Effect.provide(BunServices.layer),
+  Effect.provide(AppConfig.layer)
+)
+
+program.pipe(BunRuntime.runMain)

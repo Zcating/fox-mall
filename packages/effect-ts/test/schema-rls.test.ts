@@ -8,9 +8,15 @@ import { runPgliteMigrations } from "../src/infra/db/Migrations.ts"
 const PgliteLive = Layer.mergeAll(PgliteClient.layer(), NodeServices.layer)
 
 const globalTables: ReadonlyArray<string> = [
+  "activity_section_products",
+  "activity_sections",
   "app_meta",
+  "banners",
+  "categories",
   "effect_sql_migrations",
   "platform_settings",
+  "recommendation_items",
+  "recommendation_slots",
   "tenants"
 ]
 
@@ -19,6 +25,9 @@ const tenantTables: ReadonlyArray<string> = [
   "cart_items",
   "carts",
   "channel_transactions",
+  "customer_addresses",
+  "customer_favorites",
+  "customer_reviews",
   "inventory",
   "inventory_movements",
   "inventory_reservations",
@@ -39,12 +48,16 @@ const tenantTables: ReadonlyArray<string> = [
   "products",
   "reconciliation_exceptions",
   "reconciliation_runs",
+  "refund_requests",
   "refunds",
+  "settlement_statements",
   "shipments",
+  "shop_profiles",
   "skus",
   "tenant_settings",
   "users",
-  "warehouses"
+  "warehouses",
+  "withdrawals"
 ]
 
 interface TableRow {
@@ -90,7 +103,7 @@ it.effect("schema guard: tenant tables have tenant_id, tenant index, forced RLS 
     const actualTables = tables.map((row) => row.table_name)
     const expectedTables = [...globalTables, ...tenantTables].sort()
     assert.deepStrictEqual(actualTables, expectedTables)
-    assert.strictEqual(tenantTables.length, 30)
+    assert.strictEqual(tenantTables.length, 37)
 
     const tenantColumns = yield* sql<TableRow>`
       SELECT table_name

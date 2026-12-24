@@ -1,4 +1,5 @@
 import { Schema } from "effect"
+import { CategoryRef } from "./commerce.ts"
 
 export const ProductStatus = Schema.Literals(["draft", "pending_review", "approved", "rejected"])
 export type ProductStatus = typeof ProductStatus.Type
@@ -19,6 +20,8 @@ export const Product = Schema.Struct({
   description: Schema.String,
   status: ProductStatus,
   reviewNote: Schema.NullOr(Schema.String),
+  categoryId: Schema.NullOr(Schema.String),
+  category: Schema.NullOr(CategoryRef),
   idempotencyKey: Schema.String,
   createdAtMs: Schema.Number,
   updatedAtMs: Schema.Number
@@ -113,9 +116,17 @@ export type CreateWarehouseInput = typeof CreateWarehouseInput.Type
 export const CreateProductInput = Schema.Struct({
   title: Schema.String,
   description: Schema.String,
+  categoryId: Schema.optional(Schema.String),
   idempotencyKey: Schema.String
 })
 export type CreateProductInput = typeof CreateProductInput.Type
+
+export const UpdateProductInput = Schema.Struct({
+  title: Schema.optional(Schema.String),
+  description: Schema.optional(Schema.String),
+  categoryId: Schema.optional(Schema.String)
+})
+export type UpdateProductInput = typeof UpdateProductInput.Type
 
 export const AddSkuInput = Schema.Struct({
   code: Schema.String,

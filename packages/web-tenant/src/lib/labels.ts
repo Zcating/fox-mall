@@ -3,6 +3,7 @@ import type { BadgeProps, Order, ProductWithSkus, Refund, Role } from "@fox-mall
 export type BadgeTone = NonNullable<BadgeProps["variant"]>
 
 export type OrderStatus = Order["status"]
+export type OrderStatusValue = OrderStatus | "shipped"
 export type ProductStatus = ProductWithSkus["status"]
 export type RefundStatus = Refund["status"]
 export type RefundReason = Refund["reason"]
@@ -29,22 +30,24 @@ export const productStatusTone: Readonly<Record<ProductStatus, BadgeTone>> = {
   rejected: "destructive"
 }
 
-export const orderStatusLabels: Readonly<Record<OrderStatus, string>> = {
+export const orderStatusLabels: Readonly<Record<OrderStatusValue, string>> = {
   created: "已创建",
   pending_payment: "待支付",
   paid: "已支付",
   fulfilling: "待发货",
+  shipped: "已发货",
   completed: "已完成",
   cancelled: "已取消",
   refunding: "退款中",
   refunded: "已退款"
 }
 
-export const orderStatusTone: Readonly<Record<OrderStatus, BadgeTone>> = {
+export const orderStatusTone: Readonly<Record<OrderStatusValue, BadgeTone>> = {
   created: "outline",
   pending_payment: "warning",
   paid: "info",
   fulfilling: "info",
+  shipped: "info",
   completed: "success",
   cancelled: "secondary",
   refunding: "warning",

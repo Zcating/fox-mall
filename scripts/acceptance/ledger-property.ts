@@ -530,7 +530,12 @@ const runReconciliationAcceptance = async (): Promise<Record<string, unknown>> =
 
     const productResult = await api<ProductWithSkusShape>(stack, "POST", "/merchant/products", {
       token: merchantToken,
-      body: { title: "Reconciliation Widget", description: "widget for ledger check", idempotencyKey: `prod-${suffix}` }
+      body: {
+        title: "Reconciliation Widget",
+        description: "widget for ledger check",
+        categoryId: "cat-general-default",
+        idempotencyKey: `prod-${suffix}`
+      }
     })
     expectOk(productResult, "create product")
     const productId = productResult.body.id
