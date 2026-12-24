@@ -1,0 +1,64 @@
+$ curl -sS -i http://127.0.0.1:18010/health/ready
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 24 Dec 2026 16:11:17 GMT
+Content-Length: 34
+
+{"status":"ready","database":true}
+$ curl -sS -i http://127.0.0.1:18011/healthz
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 24 Dec 2026 16:11:18 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+
+ok
+
+$ curl -sS -o /dev/null -w "operator / -> HTTP %{http_code}, %{size_download} bytes\n" http://127.0.0.1:18011/
+operator / -> HTTP 200, 0 bytes
+curl: (23) client returned ERROR on write of 617 bytes
+tenant / -> HTTP 200, 0 bytes
+curl: (23) client returned ERROR on write of 590 bytes
+storefront / -> HTTP 200, 0 bytes
+curl: (23) client returned ERROR on write of 515 bytes
+
+$ curl -sS -i http://127.0.0.1:18013/api/health/ready
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 24 Dec 2026 16:11:19 GMT
+Content-Type: application/json
+Content-Length: 34
+Connection: keep-alive
+
+{"status":"ready","database":true}
+$ curl -sS -i http://127.0.0.1:18013/api/storefront/home
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 24 Dec 2026 16:11:19 GMT
+Content-Type: application/json
+Content-Length: 324
+Connection: keep-alive
+
+{"banners":[],"categories":[{"id":"cat-general","slug":"general","name":"默认分类","sort":0,"active":true,"children":[{"id":"cat-general-default","parentId":"cat-general","slug":"general-default","name":"默认二级分类","sort":0,"active":true,"createdAtMs":0,"updatedAtMs":0}]}],"recommendations":[],"activities":[]}
+$ curl -sS -o <tmp>/products.json -w "storefront /api/storefront/products?limit=5 -> HTTP %{http_code}\n" "http://127.0.0.1:18013/api/storefront/products?limit=5"
+storefront /api/storefront/products?limit=5 -> HTTP 200
+curl: (23) client returned ERROR on write of 45 bytes
+head: cannot open '/tmp/tmp.eKnvTCC2cH/products.json' for reading: No such file or directory
+
+
+$ curl -sS -o <tmp>/login.json -w "POST operator /api/auth/login -> HTTP %{http_code}\n" -H "content-type: application/json" -d "{\"username\":\"platform-admin@foxmall.test\",\"password\":\"platform-admin-pass\"}" http://127.0.0.1:18011/api/auth/login
+POST operator /api/auth/login -> HTTP 200
+curl: (23) client returned ERROR on write of 517 bytes
+head: cannot open '/tmp/tmp.eKnvTCC2cH/login.json' for reading: No such file or directory
+
+
+$ curl -sS -o /dev/null -w "tenant /apply (SPA fallback) -> HTTP %{http_code}\n" http://127.0.0.1:18012/apply
+tenant /apply (SPA fallback) -> HTTP 200
+curl: (23) client returned ERROR on write of 590 bytes
+$ curl -sS -o /dev/null -w "storefront /register (SPA fallback) -> HTTP %{http_code}\n" http://127.0.0.1:18013/register
+storefront /register (SPA fallback) -> HTTP 200
+curl: (23) client returned ERROR on write of 515 bytes
+$ curl -sS -o /dev/null -w "operator /login (SPA fallback) -> HTTP %{http_code}\n" http://127.0.0.1:18011/login
+operator /login (SPA fallback) -> HTTP 200
+curl: (23) client returned ERROR on write of 617 bytes

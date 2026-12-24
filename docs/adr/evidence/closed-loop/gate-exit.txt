@@ -1,2 +1,2 @@
-﻿verify:openapi exit=0
+verify:openapi exit=0
 ci exit=0

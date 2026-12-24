@@ -1,0 +1,8 @@
+                  id                  |         slug         |         name         |   kind   | status 
+--------------------------------------+----------------------+----------------------+----------+--------
+ 66d03298-4c5b-42b5-b7fe-504394191cef | e2e-shop-my1dqp4tmv4 | E2E 商户 my1dqp4tmv4 | merchant | active
+ 748e4bba-f8fe-43de-b93b-b918ca8f49ab | e2e-shop-my1dr9b72   | E2E 商户 my1dr9b72   | merchant | active
+ platform                             | platform             | fox-mall Platform    | platform | active
+ tenant-test-merchant                 | test-merchant        | 测试商户             | merchant | active
+(4 rows)
+

@@ -1,0 +1,7 @@
+              tenant_id               |     display_name     | updated_by 
+--------------------------------------+----------------------+------------
+ 66d03298-4c5b-42b5-b7fe-504394191cef | E2E 商户 my1dqp4tmv4 | migration
+ 748e4bba-f8fe-43de-b93b-b918ca8f49ab | E2E 商户 my1dr9b72   | migration
+ tenant-test-merchant                 | 测试商户             | seed
+(3 rows)
+

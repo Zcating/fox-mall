@@ -1,0 +1,7 @@
+              tenant_id               |     license_no     | license_type |  status  |       note       
+--------------------------------------+--------------------+--------------+----------+------------------
+ 66d03298-4c5b-42b5-b7fe-504394191cef | LIC-my1dqp4tmv4    | business     | verified | 
+ 748e4bba-f8fe-43de-b93b-b918ca8f49ab | LIC-my1dr9b72      | business     | verified | 
+ tenant-test-merchant                 | TEST-LIC-2026-0001 | business     | verified | 预置测试商户资质
+(3 rows)
+

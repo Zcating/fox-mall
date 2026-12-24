@@ -12,7 +12,7 @@ bun run test:pg            # 只跑真 Postgres 容器测试
 bun run dev                # 启动：先迁移再起 HTTP + outbox relay（需要 DATABASE_URL，见 .env.example）
 bun run start              # 同 dev
 bun run migrate            # 只跑迁移（对 DATABASE_URL 幂等重放）
-bun run seed               # 迁移 + 幂等写入平台租户/管理员/默认配置（需要 DATABASE_URL）
+bun run seed               # 迁移 + 幂等 seed：平台租户/测试商户租户/4 个预置账号/资质/店铺资料/默认配置（PGlite 与 Postgres 均支持）
 bun run demo               # 一条命令全链路演示（默认自动起随机端口 Postgres 容器；也支持外部 DATABASE_URL）
 bun run openapi            # 重新生成 docs/openapi.json
 bun run acceptance         # 调用根 scripts/acceptance/run-all.ts 跑全部验收
@@ -35,7 +35,7 @@ bun run lifecycle:check    # 生命周期 smoke（启动→health→openapi→�
 - `migrations/0001_baseline.ts` 建 `app_meta`；`migrations/0002_phase1_schema.ts` 建全部业务表、约束/索引、deferred 账本借贷平衡触发器、`app_user` 非超级用户角色、30 张租户表的 `ENABLE`+`FORCE ROW LEVEL SECURITY` 与策略/授权。
 - 全局表：`tenants`、`platform_settings`、`app_meta`、`effect_sql_migrations`；其余 30 张表均为租户表（`tenant_id` + `*_tenant_idx` 索引，RLS），由 `test/schema-rls.test.ts` 守卫。
 - 迁移按文件名 id 递增执行、已应用跳过；重复运行 `run` 返回 `[]`。新迁移只追加文件。
-- `scripts/seed.ts` 对 `DATABASE_URL` 幂等写入平台租户、平台管理员/客服 mock IdP 身份、默认 `platform_settings`（不覆盖已有修改）。
+- `scripts/seed.ts` 对 `DATABASE_URL`（Postgres）或 `PGLITE_DATA_DIR`（PGlite）先重放迁移，再写入平台租户、测试商户租户（`tenant-test-merchant` / slug `test-merchant`「测试商户」）、4 个预置账号（平台管理员 `admin@fox.dev` / 平台客服 `platform-support@foxmall.test` / 测试消费者 `13800000000` / 测试商户管理员 `13900000000`，密码均为 `Abcd1234`）及其 4 个 `mock_idp_identities`、测试商户 `merchant_qualifications` 与 `shop_profiles`；上述预置记录按固定 id（`shop_profiles` 按 `tenant_id`）幂等 upsert（`ON CONFLICT DO UPDATE`），旧 `.data/pglite` 或已有 Postgres/compose 卷重跑 seed 自动更新账号/邮箱/密码/名称/角色且不删除其它数据；默认 `platform_settings` 仍为 `ON CONFLICT (key) DO NOTHING`（不覆盖已有修改），其它商户 `shop_profiles` 保持 DO NOTHING。
 - 运行手册见根 `docs/runbook.md`。
 
 ## 测试基础

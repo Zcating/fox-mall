@@ -1,0 +1,12 @@
+                  id                  |              tenant_id               |                 email                 |       name       |        roles         
+--------------------------------------+--------------------------------------+---------------------------------------+------------------+----------------------
+ 7650e2d6-ee60-4a11-a127-0cbba6cf3dab | 66d03298-4c5b-42b5-b7fe-504394191cef | e2e-admin-my1dqp4tmv4@foxmall.test    | E2E 商户管理员   | ["merchant_admin"]
+ cf65abb3-8140-4213-bfa4-c1b02db0892b | 66d03298-4c5b-42b5-b7fe-504394191cef | e2e-customer-my1dqp4tmv4@foxmall.test | E2E 消费者       | ["customer"]
+ d4f65be5-9c45-46a7-8d5c-38aefb28ca64 | 748e4bba-f8fe-43de-b93b-b918ca8f49ab | e2e-admin-my1dr9b72@foxmall.test      | E2E 商户管理员   | ["merchant_admin"]
+ f185eabe-3bfe-4069-9a1c-af60e7123a4a | 748e4bba-f8fe-43de-b93b-b918ca8f49ab | e2e-customer-my1dr9b72@foxmall.test   | E2E 消费者       | ["customer"]
+ platform-admin-user                  | platform                             | admin@fox.dev                         | Platform Admin   | ["platform_admin"]
+ platform-support-user                | platform                             | platform-support@foxmall.test         | Platform Support | ["platform_support"]
+ test-customer-user                   | platform                             | 13800000000@foxmall.test              | 测试消费者       | ["customer"]
+ test-merchant-admin-user             | tenant-test-merchant                 | 13900000000@foxmall.test              | 测试商户管理员   | ["merchant_admin"]
+(8 rows)
+

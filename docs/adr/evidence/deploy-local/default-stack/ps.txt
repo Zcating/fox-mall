@@ -1,0 +1,6 @@
+NAME                        IMAGE                     COMMAND                   SERVICE          CREATED          STATUS                    PORTS
+fox-mall-api-1              fox-mall-api              "/usr/local/bin/dock…"   api              15 seconds ago   Up 12 seconds (healthy)   127.0.0.1:8010->8080/tcp
+fox-mall-postgres-1         postgres:16.13-alpine     "docker-entrypoint.s…"   postgres         15 seconds ago   Up 14 seconds (healthy)   127.0.0.1:8000->5432/tcp
+fox-mall-web-operator-1     fox-mall-web-operator     "/docker-entrypoint.…"   web-operator     15 seconds ago   Up 6 seconds (healthy)    127.0.0.1:8011->80/tcp
+fox-mall-web-storefront-1   fox-mall-web-storefront   "/docker-entrypoint.…"   web-storefront   15 seconds ago   Up 6 seconds (healthy)    127.0.0.1:8013->80/tcp
+fox-mall-web-tenant-1       fox-mall-web-tenant       "/docker-entrypoint.…"   web-tenant       15 seconds ago   Up 6 seconds (healthy)    127.0.0.1:8012->80/tcp

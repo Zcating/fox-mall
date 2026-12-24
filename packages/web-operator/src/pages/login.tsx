@@ -12,9 +12,9 @@ export const LoginPage = () => {
         description="管理商户入驻审核、费率与政策配置、商品审核、日终对账与数据导出。"
         demoHint={
           <>
-            平台管理员：platform-admin@foxmall.test / platform-admin-pass
+            平台管理员：admin@fox.dev / Abcd1234
             <br />
-            平台客服：platform-support@foxmall.test / platform-support-pass
+            平台客服：platform-support@foxmall.test / Abcd1234
           </>
         }
         onSuccess={() => {

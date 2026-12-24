@@ -1,28 +1,27 @@
-# HTTP verification at 2026-12-24T16:11:18.105Z suffix=emptyvol3
-# ports: {"postgres":18000,"api":18010,"operator":18011,"tenant":18012,"storefront":18013}
-PASS  GET api /health/ready (direct)  HTTP 200 {"status":"ready","database":true}
-PASS  GET operator / (nginx static SPA)  HTTP 200 bytes=563 hasRoot=true
-PASS  GET operator /healthz  HTTP 200 ok
-PASS  GET operator /api/health/ready (nginx -> api proxy)  HTTP 200 {"status":"ready","database":true}
-PASS  GET tenant / (nginx static SPA)  HTTP 200 bytes=554 hasRoot=true
-PASS  GET tenant /healthz  HTTP 200 ok
-PASS  GET tenant /api/health/ready (nginx -> api proxy)  HTTP 200 {"status":"ready","database":true}
-PASS  GET storefront / (nginx static SPA)  HTTP 200 bytes=471 hasRoot=true
-PASS  GET storefront /healthz  HTTP 200 ok
-PASS  GET storefront /api/health/ready (nginx -> api proxy)  HTTP 200 {"status":"ready","database":true}
-PASS  GET storefront /api/storefront/home (public data via nginx)  HTTP 200 keys=banners,categories,recommendations,activities
-PASS  GET storefront /api/storefront/products (public data via nginx)  HTTP 200 keys=items,total,page,pageSize
-PASS  POST operator /api/auth/login platform-admin  HTTP 200 email=platform-admin@foxmall.test tokenLength=189
-PASS  GET operator /api/auth/me with token  HTTP 200 roles=["platform_admin"]
-PASS  GET operator /api/platform/onboarding/applications?status=pending  HTTP 200 count=0
-PASS  POST storefront /api/storefront/auth/register  HTTP 200 email=deploy-verify-emptyvol3@foxmall.test roles=["customer"]
-PASS  POST storefront /api/storefront/auth/login  HTTP 200 tokenLength=204
-PASS  GET storefront /api/auth/me with customer token  HTTP 200 roles=["customer"]
-PASS  GET storefront /api/storefront/addresses with customer token  HTTP 200 body={"addresses":[]}
-PASS  POST tenant /api/onboarding/applications (public /apply API via nginx)  HTTP 200 id=5c724911-ec68-476d-8fbb-121e5c2aa15a status=pending slug=deploy-verify-emptyvol3
-PASS  POST operator /api/platform/onboarding/applications/:id/approve  HTTP 200 application.status=approved tenant.status=active tenant.slug=deploy-verify-emptyvol3
-PASS  POST tenant /api/auth/login merchant admin (after onboarding approve)  HTTP 200 tenantSlug=deploy-verify-emptyvol3 tokenLength=249
-PASS  GET tenant /api/auth/me with merchant token  HTTP 200 roles=["merchant_admin"]
-PASS  GET tenant /api/merchant/products with merchant token  HTTP 200 body={"products":[]}
-# total=24 passed=24 failed=0
-HTTP_CHECKS_EXIT=0
+PASS  API /health/ready 200 ready
+PASS  GET operator 200
+PASS  GET tenant 200
+PASS  GET storefront 200
+PASS  GET storefront /api/health/ready 200
+PASS  operator /api/auth/login admin@fox.dev 200
+PASS  admin actor platform-admin-user/admin@fox.dev
+PASS  admin roles platform_admin tenant platform
+INFO  admin login -> actor=platform-admin-user/admin@fox.dev roles=platform_admin tenant=platform
+PASS  operator /api/auth/me 200 admin@fox.dev
+PASS  old platform-admin@foxmall.test rejected 401
+PASS  support old password rejected 401
+PASS  support platform-support@foxmall.test / Abcd1234 200
+PASS  storefront /api/storefront/auth/login 13800000000 200
+PASS  customer test-customer-user customer platform
+INFO  customer login -> actor=test-customer-user/13800000000@foxmall.test roles=customer tenant=platform
+PASS  storefront /api/storefront/addresses 200
+PASS  storefront /api/storefront/cart 200
+PASS  storefront /api/storefront/orders 200
+PASS  tenant /api/auth/login 13900000000 200
+PASS  merchant test-merchant-admin-user merchant_admin test-merchant
+INFO  merchant login -> actor=test-merchant-admin-user/13900000000@foxmall.test roles=merchant_admin tenant=tenant-test-merchant/test-merchant
+PASS  tenant GET /api/merchant/products 200
+PASS  tenant GET /api/merchant/orders 200
+PASS  tenant GET /api/merchant/shop-profile 200
+PASS  tenant GET /api/merchant/finance/balance 200
+SUMMARY failures=0
