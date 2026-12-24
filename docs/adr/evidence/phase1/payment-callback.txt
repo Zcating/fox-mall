@@ -1,8 +1,8 @@
 command: bun run scripts/acceptance/payment-callback.ts
 exitCode: 0
 --- stdout ---
-[payment-callback] provisioning merchant paycb-my1dswx8idwk
-[payment-callback] order=c750e87b-54b1-4681-8a37-edf4db7a52ec payment=746d2b43-ae39-4654-8baa-22d36fdb3812 amount=10000
+[payment-callback] provisioning merchant paycb-my1jbxg00azq
+[payment-callback] order=478560f5-6ca7-4821-a9a3-829cad7fbc99 payment=393ece15-5b85-405b-b98b-4af138752524 amount=10000
 [payment-callback] sending bad-signature and missing-signature callbacks
 [payment-callback] building 100 shuffled duplicate/out-of-order callback deliveries
 [payment-callback] delivery status counts: {"200":100}

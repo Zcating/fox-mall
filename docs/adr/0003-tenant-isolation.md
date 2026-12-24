@@ -108,3 +108,12 @@ RLS 相对应用层的实测倍率：点读 p50 约 2.71×、p95 约 2.85×；�
 - **考虑改成纯应用层强制（或按业务拆分）**：仅当实测 RLS 的额外延迟/事务往返在热点 API 上超出延迟预算且索引/批量事务/合并往返后仍无法接受，并且团队能接受：统一仓储层强制 `TenantId`、禁止绕过仓储的原生 SQL、join 双表必过滤、自动化的遗漏 `where`/伪造租户/批量混入负向测试。即便切换，也必须先用类似本实验的越权矩阵与“遗漏 `where`”测试证明兜底，而不是只靠代码评审。
 - **换存储或换隔离模型**：迁移到不支持 RLS 的数据库/缓存作为主存储，或采用 database-per-tenant / schema-per-tenant / 独立实例时，隔离边界转移到连接路由与部署层，RLS 可保留为纵深防御或按实测成本移除；无论哪种，都应保留本 ADR 的越权矩阵作为迁移验收门槛。
 - **重新评估时机：** Phase 1 真实流量与查询分布出来后，用真实热门查询（而非合成基准）复测 RLS p95、连接池占用与写吞吐，再决定热点接口是否需要专门优化或特权通道；在此之前不因合成基准的 2–3× 点读差异放弃默认安全的 RLS。
+
+## 追加修订（2026-12-24，W4 / ADR-0009）
+
+W4 为本地开发增加 PGlite 运行模式（`DB_DRIVER=pglite` 或未配置 `DATABASE_URL`），不推翻本 ADR 的结论，只界定适用范围：
+
+1. **Postgres 仍是默认安全底线。** 配置 `DATABASE_URL`（或 `DB_DRIVER=postgres`）时保持 owner（`DATABASE_URL`）与 `app_user`（`APP_DATABASE_URL`）双连接、`ENABLE/FORCE RLS`、全部租户表策略与授权；新增的 7 张租户表（`shop_profiles`、`customer_addresses`、`customer_favorites`、`customer_reviews`、`refund_requests`、`settlement_statements`、`withdrawals`）与 6 张全局内容表同步纳入 `test/schema-rls.test.ts` 守卫与迁移模板，`test:pg` 与 Docker 验收继续作为 RLS 证据，不因 PGlite 弱化。
+2. **PGlite 模式仅用于本地开发/演示。** `@effect/sql-pglite` 单连接、持久化 `.data/pglite`，无法提供双角色与强制 RLS，隔离依赖应用层 `TenantTx.run(tenantId)` + SQL 显式 `tenant_id` 过滤 + 越权/RLS 策略测试；写事务串行，不具 Postgres 并发语义。迁移仍执行策略/授权 DDL，但单超级用户连接下策略不产生约束效果；因此 PGlite 下的并发/隔离结论不得替代 `test:pg` 证据。
+3. **公开只读通道是受控例外。** `PublicStorefrontService` 仅使用 `PlatformDb` 的只读事务（`SET TRANSACTION READ ONLY`）、仅显式 SELECT 白名单与可见性过滤（`approved` 商品、`active` SKU/商户/类目、时间窗内容），不暴露任何写接口，属于本 ADR「平台视角只读」的受限实现；新增公开字段/查询必须同步守卫测试。
+4. **何时重评：** 若移除 Postgres 路径、以 PGlite 作为唯一运行形态或承担真实并发流量，应重新评估本 ADR 并恢复统一 RLS 双角色；详见 `docs/adr/0009-closed-loop.md`。

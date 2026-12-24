@@ -1,11 +1,22 @@
 import { Effect, Schema } from "effect"
 import { InvalidTransitionError } from "./errors.ts"
 
+export const ShippingAddress = Schema.Struct({
+  recipientName: Schema.String,
+  phone: Schema.String,
+  province: Schema.String,
+  city: Schema.String,
+  district: Schema.String,
+  detail: Schema.String
+})
+export type ShippingAddress = typeof ShippingAddress.Type
+
 export const OrderStatus = Schema.Literals([
   "created",
   "pending_payment",
   "paid",
   "fulfilling",
+  "shipped",
   "completed",
   "cancelled",
   "refunding",
@@ -17,6 +28,7 @@ export const OrderEventType = Schema.Literals([
   "order.submitted",
   "payment.captured",
   "shipment.created",
+  "shipment.shipped",
   "shipment.delivered",
   "refund.requested",
   "refund.settled",
@@ -46,7 +58,8 @@ export const Order = Schema.Struct({
   idempotencyKey: Schema.String,
   createdAtMs: Schema.Number,
   updatedAtMs: Schema.Number,
-  paidAtMs: Schema.NullOr(Schema.Number)
+  paidAtMs: Schema.NullOr(Schema.Number),
+  shippingAddress: Schema.NullOr(ShippingAddress)
 })
 export type Order = typeof Order.Type
 
@@ -112,7 +125,7 @@ export const RefundResult = Schema.Struct({
 })
 export type RefundResult = typeof RefundResult.Type
 
-export const ShipmentStatus = Schema.Literals(["pending", "delivered"])
+export const ShipmentStatus = Schema.Literals(["pending", "shipped", "delivered"])
 export type ShipmentStatus = typeof ShipmentStatus.Type
 
 export const Shipment = Schema.Struct({
@@ -121,6 +134,8 @@ export const Shipment = Schema.Struct({
   orderId: Schema.String,
   paymentId: Schema.String,
   status: ShipmentStatus,
+  carrier: Schema.NullOr(Schema.String),
+  trackingNo: Schema.NullOr(Schema.String),
   createdAtMs: Schema.Number,
   updatedAtMs: Schema.Number
 })
@@ -229,11 +244,14 @@ const transition = (
     case "shipment.created":
       if (from === "paid") return next("fulfilling")
       return { ok: false, from }
+    case "shipment.shipped":
+      if (from === "fulfilling") return next("shipped")
+      return { ok: false, from }
     case "shipment.delivered":
-      if (from === "fulfilling") return next("completed")
+      if (from === "shipped") return next("completed")
       return { ok: false, from }
     case "refund.requested":
-      if (from === "paid" || from === "fulfilling" || from === "completed") {
+      if (from === "paid" || from === "fulfilling" || from === "shipped" || from === "completed") {
         return next("refunding", { preRefundStatus: from })
       }
       return { ok: false, from }
@@ -241,7 +259,7 @@ const transition = (
       if (from !== "refunding") return { ok: false, from }
       if (event.fullRefund === true) return next("refunded", { preRefundStatus: null })
       const restore = order.preRefundStatus
-      if (restore === "paid" || restore === "fulfilling" || restore === "completed") {
+      if (restore === "paid" || restore === "fulfilling" || restore === "shipped" || restore === "completed") {
         return next(restore, { preRefundStatus: null })
       }
       return { ok: false, from }
@@ -267,6 +285,6 @@ export const applyOrderEvent = (
 }
 
 export const isRefundableStatus = (status: OrderStatus): boolean =>
-  status === "paid" || status === "fulfilling" || status === "completed"
+  status === "paid" || status === "fulfilling" || status === "shipped" || status === "completed"
 
 export const remainingRefundableCents = (order: Order): number => order.paidCents - order.refundedCents

@@ -29,7 +29,38 @@ _Avoid_: 店主、selller admin
 
 **Order（订单）**:
 消费者的一次购买承诺；状态只由显式事件推进：
-`created → pending_payment → paid → fulfilling → completed / cancelled / refunding / refunded`。
+`created → pending_payment → paid → fulfilling → shipped → completed / cancelled / refunding / refunded`。
+`shipped` 由商户发货（承运商 + 运单号）进入，`completed` 由消费者确认收货进入；`cancelled` 仅允许未支付订单。
+
+**Storefront（消费者商城）**:
+面向消费者的公开只读浏览（首页/类目/搜索/店铺/活动/评价）与登录后的购物车、跨商户拆单结算、支付确认、收货、评价、售后申请；公开读取使用只读事务与显式字段白名单。
+
+**Shop Profile（店铺资料）**:
+商户租户的公开店铺信息（名称、简介、Logo 等）；随商户入驻审核通过创建，公开只读接口仅暴露公开字段。
+
+**Category（类目）**:
+全局两级类目树（`categories`，根类目 + 二级类目）；商品必须归属一个启用的二级类目，迁移提供默认根 `cat-general` 与默认二级类目 `cat-general-default`。
+
+**Cart（购物车）**:
+消费者跨商户加购的持久化购物车（存平台租户 `tenant_id='platform'`）；结算 `checkout` 时按商户拆单，每商户一笔订单。
+
+**Coupon Rules（优惠券规则）**:
+有效配置 `coupon_rules` 中定义的可选券（门槛/面额/有效期）；结算时每个商户子单最多使用一张该商户有效规则内的券。
+
+**Refund Request（售后/退款申请）**:
+消费者针对已支付订单发起的独立申请（`pending/approved/rejected`），不直接改变订单或账本；商户审核同意后才调用既有退款服务，拒绝需填写原因且不动账本/库存。与既有商户直退（`Refunds`）并存。
+
+**Review（订单评价）**:
+消费者对本人 `completed` 订单商品项的 1–5 星 + 文字评价，每条订单项一次；公开只展示脱敏作者名、星级、文字与时间。
+
+**Settlement Statement（结算单）**:
+对账 `matched` 时按商户生成的待结算记录（`pending → confirmed`）；确认时过账 借 `merchant_receivable` / 贷 `merchant_balance`，幂等键 `settlement:<statementId>`。金额口径为 `merchant_receivable` 账本净额 − pending 结算单合计，≤0 不建单。
+
+**Withdrawal（提现）**:
+商户从可用余额发起的提现申请（`requested → paid / rejected`）；可用余额 = `merchant_balance` − pending 提现合计。平台同意时 mock 打款（`MOCK-PAYOUT-<id>`）并过账 借 `merchant_balance` / 贷 `merchant_payout`；拒绝需原因且不动账本。
+
+**PGlite 本地开发模式**:
+`DB_DRIVER=pglite` 或未配置 `DATABASE_URL` 时使用进程内 PGlite（持久化 `.data/pglite`、单连接、应用层 `TenantId` 过滤），用于无需 Docker/Postgres 的本地运行与演示；配置 `DATABASE_URL` 时仍走 Postgres `app_user` + RLS，见 ADR-0009 对 ADR-0003 的追加修订。
 
 **Payment（支付）**:
 针对订单的一次收款；经支付适配器与渠道交互，渠道结果只通过回调进入系统。
@@ -41,7 +72,7 @@ _Avoid_: 店主、selller admin
 全额、部分或超时触发的退款；必须同时调整库存、金额与账本。
 
 **Ledger（账本）**:
-复式记账；每笔交易 `sum(debit) = sum(credit)`；金额用整数最小货币单位。常见账户：用户支付、平台佣金、商户应收、退款。
+复式记账；每笔交易 `sum(debit) = sum(credit)`；金额用整数最小货币单位。常见账户：用户支付、平台佣金、商户应收、退款、商户余额、商户打款；交易种类：`payment`、`refund`、`settlement`、`withdrawal`。
 
 **Outbox**:
 与业务写同一事务提交的事件记录，再由后台异步投递；保证至少一次投递。

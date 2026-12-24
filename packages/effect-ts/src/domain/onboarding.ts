@@ -1,5 +1,6 @@
 import { Schema } from "effect"
 import { Tenant } from "./identity.ts"
+import { ShopProfile } from "./commerce.ts"
 
 export const ApplicationStatus = Schema.Literals(["pending", "approved", "rejected"])
 export type ApplicationStatus = typeof ApplicationStatus.Type
@@ -71,6 +72,7 @@ export const MerchantSummary = Schema.Struct({
   tenant: Tenant,
   qualification: Schema.NullOr(MerchantQualification),
   commissionBps: Schema.Int,
-  settlementCycle: Schema.Literals(["T+0", "T+1", "weekly"])
+  settlementCycle: Schema.Literals(["T+0", "T+1", "weekly"]),
+  shop: Schema.NullOr(ShopProfile)
 })
 export type MerchantSummary = typeof MerchantSummary.Type

@@ -11,4 +11,5 @@ coverage
 .DS_Store
 playwright-report
 test-results
+.data/
 experiments/**/node_modules

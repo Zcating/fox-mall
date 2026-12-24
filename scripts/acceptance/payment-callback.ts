@@ -192,6 +192,7 @@ const main = async (): Promise<void> => {
       body: {
         title: `Payment Callback Product ${suffix}`,
         description: "callback test product",
+        categoryId: "cat-general-default",
         idempotencyKey: `prod-${suffix}`
       }
     })

@@ -4,6 +4,8 @@ export const LedgerAccount = Schema.Literals([
   "user_payment",
   "platform_commission",
   "merchant_receivable",
+  "merchant_balance",
+  "merchant_payout",
   "refund"
 ])
 export type LedgerAccount = typeof LedgerAccount.Type
@@ -11,7 +13,12 @@ export type LedgerAccount = typeof LedgerAccount.Type
 export const LedgerDirection = Schema.Literals(["debit", "credit"])
 export type LedgerDirection = typeof LedgerDirection.Type
 
-export const LedgerTransactionKind = Schema.Literals(["payment", "refund"])
+export const LedgerTransactionKind = Schema.Literals([
+  "payment",
+  "refund",
+  "settlement",
+  "withdrawal"
+])
 export type LedgerTransactionKind = typeof LedgerTransactionKind.Type
 
 export const LedgerTransaction = Schema.Struct({
@@ -166,6 +173,8 @@ export interface LedgerBalances {
   readonly userPayment: number
   readonly platformCommission: number
   readonly merchantReceivable: number
+  readonly merchantBalance: number
+  readonly merchantPayout: number
   readonly refund: number
 }
 
@@ -175,6 +184,8 @@ export const balancesFromEntries = (
   let userPayment = 0
   let platformCommission = 0
   let merchantReceivable = 0
+  let merchantBalance = 0
+  let merchantPayout = 0
   let refund = 0
   for (const entry of entries) {
     const signed = entry.direction === "debit" ? entry.amountCents : -entry.amountCents
@@ -188,20 +199,53 @@ export const balancesFromEntries = (
       case "merchant_receivable":
         merchantReceivable += signed
         break
+      case "merchant_balance":
+        merchantBalance += signed
+        break
+      case "merchant_payout":
+        merchantPayout += signed
+        break
       case "refund":
         refund += signed
         break
     }
   }
-  return { userPayment, platformCommission, merchantReceivable, refund }
+  return { userPayment, platformCommission, merchantReceivable, merchantBalance, merchantPayout, refund }
 }
+
+export const settlementPosting = (amountCents: number): ReadonlyArray<LedgerEntryDraft> | undefined => {
+  if (!isPositiveAmount(amountCents)) return undefined
+  return [
+    { account: "merchant_receivable", direction: "debit", amountCents },
+    { account: "merchant_balance", direction: "credit", amountCents }
+  ]
+}
+
+export const withdrawalPosting = (amountCents: number): ReadonlyArray<LedgerEntryDraft> | undefined => {
+  if (!isPositiveAmount(amountCents)) return undefined
+  return [
+    { account: "merchant_balance", direction: "debit", amountCents },
+    { account: "merchant_payout", direction: "credit", amountCents }
+  ]
+}
+
+export const creditBalance = (signedBalance: number): number => -signedBalance
 
 export const ledgerInvariantsHold = (entries: ReadonlyArray<Pick<LedgerEntry, "account" | "direction" | "amountCents">>): boolean => {
   const balances = balancesFromEntries(entries)
-  if (balances.platformCommission < 0 || balances.merchantReceivable < 0 || balances.refund < 0) {
+  if (balances.userPayment < 0 || balances.refund > 0) return false
+  if (balances.platformCommission > 0 || balances.merchantBalance > 0 || balances.merchantPayout > 0) {
     return false
   }
-  if (balances.platformCommission + balances.merchantReceivable !== balances.userPayment - balances.refund) {
+  if (
+    balances.userPayment +
+      balances.platformCommission +
+      balances.merchantReceivable +
+      balances.merchantBalance +
+      balances.merchantPayout +
+      balances.refund !==
+    0
+  ) {
     return false
   }
   let debit = 0

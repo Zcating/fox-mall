@@ -715,6 +715,7 @@ describe("OnboardingService", () => {
         assert.strictEqual(beta.qualification?.licenseNo, "LIC-beta")
         assert.strictEqual(beta.commissionBps, 700)
         assert.strictEqual(beta.settlementCycle, "T+1")
+        assert.isNull(beta.shop)
         assert.isFalse(summaries.some((summary) => summary.tenant.id === "t-gamma"))
         assert.isFalse(summaries.some((summary) => summary.tenant.id === "t-acme"))
       })

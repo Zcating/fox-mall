@@ -293,7 +293,12 @@ const main = async (): Promise<void> => {
 
     const productResult = await api<ProductWithSkusShape>(stack, "POST", "/merchant/products", {
       token: merchantToken,
-      body: { title: "Refund Widget", description: "widget", idempotencyKey: `prod-${suffix}` }
+      body: {
+        title: "Refund Widget",
+        description: "widget",
+        categoryId: "cat-general-default",
+        idempotencyKey: `prod-${suffix}`
+      }
     })
     expectOk(productResult, "create product")
     const productId = productResult.body.id

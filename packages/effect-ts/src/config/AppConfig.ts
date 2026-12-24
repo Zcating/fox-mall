@@ -1,12 +1,16 @@
-import { Config, Context, Effect, Layer, Redacted } from "effect"
+import { resolve } from "node:path"
+import { Config, ConfigProvider, Context, Effect, Layer, Redacted } from "effect"
 
 export type MerchantOfRecord = "platform" | "merchant"
+export type DbDriver = "pglite" | "postgres"
 
 export interface AppConfigService {
   readonly server: {
     readonly host: string
     readonly port: number
   }
+  readonly dbDriver: DbDriver
+  readonly pgliteDataDir: string
   readonly databaseUrl: Redacted.Redacted<string>
   readonly appDatabaseUrl: Redacted.Redacted<string>
   readonly paymentProvider: string
@@ -19,6 +23,9 @@ export interface AppConfigService {
   readonly logFormat: "json" | "pretty"
 }
 
+const configFail = (message: string) =>
+  Config.fail(new ConfigProvider.SourceError({ message }))
+
 export class AppConfig extends Context.Service<AppConfig, AppConfigService>()(
   "effect-ts/config/AppConfig"
 ) {
@@ -27,10 +34,41 @@ export class AppConfig extends Context.Service<AppConfig, AppConfigService>()(
     Effect.gen(function*() {
       const host = yield* Config.String("HOST").pipe(Config.withDefault("0.0.0.0"))
       const port = yield* Config.Port("PORT").pipe(Config.withDefault(8080))
-      const databaseUrl = yield* Config.Redacted("DATABASE_URL")
+      const requestedDriver = yield* Config.String("DB_DRIVER").pipe(
+        Config.withDefault("")
+      )
+      const normalizedDriver = requestedDriver.trim().toLowerCase()
+      if (
+        normalizedDriver !== "" &&
+        normalizedDriver !== "pglite" &&
+        normalizedDriver !== "postgres"
+      ) {
+        return yield* configFail(
+          `DB_DRIVER must be "pglite" or "postgres", received "${requestedDriver}"`
+        )
+      }
+      const databaseUrl = yield* Config.Redacted("DATABASE_URL").pipe(
+        Config.withDefault(Redacted.make(""))
+      )
       const appDatabaseUrl = yield* Config.Redacted("APP_DATABASE_URL").pipe(
         Config.withDefault(databaseUrl)
       )
+      const hasDatabaseUrl = Redacted.value(databaseUrl).trim().length > 0
+      const dbDriver: DbDriver =
+        normalizedDriver === "pglite"
+          ? "pglite"
+          : normalizedDriver === "postgres"
+            ? "postgres"
+            : hasDatabaseUrl
+              ? "postgres"
+              : "pglite"
+      if (dbDriver === "postgres" && !hasDatabaseUrl) {
+        return yield* configFail("DATABASE_URL must be set when DB_DRIVER=postgres")
+      }
+      const pgliteDataDirInput = yield* Config.String("PGLITE_DATA_DIR").pipe(
+        Config.withDefault(".data/pglite")
+      )
+      const pgliteDataDir = resolve(process.cwd(), pgliteDataDirInput)
       const paymentProvider = yield* Config.String("PAYMENT_PROVIDER").pipe(
         Config.withDefault("mock")
       )
@@ -59,6 +97,8 @@ export class AppConfig extends Context.Service<AppConfig, AppConfigService>()(
 
       return AppConfig.of({
         server: { host, port },
+        dbDriver,
+        pgliteDataDir,
         databaseUrl,
         appDatabaseUrl,
         paymentProvider,

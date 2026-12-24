@@ -31,6 +31,7 @@ import {
   type Payment,
   type PaymentStatus
 } from "../domain/payments.ts"
+import type { DeliverOrderInput } from "../domain/commerce.ts"
 import { OUTBOX_MAX_ATTEMPTS, ORDER_PAID_EVENT, OrderPaidPayload, type OutboxEvent } from "../domain/outbox.ts"
 import { AuditService } from "../application/audit.ts"
 import { authorize } from "../application/authorize.ts"
@@ -268,7 +269,8 @@ const makeServices = Effect.gen(function*() {
           idempotencyKey: input.idempotencyKey,
           createdAtMs: nowMs,
           updatedAtMs: nowMs,
-          paidAtMs: null
+          paidAtMs: null,
+          shippingAddress: null
         }
         yield* ordersRepo.insertOrder(newOrder)
         const reservedLines = yield* inventory.reserve(
@@ -422,12 +424,21 @@ const makeServices = Effect.gen(function*() {
     )
   })
 
-  const deliverOrder: OrderService["Service"]["deliverOrder"] = Effect.fn("Order.deliver")(function*(ctx, orderId) {
+  const deliverOrder: OrderService["Service"]["deliverOrder"] = Effect.fn("Order.deliver")(function*(
+    ctx,
+    orderId,
+    input: DeliverOrderInput
+  ) {
     yield* authorize(audit, ctx, "order.manage", {
       action: "order.deliver",
       objectType: "order",
       objectId: orderId
     })
+    const carrier = input.carrier.trim()
+    const trackingNo = input.trackingNo.trim()
+    if (carrier.length === 0 || trackingNo.length === 0) {
+      return yield* new ValidationError({ message: "carrier and trackingNo are required" })
+    }
     const tenantId = ctx.tenant.id
     return yield* tenantTx.run(
       tenantId,
@@ -444,25 +455,25 @@ const makeServices = Effect.gen(function*() {
             message: "order has no shipment yet"
           })
         }
-        const transition = yield* applyOrderEvent(order, { type: "shipment.delivered" }, nowMs)
+        const transition = yield* applyOrderEvent(order, { type: "shipment.shipped" }, nowMs)
         yield* ordersRepo.saveOrder(transition.order)
         yield* ordersRepo.insertOrderEvent({
           id: randomUUID(),
           tenantId,
           orderId,
-          eventType: "shipment.delivered",
+          eventType: "shipment.shipped",
           fromStatus: transition.from,
           toStatus: transition.to,
           createdAtMs: nowMs
         })
-        yield* shipmentsRepo.updateShipmentStatus(tenantId, orderId, "delivered", nowMs)
+        yield* shipmentsRepo.updateShipmentDispatch(tenantId, orderId, carrier, trackingNo, nowMs)
         yield* audit.recordFor(ctx, {
           tenantId,
           action: "order.deliver",
           objectType: "order",
           objectId: orderId,
           result: "success",
-          details: {}
+          details: { carrier, trackingNo }
         })
         return yield* loadOrderView(tenantId, orderId)
       })
@@ -1064,6 +1075,23 @@ const makeServices = Effect.gen(function*() {
         })
         const succeededRefund: Refund = { ...refundRow, status: "succeeded", updatedAtMs: nowMs }
         yield* refundsRepo.updateRefund(succeededRefund)
+        yield* outboxRepo.append({
+          id: randomUUID(),
+          tenantId,
+          eventId: `refund.settled:${refundId}`,
+          eventType: "refund.settled",
+          aggregateType: "refund",
+          aggregateId: refundId,
+          payload: { orderId, refundId, amountCents: amount, full: isFull },
+          status: "pending",
+          attempts: 0,
+          maxAttempts: OUTBOX_MAX_ATTEMPTS,
+          nextAttemptAtMs: nowMs,
+          lockedAtMs: null,
+          lastError: null,
+          createdAtMs: nowMs,
+          deliveredAtMs: null
+        })
         yield* channelRepo.insertIfAbsent({
           id: randomUUID(),
           tenantId,
@@ -1114,10 +1142,11 @@ const makeServices = Effect.gen(function*() {
     scope,
     event
   ) {
-    if (event.eventType !== ORDER_PAID_EVENT) {
-      return yield* new PaymentError({ message: `unknown event type: ${event.eventType}` })
-    }
     const nowMs = yield* Clock.currentTimeMillis
+    if (event.eventType !== ORDER_PAID_EVENT) {
+      yield* outboxRepo.markProcessed(scope.tenantId, `notify:${event.eventType}`, event.eventId, nowMs)
+      return
+    }
     const first = yield* outboxRepo.markProcessed(scope.tenantId, "shipment", event.eventId, nowMs)
     if (!first) return
     const payload = yield* Schema.decodeUnknownEffect(OrderPaidPayload)(event.payload).pipe(
@@ -1144,6 +1173,8 @@ const makeServices = Effect.gen(function*() {
       orderId: order.id,
       paymentId: payload.paymentId,
       status: "pending",
+      carrier: null,
+      trackingNo: null,
       createdAtMs: nowMs,
       updatedAtMs: nowMs
     })

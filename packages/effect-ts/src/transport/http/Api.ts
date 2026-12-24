@@ -19,6 +19,7 @@ import {
   ProductWithSkus,
   ReceiveStockInput,
   ReviewProductInput,
+  UpdateProductInput,
   Warehouse
 } from "../../domain/catalog.ts"
 import {
@@ -57,6 +58,65 @@ import {
   RunReconciliationInput
 } from "../../domain/reconciliation.ts"
 import { OutboxEvent } from "../../domain/outbox.ts"
+import {
+  ActivitySectionView,
+  ActivitySectionsResponse,
+  AddFavoriteInput,
+  ApproveRefundRequestInput,
+  Banner,
+  BannersResponse,
+  CategoriesResponse,
+  Category,
+  CategoryTreeResponse,
+  CreateActivitySectionInput,
+  CreateBannerInput,
+  CreateCategoryInput,
+  CreateRecommendationSlotInput,
+  CreateRefundRequestInput,
+  CreateReviewInput,
+  CustomerAddress,
+  CustomerAddressInput,
+  CustomerAddressesResponse,
+  CustomerFavorite,
+  CustomerReview,
+  DeliverOrderInput,
+  FavoritesResponse,
+  RecommendationSlotView,
+  RecommendationSlotsResponse,
+  RefundRequest,
+  RefundRequestsResponse,
+  RejectRefundRequestInput,
+  StorefrontActivityDetail,
+  StorefrontActivityList,
+  StorefrontAddCartItemInput,
+  StorefrontCart,
+  StorefrontCheckoutInput,
+  StorefrontCheckoutResult,
+  StorefrontHome,
+  StorefrontOrderView,
+  StorefrontOrdersResponse,
+  StorefrontProductDetail,
+  StorefrontProductList,
+  StorefrontShopDetail,
+  StorefrontShopList,
+  StorefrontUpdateCartItemInput,
+  UpdateActivitySectionInput,
+  UpdateBannerInput,
+  UpdateCategoryInput,
+  UpdateRecommendationSlotInput,
+  UpdateShopProfileInput,
+  ShopProfile
+} from "../../domain/commerce.ts"
+import {
+  ApproveWithdrawalInput,
+  CreateWithdrawalInput,
+  MerchantBalance,
+  RejectWithdrawalInput,
+  SettlementStatement,
+  SettlementsResponse,
+  Withdrawal,
+  WithdrawalsResponse
+} from "../../domain/finance.ts"
 import { ApiErrorSchemas } from "./errors.ts"
 import { HealthGroup } from "./HealthApi.ts"
 
@@ -67,13 +127,32 @@ const ProviderParams = Schema.Struct({ provider: Schema.String })
 const PaymentIdParams = Schema.Struct({ paymentId: Schema.String })
 const CartIdParams = Schema.Struct({ cartId: Schema.String })
 const RunIdParams = Schema.Struct({ runId: Schema.String })
+const SkuIdParams = Schema.Struct({ skuId: Schema.String })
+const ProductIdParams = Schema.Struct({ productId: Schema.String })
+const SlugParams = Schema.Struct({ slug: Schema.String })
+const TenantOrderParams = Schema.Struct({ tenantId: Schema.String, orderId: Schema.String })
+const TenantOrderPaymentParams = Schema.Struct({
+  tenantId: Schema.String,
+  orderId: Schema.String,
+  paymentId: Schema.String
+})
+const TenantOrderItemParams = Schema.Struct({
+  tenantId: Schema.String,
+  orderId: Schema.String,
+  itemId: Schema.String
+})
 
 const Empty = Schema.Struct({})
+const OkResponse = Schema.Struct({ ok: Schema.Boolean })
 
 const StatusQuery = Schema.Struct({ status: Schema.optional(Schema.String) })
 const StatusLimitQuery = Schema.Struct({
   status: Schema.optional(Schema.String),
   limit: Schema.optional(Schema.String)
+})
+const PlatformStatusTenantQuery = Schema.Struct({
+  status: Schema.optional(Schema.String),
+  tenantId: Schema.optional(Schema.String)
 })
 const SkuQuery = Schema.Struct({ skuId: Schema.optional(Schema.String) })
 const DateQuery = Schema.Struct({ date: Schema.optional(Schema.String) })
@@ -90,6 +169,19 @@ const ConfigQuery = Schema.Struct({ tenantId: Schema.optional(Schema.String) })
 const RangeQuery = Schema.Struct({
   from: Schema.optional(Schema.String),
   to: Schema.optional(Schema.String)
+})
+const StorefrontProductQuery = Schema.Struct({
+  category: Schema.optional(Schema.String),
+  q: Schema.optional(Schema.String),
+  sort: Schema.optional(Schema.String),
+  minPrice: Schema.optional(Schema.String),
+  maxPrice: Schema.optional(Schema.String),
+  page: Schema.optional(Schema.String),
+  pageSize: Schema.optional(Schema.String)
+})
+const PageQuery = Schema.Struct({
+  page: Schema.optional(Schema.String),
+  pageSize: Schema.optional(Schema.String)
 })
 
 const SetSettingPayload = Schema.Struct({ value: Schema.Unknown })
@@ -129,6 +221,180 @@ export class AuthGroup extends HttpApiGroup.make("auth")
     }),
     HttpApiEndpoint.get("me", "/auth/me", {
       success: Actor,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
+export class StorefrontAuthGroup extends HttpApiGroup.make("storefrontAuth")
+  .add(
+    HttpApiEndpoint.post("register", "/storefront/auth/register", {
+      payload: RegisterCustomerInput,
+      success: Actor,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("login", "/storefront/auth/login", {
+      payload: LoginInput,
+      success: LoginResponse,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
+export class StorefrontGroup extends HttpApiGroup.make("storefront")
+  .add(
+    HttpApiEndpoint.get("home", "/storefront/home", {
+      success: StorefrontHome,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("categories", "/storefront/categories", {
+      success: CategoryTreeResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listProducts", "/storefront/products", {
+      query: StorefrontProductQuery,
+      success: StorefrontProductList,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getProduct", "/storefront/products/:id", {
+      params: IdParams,
+      query: PageQuery,
+      success: StorefrontProductDetail,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listShops", "/storefront/shops", {
+      success: StorefrontShopList,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getShop", "/storefront/shops/:slug", {
+      params: SlugParams,
+      success: StorefrontShopDetail,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listActivities", "/storefront/activities", {
+      success: StorefrontActivityList,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getActivity", "/storefront/activities/:id", {
+      params: IdParams,
+      success: StorefrontActivityDetail,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
+export class CustomerGroup extends HttpApiGroup.make("customer")
+  .add(
+    HttpApiEndpoint.get("listAddresses", "/storefront/addresses", {
+      success: CustomerAddressesResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createAddress", "/storefront/addresses", {
+      payload: CustomerAddressInput,
+      success: CustomerAddress,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateAddress", "/storefront/addresses/:id", {
+      params: IdParams,
+      payload: CustomerAddressInput,
+      success: CustomerAddress,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.delete("deleteAddress", "/storefront/addresses/:id", {
+      params: IdParams,
+      success: OkResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("setDefaultAddress", "/storefront/addresses/:id/default", {
+      params: IdParams,
+      success: CustomerAddress,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listFavorites", "/storefront/favorites", {
+      success: FavoritesResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("addFavorite", "/storefront/favorites", {
+      payload: AddFavoriteInput,
+      success: CustomerFavorite,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.delete("removeFavorite", "/storefront/favorites/:productId", {
+      params: ProductIdParams,
+      success: OkResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getCart", "/storefront/cart", {
+      success: StorefrontCart,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("addCartItem", "/storefront/cart/items", {
+      payload: StorefrontAddCartItemInput,
+      success: StorefrontCart,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateCartItem", "/storefront/cart/items/:skuId", {
+      params: SkuIdParams,
+      payload: StorefrontUpdateCartItemInput,
+      success: StorefrontCart,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.delete("removeCartItem", "/storefront/cart/items/:skuId", {
+      params: SkuIdParams,
+      success: StorefrontCart,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("checkout", "/storefront/checkout", {
+      payload: StorefrontCheckoutInput,
+      success: StorefrontCheckoutResult,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listOrders", "/storefront/orders", {
+      query: StatusLimitQuery,
+      success: StorefrontOrdersResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getOrder", "/storefront/orders/:tenantId/:orderId", {
+      params: TenantOrderParams,
+      success: StorefrontOrderView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("payOrder", "/storefront/orders/:tenantId/:orderId/pay", {
+      params: TenantOrderParams,
+      payload: PayInput,
+      success: Payment,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post(
+      "confirmMockPayment",
+      "/storefront/orders/:tenantId/:orderId/payments/:paymentId/confirm",
+      {
+        params: TenantOrderPaymentParams,
+        success: MockConfirmResult,
+        error: ApiErrorSchemas
+      }
+    ),
+    HttpApiEndpoint.post("cancelOrder", "/storefront/orders/:tenantId/:orderId/cancel", {
+      params: TenantOrderParams,
+      success: StorefrontOrderView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("confirmReceipt", "/storefront/orders/:tenantId/:orderId/confirm-receipt", {
+      params: TenantOrderParams,
+      success: StorefrontOrderView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createRefundRequest", "/storefront/orders/:tenantId/:orderId/refund-requests", {
+      params: TenantOrderParams,
+      payload: CreateRefundRequestInput,
+      success: RefundRequest,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listRefundRequests", "/storefront/refund-requests", {
+      success: RefundRequestsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createReview", "/storefront/orders/:tenantId/:orderId/items/:itemId/review", {
+      params: TenantOrderItemParams,
+      payload: CreateReviewInput,
+      success: CustomerReview,
       error: ApiErrorSchemas
     })
   ) {}
@@ -275,6 +541,12 @@ export class MerchantCatalogGroup extends HttpApiGroup.make("merchantCatalog")
       success: ProductWithSkus,
       error: ApiErrorSchemas
     }),
+    HttpApiEndpoint.put("updateProduct", "/merchant/products/:id", {
+      params: IdParams,
+      payload: UpdateProductInput,
+      success: ProductWithSkus,
+      error: ApiErrorSchemas
+    }),
     HttpApiEndpoint.post("addSku", "/merchant/products/:id/skus", {
       params: IdParams,
       payload: AddSkuInput,
@@ -298,6 +570,64 @@ export class MerchantCatalogGroup extends HttpApiGroup.make("merchantCatalog")
     HttpApiEndpoint.get("listMovements", "/merchant/inventory/movements", {
       query: SkuQuery,
       success: MovementsResponse,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
+export class MerchantStorefrontGroup extends HttpApiGroup.make("merchantStorefront")
+  .add(
+    HttpApiEndpoint.get("getShopProfile", "/merchant/shop-profile", {
+      success: ShopProfile,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateShopProfile", "/merchant/shop-profile", {
+      payload: UpdateShopProfileInput,
+      success: ShopProfile,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listRefundRequests", "/merchant/refund-requests", {
+      query: StatusLimitQuery,
+      success: RefundRequestsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getRefundRequest", "/merchant/refund-requests/:id", {
+      params: IdParams,
+      success: RefundRequest,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("approveRefundRequest", "/merchant/refund-requests/:id/approve", {
+      params: IdParams,
+      payload: ApproveRefundRequestInput,
+      success: RefundRequest,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("rejectRefundRequest", "/merchant/refund-requests/:id/reject", {
+      params: IdParams,
+      payload: RejectRefundRequestInput,
+      success: RefundRequest,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
+export class MerchantFinanceGroup extends HttpApiGroup.make("merchantFinance")
+  .add(
+    HttpApiEndpoint.get("getBalance", "/merchant/finance/balance", {
+      success: MerchantBalance,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listSettlements", "/merchant/finance/settlements", {
+      query: StatusQuery,
+      success: SettlementsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listWithdrawals", "/merchant/finance/withdrawals", {
+      query: StatusQuery,
+      success: WithdrawalsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createWithdrawal", "/merchant/finance/withdrawals", {
+      payload: CreateWithdrawalInput,
+      success: Withdrawal,
       error: ApiErrorSchemas
     })
   ) {}
@@ -357,6 +687,7 @@ export class OrdersGroup extends HttpApiGroup.make("orders")
     }),
     HttpApiEndpoint.post("deliverOrder", "/merchant/orders/:id/deliver", {
       params: IdParams,
+      payload: DeliverOrderInput,
       success: OrderView,
       error: ApiErrorSchemas
     }),
@@ -443,24 +774,146 @@ export class ReconciliationGroup extends HttpApiGroup.make("reconciliation")
     })
   ) {}
 
+export class PlatformContentGroup extends HttpApiGroup.make("platformContent")
+  .add(
+    HttpApiEndpoint.get("listCategories", "/platform/categories", {
+      success: CategoriesResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createCategory", "/platform/categories", {
+      payload: CreateCategoryInput,
+      success: Category,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateCategory", "/platform/categories/:id", {
+      params: IdParams,
+      payload: UpdateCategoryInput,
+      success: Category,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.delete("deleteCategory", "/platform/categories/:id", {
+      params: IdParams,
+      success: OkResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listBanners", "/platform/banners", {
+      success: BannersResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createBanner", "/platform/banners", {
+      payload: CreateBannerInput,
+      success: Banner,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateBanner", "/platform/banners/:id", {
+      params: IdParams,
+      payload: UpdateBannerInput,
+      success: Banner,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.delete("deleteBanner", "/platform/banners/:id", {
+      params: IdParams,
+      success: OkResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listRecommendationSlots", "/platform/recommendation-slots", {
+      success: RecommendationSlotsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createRecommendationSlot", "/platform/recommendation-slots", {
+      payload: CreateRecommendationSlotInput,
+      success: RecommendationSlotView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateRecommendationSlot", "/platform/recommendation-slots/:id", {
+      params: IdParams,
+      payload: UpdateRecommendationSlotInput,
+      success: RecommendationSlotView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.delete("deleteRecommendationSlot", "/platform/recommendation-slots/:id", {
+      params: IdParams,
+      success: OkResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listActivitySections", "/platform/activity-sections", {
+      success: ActivitySectionsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createActivitySection", "/platform/activity-sections", {
+      payload: CreateActivitySectionInput,
+      success: ActivitySectionView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateActivitySection", "/platform/activity-sections/:id", {
+      params: IdParams,
+      payload: UpdateActivitySectionInput,
+      success: ActivitySectionView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.delete("deleteActivitySection", "/platform/activity-sections/:id", {
+      params: IdParams,
+      success: OkResponse,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
+export class PlatformFinanceGroup extends HttpApiGroup.make("platformFinance")
+  .add(
+    HttpApiEndpoint.get("listSettlements", "/platform/finance/settlements", {
+      query: PlatformStatusTenantQuery,
+      success: SettlementsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("confirmSettlement", "/platform/finance/settlements/:id/confirm", {
+      params: IdParams,
+      success: SettlementStatement,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("listWithdrawals", "/platform/finance/withdrawals", {
+      query: PlatformStatusTenantQuery,
+      success: WithdrawalsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("approveWithdrawal", "/platform/finance/withdrawals/:id/approve", {
+      params: IdParams,
+      payload: ApproveWithdrawalInput,
+      success: Withdrawal,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("rejectWithdrawal", "/platform/finance/withdrawals/:id/reject", {
+      params: IdParams,
+      payload: RejectWithdrawalInput,
+      success: Withdrawal,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
 export class Api extends HttpApi.make("fox-mall-api")
   .add(HealthGroup)
   .add(AuthGroup)
+  .add(StorefrontAuthGroup)
+  .add(StorefrontGroup)
+  .add(CustomerGroup)
   .add(PlatformTenantsGroup)
   .add(OnboardingGroup)
   .add(PlatformMerchantsGroup)
   .add(ConfigAdminGroup)
   .add(CatalogGroup)
   .add(MerchantCatalogGroup)
+  .add(MerchantStorefrontGroup)
+  .add(MerchantFinanceGroup)
   .add(CartGroup)
   .add(OrdersGroup)
   .add(PaymentsGroup)
   .add(ReconciliationGroup)
+  .add(PlatformContentGroup)
+  .add(PlatformFinanceGroup)
   .annotateMerge(
     OpenApi.annotations({
       title: "fox-mall API",
       version: "1.0.0",
-      description: "Multi-tenant marketplace backend (Phase 1: M1-M5)"
+      description: "Multi-tenant marketplace backend (Phase 1: M1-M5 + closed loop)"
     })
   ) {}
 

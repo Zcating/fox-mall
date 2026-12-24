@@ -25,6 +25,10 @@ export class AuthService extends Context.Service<
   {
     login(input: LoginInput): Effect.Effect<LoginResponse, AppError>
     registerCustomer(meta: AuthMeta, input: RegisterCustomerInput): Effect.Effect<Actor, AppError>
+    registerStorefrontCustomer(
+      input: RegisterCustomerInput,
+      requestId?: string
+    ): Effect.Effect<Actor, AppError>
     authenticate(
       meta: AuthMeta,
       options: { readonly homeTenantOnly: boolean }

@@ -6,8 +6,8 @@ export const migrationsDirectory = fileURLToPath(
   new URL("../../../migrations", import.meta.url)
 )
 
-const pgLoader = PgMigrator.fromFileSystem(migrationsDirectory)
-const pgliteLoader = PgliteMigrator.fromFileSystem(migrationsDirectory)
+export const pgLoader = PgMigrator.fromFileSystem(migrationsDirectory)
+export const pgliteLoader = PgliteMigrator.fromFileSystem(migrationsDirectory)
 
 export const pgMigrationsLayer = PgMigrator.layer({ loader: pgLoader })
 export const pgliteMigrationsLayer = PgliteMigrator.layer({ loader: pgliteLoader })

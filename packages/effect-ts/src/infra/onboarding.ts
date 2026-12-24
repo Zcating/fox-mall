@@ -1,12 +1,13 @@
 import { randomUUID } from "node:crypto"
 import { Clock, Effect, Layer } from "effect"
+import { SqlError } from "effect/sql"
 import { AuditService } from "../application/audit.ts"
 import { authorize } from "../application/authorize.ts"
 import { ConfigService } from "../application/configService.ts"
 import { TenantDirectory, TenantService } from "../application/identity.ts"
 import { OnboardingService } from "../application/onboarding.ts"
 import { OnboardingRepo, PlatformTx, TenantTx } from "../application/ports.ts"
-import { ForbiddenError, NotFoundError, PolicyRejectedError, ValidationError } from "../domain/errors.ts"
+import { ForbiddenError, NotFoundError, PersistenceError, PolicyRejectedError, ValidationError } from "../domain/errors.ts"
 import { isPlatformActor } from "../domain/identity.ts"
 import type {
   ApplyMerchantInput,
@@ -14,6 +15,7 @@ import type {
   MerchantSummary
 } from "../domain/onboarding.ts"
 import { OnboardingReposLive } from "./repos/onboarding.ts"
+import { CurrentSql } from "./db/Database.ts"
 
 const slugPattern = /^[a-z0-9][a-z0-9-]{1,30}$/
 
@@ -279,20 +281,53 @@ export const OnboardingLive = Layer.effect(
         })
         return yield* platformTx.run(
           Effect.gen(function*() {
+            const sql = yield* CurrentSql
+            if (sql === undefined) return yield* Effect.die("no active database transaction")
             const tenants = yield* tenantDirectory.listActiveMerchants()
             const summaries: Array<MerchantSummary> = []
             for (const tenant of tenants) {
               const qualification = yield* repo.findQualification(tenant.id)
               const effective = yield* config.getEffective(tenant.id)
+              const shopRows = yield* sql.unsafe<{
+                readonly tenant_id: string
+                readonly display_name: string
+                readonly logo_url: string | null
+                readonly announcement: string | null
+                readonly updated_by: string
+                readonly updated_at_ms: number
+              }>(
+                `SELECT tenant_id, display_name, logo_url, announcement, updated_by,
+                        updated_at_ms::double precision AS updated_at_ms
+                 FROM shop_profiles WHERE tenant_id = $1`,
+                [tenant.id]
+              )
+              const shopRow = shopRows[0]
               summaries.push({
                 tenant,
                 qualification: qualification ?? null,
                 commissionBps: effective.commissionBps,
-                settlementCycle: effective.settlementCycle
+                settlementCycle: effective.settlementCycle,
+                shop:
+                  shopRow === undefined
+                    ? null
+                    : {
+                        tenantId: shopRow.tenant_id,
+                        displayName: shopRow.display_name,
+                        logoUrl: shopRow.logo_url,
+                        announcement: shopRow.announcement,
+                        updatedBy: shopRow.updated_by,
+                        updatedAtMs: shopRow.updated_at_ms
+                      }
               })
             }
             return summaries.sort((a, b) => a.tenant.slug.localeCompare(b.tenant.slug))
-          })
+          }).pipe(
+            Effect.mapError((error) =>
+              error instanceof SqlError.SqlError
+                ? new PersistenceError({ message: error.message })
+                : error
+            )
+          )
         )
       })
 

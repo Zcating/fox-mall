@@ -197,6 +197,16 @@ export class CatalogRepo extends Context.Service<
       id: string,
       patch: { readonly status: ProductStatus; readonly reviewNote: string | null; readonly updatedAtMs: number }
     ): Effect.Effect<void, AppError>
+    updateProductDetails(
+      tenantId: string,
+      id: string,
+      patch: {
+        readonly title: string | undefined
+        readonly description: string | undefined
+        readonly categoryId: string | undefined
+        readonly updatedAtMs: number
+      }
+    ): Effect.Effect<void, AppError>
     insertSku(sku: Sku): Effect.Effect<void, AppError>
     findSku(tenantId: string, id: string): Effect.Effect<Sku | undefined, AppError>
     findSkuByCode(tenantId: string, code: string): Effect.Effect<Sku | undefined, AppError>
@@ -331,6 +341,13 @@ export class ShipmentsRepo extends Context.Service<
       tenantId: string,
       orderId: string,
       status: ShipmentStatus,
+      updatedAtMs: number
+    ): Effect.Effect<void, AppError>
+    updateShipmentDispatch(
+      tenantId: string,
+      orderId: string,
+      carrier: string,
+      trackingNo: string,
       updatedAtMs: number
     ): Effect.Effect<void, AppError>
   }

@@ -19,7 +19,8 @@ const scripts: ReadonlyArray<ScriptSpec> = [
   { name: "payment-callback", file: "payment-callback.ts" },
   { name: "ledger-property", file: "ledger-property.ts" },
   { name: "refund-consistency", file: "refund-consistency.ts" },
-  { name: "config-behavior", file: "config-behavior.ts" }
+  { name: "config-behavior", file: "config-behavior.ts" },
+  { name: "closed-loop", file: "closed-loop.ts" }
 ]
 
 const repoRoot = resolve(import.meta.dir, "../..")

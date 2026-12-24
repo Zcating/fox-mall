@@ -702,4 +702,93 @@ layer(TestIdentityLive)("identity lane", (it) => {
       assert.deepStrictEqual(viaHost.roles, ["customer"])
     })
   )
+
+  it.effect("registerStorefrontCustomer registers a platform-tenant customer without tenant headers", () =>
+    Effect.gen(function*() {
+      yield* seedBase
+      const auth = yield* AuthService
+      const audit = yield* AuditService
+      const db = yield* PlatformDb
+
+      const actor = yield* auth.registerStorefrontCustomer(
+        {
+          email: "  Storefront@Shop.test  ",
+          name: "  Storefront Shopper  ",
+          password: "secret1"
+        },
+        "req-sf-reg"
+      )
+      assert.strictEqual(actor.tenantId, "platform")
+      assert.strictEqual(actor.email, "Storefront@Shop.test")
+      assert.strictEqual(actor.name, "Storefront Shopper")
+      assert.deepStrictEqual(actor.roles, ["customer"])
+      assert.isTrue(actor.userId.length > 0)
+
+      const userRows = yield* db.sql`
+        SELECT tenant_id, roles FROM users WHERE id = ${actor.userId}
+      `
+      assert.strictEqual(userRows.length, 1)
+      assert.strictEqual(userRows[0]?.["tenant_id"], "platform")
+      assert.deepStrictEqual(userRows[0]?.["roles"], ["customer"])
+
+      const idpRows = yield* db.sql`
+        SELECT tenant_id, username FROM mock_idp_identities WHERE username = 'storefront@shop.test'
+      `
+      assert.strictEqual(idpRows.length, 1)
+      assert.strictEqual(idpRows[0]?.["tenant_id"], "platform")
+
+      const login = yield* auth.login({ username: "storefront@shop.test", password: "secret1" })
+      assert.strictEqual(login.actor.userId, actor.userId)
+      assert.strictEqual(login.actor.tenantId, "platform")
+      assert.strictEqual(login.tenant.id, "platform")
+      assert.deepStrictEqual(login.actor.roles, ["customer"])
+      assert.isTrue(login.token.length > 0)
+
+      const ctx = yield* auth.authenticate(
+        {
+          authorization: `Bearer ${login.token}`,
+          tenantSlug: undefined,
+          host: undefined,
+          requestId: "req-sf-me"
+        },
+        { homeTenantOnly: true }
+      )
+      assert.strictEqual(ctx.actor.userId, actor.userId)
+      assert.strictEqual(ctx.actor.tenantId, "platform")
+
+      const duplicate = yield* auth
+        .registerStorefrontCustomer(
+          { email: "storefront@shop.test", name: "Again", password: "secret2" },
+          "req-sf-dup"
+        )
+        .pipe(Effect.flip)
+      assert.strictEqual(duplicate._tag, "ConflictError")
+
+      const invalidEmail = yield* auth
+        .registerStorefrontCustomer(
+          { email: "not-an-email", name: "Bad", password: "secret1" },
+          "req-sf-bad-email"
+        )
+        .pipe(Effect.flip)
+      assert.strictEqual(invalidEmail._tag, "ValidationError")
+
+      const admin = yield* loginPlatformAdmin
+      const logs = yield* audit.listPlatform(admin, {
+        tenantId: "platform",
+        action: "customer.register",
+        limit: 10
+      })
+      assert.isTrue(
+        logs.some(
+          (log) =>
+            log.objectId === actor.userId &&
+            log.actorId === actor.userId &&
+            log.tenantId === "platform" &&
+            log.actorTenantId === "platform" &&
+            log.result === "success" &&
+            log.requestId === "req-sf-reg"
+        )
+      )
+    })
+  )
 })

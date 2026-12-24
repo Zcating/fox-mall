@@ -1,3 +1,5 @@
+import { mkdirSync } from "node:fs"
+import { dirname } from "node:path"
 import { PgliteClient } from "@effect/sql-pglite"
 import { PgClient } from "@effect/sql-pg"
 import { Context, Effect, Layer } from "effect"
@@ -101,6 +103,20 @@ export const PgliteDbsLive: Layer.Layer<PlatformDb | TenantDb> = Layer.mergeAll(
   tenantDbFromClient
 ).pipe(Layer.provide(PgliteClient.layer()), Layer.orDie)
 
+export const pgliteClientLayer = (dataDir: string) =>
+  Layer.unwrap(
+    Effect.sync(() => {
+      mkdirSync(dirname(dataDir), { recursive: true })
+      return PgliteClient.layer({ dataDir })
+    })
+  )
+
+export const makePgliteDbsLive = (config: AppConfigService): Layer.Layer<PlatformDb | TenantDb> =>
+  Layer.mergeAll(
+    platformDbFromClient,
+    tenantDbFromClient
+  ).pipe(Layer.provide(pgliteClientLayer(config.pgliteDataDir)), Layer.orDie)
+
 export const TxLive: Layer.Layer<PlatformTx | TenantTx, never, PlatformDb | TenantDb> = Layer.mergeAll(
   PlatformTxLive,
   TenantTxLive
@@ -108,6 +124,17 @@ export const TxLive: Layer.Layer<PlatformTx | TenantTx, never, PlatformDb | Tena
 
 export const PgDbsFromConfigLive: Layer.Layer<PlatformDb | TenantDb, never, AppConfig> = Layer.unwrap(
   Effect.map(AppConfig, (config) => makePgDbsLive(config))
+)
+
+export const PgliteDbsFromConfigLive: Layer.Layer<PlatformDb | TenantDb, never, AppConfig> =
+  Layer.unwrap(
+    Effect.map(AppConfig, (config) => makePgliteDbsLive(config))
+  )
+
+export const DbsFromConfigLive: Layer.Layer<PlatformDb | TenantDb, never, AppConfig> = Layer.unwrap(
+  Effect.map(AppConfig, (config) =>
+    config.dbDriver === "pglite" ? makePgliteDbsLive(config) : makePgDbsLive(config)
+  )
 )
 
 export const makePgClientLayer = (url: AppConfigService["databaseUrl"], applicationName: string) =>

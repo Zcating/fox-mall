@@ -202,6 +202,7 @@ const orderRowSchema = Schema.Struct({
     "pending_payment",
     "paid",
     "fulfilling",
+    "shipped",
     "completed",
     "cancelled",
     "refunding",
@@ -222,7 +223,13 @@ const orderRowSchema = Schema.Struct({
   idempotency_key: Schema.String,
   created_at_ms: Schema.Number,
   updated_at_ms: Schema.Number,
-  paid_at_ms: Schema.NullOr(Schema.Number)
+  paid_at_ms: Schema.NullOr(Schema.Number),
+  address_recipient: Schema.NullOr(Schema.String),
+  address_phone: Schema.NullOr(Schema.String),
+  address_province: Schema.NullOr(Schema.String),
+  address_city: Schema.NullOr(Schema.String),
+  address_district: Schema.NullOr(Schema.String),
+  address_detail: Schema.NullOr(Schema.String)
 })
 
 type OrderRow = {
@@ -248,9 +255,17 @@ type OrderRow = {
   readonly created_at_ms: number
   readonly updated_at_ms: number
   readonly paid_at_ms: number | null
+  readonly address_recipient: string | null
+  readonly address_phone: string | null
+  readonly address_province: string | null
+  readonly address_city: string | null
+  readonly address_district: string | null
+  readonly address_detail: string | null
 }
 
-const preRefundStatusSchema = Schema.NullOr(Schema.Literals(["paid", "fulfilling", "completed"]))
+const preRefundStatusSchema = Schema.NullOr(
+  Schema.Literals(["paid", "fulfilling", "shipped", "completed"])
+)
 
 const decodeOrderRow = (row: unknown): Order => {
   const decoded = Schema.decodeUnknownSync(orderRowSchema)(row)
@@ -277,7 +292,23 @@ const decodeOrderRow = (row: unknown): Order => {
     idempotencyKey: decoded.idempotency_key,
     createdAtMs: decoded.created_at_ms,
     updatedAtMs: decoded.updated_at_ms,
-    paidAtMs: decoded.paid_at_ms
+    paidAtMs: decoded.paid_at_ms,
+    shippingAddress:
+      decoded.address_recipient === null ||
+      decoded.address_phone === null ||
+      decoded.address_province === null ||
+      decoded.address_city === null ||
+      decoded.address_district === null ||
+      decoded.address_detail === null
+        ? null
+        : {
+            recipientName: decoded.address_recipient,
+            phone: decoded.address_phone,
+            province: decoded.address_province,
+            city: decoded.address_city,
+            district: decoded.address_district,
+            detail: decoded.address_detail
+          }
   }
 }
 
@@ -288,7 +319,8 @@ const orderColumns = `
   coupon_code, pre_refund_status, cancel_reason, idempotency_key,
   created_at_ms::double precision AS created_at_ms,
   updated_at_ms::double precision AS updated_at_ms,
-  paid_at_ms::double precision AS paid_at_ms
+  paid_at_ms::double precision AS paid_at_ms,
+  address_recipient, address_phone, address_province, address_city, address_district, address_detail
 `
 
 const orderEventRowSchema = Schema.Struct({
@@ -318,6 +350,7 @@ const decodeOrderEventRow = (row: unknown): OrderEventRecord => {
     "pending_payment",
     "paid",
     "fulfilling",
+    "shipped",
     "completed",
     "cancelled",
     "refunding",
@@ -328,6 +361,7 @@ const decodeOrderEventRow = (row: unknown): OrderEventRecord => {
     "pending_payment",
     "paid",
     "fulfilling",
+    "shipped",
     "completed",
     "cancelled",
     "refunding",
@@ -411,14 +445,21 @@ export const OrdersRepoLive = Layer.effect(
             subtotal_cents, discount_cents, payable_cents, paid_cents, commission_cents,
             refunded_cents, refunded_commission_cents, refunded_receivable_cents,
             coupon_code, pre_refund_status, cancel_reason, idempotency_key,
-            created_at_ms, updated_at_ms, paid_at_ms
+            created_at_ms, updated_at_ms, paid_at_ms,
+            address_recipient, address_phone, address_province, address_city, address_district, address_detail
           ) VALUES (
             ${order.id}, ${order.tenantId}, ${order.orderNo}, ${order.customerId}, ${order.cartId},
             ${order.status}, ${order.currency}, ${order.subtotalCents}, ${order.discountCents},
             ${order.payableCents}, ${order.paidCents}, ${order.commissionCents},
             ${order.refundedCents}, ${order.refundedCommissionCents}, ${order.refundedReceivableCents},
             ${order.couponCode}, ${order.preRefundStatus}, ${order.cancelReason},
-            ${order.idempotencyKey}, ${order.createdAtMs}, ${order.updatedAtMs}, ${order.paidAtMs}
+            ${order.idempotencyKey}, ${order.createdAtMs}, ${order.updatedAtMs}, ${order.paidAtMs},
+            ${order.shippingAddress?.recipientName ?? null},
+            ${order.shippingAddress?.phone ?? null},
+            ${order.shippingAddress?.province ?? null},
+            ${order.shippingAddress?.city ?? null},
+            ${order.shippingAddress?.district ?? null},
+            ${order.shippingAddress?.detail ?? null}
           )
         `.pipe(Effect.asVoid)
       )
@@ -992,7 +1033,9 @@ const shipmentRowSchema = Schema.Struct({
   tenant_id: Schema.String,
   order_id: Schema.String,
   payment_id: Schema.String,
-  status: Schema.Literals(["pending", "delivered"]),
+  status: Schema.Literals(["pending", "shipped", "delivered"]),
+  carrier: Schema.NullOr(Schema.String),
+  tracking_no: Schema.NullOr(Schema.String),
   created_at_ms: Schema.Number,
   updated_at_ms: Schema.Number
 })
@@ -1002,7 +1045,9 @@ type ShipmentRow = {
   readonly tenant_id: string
   readonly order_id: string
   readonly payment_id: string
-  readonly status: "pending" | "delivered"
+  readonly status: "pending" | "shipped" | "delivered"
+  readonly carrier: string | null
+  readonly tracking_no: string | null
   readonly created_at_ms: number
   readonly updated_at_ms: number
 }
@@ -1015,13 +1060,15 @@ const decodeShipmentRow = (row: unknown): Shipment => {
     orderId: decoded.order_id,
     paymentId: decoded.payment_id,
     status: decoded.status,
+    carrier: decoded.carrier,
+    trackingNo: decoded.tracking_no,
     createdAtMs: decoded.created_at_ms,
     updatedAtMs: decoded.updated_at_ms
   }
 }
 
 const shipmentColumns = `
-  id, tenant_id, order_id, payment_id, status,
+  id, tenant_id, order_id, payment_id, status, carrier, tracking_no,
   created_at_ms::double precision AS created_at_ms,
   updated_at_ms::double precision AS updated_at_ms
 `
@@ -1032,10 +1079,13 @@ export const ShipmentsRepoLive = Layer.effect(
     const insertShipmentIfAbsent: ShipmentsRepo["Service"]["insertShipmentIfAbsent"] = (shipment) =>
       withSql((sql) =>
         sql<{ readonly id: string }>`
-          INSERT INTO shipments (id, tenant_id, order_id, payment_id, status, created_at_ms, updated_at_ms)
+          INSERT INTO shipments (
+            id, tenant_id, order_id, payment_id, status, carrier, tracking_no, created_at_ms, updated_at_ms
+          )
           VALUES (
             ${shipment.id}, ${shipment.tenantId}, ${shipment.orderId}, ${shipment.paymentId},
-            ${shipment.status}, ${shipment.createdAtMs}, ${shipment.updatedAtMs}
+            ${shipment.status}, ${shipment.carrier}, ${shipment.trackingNo},
+            ${shipment.createdAtMs}, ${shipment.updatedAtMs}
           )
           ON CONFLICT (tenant_id, order_id) DO NOTHING
           RETURNING id
@@ -1063,10 +1113,26 @@ export const ShipmentsRepoLive = Layer.effect(
         `.pipe(Effect.asVoid)
       )
 
+    const updateShipmentDispatch: ShipmentsRepo["Service"]["updateShipmentDispatch"] = (
+      tenantId,
+      orderId,
+      carrier,
+      trackingNo,
+      updatedAtMs
+    ) =>
+      withSql((sql) =>
+        sql`
+          UPDATE shipments
+          SET status = 'shipped', carrier = ${carrier}, tracking_no = ${trackingNo}, updated_at_ms = ${updatedAtMs}
+          WHERE tenant_id = ${tenantId} AND order_id = ${orderId}
+        `.pipe(Effect.asVoid)
+      )
+
     return ShipmentsRepo.of({
       insertShipmentIfAbsent,
       findShipmentByOrder,
-      updateShipmentStatus
+      updateShipmentStatus,
+      updateShipmentDispatch
     })
   })
 )

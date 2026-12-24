@@ -23,14 +23,15 @@ import {
   messageOfError
 } from "@fox-mall/web-core"
 import { api } from "@/app-services"
-import { orderStatusLabels, orderStatusTone, type OrderStatus } from "@/lib/labels"
+import { orderStatusLabels, orderStatusTone, type OrderStatus, type OrderStatusValue } from "@/lib/labels"
 import { formatTimestamp } from "@/lib/time"
 
-const ORDER_STATUS_OPTIONS: ReadonlyArray<OrderStatus> = [
+const ORDER_STATUS_OPTIONS: ReadonlyArray<OrderStatusValue> = [
   "created",
   "pending_payment",
   "paid",
   "fulfilling",
+  "shipped",
   "completed",
   "cancelled",
   "refunding",
@@ -38,7 +39,7 @@ const ORDER_STATUS_OPTIONS: ReadonlyArray<OrderStatus> = [
 ]
 
 export const OrdersPage = () => {
-  const [statusFilter, setStatusFilter] = useState<OrderStatus | "">("")
+  const [statusFilter, setStatusFilter] = useState<OrderStatusValue | "">("")
 
   const ordersQuery = useQuery({
     queryKey: ["tenant", "orders", statusFilter],
@@ -46,7 +47,11 @@ export const OrdersPage = () => {
       if (statusFilter === "") {
         return expectData(await api.GET("/merchant/orders")).orders
       }
-      return expectData(await api.GET("/merchant/orders", { params: { query: { status: statusFilter } } })).orders
+      return expectData(
+        await api.GET("/merchant/orders", {
+          params: { query: { status: statusFilter as OrderStatus } }
+        })
+      ).orders
     }
   })
 

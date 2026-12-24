@@ -9,26 +9,42 @@ import { CatalogHandlers } from "./handlers/CatalogHandlers.ts"
 import { ConfigHandlers } from "./handlers/ConfigHandlers.ts"
 import { HealthHandlers } from "./handlers/HealthHandlers.ts"
 import { MerchantCatalogHandlers } from "./handlers/MerchantCatalogHandlers.ts"
+import { MerchantFinanceHandlers } from "./handlers/MerchantFinanceHandlers.ts"
+import { MerchantStorefrontHandlers } from "./handlers/MerchantStorefrontHandlers.ts"
 import { OnboardingHandlers } from "./handlers/OnboardingHandlers.ts"
 import { OrdersHandlers } from "./handlers/OrdersHandlers.ts"
 import { PaymentsHandlers } from "./handlers/PaymentsHandlers.ts"
+import { PlatformContentHandlers } from "./handlers/PlatformContentHandlers.ts"
+import { PlatformFinanceHandlers } from "./handlers/PlatformFinanceHandlers.ts"
 import { PlatformMerchantsHandlers } from "./handlers/PlatformMerchantsHandlers.ts"
 import { PlatformTenantsHandlers } from "./handlers/PlatformTenantsHandlers.ts"
 import { ReconciliationHandlers } from "./handlers/ReconciliationHandlers.ts"
+import {
+  CustomerHandlers,
+  StorefrontAuthHandlers,
+  StorefrontHandlers
+} from "./handlers/StorefrontHandlers.ts"
 
 const AllHandlersLive = Layer.mergeAll(
   HealthHandlers,
   AuthHandlers,
+  StorefrontAuthHandlers,
+  StorefrontHandlers,
+  CustomerHandlers,
   PlatformTenantsHandlers,
   OnboardingHandlers,
   PlatformMerchantsHandlers,
   ConfigHandlers,
   CatalogHandlers,
   MerchantCatalogHandlers,
+  MerchantStorefrontHandlers,
+  MerchantFinanceHandlers,
   CartHandlers,
   OrdersHandlers,
   PaymentsHandlers,
-  ReconciliationHandlers
+  ReconciliationHandlers,
+  PlatformContentHandlers,
+  PlatformFinanceHandlers
 )
 
 export const HttpApiLive = HttpApiBuilder.layer(Api, {

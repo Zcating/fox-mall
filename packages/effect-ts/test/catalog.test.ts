@@ -3,8 +3,10 @@ import { Effect, Layer } from "effect"
 import { CatalogQuery, CatalogService, InventoryService } from "../src/application/catalog.ts"
 import { AuditServiceLive } from "../src/application/audit.ts"
 import { TenantTx } from "../src/application/ports.ts"
+import { DEFAULT_LEAF_CATEGORY_ID } from "../src/domain/commerce.ts"
 import type { RequestContext, Role, TenantScope } from "../src/domain/identity.ts"
 import { CatalogLive } from "../src/infra/catalog.ts"
+import { CurrentSql } from "../src/infra/db/Database.ts"
 import { TestCoreBaseLive } from "./support/testLayers.ts"
 
 const TestAuditLive = AuditServiceLive.pipe(Layer.provideMerge(TestCoreBaseLive), Layer.orDie)
@@ -36,6 +38,35 @@ const platformCtx = (): RequestContext => ctxFor("platform", ["platform_admin"],
 const customerCtx = (tenantId: string): RequestContext => ctxFor(tenantId, ["customer"], `customer-${tenantId}`)
 const supportCtx = (): RequestContext => ctxFor("platform", ["platform_support"], "platform-support")
 
+interface SeedCategoryInput {
+  readonly id: string
+  readonly parentId: string | null
+  readonly slug: string
+  readonly name: string
+  readonly sort: number
+  readonly active: boolean
+}
+
+const seedCategory = (tenantId: string, category: SeedCategoryInput) =>
+  Effect.gen(function*() {
+    const tenantTx = yield* TenantTx
+    yield* tenantTx.run(
+      tenantId,
+      Effect.gen(function*() {
+        const sql = yield* CurrentSql
+        if (sql === undefined) return yield* Effect.die("no active sql")
+        yield* sql`
+          INSERT INTO categories (id, parent_id, slug, name, sort, active, created_at_ms, updated_at_ms)
+          VALUES (
+            ${category.id}, ${category.parentId}, ${category.slug}, ${category.name},
+            ${category.sort}, ${category.active}, 1, 1
+          )
+          ON CONFLICT (id) DO NOTHING
+        `
+      })
+    )
+  })
+
 interface ApprovedCatalogEntry {
   readonly productId: string
   readonly skuId: string
@@ -54,6 +85,7 @@ const createApprovedEntry = (
     const created = yield* catalog.createProduct(merchant, {
       title: `Product ${key}`,
       description: "description",
+      categoryId: DEFAULT_LEAF_CATEGORY_ID,
       idempotencyKey: key
     })
     const withSku = yield* catalog.addSku(merchant, created.id, {
@@ -86,29 +118,113 @@ layer(CatalogLiveLayer)("catalog domain and service", (it) => {
       const first = yield* catalog.createProduct(merchant, {
         title: "Widget",
         description: "desc",
+        categoryId: DEFAULT_LEAF_CATEGORY_ID,
         idempotencyKey: "k1"
       })
       const replay = yield* catalog.createProduct(merchant, {
         title: "Widget",
         description: "desc",
+        categoryId: DEFAULT_LEAF_CATEGORY_ID,
         idempotencyKey: "k1"
       })
       assert.strictEqual(first.id, replay.id)
       assert.strictEqual(first.status, "draft")
       assert.strictEqual(first.reviewNote, null)
+      assert.strictEqual(first.categoryId, DEFAULT_LEAF_CATEGORY_ID)
+      assert.deepStrictEqual(first.category, {
+        id: DEFAULT_LEAF_CATEGORY_ID,
+        slug: "general-default",
+        name: "默认二级分类"
+      })
       assert.deepStrictEqual(first.skus, [])
 
       const listed = yield* catalog.listMerchantProducts(merchant)
       assert.strictEqual(listed.length, 1)
       assert.strictEqual(listed[0]?.id, first.id)
 
+      const missingCategoryError = yield* catalog
+        .createProduct(merchant, { title: "No Category", description: "d", idempotencyKey: "k-no-cat" })
+        .pipe(Effect.flip)
+      assert.strictEqual(missingCategoryError._tag, "ValidationError")
+
+      const invalidCategoryError = yield* catalog
+        .createProduct(merchant, {
+          title: "Invalid Category",
+          description: "d",
+          categoryId: "cat-missing",
+          idempotencyKey: "k-invalid-cat"
+        })
+        .pipe(Effect.flip)
+      assert.strictEqual(invalidCategoryError._tag, "ValidationError")
+
+      const nonLeafCategoryError = yield* catalog
+        .createProduct(merchant, {
+          title: "Root Category",
+          description: "d",
+          categoryId: "cat-general",
+          idempotencyKey: "k-root-cat"
+        })
+        .pipe(Effect.flip)
+      assert.strictEqual(nonLeafCategoryError._tag, "ValidationError")
+
+      yield* seedCategory(tenantId, {
+        id: "cat-test-inactive",
+        parentId: "cat-general",
+        slug: "test-inactive",
+        name: "停用分类",
+        sort: 2,
+        active: false
+      })
+      const inactiveCategoryError = yield* catalog
+        .createProduct(merchant, {
+          title: "Inactive Category",
+          description: "d",
+          categoryId: "cat-test-inactive",
+          idempotencyKey: "k-inactive-cat"
+        })
+        .pipe(Effect.flip)
+      assert.strictEqual(inactiveCategoryError._tag, "ValidationError")
+
+      yield* seedCategory(tenantId, {
+        id: "cat-test-leaf",
+        parentId: "cat-general",
+        slug: "test-leaf",
+        name: "测试二级分类",
+        sort: 1,
+        active: true
+      })
+      const invalidUpdateCategory = yield* catalog
+        .updateProduct(merchant, first.id, { categoryId: "cat-general" })
+        .pipe(Effect.flip)
+      assert.strictEqual(invalidUpdateCategory._tag, "ValidationError")
+      const updatedCategory = yield* catalog.updateProduct(merchant, first.id, {
+        categoryId: "cat-test-leaf"
+      })
+      assert.strictEqual(updatedCategory.status, "draft")
+      assert.strictEqual(updatedCategory.categoryId, "cat-test-leaf")
+      assert.deepStrictEqual(updatedCategory.category, {
+        id: "cat-test-leaf",
+        slug: "test-leaf",
+        name: "测试二级分类"
+      })
+
       const emptyTitleError = yield* catalog
-        .createProduct(merchant, { title: "   ", description: "d", idempotencyKey: "k-empty" })
+        .createProduct(merchant, {
+          title: "   ",
+          description: "d",
+          categoryId: DEFAULT_LEAF_CATEGORY_ID,
+          idempotencyKey: "k-empty"
+        })
         .pipe(Effect.flip)
       assert.strictEqual(emptyTitleError._tag, "ValidationError")
 
       const customerCreateError = yield* catalog
-        .createProduct(customer, { title: "Nope", description: "d", idempotencyKey: "k-cust" })
+        .createProduct(customer, {
+          title: "Nope",
+          description: "d",
+          categoryId: DEFAULT_LEAF_CATEGORY_ID,
+          idempotencyKey: "k-cust"
+        })
         .pipe(Effect.flip)
       assert.strictEqual(customerCreateError._tag, "ForbiddenError")
 
@@ -135,6 +251,7 @@ layer(CatalogLiveLayer)("catalog domain and service", (it) => {
       const second = yield* catalog.createProduct(merchant, {
         title: "Other",
         description: "desc",
+        categoryId: DEFAULT_LEAF_CATEGORY_ID,
         idempotencyKey: "k2"
       })
       const duplicateSkuError = yield* catalog
@@ -214,6 +331,7 @@ layer(CatalogLiveLayer)("catalog domain and service", (it) => {
       const rejectTarget = yield* catalog.createProduct(merchant, {
         title: "Rejected Widget",
         description: "desc",
+        categoryId: DEFAULT_LEAF_CATEGORY_ID,
         idempotencyKey: "k3"
       })
       const rejectSku = yield* catalog.addSku(merchant, rejectTarget.id, {
@@ -595,11 +713,13 @@ layer(CatalogLiveLayer)("inventory service", (it) => {
       const a = yield* catalog.createProduct(merchantA, {
         title: "A",
         description: "d",
+        categoryId: DEFAULT_LEAF_CATEGORY_ID,
         idempotencyKey: "plat-a"
       })
       const b = yield* catalog.createProduct(merchantB, {
         title: "B",
         description: "d",
+        categoryId: DEFAULT_LEAF_CATEGORY_ID,
         idempotencyKey: "plat-b"
       })
       yield* catalog.addSku(merchantA, a.id, { code: "PLAT-A", name: "A", priceCents: 100 })

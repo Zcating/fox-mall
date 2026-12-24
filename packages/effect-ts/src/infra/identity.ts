@@ -8,14 +8,16 @@ import {
   PolicyRejectedError,
   TenantNotResolvedError,
   UnauthorizedError,
-  ValidationError
+  ValidationError,
+  type AppError
 } from "../domain/errors.ts"
-import { Role, resolveTenantSlug } from "../domain/identity.ts"
+import { PLATFORM_TENANT_ID, Role, resolveTenantSlug } from "../domain/identity.ts"
 import type {
   Actor,
   IdpIdentity,
   LoginResponse,
   ProvisionTenantResult,
+  RegisterCustomerInput,
   RequestContext,
   Tenant
 } from "../domain/identity.ts"
@@ -249,6 +251,78 @@ export const IdentityLive = Layer.effectContext(
       findById: (id) => platformTx.run(tenants.findById(id))
     })
 
+    const validateCustomerInput = (input: RegisterCustomerInput) =>
+      Effect.gen(function*() {
+        const email = input.email.trim()
+        const name = input.name.trim()
+        if (!email.includes("@")) {
+          return yield* new ValidationError({ message: "invalid email" })
+        }
+        if (name.length === 0) {
+          return yield* new ValidationError({ message: "name is required" })
+        }
+        if (input.password.length < 6) {
+          return yield* new ValidationError({ message: "password must be at least 6 characters" })
+        }
+        return { email, name }
+      })
+
+    const createCustomer = (
+      validated: { readonly email: string; readonly name: string },
+      password: string,
+      tenantId: string,
+      requestId: string
+    ): Effect.Effect<Actor, AppError> =>
+      Effect.gen(function*() {
+        const { email, name } = validated
+        const username = email.toLowerCase()
+        const existing = yield* platformTx.run(idpRepo.findByUsername(username))
+        if (existing !== undefined) {
+          return yield* new ConflictError({ message: "email already registered" })
+        }
+        return yield* platformTx.run(
+          Effect.gen(function*() {
+            const identity = yield* idp.createIdentity({
+              tenantId,
+              username,
+              password,
+              email,
+              name,
+              roles: ["customer"]
+            })
+            const nowMs = yield* Clock.currentTimeMillis
+            const user = yield* users.insert({
+              id: randomUUID(),
+              tenantId,
+              subject: identity.subject,
+              email,
+              name,
+              roles: ["customer"],
+              createdAtMs: nowMs
+            })
+            yield* audit.record({
+              tenantId,
+              actorId: user.userId,
+              actorTenantId: tenantId,
+              action: "customer.register",
+              objectType: "customer",
+              objectId: user.userId,
+              result: "success",
+              requestId,
+              details: { email }
+            })
+            const actor: Actor = {
+              userId: user.userId,
+              tenantId,
+              email,
+              name,
+              roles: ["customer"]
+            }
+            return actor
+          })
+        )
+      })
+
     const auth = AuthService.of({
       login: (input) =>
         platformTx.run(
@@ -287,63 +361,18 @@ export const IdentityLive = Layer.effectContext(
         ),
       registerCustomer: (meta, input) =>
         Effect.gen(function*() {
-          const email = input.email.trim()
-          const name = input.name.trim()
-          if (!email.includes("@")) {
-            return yield* new ValidationError({ message: "invalid email" })
-          }
-          if (name.length === 0) {
-            return yield* new ValidationError({ message: "name is required" })
-          }
-          if (input.password.length < 6) {
-            return yield* new ValidationError({ message: "password must be at least 6 characters" })
-          }
+          const validated = yield* validateCustomerInput(input)
           const tenant = yield* tenantResolver.resolveActive(meta.tenantSlug, meta.host)
-          const username = email.toLowerCase()
-          const existing = yield* platformTx.run(idpRepo.findByUsername(username))
-          if (existing !== undefined) {
-            return yield* new ConflictError({ message: "email already registered" })
-          }
-          return yield* platformTx.run(
-            Effect.gen(function*() {
-              const identity = yield* idp.createIdentity({
-                tenantId: tenant.id,
-                username,
-                password: input.password,
-                email,
-                name,
-                roles: ["customer"]
-              })
-              const nowMs = yield* Clock.currentTimeMillis
-              const user = yield* users.insert({
-                id: randomUUID(),
-                tenantId: tenant.id,
-                subject: identity.subject,
-                email,
-                name,
-                roles: ["customer"],
-                createdAtMs: nowMs
-              })
-              yield* audit.record({
-                tenantId: tenant.id,
-                actorId: user.userId,
-                actorTenantId: tenant.id,
-                action: "customer.register",
-                objectType: "customer",
-                objectId: user.userId,
-                result: "success",
-                requestId: meta.requestId,
-                details: { email }
-              })
-              const actor: Actor = {
-                userId: user.userId,
-                tenantId: tenant.id,
-                email,
-                name,
-                roles: ["customer"]
-              }
-              return actor
-            })
+          return yield* createCustomer(validated, input.password, tenant.id, meta.requestId)
+        }),
+      registerStorefrontCustomer: (input, requestId) =>
+        Effect.gen(function*() {
+          const validated = yield* validateCustomerInput(input)
+          return yield* createCustomer(
+            validated,
+            input.password,
+            PLATFORM_TENANT_ID,
+            requestId ?? randomUUID()
           )
         }),
       authenticate: (meta, options) =>

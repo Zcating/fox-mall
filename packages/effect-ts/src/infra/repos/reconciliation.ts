@@ -150,7 +150,13 @@ const orderRowSchema = Schema.Struct({
   idempotency_key: Schema.String,
   created_at_ms: Schema.Number,
   updated_at_ms: Schema.Number,
-  paid_at_ms: Schema.NullOr(Schema.Number)
+  paid_at_ms: Schema.NullOr(Schema.Number),
+  address_recipient: Schema.NullOr(Schema.String),
+  address_phone: Schema.NullOr(Schema.String),
+  address_province: Schema.NullOr(Schema.String),
+  address_city: Schema.NullOr(Schema.String),
+  address_district: Schema.NullOr(Schema.String),
+  address_detail: Schema.NullOr(Schema.String)
 })
 
 const orderColumns = `
@@ -159,7 +165,8 @@ const orderColumns = `
   refunded_commission_cents, refunded_receivable_cents, coupon_code, pre_refund_status,
   cancel_reason, idempotency_key, created_at_ms::double precision AS created_at_ms,
   updated_at_ms::double precision AS updated_at_ms,
-  paid_at_ms::double precision AS paid_at_ms
+  paid_at_ms::double precision AS paid_at_ms,
+  address_recipient, address_phone, address_province, address_city, address_district, address_detail
 `
 
 const decodeOrderRow = (row: unknown): Order => {
@@ -186,7 +193,23 @@ const decodeOrderRow = (row: unknown): Order => {
     idempotencyKey: decoded.idempotency_key,
     createdAtMs: decoded.created_at_ms,
     updatedAtMs: decoded.updated_at_ms,
-    paidAtMs: decoded.paid_at_ms
+    paidAtMs: decoded.paid_at_ms,
+    shippingAddress:
+      decoded.address_recipient === null ||
+      decoded.address_phone === null ||
+      decoded.address_province === null ||
+      decoded.address_city === null ||
+      decoded.address_district === null ||
+      decoded.address_detail === null
+        ? null
+        : {
+            recipientName: decoded.address_recipient,
+            phone: decoded.address_phone,
+            province: decoded.address_province,
+            city: decoded.address_city,
+            district: decoded.address_district,
+            detail: decoded.address_detail
+          }
   }
 }
 
@@ -309,12 +332,14 @@ const shipmentRowSchema = Schema.Struct({
   order_id: Schema.String,
   payment_id: Schema.String,
   status: ShipmentStatus,
+  carrier: Schema.NullOr(Schema.String),
+  tracking_no: Schema.NullOr(Schema.String),
   created_at_ms: Schema.Number,
   updated_at_ms: Schema.Number
 })
 
 const shipmentColumns = `
-  id, tenant_id, order_id, payment_id, status,
+  id, tenant_id, order_id, payment_id, status, carrier, tracking_no,
   created_at_ms::double precision AS created_at_ms,
   updated_at_ms::double precision AS updated_at_ms
 `
@@ -327,6 +352,8 @@ const decodeShipmentRow = (row: unknown): Shipment => {
     orderId: decoded.order_id,
     paymentId: decoded.payment_id,
     status: decoded.status,
+    carrier: decoded.carrier,
+    trackingNo: decoded.tracking_no,
     createdAtMs: decoded.created_at_ms,
     updatedAtMs: decoded.updated_at_ms
   }
@@ -547,6 +574,7 @@ export const ReconciliationRepoLive = Layer.effect(
             `SELECT order_id, SUM(CASE WHEN kind = 'payment' THEN amount_cents ELSE -amount_cents END)::double precision AS net
              FROM ledger_transactions
              WHERE tenant_id = $1 AND created_at_ms >= $2 AND created_at_ms < $3
+               AND kind IN ('payment', 'refund')
              GROUP BY order_id ORDER BY order_id ASC`,
             [tenantId, fromMs, toMs]
           )
@@ -595,7 +623,8 @@ export const ReconciliationRepoLive = Layer.effect(
                ELSE 0 END), 0)::double precision AS refund_cents
            FROM ledger_entries e
            JOIN ledger_transactions t ON t.id = e.transaction_id AND t.tenant_id = e.tenant_id
-           WHERE e.tenant_id = $1 AND t.created_at_ms >= $2 AND t.created_at_ms < $3`,
+           WHERE e.tenant_id = $1 AND t.created_at_ms >= $2 AND t.created_at_ms < $3
+             AND t.kind IN ('payment', 'refund')`,
           [tenantId, fromMs, toMs]
         ).pipe(
           Effect.map((rows) => {

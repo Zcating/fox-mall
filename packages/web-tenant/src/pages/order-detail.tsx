@@ -28,7 +28,8 @@ import {
   expectData,
   formatCents,
   makeIdempotencyKey,
-  messageOfError
+  messageOfError,
+  type RequestResult
 } from "@fox-mall/web-core"
 import { api } from "@/app-services"
 import {
@@ -37,7 +38,6 @@ import {
   refundReasonLabels,
   refundStatusLabels,
   refundStatusTone,
-  type OrderStatus,
   type RefundReason
 } from "@/lib/labels"
 import { formatTimestamp } from "@/lib/time"
@@ -57,8 +57,31 @@ const paymentStatusLabels: Readonly<Record<string, string>> = {
 
 const paymentStatusLabel = (status: string): string => paymentStatusLabels[status] ?? status
 
-const canRefundStatus = (status: OrderStatus): boolean =>
-  status === "paid" || status === "fulfilling" || status === "completed"
+const shipmentStatusLabels: Readonly<Record<string, string>> = {
+  pending: "待发货",
+  shipped: "已发货",
+  delivered: "已送达"
+}
+
+const shipmentStatusLabel = (status: string): string => shipmentStatusLabels[status] ?? status
+
+const canRefundStatus = (status: string): boolean =>
+  status === "paid" || status === "fulfilling" || status === "shipped" || status === "completed"
+
+interface DeliverBody {
+  readonly carrier: string
+  readonly trackingNo: string
+}
+
+type DeliverPost = (
+  path: "/merchant/orders/{id}/deliver",
+  options: {
+    readonly params: { readonly path: { readonly id: string } }
+    readonly body: DeliverBody
+  }
+) => Promise<RequestResult<unknown>>
+
+const postDeliver = api.POST as unknown as DeliverPost
 
 const SummaryItem = ({ label, value }: { readonly label: string; readonly value: string }) => (
   <div className="flex min-w-0 flex-col gap-1">
@@ -75,6 +98,8 @@ export const OrderDetailPage = ({ orderId }: { readonly orderId: string }) => {
   const [refundAmount, setRefundAmount] = useState("")
   const [refundFormError, setRefundFormError] = useState<string | undefined>(undefined)
   const [refundKey, setRefundKey] = useState(() => makeIdempotencyKey("refund"))
+  const [deliverCarrier, setDeliverCarrier] = useState("SF Express")
+  const [deliverTrackingNo, setDeliverTrackingNo] = useState(() => `SF${Date.now()}`)
 
   const orderQuery = useQuery({
     queryKey: ["tenant", "order", orderId],
@@ -83,9 +108,12 @@ export const OrderDetailPage = ({ orderId }: { readonly orderId: string }) => {
   })
 
   const deliverMutation = useMutation({
-    mutationFn: async (input: { orderId: string }) =>
+    mutationFn: async (input: { orderId: string; carrier: string; trackingNo: string }) =>
       expectData(
-        await api.POST("/merchant/orders/{id}/deliver", { params: { path: { id: input.orderId } } })
+        await postDeliver("/merchant/orders/{id}/deliver", {
+          params: { path: { id: input.orderId } },
+          body: { carrier: input.carrier, trackingNo: input.trackingNo }
+        })
       ),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["tenant", "order", orderId] })
@@ -127,12 +155,18 @@ export const OrderDetailPage = ({ orderId }: { readonly orderId: string }) => {
 
   const handleDeliver = () => {
     if (deliverMutation.isPending) return
+    const carrier = deliverCarrier.trim()
+    const trackingNo = deliverTrackingNo.trim()
+    if (carrier.length === 0 || trackingNo.length === 0) {
+      setNotice({ tone: "error", message: "请填写物流公司与物流单号。" })
+      return
+    }
     setNotice(undefined)
     deliverMutation.mutate(
-      { orderId },
+      { orderId, carrier, trackingNo },
       {
         onSuccess: () => {
-          setNotice({ tone: "success", message: "已发货，订单已进入完成流程。" })
+          setNotice({ tone: "success", message: "已发货，等待消费者确认收货。" })
         },
         onError: (error) => {
           setNotice({ tone: "error", message: messageOfError(error) })
@@ -335,7 +369,27 @@ export const OrderDetailPage = ({ orderId }: { readonly orderId: string }) => {
               <CardHeader>
                 <CardTitle className="text-base">物流信息</CardTitle>
               </CardHeader>
-              <CardContent className="pt-3">
+              <CardContent className="flex flex-col gap-4 pt-3">
+                {view.order.status === "fulfilling" ? (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="物流公司" htmlFor="order-deliver-carrier">
+                      <Input
+                        id="order-deliver-carrier"
+                        data-testid="order-deliver-carrier-input"
+                        value={deliverCarrier}
+                        onChange={(event) => setDeliverCarrier(event.target.value)}
+                      />
+                    </Field>
+                    <Field label="物流单号" htmlFor="order-deliver-tracking-no">
+                      <Input
+                        id="order-deliver-tracking-no"
+                        data-testid="order-deliver-tracking-input"
+                        value={deliverTrackingNo}
+                        onChange={(event) => setDeliverTrackingNo(event.target.value)}
+                      />
+                    </Field>
+                  </div>
+                ) : null}
                 {view.shipment === null ? (
                   <p className="text-sm text-muted-foreground">暂无发货信息。</p>
                 ) : (
@@ -343,7 +397,7 @@ export const OrderDetailPage = ({ orderId }: { readonly orderId: string }) => {
                     <SummaryItem label="发货单号" value={view.shipment.id} />
                     <SummaryItem
                       label="物流状态"
-                      value={view.shipment.status === "delivered" ? "已送达" : "待发货"}
+                      value={shipmentStatusLabel(view.shipment.status)}
                     />
                     <SummaryItem label="创建时间" value={formatTimestamp(view.shipment.createdAtMs)} />
                     <SummaryItem label="更新时间" value={formatTimestamp(view.shipment.updatedAtMs)} />

@@ -15,7 +15,8 @@ import { DEFAULT_CONFIG, type RefundPolicy } from "../src/domain/config.ts"
 import { OutOfStockError } from "../src/domain/errors.ts"
 import type { RequestContext, Role } from "../src/domain/identity.ts"
 import { entriesBalanced, type LedgerEntry } from "../src/domain/ledger.ts"
-import type { Order } from "../src/domain/orders.ts"
+import { DEFAULT_LEAF_CATEGORY_ID } from "../src/domain/commerce.ts"
+import { applyOrderEvent, type Order } from "../src/domain/orders.ts"
 import {
   canonicalCallbackJson,
   type CallbackPayload,
@@ -81,6 +82,8 @@ const lookupSku = (
       description: "test product",
       status: "approved",
       reviewNote: null,
+      categoryId: DEFAULT_LEAF_CATEGORY_ID,
+      category: { id: DEFAULT_LEAF_CATEGORY_ID, slug: "general-default", name: "默认二级分类" },
       idempotencyKey: `p-${tenantId}-${key}`,
       createdAtMs: 1,
       updatedAtMs: 1
@@ -116,9 +119,11 @@ const seedCatalog = (tenantId: string) =>
           const sku = skuIdFor(tenantId, key)
           yield* sql`
             INSERT INTO products (
-              id, tenant_id, title, description, status, review_note, idempotency_key, created_at_ms, updated_at_ms
+              id, tenant_id, title, description, status, review_note, category_id,
+              idempotency_key, created_at_ms, updated_at_ms
             ) VALUES (
-              ${productId}, ${tenantId}, ${entry.title}, 'test', 'approved', NULL, ${`p-${tenantId}-${key}`}, 1, 1
+              ${productId}, ${tenantId}, ${entry.title}, 'test', 'approved', NULL,
+              ${DEFAULT_LEAF_CATEGORY_ID}, ${`p-${tenantId}-${key}`}, 1, 1
             )
             ON CONFLICT (id) DO NOTHING
           `
@@ -526,6 +531,9 @@ layer(OrdersTestLive)("orders, payments, outbox, refunds", (it) => {
       assert.strictEqual(secondRun.delivered, 0)
       const shipment = yield* tenantTx.run(tenantId, shipmentsRepo.findShipmentByOrder(tenantId, order.id))
       assert.isDefined(shipment)
+      assert.strictEqual(shipment?.status, "pending")
+      assert.isNull(shipment?.carrier)
+      assert.isNull(shipment?.trackingNo)
 
       const outboxAfter = yield* tenantTx.run(
         tenantId,
@@ -533,9 +541,38 @@ layer(OrdersTestLive)("orders, payments, outbox, refunds", (it) => {
       )
       assert.strictEqual(outboxAfter?.status, "delivered")
 
-      const delivered = yield* orders.deliverOrder(merchant, order.id)
-      assert.strictEqual(delivered.order.status, "completed")
-      assert.strictEqual(delivered.shipment?.status, "delivered")
+      const missingCarrier = yield* orders
+        .deliverOrder(merchant, order.id, { carrier: "   ", trackingNo: "SF123456789" })
+        .pipe(Effect.flip)
+      assert.strictEqual(missingCarrier._tag, "ValidationError")
+      const missingTrackingNo = yield* orders
+        .deliverOrder(merchant, order.id, { carrier: "SF Express", trackingNo: "   " })
+        .pipe(Effect.flip)
+      assert.strictEqual(missingTrackingNo._tag, "ValidationError")
+
+      const delivered = yield* orders.deliverOrder(merchant, order.id, {
+        carrier: "SF Express",
+        trackingNo: "SF123456789"
+      })
+      assert.strictEqual(delivered.order.status, "shipped")
+      assert.strictEqual(delivered.shipment?.status, "shipped")
+      assert.strictEqual(delivered.shipment?.carrier, "SF Express")
+      assert.strictEqual(delivered.shipment?.trackingNo, "SF123456789")
+
+      const eventsAfterShip = yield* tenantTx.run(tenantId, ordersRepo.listOrderEvents(tenantId, order.id))
+      const eventTypesAfterShip = eventsAfterShip.map((event) => event.eventType)
+      assert.isTrue(eventTypesAfterShip.includes("shipment.shipped"))
+      assert.isFalse(eventTypesAfterShip.includes("shipment.delivered"))
+
+      const deliverAgain = yield* orders
+        .deliverOrder(merchant, order.id, { carrier: "SF Express", trackingNo: "SF123456790" })
+        .pipe(Effect.flip)
+      assert.strictEqual(deliverAgain._tag, "InvalidTransitionError")
+
+      const completed = yield* applyOrderEvent(delivered.order, { type: "shipment.delivered" }, 10)
+      assert.strictEqual(completed.order.status, "completed")
+      assert.strictEqual(completed.from, "shipped")
+      assert.strictEqual(completed.to, "completed")
 
       const paymentsInDb = yield* tenantTx.run(tenantId, paymentsRepo.findPayment(tenantId, payment.id))
       assert.strictEqual(paymentsInDb?.status, "captured")
@@ -754,8 +791,12 @@ layer(OrdersTestLive)("orders, payments, outbox, refunds", (it) => {
       const setup = yield* setupPaidOrder(tenantId, "cust-ref-full", skuIdFor(tenantId, "one"), 1, "ref-full")
       const skuOne = skuIdFor(tenantId, "one")
       yield* outboxService.processDue(tenantId)
-      const completed = yield* orders.deliverOrder(setup.merchant, setup.orderId)
-      assert.strictEqual(completed.order.status, "completed")
+      const shipped = yield* orders.deliverOrder(setup.merchant, setup.orderId, {
+        carrier: "SF Express",
+        trackingNo: "SF-REF-FULL-1"
+      })
+      assert.strictEqual(shipped.order.status, "shipped")
+      assert.strictEqual(shipped.shipment?.status, "shipped")
 
       yield* probe.clearCalls
       const stockBefore = yield* probe.stockOf(skuOne)
@@ -1053,8 +1094,13 @@ layer(OrdersTestLive)("orders, payments, outbox, refunds", (it) => {
       })
       assert.strictEqual(order.status, "pending_payment")
 
-      const notDeliverable = yield* orders.deliverOrder(merchant, order.id).pipe(Effect.flip)
+      const notDeliverable = yield* orders
+        .deliverOrder(merchant, order.id, { carrier: "SF Express", trackingNo: "SF-CANCEL-1" })
+        .pipe(Effect.flip)
       assert.strictEqual(notDeliverable._tag, "PolicyRejectedError")
+      if (notDeliverable._tag === "PolicyRejectedError") {
+        assert.strictEqual(notDeliverable.code, "shipment_not_created")
+      }
 
       yield* probe.clearCalls
       const cancelled = yield* orders.cancelOrder(merchant, order.id)

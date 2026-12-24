@@ -160,6 +160,9 @@ test("黑盒闭环：双端登录 → 入驻审核 → 商品上架/审核 → �
     })
     const product = expectRecord(productBody, "product")
     expect(product["status"]).toBe("pending_review")
+    expect(product["categoryId"]).toBe("cat-general-default")
+    const category = fieldRecord(product, "category", "product")
+    expect(category["slug"]).toBe("general-default")
     const skus = fieldArray(product, "skus", "product").map((entry) => expectRecord(entry, "sku"))
     const sku = skus.find((entry) => entry["code"] === skuCode)
     expect(sku?.["priceCents"]).toBe(19900)
@@ -289,7 +292,7 @@ test("黑盒闭环：双端登录 → 入驻审核 → 商品上架/审核 → �
     })
   })
 
-  await test.step("租户端订单详情：发货（fulfilling → completed）", async () => {
+  await test.step("租户端订单详情：发货（fulfilling → shipped）", async () => {
     await page.goto(`${urls.tenant}/orders`)
     await expect(page.getByRole("heading", { name: "订单与履约" })).toBeVisible()
     const row = page.getByTestId("order-row").filter({ hasText: orderNo })
@@ -302,16 +305,23 @@ test("黑盒闭环：双端登录 → 入驻审核 → 商品上架/审核 → �
     await expect(status).toHaveAttribute("data-status", "fulfilling")
     await takeShot(page, "09-tenant-order-detail-fulfilling")
 
+    const deliverCarrier = "SF Express"
+    const deliverTrackingNo = `SF${suffix}`.toUpperCase()
+    await page.getByTestId("order-deliver-carrier-input").fill(deliverCarrier)
+    await page.getByTestId("order-deliver-tracking-input").fill(deliverTrackingNo)
     await page.getByTestId("order-deliver-button").click()
-    await expect(status).toHaveAttribute("data-status", "completed")
+    await expect(status).toHaveAttribute("data-status", "shipped")
 
     const body = await apiCall(request, { path: `/orders/${orderId}`, token: customerToken })
     const view = expectRecord(body, "order view")
-    expect(fieldRecord(view, "order", "order view")["status"]).toBe("completed")
-    expect(fieldRecord(view, "shipment", "order view")["status"]).toBe("delivered")
+    expect(fieldRecord(view, "order", "order view")["status"]).toBe("shipped")
+    const shipment = fieldRecord(view, "shipment", "order view")
+    expect(shipment["status"]).toBe("shipped")
+    expect(shipment["carrier"]).toBe(deliverCarrier)
+    expect(shipment["trackingNo"]).toBe(deliverTrackingNo)
   })
 
-  await test.step("租户端订单详情：全额退款（completed → refunded，库存回补）", async () => {
+  await test.step("租户端订单详情：全额退款（shipped → refunded，库存回补）", async () => {
     const status = page.getByTestId("order-detail-status")
     await page.getByTestId("refund-reason-select").selectOption("full")
     await page.getByTestId("refund-submit-button").click()

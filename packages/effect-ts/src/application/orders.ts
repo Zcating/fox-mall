@@ -12,6 +12,7 @@ import type {
   RefundResult,
   RequestRefundInput
 } from "../domain/orders.ts"
+import type { DeliverOrderInput } from "../domain/commerce.ts"
 import type {
   CallbackPayload,
   CallbackResult,
@@ -41,7 +42,7 @@ export class OrderService extends Context.Service<
       ctx: RequestContext,
       filter: { readonly status: OrderStatus | undefined; readonly limit: number }
     ): Effect.Effect<ReadonlyArray<Order>, AppError>
-    deliverOrder(ctx: RequestContext, orderId: string): Effect.Effect<OrderView, AppError>
+    deliverOrder(ctx: RequestContext, orderId: string, input: DeliverOrderInput): Effect.Effect<OrderView, AppError>
     cancelOrder(ctx: RequestContext, orderId: string): Effect.Effect<OrderView, AppError>
   }
 >()("effect-ts/application/OrderService") {}
