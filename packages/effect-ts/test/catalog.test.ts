@@ -583,4 +583,45 @@ layer(CatalogLiveLayer)("inventory service", (it) => {
       }
     })
   )
+
+  it.effect("platform product listing spans tenants and enforces access", () =>
+    Effect.gen(function*() {
+      const catalog = yield* CatalogService
+      const merchantA = merchantCtx("t-plat-a")
+      const merchantB = merchantCtx("t-plat-b")
+      const platform = platformCtx()
+      const support = supportCtx()
+
+      const a = yield* catalog.createProduct(merchantA, {
+        title: "A",
+        description: "d",
+        idempotencyKey: "plat-a"
+      })
+      const b = yield* catalog.createProduct(merchantB, {
+        title: "B",
+        description: "d",
+        idempotencyKey: "plat-b"
+      })
+      yield* catalog.addSku(merchantA, a.id, { code: "PLAT-A", name: "A", priceCents: 100 })
+      yield* catalog.addSku(merchantB, b.id, { code: "PLAT-B", name: "B", priceCents: 100 })
+      yield* catalog.submitProduct(merchantB, b.id)
+
+      const all = yield* catalog.listPlatformProducts(platform, undefined)
+      assert.isTrue(all.some((product) => product.id === a.id && product.tenantId === "t-plat-a"))
+      assert.isTrue(all.some((product) => product.id === b.id && product.tenantId === "t-plat-b"))
+      const withSkus = all.find((product) => product.id === b.id)
+      assert.strictEqual(withSkus?.skus.length, 1)
+
+      const pending = yield* catalog.listPlatformProducts(platform, "pending_review")
+      assert.isTrue(pending.every((product) => product.status === "pending_review"))
+      assert.isTrue(pending.some((product) => product.id === b.id))
+      assert.isFalse(pending.some((product) => product.id === a.id))
+
+      const supportList = yield* catalog.listPlatformProducts(support, undefined)
+      assert.isTrue(supportList.some((product) => product.id === b.id))
+
+      const merchantError = yield* catalog.listPlatformProducts(merchantA, undefined).pipe(Effect.flip)
+      assert.strictEqual(merchantError._tag, "ForbiddenError")
+    })
+  )
 })

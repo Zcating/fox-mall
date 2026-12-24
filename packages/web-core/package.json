@@ -1,0 +1,40 @@
+{
+  "name": "@fox-mall/web-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./assets/*": "./src/assets/*"
+  },
+  "scripts": {
+    "gen:client": "openapi-typescript ../../docs/openapi.json -o src/api/schema.d.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test",
+    "build": "echo web-core is bundled by its consumers"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@tanstack/react-query": "5.108.9",
+    "@tanstack/react-router": "1.172.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.96.0",
+    "motion": "15.0.3",
+    "openapi-fetch": "0.17.0",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5",
+    "tw-animate-css": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\zcati\\.vite-plus\\js_runtime\\node\\26.15.1\\node.exe",
+      "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-web\\playwright.config.ts",
+    "rootDir": "C:/Users/zcati/orca/workspaces/fox-mall/effect-web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/zcati/orca/workspaces/fox-mall/effect-web/docs/adr/evidence/blackbox/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/zcati/orca/workspaces/fox-mall/effect-web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-web\\docs\\adr\\evidence\\blackbox\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-web\\e2e",
+        "snapshotDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\effect-web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "launchOptions": {
+            "executablePath": "C:\\Users\\zcati\\AppData\\Local\\ms-playwright\\chromium-1208\\chrome-win64\\chrome.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/adr/evidence/blackbox/playwright-report.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "docs/adr/evidence/blackbox/html-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "blackbox.spec.ts",
+      "file": "blackbox.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "黑盒闭环：双端登录 → 入驻审核 → 商品上架/审核 → 下单支付 → 发货退款 → 对账导出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "租户端登录封面 + 提交商户入驻申请",
+                      "duration": 1805
+                    },
+                    {
+                      "title": "运营端登录并审核通过入驻申请（UI 与后端一致）",
+                      "duration": 1015
+                    },
+                    {
+                      "title": "租户端登录：建仓、建商品/SKU、送审、入库（UI 操作 + 后端状态断言）",
+                      "duration": 3007
+                    },
+                    {
+                      "title": "运营端商品审核：通过后商品可售",
+                      "duration": 457
+                    },
+                    {
+                      "title": "消费者下单 + mock 支付确认（API 模拟商城端，订单进入 fulfilling）",
+                      "duration": 242
+                    },
+                    {
+                      "title": "租户端订单详情：发货（fulfilling → completed）",
+                      "duration": 700
+                    },
+                    {
+                      "title": "租户端订单详情：全额退款（completed → refunded，库存回补）",
+                      "duration": 253
+                    },
+                    {
+                      "title": "运营端日终对账 + 异常队列 + 数据导出（UI 与后端一致）",
+                      "duration": 1019
+                    }
+                  ],
+                  "startTime": "2026-12-24T09:49:42.529Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "order-fulfilling.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJvcmRlciI6IHsKICAgICJpZCI6ICJmNTE5NzVkMC00YzliLTQ5YjQtODE1Yi05ZDk5YzAxYWFiYjAiLAogICAgInRlbmFudElkIjogIjc0OGU0YmJhLWY4ZmUtNDNkZS1iOTNiLWI5MThjYThmNDlhYiIsCiAgICAib3JkZXJObyI6ICJPUkQtMTc5ODEwNTc4OTE4Mi1jYjI0MzI1MCIsCiAgICAiY3VzdG9tZXJJZCI6ICJmMTg1ZWFiZS0zYmZlLTQwNjktOWExYy1hZjYwZTcxMjNhNGEiLAogICAgImNhcnRJZCI6ICJhMmNjZDlkZi1jNGMwLTQwOGItYWEwNS1kYzNiNzZmMTRiMWUiLAogICAgInN0YXR1cyI6ICJmdWxmaWxsaW5nIiwKICAgICJjdXJyZW5jeSI6ICJDTlkiLAogICAgInN1YnRvdGFsQ2VudHMiOiAzOTgwMCwKICAgICJkaXNjb3VudENlbnRzIjogNTAwLAogICAgInBheWFibGVDZW50cyI6IDM5MzAwLAogICAgInBhaWRDZW50cyI6IDM5MzAwLAogICAgImNvbW1pc3Npb25DZW50cyI6IDE5NjUsCiAgICAicmVmdW5kZWRDZW50cyI6IDAsCiAgICAicmVmdW5kZWRDb21taXNzaW9uQ2VudHMiOiAwLAogICAgInJlZnVuZGVkUmVjZWl2YWJsZUNlbnRzIjogMCwKICAgICJjb3Vwb25Db2RlIjogIldFTENPTUUiLAogICAgInByZVJlZnVuZFN0YXR1cyI6IG51bGwsCiAgICAiY2FuY2VsUmVhc29uIjogbnVsbCwKICAgICJpZGVtcG90ZW5jeUtleSI6ICJlMmUtY2hlY2tvdXQtbXkxZHI5YjcyIiwKICAgICJjcmVhdGVkQXRNcyI6IDE3OTgxMDU3ODkxODIsCiAgICAidXBkYXRlZEF0TXMiOiAxNzk4MTA1Nzg5MjQyLAogICAgInBhaWRBdE1zIjogMTc5ODEwNTc4OTIyMQogIH0sCiAgIml0ZW1zIjogWwogICAgewogICAgICAiaWQiOiAiYmFlNmQ4ODktY2E1YS00ODNlLThlZjYtZjE4NDk4OWRlNjNiIiwKICAgICAgInRlbmFudElkIjogIjc0OGU0YmJhLWY4ZmUtNDNkZS1iOTNiLWI5MThjYThmNDlhYiIsCiAgICAgICJvcmRlcklkIjogImY1MTk3NWQwLTRjOWItNDliNC04MTViLTlkOTljMDFhYWJiMCIsCiAgICAgICJza3VJZCI6ICI2Yzc0MGFhZS02YWEzLTRhOTctYWU0NS0zYzA2NDZmNTI5N2QiLAogICAgICAid2FyZWhvdXNlSWQiOiAiMDAyNDNkMGYtNzY1My00ZjlkLWJkMjAtNTY1MDg4NTAxMWI3IiwKICAgICAgInF0eSI6IDIsCiAgICAgICJ1bml0UHJpY2VDZW50cyI6IDE5OTAwLAogICAgICAicHJvZHVjdFRpdGxlIjogIkUyRSDllYblk4EgbXkxZHI5YjcyIiwKICAgICAgInNrdU5hbWUiOiAi5qCH5YeG5qy+IiwKICAgICAgInJlc3RvY2tlZCI6IGZhbHNlLAogICAgICAiY3JlYXRlZEF0TXMiOiAxNzk4MTA1Nzg5MTgyCiAgICB9CiAgXSwKICAicGF5bWVudCI6IHsKICAgICJpZCI6ICIwZmMyNTdkZS1lYWZkLTRjODktYjJhYi1kYWQ5NDQxZGZkN2MiLAogICAgInN0YXR1cyI6ICJjYXB0dXJlZCIsCiAgICAicHJvdmlkZXIiOiAibW9jayIsCiAgICAicHJvdmlkZXJQYXltZW50SWQiOiAibW9ja3BheV8wZmMyNTdkZS1lYWZkLTRjODktYjJhYi1kYWQ5NDQxZGZkN2MiLAogICAgImFtb3VudENlbnRzIjogMzkzMDAKICB9LAogICJzaGlwbWVudCI6IHsKICAgICJpZCI6ICJhMzMwYjNkYy02ZDM4LTQ2ZGItODQyZC00Mjk4NTg3OTc4MTciLAogICAgInRlbmFudElkIjogIjc0OGU0YmJhLWY4ZmUtNDNkZS1iOTNiLWI5MThjYThmNDlhYiIsCiAgICAib3JkZXJJZCI6ICJmNTE5NzVkMC00YzliLTQ5YjQtODE1Yi05ZDk5YzAxYWFiYjAiLAogICAgInBheW1lbnRJZCI6ICIwZmMyNTdkZS1lYWZkLTRjODktYjJhYi1kYWQ5NDQxZGZkN2MiLAogICAgInN0YXR1cyI6ICJwZW5kaW5nIiwKICAgICJjcmVhdGVkQXRNcyI6IDE3OTgxMDU3ODkyNDIsCiAgICAidXBkYXRlZEF0TXMiOiAxNzk4MTA1Nzg5MjQyCiAgfSwKICAicmVmdW5kcyI6IFtdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "60c2c150c3c1a4c81acf-3f8b38356a9aacad2206",
+          "file": "blackbox.spec.ts",
+          "line": 35,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T09:49:42.135Z",
+    "duration": 9481.064,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,6 +1,6 @@
 # Acceptance Summary
 
-Generated: 2026-12-24T09:15:59.459Z
+Generated: 2026-12-24T09:52:01.706Z
 
 All passed: yes
 
@@ -54,7 +54,7 @@ All passed: yes
     {
       "case": "read_cross_tenant_order_by_id",
       "method": "GET",
-      "path": "/merchant/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c",
+      "path": "/merchant/orders/7be5d9e9-565b-44c4-be71-4cbbfbd8cd2c",
       "status": 404,
       "rejected": true
     },
@@ -68,7 +68,7 @@ All passed: yes
     {
       "case": "read_cross_tenant_product_by_id",
       "method": "GET",
-      "path": "/merchant/products/f97cc50f-7a6a-4ca1-bf18-985ae42bfb4b",
+      "path": "/merchant/products/a60086ad-c35b-49e9-bebc-bbbbfe0e673b",
       "status": 404,
       "rejected": true
     },
@@ -82,7 +82,7 @@ All passed: yes
     {
       "case": "submit_cross_tenant_product",
       "method": "POST",
-      "path": "/merchant/products/f97cc50f-7a6a-4ca1-bf18-985ae42bfb4b/submit",
+      "path": "/merchant/products/a60086ad-c35b-49e9-bebc-bbbbfe0e673b/submit",
       "status": 404,
       "rejected": true
     },
@@ -96,7 +96,7 @@ All passed: yes
     {
       "case": "add_sku_to_cross_tenant_product",
       "method": "POST",
-      "path": "/merchant/products/f97cc50f-7a6a-4ca1-bf18-985ae42bfb4b/skus",
+      "path": "/merchant/products/a60086ad-c35b-49e9-bebc-bbbbfe0e673b/skus",
       "status": 404,
       "rejected": true
     },
@@ -124,7 +124,7 @@ All passed: yes
     {
       "case": "read_cross_tenant_reconciliation_run_by_id",
       "method": "GET",
-      "path": "/merchant/reconciliation/runs/32021d5a-aa86-41b8-9704-214fe6b26f08",
+      "path": "/merchant/reconciliation/runs/af7a89dc-5885-451a-999c-c66d9480bbdc",
       "status": 404,
       "rejected": true
     },
@@ -152,35 +152,35 @@ All passed: yes
     {
       "case": "export_cross_tenant_bundle_via_header",
       "method": "GET",
-      "path": "/merchant/export?from=0&to=1798103752807",
+      "path": "/merchant/export?from=0&to=1798105915770",
       "status": 403,
       "rejected": true
     },
     {
       "case": "refund_cross_tenant_order",
       "method": "POST",
-      "path": "/merchant/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c/refund",
+      "path": "/merchant/orders/7be5d9e9-565b-44c4-be71-4cbbfbd8cd2c/refund",
       "status": 404,
       "rejected": true
     },
     {
       "case": "deliver_cross_tenant_order",
       "method": "POST",
-      "path": "/merchant/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c/deliver",
+      "path": "/merchant/orders/7be5d9e9-565b-44c4-be71-4cbbfbd8cd2c/deliver",
       "status": 404,
       "rejected": true
     },
     {
       "case": "customer_read_cross_tenant_order_merchant_route",
       "method": "GET",
-      "path": "/merchant/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c",
+      "path": "/merchant/orders/7be5d9e9-565b-44c4-be71-4cbbfbd8cd2c",
       "status": 404,
       "rejected": true
     },
     {
       "case": "customer_read_cross_tenant_order_customer_route",
       "method": "GET",
-      "path": "/orders/026f88e2-d194-480b-a4e8-9f4e2b84511c",
+      "path": "/orders/7be5d9e9-565b-44c4-be71-4cbbfbd8cd2c",
       "status": 404,
       "rejected": true
     },
@@ -210,12 +210,12 @@ All passed: yes
   "leakChecks": 30,
   "leaks": [],
   "setup": {
-    "aTenantId": "a2fd9d8e-cdea-406b-8479-53686e92b566",
-    "bTenantId": "7b323e65-12eb-49f5-9eda-9848d163be4c",
-    "orderAId": "fd98a73f-afb3-4f01-8949-9d0bb0f0ad2b",
-    "orderBId": "026f88e2-d194-480b-a4e8-9f4e2b84511c",
-    "runAId": "47d88b10-a79f-4835-9a84-10aff1f21770",
-    "runBId": "32021d5a-aa86-41b8-9704-214fe6b26f08",
+    "aTenantId": "90c853e0-ae6c-4a08-a69a-5b05213fedf7",
+    "bTenantId": "ecbdc28f-4572-4ba2-ba47-7818ed6d444e",
+    "orderAId": "f5f10ea9-300d-4e9d-8618-c581f9df00c1",
+    "orderBId": "7be5d9e9-565b-44c4-be71-4cbbfbd8cd2c",
+    "runAId": "a54e6ec9-f58f-47cc-8056-9fa3a34011dd",
+    "runBId": "af7a89dc-5885-451a-999c-c66d9480bbdc",
     "businessDate": "2026-12-24"
   }
 }
@@ -286,8 +286,8 @@ All passed: yes
 {
   "ordersTested": 3,
   "fullRefund": {
-    "orderId": "abf2ebd2-e3c3-4d45-a7c5-dec42c44bd8e",
-    "refundId": "3daf95e5-6c0c-41d8-99c2-bbf0daab384f",
+    "orderId": "1e525600-c4a8-48cd-a8b9-f97d9bf695ef",
+    "refundId": "3e380ac5-94b4-4578-b6ff-133f5759e178",
     "amountCents": 5000,
     "commissionReversalCents": 250,
     "receivableReversalCents": 4750,
@@ -297,7 +297,7 @@ All passed: yes
     "ledgerNetCents": 0
   },
   "partialRefunds": {
-    "orderId": "22450f2b-f373-4345-918f-2f6f60bdb163",
+    "orderId": "b20c2f79-0bfa-45e0-a0fc-01785072474e",
     "count": 2,
     "amountsCents": [
       1000,
@@ -319,7 +319,7 @@ All passed: yes
     "finalOrderStatus": "refunded"
   },
   "timeoutRefund": {
-    "orderId": "ccd956ef-f978-49c8-8f93-2d0ef0d2d9f4",
+    "orderId": "1bf632a0-a588-4871-8e8b-fd2595ae578d",
     "blockedBeforeDeadline": true,
     "blockedStatus": 422,
     "succeededAfterDeadline": true,

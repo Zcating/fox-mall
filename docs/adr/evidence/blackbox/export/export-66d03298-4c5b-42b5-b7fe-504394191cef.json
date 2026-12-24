@@ -1,0 +1,255 @@
+{
+  "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+  "fromMs": 0,
+  "toMs": 8640000000000000,
+  "generatedAtMs": 1798105765032,
+  "orders": [
+    {
+      "id": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "orderNo": "ORD-1798105763263-845d9b21",
+      "customerId": "cf65abb3-8140-4213-bfa4-c1b02db0892b",
+      "cartId": "b9a442dc-8972-400b-a019-b31e436de635",
+      "status": "refunded",
+      "currency": "CNY",
+      "subtotalCents": 39800,
+      "discountCents": 500,
+      "payableCents": 39300,
+      "paidCents": 39300,
+      "commissionCents": 1965,
+      "refundedCents": 39300,
+      "refundedCommissionCents": 1965,
+      "refundedReceivableCents": 37335,
+      "couponCode": "WELCOME",
+      "preRefundStatus": null,
+      "cancelReason": null,
+      "idempotencyKey": "e2e-checkout-my1dqp4tmv4",
+      "createdAtMs": 1798105763263,
+      "updatedAtMs": 1798105764243,
+      "paidAtMs": 1798105763324
+    }
+  ],
+  "orderItems": [
+    {
+      "id": "62e6a67b-e8df-460a-8eef-9795a18c1e39",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "skuId": "0da6b401-6f17-43ce-9047-a5542a4525b0",
+      "warehouseId": "7e566619-4a21-449d-b0a0-841b0a0c94a8",
+      "qty": 2,
+      "unitPriceCents": 19900,
+      "productTitle": "E2E 商品 my1dqp4tmv4",
+      "skuName": "标准款",
+      "restocked": true,
+      "createdAtMs": 1798105763263
+    }
+  ],
+  "payments": [
+    {
+      "id": "cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "provider": "mock",
+      "providerPaymentId": "mockpay_cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "amountCents": 39300,
+      "currency": "CNY",
+      "status": "refunded",
+      "idempotencyKey": "e2e-pay-my1dqp4tmv4",
+      "createdAtMs": 1798105763293,
+      "updatedAtMs": 1798105764243,
+      "capturedAtMs": 1798105763324
+    }
+  ],
+  "refunds": [
+    {
+      "id": "4e490371-8b18-48b2-afe7-614a261c422a",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "paymentId": "cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "amountCents": 39300,
+      "reason": "full",
+      "status": "succeeded",
+      "providerRefundId": "mockref_4e490371-8b18-48b2-afe7-614a261c422a",
+      "commissionReversalCents": 1965,
+      "receivableReversalCents": 37335,
+      "idempotencyKey": "refund-my1dquz6-zdb782fs",
+      "createdAtMs": 1798105764243,
+      "updatedAtMs": 1798105764243
+    }
+  ],
+  "shipments": [
+    {
+      "id": "e81c22d0-85d2-4aa8-ae56-ac3108e627df",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "paymentId": "cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "status": "delivered",
+      "createdAtMs": 1798105763393,
+      "updatedAtMs": 1798105764158
+    }
+  ],
+  "ledgerTransactions": [
+    {
+      "id": "34bac63f-1020-4552-a610-593cd8d7c84a",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "kind": "payment",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "paymentId": "cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "refundId": null,
+      "amountCents": 39300,
+      "idempotencyKey": "payment:cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "createdAtMs": 1798105763332
+    },
+    {
+      "id": "f759cdc1-5d48-465c-862d-e54986483fe1",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "kind": "refund",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "paymentId": "cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "refundId": "4e490371-8b18-48b2-afe7-614a261c422a",
+      "amountCents": 39300,
+      "idempotencyKey": "refund:4e490371-8b18-48b2-afe7-614a261c422a",
+      "createdAtMs": 1798105764247
+    }
+  ],
+  "ledgerEntries": [
+    {
+      "id": "67c9bff5-66da-4529-86a6-070afaaa3359",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "transactionId": "34bac63f-1020-4552-a610-593cd8d7c84a",
+      "account": "user_payment",
+      "direction": "debit",
+      "amountCents": 39300,
+      "createdAtMs": 1798105763332
+    },
+    {
+      "id": "b8c6ecf0-166e-4bf6-bb50-ebe406431104",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "transactionId": "34bac63f-1020-4552-a610-593cd8d7c84a",
+      "account": "merchant_receivable",
+      "direction": "credit",
+      "amountCents": 37335,
+      "createdAtMs": 1798105763332
+    },
+    {
+      "id": "bddafc61-b833-468c-847d-2cc5025460be",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "transactionId": "34bac63f-1020-4552-a610-593cd8d7c84a",
+      "account": "platform_commission",
+      "direction": "credit",
+      "amountCents": 1965,
+      "createdAtMs": 1798105763332
+    },
+    {
+      "id": "59a797d3-7926-401c-beb5-133626d298a2",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "transactionId": "f759cdc1-5d48-465c-862d-e54986483fe1",
+      "account": "refund",
+      "direction": "credit",
+      "amountCents": 39300,
+      "createdAtMs": 1798105764247
+    },
+    {
+      "id": "a5ac5c86-b737-41e4-b278-0d85d9406fe2",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "transactionId": "f759cdc1-5d48-465c-862d-e54986483fe1",
+      "account": "merchant_receivable",
+      "direction": "debit",
+      "amountCents": 37335,
+      "createdAtMs": 1798105764247
+    },
+    {
+      "id": "bca26351-53bf-4edf-b1ce-129e88859c35",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "transactionId": "f759cdc1-5d48-465c-862d-e54986483fe1",
+      "account": "platform_commission",
+      "direction": "debit",
+      "amountCents": 1965,
+      "createdAtMs": 1798105764247
+    }
+  ],
+  "inventoryMovements": [
+    {
+      "id": "9687c4dc-8d2a-4419-9891-f00cd4b87087",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "skuId": "0da6b401-6f17-43ce-9047-a5542a4525b0",
+      "warehouseId": "7e566619-4a21-449d-b0a0-841b0a0c94a8",
+      "orderId": null,
+      "type": "receive",
+      "qty": 20,
+      "onHandAfter": 20,
+      "reservedAfter": 0,
+      "availableAfter": 20,
+      "idempotencyKey": "receive-my1dqrpa-qtls84x7",
+      "createdAtMs": 1798105762560
+    },
+    {
+      "id": "009849b6-e242-4ad1-9a6a-b45c5d842613",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "skuId": "0da6b401-6f17-43ce-9047-a5542a4525b0",
+      "warehouseId": "7e566619-4a21-449d-b0a0-841b0a0c94a8",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "type": "reserve",
+      "qty": 2,
+      "onHandAfter": 20,
+      "reservedAfter": 2,
+      "availableAfter": 18,
+      "idempotencyKey": null,
+      "createdAtMs": 1798105763271
+    },
+    {
+      "id": "39954380-e83d-4e03-bb03-5716832dad93",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "skuId": "0da6b401-6f17-43ce-9047-a5542a4525b0",
+      "warehouseId": "7e566619-4a21-449d-b0a0-841b0a0c94a8",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "type": "confirm",
+      "qty": 2,
+      "onHandAfter": 18,
+      "reservedAfter": 0,
+      "availableAfter": 18,
+      "idempotencyKey": null,
+      "createdAtMs": 1798105763338
+    },
+    {
+      "id": "9ab2cc62-342e-4f46-acdd-797f7de7af99",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "skuId": "0da6b401-6f17-43ce-9047-a5542a4525b0",
+      "warehouseId": "7e566619-4a21-449d-b0a0-841b0a0c94a8",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "type": "restock",
+      "qty": 2,
+      "onHandAfter": 20,
+      "reservedAfter": 0,
+      "availableAfter": 20,
+      "idempotencyKey": null,
+      "createdAtMs": 1798105764250
+    }
+  ],
+  "channelTransactions": [
+    {
+      "id": "5f49cfc1-5a18-4665-ab01-957874f3fa36",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "provider": "mock",
+      "providerTxnId": "mock-pay:cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "kind": "payment",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "paymentId": "cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "refundId": null,
+      "amountCents": 39300,
+      "createdAtMs": 1798105763324
+    },
+    {
+      "id": "f582445e-08ce-4ad2-85e6-69ff046e32be",
+      "tenantId": "66d03298-4c5b-42b5-b7fe-504394191cef",
+      "provider": "mock",
+      "providerTxnId": "mock-refund:4e490371-8b18-48b2-afe7-614a261c422a",
+      "kind": "refund",
+      "orderId": "dcb20f46-336a-472f-a9e3-68ea76220dc5",
+      "paymentId": "cf4ef0b5-84ba-48f5-ac1a-a61c4f5ef11f",
+      "refundId": "4e490371-8b18-48b2-afe7-614a261c422a",
+      "amountCents": -39300,
+      "createdAtMs": 1798105764243
+    }
+  ]
+}

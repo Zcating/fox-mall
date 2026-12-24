@@ -7,16 +7,25 @@
     "packages/*"
   ],
   "scripts": {
-    "ci": "bun run typecheck && bun run lint && bun run test && bun run acceptance",
-    "typecheck": "bun run --filter './packages/*' typecheck",
-    "lint": "oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test",
+    "ci": "bun run typecheck && bun run lint && bun run build:web && bun run test && bun run acceptance",
+    "typecheck": "bun run --filter './packages/*' typecheck && bun run typecheck:e2e",
+    "typecheck:e2e": "tsc -p e2e/tsconfig.json --noEmit",
+    "lint": "oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-tenant/src packages/web-operator/src e2e",
     "test": "bun run --filter './packages/*' test",
+    "build:web": "bun run --filter './packages/web-*' build",
+    "gen:client": "bun run --cwd packages/web-core gen:client",
+    "verify:openapi": "bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json",
+    "dev:tenant": "bun run --cwd packages/web-tenant dev",
+    "dev:operator": "bun run --cwd packages/web-operator dev",
     "demo": "bun run --cwd packages/effect-ts demo",
     "seed": "bun run --cwd packages/effect-ts seed",
     "openapi": "bun run --cwd packages/effect-ts openapi",
-    "acceptance": "bun run scripts/acceptance/run-all.ts"
+    "acceptance": "bun run scripts/acceptance/run-all.ts",
+    "e2e:blackbox": "playwright test -c playwright.config.ts"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
     "oxlint": "1.99.0",
     "typescript": "7.1.2"
   }

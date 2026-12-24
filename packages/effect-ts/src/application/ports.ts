@@ -191,6 +191,7 @@ export class CatalogRepo extends Context.Service<
     findProductGlobal(id: string): Effect.Effect<Product | undefined, AppError>
     findProductByIdempotency(tenantId: string, key: string): Effect.Effect<Product | undefined, AppError>
     listProducts(tenantId: string, status: ProductStatus | undefined): Effect.Effect<ReadonlyArray<Product>, AppError>
+    listAllProducts(status: ProductStatus | undefined): Effect.Effect<ReadonlyArray<Product>, AppError>
     updateProduct(
       tenantId: string,
       id: string,
@@ -200,6 +201,7 @@ export class CatalogRepo extends Context.Service<
     findSku(tenantId: string, id: string): Effect.Effect<Sku | undefined, AppError>
     findSkuByCode(tenantId: string, code: string): Effect.Effect<Sku | undefined, AppError>
     listSkus(tenantId: string, productId: string | undefined): Effect.Effect<ReadonlyArray<Sku>, AppError>
+    listAllSkus(): Effect.Effect<ReadonlyArray<Sku>, AppError>
     insertReview(review: ProductReview): Effect.Effect<void, AppError>
   }
 >()("effect-ts/ports/CatalogRepo") {}

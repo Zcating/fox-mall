@@ -1,0 +1,30 @@
+FROM oven/bun:1.4.5 AS build
+
+WORKDIR /app
+
+ARG APP=web-tenant
+
+COPY package.json bun.lock ./
+COPY packages/effect-ts/package.json packages/effect-ts/package.json
+COPY packages/web-core/package.json packages/web-core/package.json
+COPY packages/web-tenant/package.json packages/web-tenant/package.json
+COPY packages/web-operator/package.json packages/web-operator/package.json
+
+RUN bun install --frozen-lockfile --ignore-scripts
+
+COPY packages/web-core packages/web-core
+COPY packages/web-tenant packages/web-tenant
+COPY packages/web-operator packages/web-operator
+
+RUN bun run --cwd packages/${APP} build
+
+FROM nginx:1.27-alpine AS runtime
+
+ARG APP=web-tenant
+
+COPY deploy/nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/packages/${APP}/dist /usr/share/nginx/html
+
+EXPOSE 80
+
+HEALTHCHECK --interval=5s --timeout=3s --retries=20 CMD wget -qO- http://127.0.0.1/healthz || exit 1
