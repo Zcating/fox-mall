@@ -1,0 +1,70 @@
+import type { BadgeProps, Order, ProductWithSkus, Refund, Role } from "@fox-mall/web-core"
+
+export type BadgeTone = NonNullable<BadgeProps["variant"]>
+
+export type OrderStatus = Order["status"]
+export type ProductStatus = ProductWithSkus["status"]
+export type RefundStatus = Refund["status"]
+export type RefundReason = Refund["reason"]
+
+export const roleLabels: Readonly<Record<Role, string>> = {
+  platform_admin: "平台管理员",
+  platform_support: "平台客服",
+  merchant_admin: "商户管理员",
+  merchant_support: "商户客服",
+  customer: "消费者"
+}
+
+export const productStatusLabels: Readonly<Record<ProductStatus, string>> = {
+  draft: "草稿",
+  pending_review: "待平台审核",
+  approved: "已通过",
+  rejected: "已驳回"
+}
+
+export const productStatusTone: Readonly<Record<ProductStatus, BadgeTone>> = {
+  draft: "secondary",
+  pending_review: "warning",
+  approved: "success",
+  rejected: "destructive"
+}
+
+export const orderStatusLabels: Readonly<Record<OrderStatus, string>> = {
+  created: "已创建",
+  pending_payment: "待支付",
+  paid: "已支付",
+  fulfilling: "待发货",
+  completed: "已完成",
+  cancelled: "已取消",
+  refunding: "退款中",
+  refunded: "已退款"
+}
+
+export const orderStatusTone: Readonly<Record<OrderStatus, BadgeTone>> = {
+  created: "outline",
+  pending_payment: "warning",
+  paid: "info",
+  fulfilling: "info",
+  completed: "success",
+  cancelled: "secondary",
+  refunding: "warning",
+  refunded: "secondary"
+}
+
+export const refundStatusLabels: Readonly<Record<RefundStatus, string>> = {
+  requested: "退款中",
+  succeeded: "已退款",
+  failed: "退款失败"
+}
+
+export const refundStatusTone: Readonly<Record<RefundStatus, BadgeTone>> = {
+  requested: "warning",
+  succeeded: "success",
+  failed: "destructive"
+}
+
+export const refundReasonLabels: Readonly<Record<RefundReason, string>> = {
+  full: "全额退款",
+  partial: "部分退款",
+  timeout: "超时退款"
+}

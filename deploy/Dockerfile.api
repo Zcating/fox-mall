@@ -1,0 +1,21 @@
+FROM oven/bun:1.4.5
+
+WORKDIR /app
+
+COPY package.json bun.lock ./
+COPY packages/effect-ts/package.json packages/effect-ts/package.json
+COPY packages/web-core/package.json packages/web-core/package.json
+COPY packages/web-tenant/package.json packages/web-tenant/package.json
+COPY packages/web-operator/package.json packages/web-operator/package.json
+
+RUN bun install --frozen-lockfile --production --ignore-scripts
+
+COPY packages/effect-ts packages/effect-ts
+
+WORKDIR /app/packages/effect-ts
+
+ENV NODE_ENV=production
+
+EXPOSE 8080
+
+CMD ["sh", "-c", "bun run src/infra/db/migrate.ts && bun run scripts/seed.ts && bun run src/main.ts"]

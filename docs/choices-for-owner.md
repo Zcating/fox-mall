@@ -5,9 +5,9 @@
 
 ## 1. 是否做前端与视觉设计
 
-- 现状（owner 2026-12-24 指定）：本轮做两个可运行前端骨架 + 最小业务页（登录、商品/订单列表、商户审核、对账），不做视觉设计；保留原登录封面。
-- 当前 Phase 1 后端交付：`packages/effect-ts` 提供 OpenAPI（`docs/openapi.json`）与类型化客户端指引（见 `README.md`），前端由后续 worker 实现。
-- 待 owner 决定：后续是否投入完整前端与视觉设计、页面范围与优先级。
+- 现状（owner 2026-12-24 指定）：本轮做两个可运行前端（`packages/web-tenant` 商户端、`packages/web-operator` 运营端）+ 最小业务页（登录/入驻申请、商品与库存、订单与发货/退款、入驻审核、商户与配置、商品审核、对账与导出），不做大量视觉设计投入；保留原登录封面（左封面右 584px 表单）。
+- 已交付：两个前端共用 `packages/web-core`（由 `docs/openapi.json` 生成的类型化客户端、会话封装、登录封面、基础组件与壳层）；页面只覆盖最小业务闭环。
+- 待 owner 决定：后续是否投入完整前端与视觉设计、页面范围与优先级（如消费者商城、运营看板、消息通知、完整权限管理）。
 - 占位：无（前端按最小业务页交付）。
 
 ## 2. 支付渠道的最终商务选择
@@ -32,10 +32,10 @@
 
 ## 4. 部署目标
 
-- 现状：只做本地 docker 部署（本地演示 + 黑盒测试）；无 `compose.yaml`、无 K8s/云清单。
-- 待 owner 决定：云 / 自建 / K8s；托管 Postgres 与对象存储；GitHub Actions 之外的发布方式。
+- 现状：只做本地 docker 部署（本地演示 + 黑盒测试）；已提供 `compose.yaml` + `deploy/Dockerfile.api` / `deploy/Dockerfile.web`（空卷起 Postgres + 迁移/seed + 后端 + 两个 nginx 前端，宿主端口 8000/8010/8011/8012，均绑定 127.0.0.1）；无 K8s/云清单。
+- 待 owner 决定：云 / 自建 / K8s；托管 Postgres 与对象存储；GitHub Actions 之外的发布方式；外网入口的 TLS/域名/反代与 CORS 策略。
 - 占位：`.env.example` + `docs/runbook.md`；无 K8s/云清单。
-- 改哪里：新增 `compose.yaml` / 部署清单；应用只需 `DATABASE_URL`、`APP_DATABASE_URL` 与 `.env.example` 中其余变量。
+- 改哪里：在 `compose.yaml` / `deploy/` 上新增云或 K8s 清单；应用只需 `DATABASE_URL`、`APP_DATABASE_URL` 与 `.env.example` 中其余变量。
 
 ## 5. 谁做 Merchant of Record（平台收钱再分账 vs 商户直收）
 

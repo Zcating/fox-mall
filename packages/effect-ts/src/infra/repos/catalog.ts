@@ -149,6 +149,16 @@ export const CatalogRepoLive = Layer.effect(
         ).pipe(Effect.map((rows) => rows.map(decodeProductRow)))
       )
 
+    const listAllProducts: CatalogRepo["Service"]["listAllProducts"] = (status) =>
+      withSql((sql) =>
+        sql.unsafe<Record<string, unknown>>(
+          `SELECT ${productColumns} FROM products
+           WHERE ($1::text IS NULL OR status = $1)
+           ORDER BY created_at_ms ASC, id ASC`,
+          [status ?? null]
+        ).pipe(Effect.map((rows) => rows.map(decodeProductRow)))
+      )
+
     const updateProduct: CatalogRepo["Service"]["updateProduct"] = (tenantId, id, patch) =>
       withSql((sql) =>
         sql`
@@ -199,6 +209,13 @@ export const CatalogRepoLive = Layer.effect(
         ).pipe(Effect.map((rows) => rows.map(decodeSkuRow)))
       )
 
+    const listAllSkus: CatalogRepo["Service"]["listAllSkus"] = () =>
+      withSql((sql) =>
+        sql.unsafe<Record<string, unknown>>(
+          `SELECT ${skuColumns} FROM skus ORDER BY created_at_ms ASC, id ASC`
+        ).pipe(Effect.map((rows) => rows.map(decodeSkuRow)))
+      )
+
     const insertReview: CatalogRepo["Service"]["insertReview"] = (review) =>
       withSql((sql) =>
         sql`
@@ -217,11 +234,13 @@ export const CatalogRepoLive = Layer.effect(
       findProductGlobal,
       findProductByIdempotency,
       listProducts,
+      listAllProducts,
       updateProduct,
       insertSku,
       findSku,
       findSkuByCode,
       listSkus,
+      listAllSkus,
       insertReview
     })
   })

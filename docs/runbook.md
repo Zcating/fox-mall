@@ -1,6 +1,51 @@
-# fox-mall 运行手册（Phase 1）
+# fox-mall 运行手册（Phase 1 + 前端 / 本地部署）
 
-本手册面向本地开发与演示；生产部署形态（云 / K8s / 托管 Postgres）仍待 owner 决定（见 `docs/choices-for-owner.md`）。
+本手册面向本地开发、演示与黑盒验收；生产部署形态（云 / K8s / 托管 Postgres）仍待 owner 决定（见 `docs/choices-for-owner.md`）。
+
+## 0. 本地一键部署（空环境可重现）
+
+前置：Docker（Compose v2）、Bun `1.4.5`、Node `26.15.1`。本仓宿主端口固定占用 80xx 且只绑定 `127.0.0.1`，不碰其它仓端口：
+
+| 服务 | 宿主端口 | 说明 |
+|---|---|---|
+| postgres | `8000` | `postgres:16.13-alpine`，卷 `fox-mall_foxmall_pgdata` |
+| api | `8010` | 容器入口自动执行 迁移 → seed → 启动 HTTP（含 outbox relay） |
+| operator（运营端） | `8011` | nginx 静态站 + `/api/` 反向代理到 `api:8080` |
+| tenant（商户端） | `8012` | nginx 静态站 + `/api/` 反向代理到 `api:8080` |
+
+```bash
+# 可选：复制 .env 覆盖端口/密钥；不复制时使用默认值（见 .env.example）
+docker compose up -d --build --wait
+curl http://127.0.0.1:8010/health/ready      # {"status":"ready","database":true}
+curl http://127.0.0.1:8012/api/health/ready  # 经前端 nginx 代理同样可达
+```
+
+- 商户端：<http://127.0.0.1:8012>（`/login`、`/apply` 入驻申请、`/products`、`/orders`）
+- 运营端：<http://127.0.0.1:8011>（`/login`、`/onboarding`、`/merchants`、`/products`、`/reconciliation`）
+- 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员通过 `/apply` 入驻申请并由平台审核后开通。
+- 空卷首次启动约 20–40 秒（等待 postgres healthy → api 健康检查 → 两个前端就绪）。
+- 浏览器不直接跨域访问 8010：前端统一请求同源 `/api/*`，由 nginx 去掉 `/api` 前缀反代到后端，因此无需后端 CORS。
+
+### 重置本地数据
+
+```bash
+docker compose down                                     # 停服务，保留数据卷
+docker volume rm fox-mall_foxmall_pgdata                # 仅重置本仓卷；下次 up 会重新迁移 + seed
+docker compose up -d --wait --build
+```
+
+> `docker compose down -v` 会删除本 compose 项目（`name: fox-mall`）下的卷 `fox-mall_foxmall_pgdata`，等价但波及整个项目；若同机还有共享卷或其它项目复用该卷名，请勿使用 `down -v`，改用上面显式 `docker volume rm` 并先 `docker volume ls` 确认卷名。不要删除其它仓的卷。
+
+### 本地开发（不经 nginx）
+
+```bash
+bun install
+docker compose up -d postgres api      # 后端 8010
+bun run dev:tenant                     # Vite 8012，/api 代理到 127.0.0.1:8010
+bun run dev:operator                   # Vite 8011，/api 代理到 127.0.0.1:8010
+```
+
+如果 compose 的前端容器已占用 8011/8012，先 `docker compose stop web-tenant web-operator`。改后端代码后重建：`docker compose up -d --build api`。
 
 ## 1. 环境变量
 
@@ -8,7 +53,7 @@
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
-| `PORT` / `HOST` | `8080` / `0.0.0.0` | HTTP 监听地址 |
+| `PORT` / `HOST` | `8080` / `0.0.0.0`（compose 容器内 `8080`；宿主映射 `8010`） | HTTP 监听地址 |
 | `DATABASE_URL` | 无（必填） | owner / 迁移 / 超级用户连接串；启动时在此连接上重放迁移 |
 | `APP_DATABASE_URL` | 回退到 `DATABASE_URL` | 应用连接串，应使用非超级用户角色 `app_user`（受 RLS 约束） |
 | `PAYMENT_PROVIDER` | `mock` | 仅支持 `mock`；其他值启动报错 |
@@ -87,8 +132,13 @@ curl http://127.0.0.1:8080/health/ready
 
 | 命令（根目录） | 说明 |
 |---|---|
-| `bun run ci` | typecheck + lint + 单元/集成测试（PGlite + 真 Postgres）+ 验收脚本 |
-| `bun run test` | 仅 vitest（含 `test/migrations.postgres.test.ts`，需 Docker） |
+| `bun run ci` | typecheck（后端 + 三个前端包 + e2e）→ lint → 前端 build → 单元/集成测试（PGlite + 真 Postgres）→ 验收脚本 |
+| `bun run test` | 仅 vitest / bun test（含 `test/migrations.postgres.test.ts`，需 Docker；前端纯函数测试） |
+| `bun run build:web` | 构建 `packages/web-tenant`、`packages/web-operator`（`dist/`） |
+| `bun run gen:client` | 由 `docs/openapi.json` 生成 `packages/web-core/src/api/schema.d.ts`（`openapi-typescript`，需 web-core 内 TS 5.9.3 供生成器使用） |
+| `bun run verify:openapi` | 重新生成 OpenAPI 与前端类型客户端并 `git diff --exit-code`（CI 防漂移） |
+| `bun run dev:tenant` / `bun run dev:operator` | 前端本地 Vite 开发（8012 / 8011，`/api` 代理到 `VITE_API_PROXY_TARGET`，默认 `http://127.0.0.1:8010`） |
+| `bun run e2e:blackbox` | 对已部署本地栈（compose）跑 Playwright 黑盒测试；证据写入 `docs/adr/evidence/blackbox/` |
 | `bun run seed`（或 `bun run --cwd packages/effect-ts seed`） | 对 `DATABASE_URL` 先重放迁移，再幂等写入平台租户、平台管理员/客服 mock IdP 身份（密码 sha256）与默认 `platform_settings`（不覆盖已有修改） |
 | `bun run demo`（或 `bun run --cwd packages/effect-ts demo`） | 5 分钟演示：默认起随机端口 `postgres:16.13-alpine` 容器，seed 后启动真实服务，通过真实 HTTP 全链路演示；已设置 `DATABASE_URL` 时使用外部库 |
 | `bun run openapi`（或 `bun run --cwd packages/effect-ts openapi`） | 重新生成 `docs/openapi.json` |
@@ -97,6 +147,13 @@ curl http://127.0.0.1:8080/health/ready
 验收证据归档在 `docs/adr/evidence/phase1/`：每个脚本独立运行，输出可读摘要与最后一行 `ACCEPTANCE_RESULT <name> <json>`，并写入 `<name>.json`；`scripts/acceptance/run-all.ts` 额外保存每个脚本原始 stdout/stderr 到 `<name>.txt` 以及 `summary.json` / `summary.md`；demo 原始输出保存为 `demo.txt`。
 
 ## 9. 故障排查
+
+- compose 端口被占用：改 `.env` 的 `FOX_API_PORT` / `FOX_OPERATOR_PORT` / `FOX_TENANT_PORT` / `FOX_POSTGRES_PORT`（或 `.env.example` 对应默认值），重新 `docker compose up -d`；e2e 可用 `E2E_API_URL` / `E2E_TENANT_URL` / `E2E_OPERATOR_URL` 指向改后的地址。
+- `api` 容器不 healthy：`docker compose logs api`。入口依次执行 `src/infra/db/migrate.ts` → `scripts/seed.ts` → `src/main.ts`；常见原因是 postgres 尚未 ready、`DATABASE_URL`/`APP_DATABASE_URL` 写错、或 `MERCHANT_OF_RECORD` 非法。
+- 前端打开但 `/api/*` 502：`api` 容器未 healthy 或 nginx 反代目标不是 `api:8080`（compose 网络内服务名）。`curl http://127.0.0.1:8010/health/ready` 与 `docker compose logs web-tenant web-operator` 定位。
+- 前端构建找不到 `tw-animate-css` / `@fontsource-variable/geist`：执行 `bun install`（两个前端各自声明了这两个依赖；Bun 隔离 node_modules 不会把 web-core 的依赖借给应用）。
+- e2e 报浏览器缺失：`bunx playwright install chromium`；截图/报告/下载文件位于 `docs/adr/evidence/blackbox/`（`screenshots/`、`html-report/`、`playwright-report.json`、`export/`）。若环境无法下载对应 Chromium 版本，可设置 `E2E_CHROMIUM_EXECUTABLE=<本机 chrome.exe 绝对路径>` 复用已有 Chromium（`playwright.config.ts` 仅在设置该变量时传 `launchOptions.executablePath`）。
+- 黑盒数据残留：e2e 每次使用随机后缀创建商户/商品/消费者，可重复运行；需要干净数据时按第 0 节重置卷。
 
 - `/health/ready` 503：检查 `DATABASE_URL`、Postgres 容器端口映射（用 `127.0.0.1` 而非 `localhost`，避免 Windows 解析到 `::1`）。
 - 租户请求全部 403/空结果：确认 `APP_DATABASE_URL` 指向 `app_user` 且事务内已 `set_config('app.tenant_id', ..., true)`；PGlite 下 RLS 不生效属预期。

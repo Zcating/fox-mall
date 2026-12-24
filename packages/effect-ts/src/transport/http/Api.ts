@@ -194,6 +194,11 @@ export class PlatformMerchantsGroup extends HttpApiGroup.make("platformMerchants
       success: MerchantQualification,
       error: ApiErrorSchemas
     }),
+    HttpApiEndpoint.get("listPlatformProducts", "/platform/products", {
+      query: StatusQuery,
+      success: ProductsResponse,
+      error: ApiErrorSchemas
+    }),
     HttpApiEndpoint.post("reviewProduct", "/platform/products/:id/review", {
       params: IdParams,
       payload: ReviewProductInput,

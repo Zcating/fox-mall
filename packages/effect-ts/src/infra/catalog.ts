@@ -26,6 +26,7 @@ import {
   type InventoryLevel,
   type InventoryMovement,
   type Product,
+  type ProductStatus,
   type ProductWithSkus,
   type ReceiveStockInput,
   type ReservedLine,
@@ -179,6 +180,26 @@ export const CatalogServiceLive = Layer.effect(
           Effect.gen(function*() {
             const products = yield* repo.listProducts(ctx.tenant.id, undefined)
             const skus = yield* repo.listSkus(ctx.tenant.id, undefined)
+            return groupProductsWithSkus(products, skus, false)
+          })
+        )
+      })
+
+    const listPlatformProducts = (
+      ctx: RequestContext,
+      status: ProductStatus | undefined
+    ): Effect.Effect<ReadonlyArray<ProductWithSkus>, AppError> =>
+      Effect.gen(function*() {
+        yield* authorize(audit, ctx, "catalog.read", {
+          action: "catalog.list_platform_products",
+          objectType: "product",
+          objectId: "platform",
+          platformOnly: true
+        })
+        return yield* platformTx.run(
+          Effect.gen(function*() {
+            const products = yield* repo.listAllProducts(status)
+            const skus = yield* repo.listAllSkus()
             return groupProductsWithSkus(products, skus, false)
           })
         )
@@ -477,6 +498,7 @@ export const CatalogServiceLive = Layer.effect(
       listPublicProducts,
       getPublicProduct,
       listMerchantProducts,
+      listPlatformProducts,
       getMerchantProduct,
       createProduct,
       addSku,
