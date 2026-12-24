@@ -1,5 +1,7 @@
 # 黑盒测试证据（2026-12-24）
 
+> **历史归档说明**：本文件是 W3（2026-12-24）的历史黑盒证据，正文仍记录旧管理员凭据（`platform-admin@foxmall.test` / `platform-admin-pass` 等）。这些**不是**当前凭据；当前账号见根 `README.md`「演示/测试账号」与 `docs/runbook.md`。原始输出保持原样，不做改写。
+
 ## 环境
 
 - 部署：`docker compose up -d --build --wait`（`fox-mall-postgres-1` / `fox-mall-api-1` / `fox-mall-web-operator-1` / `fox-mall-web-tenant-1` 全部 healthy）

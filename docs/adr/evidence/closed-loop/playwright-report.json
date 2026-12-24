@@ -2,13 +2,13 @@
   "config": {
     "argv": [
       "C:\\Users\\zcati\\.vite-plus\\js_runtime\\node\\26.15.1\\node.exe",
-      "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\closed-loop-e2e\\node_modules\\@playwright\\test\\cli.js",
+      "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\credentials\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "-c",
       "playwright.config.ts"
     ],
-    "configFile": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\closed-loop-e2e\\playwright.config.ts",
-    "rootDir": "C:/Users/zcati/orca/workspaces/fox-mall/closed-loop-e2e/e2e",
+    "configFile": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\credentials\\playwright.config.ts",
+    "rootDir": "C:/Users/zcati/orca/workspaces/fox-mall/credentials/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": true,
     "fullyParallel": false,
@@ -24,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "C:/Users/zcati/orca/workspaces/fox-mall/closed-loop-e2e/docs/adr/evidence/closed-loop/test-results",
+        "outputDir": "C:/Users/zcati/orca/workspaces/fox-mall/credentials/docs/adr/evidence/closed-loop/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -32,7 +32,7 @@
         },
         "id": "chromium",
         "name": "chromium",
-        "testDir": "C:/Users/zcati/orca/workspaces/fox-mall/closed-loop-e2e/e2e",
+        "testDir": "C:/Users/zcati/orca/workspaces/fox-mall/credentials/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.spec.ts"
@@ -44,15 +44,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\closed-loop-e2e\\docs\\adr\\evidence\\closed-loop\\test-results",
+        "outputDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\credentials\\docs\\adr\\evidence\\closed-loop\\test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "chromium",
-        "testDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\closed-loop-e2e\\e2e",
-        "snapshotDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\closed-loop-e2e\\e2e",
+        "testDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\credentials\\e2e",
+        "snapshotDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\credentials\\e2e",
         "testIgnore": [],
         "testMatch": "**/*.spec.ts",
         "timeout": 900000,
@@ -140,11 +140,11 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 66265,
+                  "duration": 53670,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "[closed-loop] run started suffix=my1ppmte91v\n"
+                      "text": "[closed-loop] run started suffix=my1sgz1slvw\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 01-tenant-login.png\n"
@@ -162,49 +162,49 @@
                       "text": "[closed-loop] screenshot 05-operator-onboarding-approved.png\n"
                     },
                     {
-                      "text": "[closed-loop] phase01 approved merchant A: application=f2234b84-b313-488f-b4b2-32b39fa3e6b0 tenant=533ef2f9-8986-4301-81d2-e1ab4f5ab2c8 slug=e2e-shop-a-my1ppmte91v email=e2e-admin-a-my1ppmte91v@foxmall.test\n"
+                      "text": "[closed-loop] phase01 approved merchant A: application=8701596f-3ba6-4cf4-bd60-ee061ab3880a tenant=da73c343-d222-41db-88f8-c59137ff5472 slug=e2e-shop-a-my1sgz1slvw email=e2e-admin-a-my1sgz1slvw@foxmall.test\n"
                     },
                     {
-                      "text": "[closed-loop] phase02 categories: root=00ec9a9d-b841-4f29-9ede-5f40d4a8b372 (e2e-picks-my1ppmte91v) child=c9731c32-16a3-437f-9765-79b9692d5871 (e2e-fragrance-my1ppmte91v)\n"
+                      "text": "[closed-loop] phase02 categories: root=f9a3879f-f922-4aaf-b37f-84c63c1f5fcf (e2e-picks-my1sgz1slvw) child=b367f914-8683-43d5-af1c-eef43cdc4ef9 (e2e-fragrance-my1sgz1slvw)\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 06-operator-categories.png\n"
                     },
                     {
-                      "text": "[closed-loop] phase02 banner: id=d893259f-956d-4935-a046-db192f985549 title=E2E 焕新季 my1ppmte91v link=search:香薰\n"
+                      "text": "[closed-loop] phase02 banner: id=68b2973e-0a34-449a-8a62-910aa6234768 title=E2E 焕新季 my1sgz1slvw link=search:香薰\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 07-operator-content-banner.png\n"
                     },
                     {
-                      "text": "[closed-loop] phase02 merchant A summary: tenant=533ef2f9-8986-4301-81d2-e1ab4f5ab2c8 commissionBps=500 welcome=5000/500\n"
+                      "text": "[closed-loop] phase02 merchant A summary: tenant=da73c343-d222-41db-88f8-c59137ff5472 commissionBps=500 welcome=5000/500\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 08-operator-merchants.png\n"
                     },
                     {
-                      "text": "[closed-loop] shop profile saved tenant=e2e-shop-a-my1ppmte91v displayName=星河优选旗舰店 announcement=满 99 包邮，7 天无理由退换。\n"
+                      "text": "[closed-loop] shop profile saved tenant=e2e-shop-a-my1sgz1slvw displayName=星河优选旗舰店 announcement=满 99 包邮，7 天无理由退换。\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 09-tenant-shop-profile.png\n"
                     },
                     {
-                      "text": "[closed-loop] merchant A warehouse id=dbf7a8e6-3b74-4ba5-b96a-2a59c6cf02a1 code=WH-A-MY1PPMTE91V\n"
+                      "text": "[closed-loop] merchant A warehouse id=c5a20d08-fd2f-4617-8e54-ae4a7a8a119f code=WH-A-MY1SGZ1SLVW\n"
                     },
                     {
-                      "text": "[closed-loop] product a1 id=b13b358a-f3fb-4434-a9e0-fe7a444509a0 skuId=9bf09377-b066-419b-82df-e02c9c9551f2 priceCents=19900\n"
+                      "text": "[closed-loop] product a1 id=8f1313ec-8f17-4497-9850-37923dafcd9c skuId=7459ed86-9696-4915-895e-cb77f6893631 priceCents=19900\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 10-tenant-products-inventory.png\n"
                     },
                     {
-                      "text": "[closed-loop] product a2 id=1704a1f1-abdb-4d99-8c1b-83395d24d523 skuId=f8147d79-c53b-4752-b26e-0dd55ec38cbc priceCents=5900\n"
+                      "text": "[closed-loop] product a2 id=2888d0e0-d34b-440d-a0b9-799181b29fba skuId=1532c176-90ad-4250-9411-e1a46b0d8677 priceCents=5900\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 11-tenant-products-submitted.png\n"
                     },
                     {
-                      "text": "[closed-loop] merchant B application submitted slug=e2e-shop-b-my1ppmte91v\n"
+                      "text": "[closed-loop] merchant B application submitted slug=e2e-shop-b-my1sgz1slvw\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 12-tenant-apply-b.png\n"
@@ -213,31 +213,31 @@
                       "text": "[closed-loop] screenshot 13-operator-onboarding-b-approved.png\n"
                     },
                     {
-                      "text": "[closed-loop] merchant B approved applicationId=a0ac1829-ff20-4f05-8295-315050687f88 tenantId=d3e4a4b9-daff-414f-8533-f3ac90fc6945 slug=e2e-shop-b-my1ppmte91v\n"
+                      "text": "[closed-loop] merchant B approved applicationId=a6bac92f-7660-453b-97fb-908d39bdda1a tenantId=70ac5940-52ce-488f-9cdc-fc2615edd570 slug=e2e-shop-b-my1sgz1slvw\n"
                     },
                     {
-                      "text": "[closed-loop] merchant B warehouse id=0af95801-792e-4e43-8a25-c5fb97442b86 code=WH-B-MY1PPMTE91V product b1 id=2fab9522-4686-439c-b1c0-c4bae9539be3 skuId=3734826e-eae4-46ff-b1a5-bd4d15f5423b priceCents=6900\n"
+                      "text": "[closed-loop] merchant B warehouse id=742844e1-bc15-44f0-b4fd-b2b606630ee7 code=WH-B-MY1SGZ1SLVW product b1 id=6a01e92a-c1fc-4f3b-ae45-fcbc3dd27153 skuId=9103626d-2508-43fb-9fc8-fd9a8021fad5 priceCents=6900\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 14-operator-product-review.png\n"
                     },
                     {
-                      "text": "[closed-loop] product approved id=b13b358a-f3fb-4434-a9e0-fe7a444509a0 title=E2E 香薰礼盒 my1ppmte91v\n"
+                      "text": "[closed-loop] product approved id=8f1313ec-8f17-4497-9850-37923dafcd9c title=E2E 香薰礼盒 my1sgz1slvw\n"
                     },
                     {
-                      "text": "[closed-loop] product approved id=1704a1f1-abdb-4d99-8c1b-83395d24d523 title=E2E 原木收纳盒 my1ppmte91v\n"
+                      "text": "[closed-loop] product approved id=2888d0e0-d34b-440d-a0b9-799181b29fba title=E2E 原木收纳盒 my1sgz1slvw\n"
                     },
                     {
-                      "text": "[closed-loop] product approved id=2fab9522-4686-439c-b1c0-c4bae9539be3 title=E2E 冷萃茶包 my1ppmte91v\n"
+                      "text": "[closed-loop] product approved id=6a01e92a-c1fc-4f3b-ae45-fcbc3dd27153 title=E2E 冷萃茶包 my1sgz1slvw\n"
                     },
                     {
-                      "text": "[closed-loop] recommendation slot id=21055ce4-5f24-4d58-8964-969cdbce8838 key=e2e-picks-my1ppmte91v title=E2E 为你精选 products=b13b358a-f3fb-4434-a9e0-fe7a444509a0,1704a1f1-abdb-4d99-8c1b-83395d24d523,2fab9522-4686-439c-b1c0-c4bae9539be3\n"
+                      "text": "[closed-loop] recommendation slot id=1c95525a-06ca-4060-9485-1ca23764e3f0 key=e2e-picks-my1sgz1slvw title=E2E 为你精选 products=8f1313ec-8f17-4497-9850-37923dafcd9c,2888d0e0-d34b-440d-a0b9-799181b29fba,6a01e92a-c1fc-4f3b-ae45-fcbc3dd27153\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 15-operator-content-recommendations.png\n"
                     },
                     {
-                      "text": "[closed-loop] activity section id=5fd06f46-c184-4a80-b34e-91560405a4b9 title=E2E 冬日暖意节 tag=限时活动 window=1798039440000-1800717840000 products=b13b358a-f3fb-4434-a9e0-fe7a444509a0,1704a1f1-abdb-4d99-8c1b-83395d24d523,2fab9522-4686-439c-b1c0-c4bae9539be3\n"
+                      "text": "[closed-loop] activity section id=7236c03c-b4dd-43f4-89eb-5bc7850dfb11 title=E2E 冬日暖意节 tag=限时活动 window=1798044060000-1800722460000 products=8f1313ec-8f17-4497-9850-37923dafcd9c,2888d0e0-d34b-440d-a0b9-799181b29fba,6a01e92a-c1fc-4f3b-ae45-fcbc3dd27153\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 16-operator-content-activities.png\n"
@@ -246,7 +246,7 @@
                       "text": "[closed-loop] screenshot 17-storefront-register.png\n"
                     },
                     {
-                      "text": "[closed-loop] customer registered email=e2e-customer-my1ppmte91v@foxmall.test userId=334d8285-9bc8-4533-8606-d08e67843115\n"
+                      "text": "[closed-loop] customer registered email=e2e-customer-my1sgz1slvw@foxmall.test userId=9a219a0c-31e0-485e-a3da-87f8f17a8123\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 18-storefront-home.png\n"
@@ -264,7 +264,7 @@
                       "text": "[closed-loop] screenshot 22-storefront-favorites.png\n"
                     },
                     {
-                      "text": "[closed-loop] address created id=d7eec488-b7d0-4bb4-ad5a-0bf304cd253e default=true\n"
+                      "text": "[closed-loop] address created id=664d0ed4-6c3e-4a70-960f-07f3027f9a5d default=true\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 23-storefront-addresses.png\n"
@@ -279,7 +279,7 @@
                       "text": "[closed-loop] screenshot 26-storefront-checkout-success.png\n"
                     },
                     {
-                      "text": "[closed-loop] checkout split: A 19400 B 6400 total 25800; orderA=ORD-1798125899929-abdb8f94 orderB=ORD-1798125899949-ca6af14c\n"
+                      "text": "[closed-loop] checkout split: A 19400 B 6400 total 25800; orderA=ORD-1798130525915-fc721259 orderB=ORD-1798130525897-0c935291\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 27-storefront-cashier.png\n"
@@ -291,13 +291,13 @@
                       "text": "[closed-loop] screenshot 29-storefront-order-fulfilling.png\n"
                     },
                     {
-                      "text": "[closed-loop] first order paid tenant=533ef2f9-8986-4301-81d2-e1ab4f5ab2c8 order=906c5bc1-d8c9-4d2c-9020-fb2a61b3b06a payment=af0e33f2-ae13-4282-bfab-31ac6bc0130e\n"
+                      "text": "[closed-loop] first order paid tenant=70ac5940-52ce-488f-9cdc-fc2615edd570 order=8cfa1538-dbb2-43fb-8451-90b8ea61b398 payment=2492cbee-42e1-464d-8b37-fe1819f1353d\n"
                     },
                     {
-                      "text": "[closed-loop] second order paid tenant=d3e4a4b9-daff-414f-8533-f3ac90fc6945 order=4aae0fcb-b707-4d73-9ab2-56180bb3d577 payment=f0e4a27f-3512-4ef3-9754-9502c0399da8\n"
+                      "text": "[closed-loop] second order paid tenant=da73c343-d222-41db-88f8-c59137ff5472 order=9290a135-6afb-405b-bac4-86fd3aeab37f payment=3b259402-1cc2-46cc-8503-d0ba5abd77af\n"
                     },
                     {
-                      "text": "[closed-loop] checkout split: A 19400 B 6400 total 25800; orderA=906c5bc1-d8c9-4d2c-9020-fb2a61b3b06a paymentA=af0e33f2-ae13-4282-bfab-31ac6bc0130e; orderB=4aae0fcb-b707-4d73-9ab2-56180bb3d577 paymentB=f0e4a27f-3512-4ef3-9754-9502c0399da8; commissionA=970 commissionB=320\n"
+                      "text": "[closed-loop] checkout split: A 19400 B 6400 total 25800; orderA=9290a135-6afb-405b-bac4-86fd3aeab37f paymentA=3b259402-1cc2-46cc-8503-d0ba5abd77af; orderB=8cfa1538-dbb2-43fb-8451-90b8ea61b398 paymentB=2492cbee-42e1-464d-8b37-fe1819f1353d; commissionA=970 commissionB=320\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 30-tenant-orders.png\n"
@@ -306,7 +306,7 @@
                       "text": "[closed-loop] screenshot 31-tenant-order-shipped.png\n"
                     },
                     {
-                      "text": "[closed-loop] a1 shipped carrier=顺丰速运 trackingNo=SFmy1ppmte91vA1\n"
+                      "text": "[closed-loop] a1 shipped carrier=顺丰速运 trackingNo=SFmy1sgz1slvwA1\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 32-storefront-order-shipped.png\n"
@@ -315,7 +315,7 @@
                       "text": "[closed-loop] screenshot 33-storefront-order-completed.png\n"
                     },
                     {
-                      "text": "[closed-loop] a1 completed trackingNo=SFmy1ppmte91vA1\n"
+                      "text": "[closed-loop] a1 completed trackingNo=SFmy1sgz1slvwA1\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 34-storefront-order-reviewed.png\n"
@@ -336,7 +336,7 @@
                       "text": "[closed-loop] screenshot 38-storefront-order-cancelled.png\n"
                     },
                     {
-                      "text": "[closed-loop] unpaid order ORD-1798125906931-47ef07c4 cancelled; A2 reserved=1 available=29 -> reserved=0 available=30\n"
+                      "text": "[closed-loop] unpaid order ORD-1798130532405-feddbfd5 cancelled; A2 reserved=1 available=29 -> reserved=0 available=30\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 39-storefront-refund-requested.png\n"
@@ -345,25 +345,25 @@
                       "text": "[closed-loop] screenshot 40-storefront-refund-requested-full.png\n"
                     },
                     {
-                      "text": "[closed-loop] refund requests created a1=04e5a38a-9ee0-4b1a-8bbe-164266737986 amountCents=3000; b1=38f92bba-17f8-47c4-8a2a-08e7c3aaf22d amountCents=6400\n"
+                      "text": "[closed-loop] refund requests created a1=39552337-7f8f-41fd-8d7b-fcb32f478be5 amountCents=3000; b1=92c91b53-9682-4e86-a60e-09b7cd71f2b8 amountCents=6400\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 41-tenant-refund-rejected.png\n"
                     },
                     {
-                      "text": "[closed-loop] a1 rejected requestId=04e5a38a-9ee0-4b1a-8bbe-164266737986 ledgerTxs=1 ledgerEntries=3 inventory={\"onHand\":19,\"reserved\":0,\"available\":19}\n"
+                      "text": "[closed-loop] a1 rejected requestId=39552337-7f8f-41fd-8d7b-fcb32f478be5 ledgerTxs=1 ledgerEntries=3 inventory={\"onHand\":19,\"reserved\":0,\"available\":19}\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 42-tenant-refund-approved.png\n"
                     },
                     {
-                      "text": "[closed-loop] b1 refund approved refundId=56b71312-48c6-4ef4-b245-a92a6b56d319 amountCents=6400 ledgerTxs=2 ledgerEntries=6 commissionDebit=320 receivableDebit=6080 refundCredit=6400 receivableNet=0 signedTotal=0\n"
+                      "text": "[closed-loop] b1 refund approved refundId=49160404-3ca7-4a28-9c67-146b2053eabe amountCents=6400 ledgerTxs=2 ledgerEntries=6 commissionDebit=320 receivableDebit=6080 refundCredit=6400 receivableNet=0 signedTotal=0\n"
                     },
                     {
                       "text": "[closed-loop] B1 inventory before={\"onHand\":39,\"reserved\":0,\"available\":39} after={\"onHand\":40,\"reserved\":0,\"available\":40}\n"
                     },
                     {
-                      "text": "[closed-loop] phase05 done trackingNo=SFmy1ppmte91vA1 rejectedRequestId=04e5a38a-9ee0-4b1a-8bbe-164266737986 rejectedAmountCents=3000 approvedRefundId=56b71312-48c6-4ef4-b245-a92a6b56d319 approvedAmountCents=6400\n"
+                      "text": "[closed-loop] phase05 done trackingNo=SFmy1sgz1slvwA1 rejectedRequestId=39552337-7f8f-41fd-8d7b-fcb32f478be5 rejectedAmountCents=3000 approvedRefundId=49160404-3ca7-4a28-9c67-146b2053eabe approvedAmountCents=6400\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 43-operator-reconciliation.png\n"
@@ -372,10 +372,10 @@
                       "text": "[closed-loop] reconciliation UI run for 2026-12-24\n"
                     },
                     {
-                      "text": "[closed-loop] reconciliation date=2026-12-24 runA=6d6ec09d-daab-4b22-aded-79bf7e3942c8 nets A=19400/19400/19400 runB=935e0b72-84e1-42c0-a82a-84573a404ece nets B=0/0/0 exceptions=0\n"
+                      "text": "[closed-loop] reconciliation date=2026-12-24 runA=3bb8d91e-d0f9-4082-8303-5931eb47f85d nets A=19400/19400/19400 runB=84a37e7a-2ba4-472f-badd-8d28569d54ff nets B=0/0/0 exceptions=0\n"
                     },
                     {
-                      "text": "[closed-loop] pending settlement A=1e7898af-060d-438a-b17e-11461e35c4ee amount=18430 balanceA={\"receivableCents\":18430,\"balanceCents\":0,\"pendingSettlementCents\":18430,\"pendingWithdrawalCents\":0,\"availableCents\":0} balanceB={\"receivableCents\":0,\"balanceCents\":0,\"pendingSettlementCents\":0,\"pendingWithdrawalCents\":0,\"availableCents\":0}\n"
+                      "text": "[closed-loop] pending settlement A=f7b16edd-54ee-4b76-a1d0-26fdee8aaa06 amount=18430 balanceA={\"receivableCents\":18430,\"balanceCents\":0,\"pendingSettlementCents\":18430,\"pendingWithdrawalCents\":0,\"availableCents\":0} balanceB={\"receivableCents\":0,\"balanceCents\":0,\"pendingSettlementCents\":0,\"pendingWithdrawalCents\":0,\"availableCents\":0}\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 44-operator-settlements.png\n"
@@ -384,7 +384,7 @@
                       "text": "[closed-loop] screenshot 45-operator-settlements-confirmed.png\n"
                     },
                     {
-                      "text": "[closed-loop] settlement confirmed txn=3b9ee9d0-ef81-4b95-a036-ae60294ea16f balanceAfterSettlement=18430 ledger txns=2 entries=5 totals={\"user_payment\":19400,\"platform_commission\":-970,\"merchant_receivable\":0,\"merchant_balance\":-18430,\"merchant_payout\":0,\"refund\":0}\n"
+                      "text": "[closed-loop] settlement confirmed txn=20f1fdf5-12fd-4d34-b83c-7af688d90558 balanceAfterSettlement=18430 ledger txns=2 entries=5 totals={\"user_payment\":19400,\"platform_commission\":-970,\"merchant_receivable\":0,\"merchant_balance\":-18430,\"merchant_payout\":0,\"refund\":0}\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 46-tenant-finance.png\n"
@@ -393,7 +393,7 @@
                       "text": "[closed-loop] screenshot 47-tenant-finance-withdrawals.png\n"
                     },
                     {
-                      "text": "[closed-loop] withdrawals requested paid=9e05b0a8-a226-4b4e-8893-cb3d1b1f87d4 (10000) rejected=37b71fe5-e938-4c0f-aa6a-8f426862d404 (5000) balanceA={\"receivableCents\":0,\"balanceCents\":18430,\"pendingSettlementCents\":0,\"pendingWithdrawalCents\":15000,\"availableCents\":3430}\n"
+                      "text": "[closed-loop] withdrawals requested paid=8e929fc7-fe93-45f1-a772-bd130e44629c (10000) rejected=3f774ee3-e190-4cce-bdc6-117717e449a0 (5000) balanceA={\"receivableCents\":0,\"balanceCents\":18430,\"pendingSettlementCents\":0,\"pendingWithdrawalCents\":15000,\"availableCents\":3430}\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 48-operator-withdrawals.png\n"
@@ -402,13 +402,13 @@
                       "text": "[closed-loop] screenshot 49-operator-withdrawals-paid.png\n"
                     },
                     {
-                      "text": "[closed-loop] withdrawal paid=9e05b0a8-a226-4b4e-8893-cb3d1b1f87d4 payoutRef=MOCK-PAYOUT-9e05b0a8-a226-4b4e-8893-cb3d1b1f87d4 txn=3b70dc38-2a32-48b8-8898-1be1fd7d82e0 balanceAfterPayout=8430 ledger txns=3 entries=7 totals={\"user_payment\":19400,\"platform_commission\":-970,\"merchant_receivable\":0,\"merchant_balance\":-8430,\"merchant_payout\":-10000,\"refund\":0}\n"
+                      "text": "[closed-loop] withdrawal paid=8e929fc7-fe93-45f1-a772-bd130e44629c payoutRef=MOCK-PAYOUT-8e929fc7-fe93-45f1-a772-bd130e44629c txn=92f9483d-e9cc-472f-af3e-c836de4fd5d5 balanceAfterPayout=8430 ledger txns=3 entries=7 totals={\"user_payment\":19400,\"platform_commission\":-970,\"merchant_receivable\":0,\"merchant_balance\":-8430,\"merchant_payout\":-10000,\"refund\":0}\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 50-operator-withdrawals-rejected.png\n"
                     },
                     {
-                      "text": "[closed-loop] withdrawal rejected=37b71fe5-e938-4c0f-aa6a-8f426862d404 balanceAfterReject={\"receivableCents\":0,\"balanceCents\":8430,\"pendingSettlementCents\":0,\"pendingWithdrawalCents\":0,\"availableCents\":8430} balanceB={\"receivableCents\":0,\"balanceCents\":0,\"pendingSettlementCents\":0,\"pendingWithdrawalCents\":0,\"availableCents\":0} ledger txns=3 entries=7 totals={\"user_payment\":19400,\"platform_commission\":-970,\"merchant_receivable\":0,\"merchant_balance\":-8430,\"merchant_payout\":-10000,\"refund\":0}\n"
+                      "text": "[closed-loop] withdrawal rejected=3f774ee3-e190-4cce-bdc6-117717e449a0 balanceAfterReject={\"receivableCents\":0,\"balanceCents\":8430,\"pendingSettlementCents\":0,\"pendingWithdrawalCents\":0,\"availableCents\":8430} balanceB={\"receivableCents\":0,\"balanceCents\":0,\"pendingSettlementCents\":0,\"pendingWithdrawalCents\":0,\"availableCents\":0} ledger txns=3 entries=7 totals={\"user_payment\":19400,\"platform_commission\":-970,\"merchant_receivable\":0,\"merchant_balance\":-8430,\"merchant_payout\":-10000,\"refund\":0}\n"
                     },
                     {
                       "text": "[closed-loop] screenshot 51-operator-reconciliation-final.png\n"
@@ -444,10 +444,10 @@
                       "text": "[closed-loop] merchant isolation: products=15 orders=2 cross-tenant reads denied\n"
                     },
                     {
-                      "text": "[closed-loop] final summary: suffix=my1ppmte91v merchants A=533ef2f9-8986-4301-81d2-e1ab4f5ab2c8 B=d3e4a4b9-daff-414f-8533-f3ac90fc6945; orders a1=906c5bc1-d8c9-4d2c-9020-fb2a61b3b06a b1=4aae0fcb-b707-4d73-9ab2-56180bb3d577 unpaid=4a440c1f-631f-4137-80b1-42717e9ea37e; refunds approved=56b71312-48c6-4ef4-b245-a92a6b56d319 rejected=04e5a38a-9ee0-4b1a-8bbe-164266737986; reconciliation date=2026-12-24 A=6d6ec09d-daab-4b22-aded-79bf7e3942c8 B=935e0b72-84e1-42c0-a82a-84573a404ece; settlement A=1e7898af-060d-438a-b17e-11461e35c4ee; withdrawals paid=9e05b0a8-a226-4b4e-8893-cb3d1b1f87d4 (10000) rejected=37b71fe5-e938-4c0f-aa6a-8f426862d404 (5000); balanceAfterSettlement=18430 balanceAfterPayout=8430; export orders=2 ledgerTxns=3 entries=7\n"
+                      "text": "[closed-loop] final summary: suffix=my1sgz1slvw merchants A=da73c343-d222-41db-88f8-c59137ff5472 B=70ac5940-52ce-488f-9cdc-fc2615edd570; orders a1=9290a135-6afb-405b-bac4-86fd3aeab37f b1=8cfa1538-dbb2-43fb-8451-90b8ea61b398 unpaid=b1c46ca5-3462-496f-9e83-8bcd0da38854; refunds approved=49160404-3ca7-4a28-9c67-146b2053eabe rejected=39552337-7f8f-41fd-8d7b-fcb32f478be5; reconciliation date=2026-12-24 A=3bb8d91e-d0f9-4082-8303-5931eb47f85d B=84a37e7a-2ba4-472f-badd-8d28569d54ff; settlement A=f7b16edd-54ee-4b76-a1d0-26fdee8aaa06; withdrawals paid=8e929fc7-fe93-45f1-a772-bd130e44629c (10000) rejected=3f774ee3-e190-4cce-bdc6-117717e449a0 (5000); balanceAfterSettlement=18430 balanceAfterPayout=8430; export orders=2 ledgerTxns=3 entries=7\n"
                     },
                     {
-                      "text": "[closed-loop] run finished suffix=my1ppmte91v\n"
+                      "text": "[closed-loop] run finished suffix=my1sgz1slvw\n"
                     }
                   ],
                   "stderr": [],
@@ -455,246 +455,246 @@
                   "steps": [
                     {
                       "title": "商户端登录封面与 W3 封面无文本 SVG 校验",
-                      "duration": 1674
+                      "duration": 1544
                     },
                     {
                       "title": "商户端提交商户 A 入驻申请",
-                      "duration": 951
+                      "duration": 735
                     },
                     {
                       "title": "运营端登录封面与平台管理员登录",
-                      "duration": 1096
+                      "duration": 947
                     },
                     {
                       "title": "运营端审核通过商户 A 入驻申请",
-                      "duration": 427
+                      "duration": 356
                     },
                     {
                       "title": "校验审核结果、租户激活与商户 A 管理员会话",
-                      "duration": 38
+                      "duration": 28
                     },
                     {
                       "title": "商户 A 管理员通过商户端 UI 登录进入商品与库存页",
-                      "duration": 666
+                      "duration": 573
                     },
                     {
                       "title": "运营端类目管理：新增一级类目与二级类目",
-                      "duration": 1779
+                      "duration": 1575
                     },
                     {
                       "title": "运营端内容管理：新增首页 Banner",
-                      "duration": 1434
+                      "duration": 1209
                     },
                     {
                       "title": "运营端商户与配置页核对（不修改默认配置）",
-                      "duration": 632
+                      "duration": 502
                     },
                     {
                       "title": "商户 A 保存店铺资料",
-                      "duration": 671
+                      "duration": 674
                     },
                     {
                       "title": "商户 A 通过商品页创建仓库",
-                      "duration": 1816
+                      "duration": 1567
                     },
                     {
                       "title": "商户 A 创建商品 A1、SKU 并入库送审",
-                      "duration": 2211
+                      "duration": 1854
                     },
                     {
                       "title": "商户 A 创建商品 A2、SKU 并入库送审",
-                      "duration": 3429
+                      "duration": 1835
                     },
                     {
                       "title": "商户 B 通过入驻页提交申请",
-                      "duration": 1625
+                      "duration": 797
                     },
                     {
                       "title": "运营端审核入驻申请并激活商户 B",
-                      "duration": 1127
+                      "duration": 671
                     },
                     {
                       "title": "切换商户端会话到商户 B",
-                      "duration": 1196
+                      "duration": 673
                     },
                     {
                       "title": "商户 B 创建仓库、商品 B1 并入库送审",
-                      "duration": 2983
+                      "duration": 3047
                     },
                     {
                       "title": "运营端审核通过 A1、A2、B1",
-                      "duration": 1042
+                      "duration": 838
                     },
                     {
                       "title": "运营端配置推荐位",
-                      "duration": 1394
+                      "duration": 1237
                     },
                     {
                       "title": "运营端配置活动专区",
-                      "duration": 993
+                      "duration": 848
                     },
                     {
                       "title": "消费者通过商城 UI 注册并登录",
-                      "duration": 1513
+                      "duration": 949
                     },
                     {
                       "title": "商城首页展示轮播、类目、推荐位与活动并核对后端",
-                      "duration": 1167
+                      "duration": 605
                     },
                     {
                       "title": "关键词搜索商品",
-                      "duration": 820
+                      "duration": 528
                     },
                     {
                       "title": "按分类筛选商品",
-                      "duration": 520
+                      "duration": 300
                     },
                     {
                       "title": "按价格区间筛选商品",
-                      "duration": 568
+                      "duration": 375
                     },
                     {
                       "title": "按价格排序商品",
-                      "duration": 447
+                      "duration": 321
                     },
                     {
                       "title": "创建分页测试商品并验证分页",
-                      "duration": 1931
+                      "duration": 1320
                     },
                     {
                       "title": "商品详情收藏并加入购物车",
-                      "duration": 839
+                      "duration": 690
                     },
                     {
                       "title": "收藏页展示已收藏商品",
-                      "duration": 349
+                      "duration": 342
                     },
                     {
                       "title": "地址簿新增默认收货地址",
-                      "duration": 915
+                      "duration": 633
                     },
                     {
                       "title": "第二家商户商品详情加入购物车",
-                      "duration": 394
+                      "duration": 369
                     },
                     {
                       "title": "购物车按商户分组并分别选择 WELCOME 优惠券",
-                      "duration": 584
+                      "duration": 529
                     },
                     {
                       "title": "结算页按商户拆单并提交订单",
-                      "duration": 704
+                      "duration": 656
                     },
                     {
                       "title": "支付第一笔订单并确认进入待发货",
-                      "duration": 996
+                      "duration": 1074
                     },
                     {
                       "title": "从订单列表支付第二笔订单并确认进入待发货",
-                      "duration": 923
+                      "duration": 869
                     },
                     {
                       "title": "核对两笔订单支付金额与平台佣金",
-                      "duration": 64
+                      "duration": 27
                     },
                     {
                       "title": "商户 A 发货订单 a1",
-                      "duration": 1995
+                      "duration": 1812
                     },
                     {
                       "title": "消费者查看物流并确认收货",
-                      "duration": 578
+                      "duration": 532
                     },
                     {
                       "title": "消费者评价订单商品",
-                      "duration": 1231
+                      "duration": 1092
                     },
                     {
                       "title": "未支付订单取消并释放库存",
-                      "duration": 1729
+                      "duration": 1548
                     },
                     {
                       "title": "消费者申请部分与全额退款",
-                      "duration": 2016
+                      "duration": 1903
                     },
                     {
                       "title": "商户 A 拒绝 a1 退款申请",
-                      "duration": 1416
+                      "duration": 1316
                     },
                     {
                       "title": "商户 B 同意 b1 全额退款",
-                      "duration": 1585
+                      "duration": 1603
                     },
                     {
                       "title": "operator reconciliation UI run",
-                      "duration": 1219
+                      "duration": 1042
                     },
                     {
                       "title": "reconciliation API matches three-way nets",
-                      "duration": 38
+                      "duration": 32
                     },
                     {
                       "title": "pending settlement generated for merchant A only",
-                      "duration": 41
+                      "duration": 36
                     },
                     {
                       "title": "operator confirms settlement for merchant A",
-                      "duration": 1033
+                      "duration": 953
                     },
                     {
                       "title": "settlement confirmation reflected in API, balance and ledger",
-                      "duration": 63
+                      "duration": 49
                     },
                     {
                       "title": "merchant A finance page shows balance and confirmed settlement",
-                      "duration": 1126
+                      "duration": 969
                     },
                     {
                       "title": "merchant A requests withdrawals via UI",
-                      "duration": 517
+                      "duration": 603
                     },
                     {
                       "title": "operator approves 100.00 yuan withdrawal",
-                      "duration": 978
+                      "duration": 953
                     },
                     {
                       "title": "withdrawal payout reflected in API, balance and ledger",
-                      "duration": 67
+                      "duration": 49
                     },
                     {
                       "title": "operator rejects 50.00 yuan withdrawal",
-                      "duration": 519
+                      "duration": 498
                     },
                     {
                       "title": "withdrawal rejection leaves no ledger impact and balances unchanged",
-                      "duration": 65
+                      "duration": 52
                     },
                     {
                       "title": "reconciliation final view and export download",
-                      "duration": 1992
+                      "duration": 1242
                     },
                     {
                       "title": "storefront UI displays platform content",
-                      "duration": 3796
+                      "duration": 2423
                     },
                     {
                       "title": "storefront public API payloads and visibility",
-                      "duration": 70
+                      "duration": 47
                     },
                     {
                       "title": "API permission and RBAC smoke",
-                      "duration": 115
+                      "duration": 90
                     },
                     {
                       "title": "fresh browser context permission isolation",
-                      "duration": 3010
+                      "duration": 2824
                     },
                     {
                       "title": "merchant isolation list and order access",
-                      "duration": 50
+                      "duration": 45
                     }
                   ],
-                  "startTime": "2026-12-24T15:24:21.664Z",
+                  "startTime": "2026-12-24T16:41:36.538Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -712,8 +712,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-24T15:24:21.104Z",
-    "duration": 67385.44399999999,
+    "startTime": "2026-12-24T16:41:36.081Z",
+    "duration": 84720.65699999999,
     "expected": 1,
     "skipped": 0,
     "unexpected": 0,

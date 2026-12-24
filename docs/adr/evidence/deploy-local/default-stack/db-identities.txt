@@ -1,0 +1,12 @@
+                  id                  |              tenant_id               |               username                |                 email                 |        roles         | hash_prefix  
+--------------------------------------+--------------------------------------+---------------------------------------+---------------------------------------+----------------------+--------------
+ 470ddd4d-7c37-4a29-97ed-8a80127f9025 | 66d03298-4c5b-42b5-b7fe-504394191cef | e2e-admin-my1dqp4tmv4@foxmall.test    | e2e-admin-my1dqp4tmv4@foxmall.test    | ["merchant_admin"]   | 9670447c55b1
+ 6086aaba-92bd-4c8d-ac1d-8e7d0355e164 | 748e4bba-f8fe-43de-b93b-b918ca8f49ab | e2e-customer-my1dr9b72@foxmall.test   | e2e-customer-my1dr9b72@foxmall.test   | ["customer"]         | 915170ccfc2a
+ 87b87084-04a1-47b4-beaa-da0ea7ddce7f | 66d03298-4c5b-42b5-b7fe-504394191cef | e2e-customer-my1dqp4tmv4@foxmall.test | e2e-customer-my1dqp4tmv4@foxmall.test | ["customer"]         | 915170ccfc2a
+ e4f6a7b1-098d-452f-ba92-ca48b614d981 | 748e4bba-f8fe-43de-b93b-b918ca8f49ab | e2e-admin-my1dr9b72@foxmall.test      | e2e-admin-my1dr9b72@foxmall.test      | ["merchant_admin"]   | 9670447c55b1
+ idp-platform-admin                   | platform                             | admin@fox.dev                         | admin@fox.dev                         | ["platform_admin"]   | 3f21a8490cef
+ idp-platform-support                 | platform                             | platform-support@foxmall.test         | platform-support@foxmall.test         | ["platform_support"] | 3f21a8490cef
+ idp-test-customer                    | platform                             | 13800000000                           | 13800000000@foxmall.test              | ["customer"]         | 3f21a8490cef
+ idp-test-merchant-admin              | tenant-test-merchant                 | 13900000000                           | 13900000000@foxmall.test              | ["merchant_admin"]   | 3f21a8490cef
+(8 rows)
+

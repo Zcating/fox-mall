@@ -12,13 +12,23 @@ export const urls = {
 export const evidenceDir = path.resolve("docs/adr/evidence/closed-loop")
 
 export const platformAdminCredentials = {
-  username: "platform-admin@foxmall.test",
-  password: "platform-admin-pass"
+  username: "admin@fox.dev",
+  password: "Abcd1234"
 } as const
 
 export const platformSupportCredentials = {
   username: "platform-support@foxmall.test",
-  password: "platform-support-pass"
+  password: "Abcd1234"
+} as const
+
+export const testCustomerCredentials = {
+  username: "13800000000",
+  password: "Abcd1234"
+} as const
+
+export const testMerchantAdminCredentials = {
+  username: "13900000000",
+  password: "Abcd1234"
 } as const
 
 export const ensureDir = (dir: string): void => {

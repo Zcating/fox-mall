@@ -1,0 +1,6 @@
+          id          |     slug      |       name        |   kind   | status 
+----------------------+---------------+-------------------+----------+--------
+ platform             | platform      | fox-mall Platform | platform | active
+ tenant-test-merchant | test-merchant | 测试商户          | merchant | active
+(2 rows)
+

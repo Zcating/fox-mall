@@ -1,0 +1,5 @@
+      tenant_id       |     license_no     | license_type |  status  |       note       
+----------------------+--------------------+--------------+----------+------------------
+ tenant-test-merchant | TEST-LIC-2026-0001 | business     | verified | 预置测试商户资质
+(1 row)
+

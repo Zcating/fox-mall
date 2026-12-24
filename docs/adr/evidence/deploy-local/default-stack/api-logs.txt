@@ -1,51 +1,106 @@
-api-1  | [16:08:56.549] INFO (#2): applied migrations: 1
-api-1  | [16:08:56.848] INFO (#2): seed: platform tenant + admin + support + 4 settings ready (migrations applied: 0)
-api-1  | [16:08:57.227] INFO (#2): applied migrations: 0
-api-1  | [16:08:57.277] INFO (#60): Listening on http://0.0.0.0:8080
-api-1  | [16:08:57.277] INFO (#80): fox-mall HTTP server listening on http://0.0.0.0:8080
-api-1  | [16:08:57.278] INFO (#55): outbox relay started
-api-1  | [16:09:01.114] INFO (#88) http.span=3ms: Sent HTTP response {
+api-1  | [16:53:33.788] INFO (#2): applied migrations: 0
+api-1  | [16:53:34.090] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)
+api-1  | [16:53:34.425] INFO (#2): applied migrations: 0
+api-1  | [16:53:34.474] INFO (#60): Listening on http://0.0.0.0:8080
+api-1  | [16:53:34.474] INFO (#80): fox-mall HTTP server listening on http://0.0.0.0:8080
+api-1  | [16:53:34.475] INFO (#55): outbox relay started
+api-1  | [16:53:38.555] INFO (#88) http.span=3ms: Sent HTTP response {
 api-1  |   "http.method": "GET",
 api-1  |   "http.url": "/health/ready",
 api-1  |   "http.status": 200,
 api-1  | }
-api-1  | [16:09:04.151] INFO (#89) http.span=0ms: Sent HTTP response {
+api-1  | [16:53:41.591] INFO (#89) http.span=0ms: Sent HTTP response {
 api-1  |   "http.method": "GET",
 api-1  |   "http.url": "/health/ready",
 api-1  |   "http.status": 200,
 api-1  | }
-api-1  | [16:09:07.187] INFO (#90) http.span=0ms: Sent HTTP response {
+api-1  | [16:53:44.627] INFO (#90) http.span=1ms: Sent HTTP response {
 api-1  |   "http.method": "GET",
 api-1  |   "http.url": "/health/ready",
 api-1  |   "http.status": 200,
 api-1  | }
-api-1  | [16:09:07.500] INFO (#91) http.span=1ms: Sent HTTP response {
+api-1  | [16:53:44.910] INFO (#91) http.span=1ms: Sent HTTP response {
 api-1  |   "http.method": "GET",
 api-1  |   "http.url": "/health/ready",
 api-1  |   "http.status": 200,
 api-1  | }
-api-1  | [16:09:10.227] INFO (#92) http.span=0ms: Sent HTTP response {
+api-1  | [16:53:45.143] INFO (#92) http.span=1ms: Sent HTTP response {
 api-1  |   "http.method": "GET",
 api-1  |   "http.url": "/health/ready",
 api-1  |   "http.status": 200,
 api-1  | }
-api-1  | [16:09:13.264] INFO (#93) http.span=1ms: Sent HTTP response {
+api-1  | [16:53:45.149] INFO (#93) http.span=1ms: Sent HTTP response {
 api-1  |   "http.method": "GET",
 api-1  |   "http.url": "/health/ready",
 api-1  |   "http.status": 200,
 api-1  | }
-api-1  | [16:09:16.305] INFO (#94) http.span=1ms: Sent HTTP response {
-api-1  |   "http.method": "GET",
-api-1  |   "http.url": "/health/ready",
+api-1  | [16:53:45.157] INFO (#94) http.span=7ms: Sent HTTP response {
+api-1  |   "http.method": "POST",
+api-1  |   "http.url": "/auth/login",
 api-1  |   "http.status": 200,
 api-1  | }
-api-1  | [16:09:19.343] INFO (#95) http.span=1ms: Sent HTTP response {
+api-1  | [16:53:45.162] INFO (#102) http.span=3ms: Sent HTTP response {
 api-1  |   "http.method": "GET",
-api-1  |   "http.url": "/health/ready",
+api-1  |   "http.url": "/auth/me",
 api-1  |   "http.status": 200,
 api-1  | }
-api-1  | [16:09:22.380] INFO (#96) http.span=1ms: Sent HTTP response {
+api-1  | [16:53:45.167] INFO (#103) http.span=3ms: Sent HTTP response {
+api-1  |   "http.method": "POST",
+api-1  |   "http.url": "/auth/login",
+api-1  |   "http.status": 401,
+api-1  | }
+api-1  | [16:53:45.170] INFO (#108) http.span=2ms: Sent HTTP response {
+api-1  |   "http.method": "POST",
+api-1  |   "http.url": "/auth/login",
+api-1  |   "http.status": 401,
+api-1  | }
+api-1  | [16:53:45.173] INFO (#113) http.span=2ms: Sent HTTP response {
+api-1  |   "http.method": "POST",
+api-1  |   "http.url": "/auth/login",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.177] INFO (#118) http.span=2ms: Sent HTTP response {
+api-1  |   "http.method": "POST",
+api-1  |   "http.url": "/storefront/auth/login",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.185] INFO (#123) http.span=5ms: Sent HTTP response {
 api-1  |   "http.method": "GET",
-api-1  |   "http.url": "/health/ready",
+api-1  |   "http.url": "/storefront/addresses",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.192] INFO (#124) http.span=6ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/storefront/cart",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.203] INFO (#125) http.span=10ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/storefront/orders",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.206] INFO (#126) http.span=2ms: Sent HTTP response {
+api-1  |   "http.method": "POST",
+api-1  |   "http.url": "/auth/login",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.213] INFO (#131) http.span=6ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/merchant/products",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.220] INFO (#132) http.span=6ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/merchant/orders",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.226] INFO (#137) http.span=4ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/merchant/shop-profile",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:53:45.234] INFO (#138) http.span=7ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/merchant/finance/balance",
 api-1  |   "http.status": 200,
 api-1  | }

@@ -1,0 +1,37 @@
+[deploy:stop] Docker version 29.1.2, build 890dcca
+[deploy:stop] Docker Compose version v2.40.3-desktop.1
+[deploy:stop] Compose 项目: fox-mall
+[deploy:stop] 执行: docker compose -p fox-mall down
+[deploy:stop] 正在停止并移除容器（保留数据卷）...
+
+============================================================
+ fox-mall 本地 Docker Compose 栈已停止
+============================================================
+ Compose 项目: fox-mall
+ 容器与网络已停止并移除，数据卷 fox-mall_foxmall_pgdata 已保留（未删除）。
+ 重新启动（数据保留）: bun run deploy:local
+============================================================
+
+$ bun run scripts/deploy-local-stop.ts
+ Container fox-mall-web-storefront-1  Stopping
+ Container fox-mall-web-tenant-1  Stopping
+ Container fox-mall-web-operator-1  Stopping
+ Container fox-mall-web-storefront-1  Stopped
+ Container fox-mall-web-storefront-1  Removing
+ Container fox-mall-web-storefront-1  Removed
+ Container fox-mall-web-operator-1  Stopped
+ Container fox-mall-web-operator-1  Removing
+ Container fox-mall-web-operator-1  Removed
+ Container fox-mall-web-tenant-1  Stopped
+ Container fox-mall-web-tenant-1  Removing
+ Container fox-mall-web-tenant-1  Removed
+ Container fox-mall-api-1  Stopping
+ Container fox-mall-api-1  Stopped
+ Container fox-mall-api-1  Removing
+ Container fox-mall-api-1  Removed
+ Container fox-mall-postgres-1  Stopping
+ Container fox-mall-postgres-1  Stopped
+ Container fox-mall-postgres-1  Removing
+ Container fox-mall-postgres-1  Removed
+ Network fox-mall_default  Removing
+ Network fox-mall_default  Removed

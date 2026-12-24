@@ -1,0 +1,8 @@
+           id            |      tenant_id       |           username            |             email             |        roles         
+-------------------------+----------------------+-------------------------------+-------------------------------+----------------------
+ idp-platform-admin      | platform             | admin@fox.dev                 | admin@fox.dev                 | ["platform_admin"]
+ idp-platform-support    | platform             | platform-support@foxmall.test | platform-support@foxmall.test | ["platform_support"]
+ idp-test-customer       | platform             | 13800000000                   | 13800000000@foxmall.test      | ["customer"]
+ idp-test-merchant-admin | tenant-test-merchant | 13900000000                   | 13900000000@foxmall.test      | ["merchant_admin"]
+(4 rows)
+

@@ -381,7 +381,7 @@ const main = async (): Promise<void> => {
     await step(1, "Platform admin login", async () => {
       const res = expectOk(
         await api(baseUrl, "POST", "/auth/login", {
-          body: { username: "platform-admin@foxmall.test", password: "platform-admin-pass" }
+          body: { username: "admin@fox.dev", password: "Abcd1234" }
         }),
         "platform login"
       )

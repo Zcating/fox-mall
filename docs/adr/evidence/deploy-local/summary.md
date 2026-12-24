@@ -1,60 +1,63 @@
-# W7 验证摘要：`bun run deploy:local`（compose + Postgres/RLS）
+# W7/W8 验证摘要：`bun run deploy:local`（compose + Postgres/RLS）
 
-结论：`compose.yaml` 与 `deploy/Dockerfile.*` 已更新到 W4–W6 代码（含 `packages/web-storefront` 与 `web-storefront` 服务），新增根命令 `bun run deploy:local` / `bun run deploy:local:stop`。在隔离空卷项目与默认项目既有卷上均验证通过：镜像构建、Postgres 空卷迁移（含 `0003_closed_loop`）与幂等 seed、`/health/ready`、三端首页与 nginx `/api`、三端登录/注册/入驻/商户审核流程、停止保留卷、重启保留数据；默认卷 `fox-mall_foxmall_pgdata` 未删除；隔离测试项目已清理。`bun run ci`、`verify:openapi` 通过，`docs/openapi.json` 未变化；`bun run dev` 与 `bun run e2e:blackbox` 相关文件未改动（本轮未重跑，原因见下）。
+结论：
+
+- W7（2026-12-24）：`compose.yaml` 与 `deploy/Dockerfile.*` 纳入 `web-storefront`，新增 `bun run deploy:local` / `bun run deploy:local:stop`；隔离空卷项目与默认项目既有卷均验证通过（构建、迁移、幂等 seed、`/health/ready`、三端首页与 nginx `/api`、登录/注册/入驻/审核、停止保留卷；隔离项目已清理；默认卷 `fox-mall_foxmall_pgdata` 未删除）。
+- W8（2026-12-25）：预置账号改为 `admin@fox.dev` / `Abcd1234`（平台管理员）、`platform-support@foxmall.test` / `Abcd1234`（平台客服）、`13800000000` / `Abcd1234`（商城测试消费者）、`13900000000` / `Abcd1234`（商户端测试商户管理员，商户 `test-merchant`）；旧 `platform-admin@foxmall.test` / `platform-admin-pass` / `platform-support-pass` 失效。seed 预置记录改为按固定 id 幂等 upsert；`compose.yaml` 结构未变。在隔离空卷与默认项目既有旧卷上重新运行 `bun run deploy:local` 均通过：api 入口 `migrate → seed` 自动升级账号、写入测试商户/资质/店铺资料，旧卷其它数据保留；三端经 nginx `/api` 登录、角色/租户与需登录接口全部通过（23/23 PASS），旧凭据 401；隔离项目已清理、默认栈已停止且保留既有卷。W7 原始输出移入 `empty-volume-w7/` / `default-stack-w7/` 并标注历史归档（含旧凭据，非当前账号）。
 
 ## 1. 环境与变更范围
 
-- 环境：Windows + Git Bash，Bun `1.4.5`，Node `26.15.1`，Docker `29.1.2`，Docker Compose `v2.40.3-desktop.1`。
-- 代码：`compose.yaml`（新增 `web-storefront`，`api` 显式 `DB_DRIVER: postgres`，保留 `postgres:16.13-alpine`、卷 `foxmall_pgdata`、项目名 `fox-mall`、127.0.0.1 端口）、`deploy/Dockerfile.api`（补 `packages/web-storefront/package.json`）、`deploy/Dockerfile.web`（补 `packages/web-storefront` 源码与 `package.json`，并复制 `tsconfig.base.json` 供 Vite 构建读取，消除容器内 tsconfig 缺失警告）、`.env.example`（新增 `FOX_STOREFRONT_PORT=8013`）、`package.json`（`deploy:local` / `deploy:local:stop`）、`scripts/deploy-local.ts` / `scripts/deploy-local-stop.ts` / `scripts/deploy-compose.ts`。
-- `docker compose config -q` 退出码 0；`--services` 输出：`postgres`、`api`、`web-tenant`、`web-operator`、`web-storefront`；配置摘要见 `compose-config.txt`。
-- nginx 配置 `deploy/nginx/default.conf` 未改动（`/api/` 反代、SPA fallback、`/healthz` 三端复用）。
+- 环境：Windows，Bun `1.4.5`，Node `26.15.1`，Docker `29.1.2`，Docker Compose `v2.40.3-desktop.1`。
+- W7 代码：`compose.yaml`（新增 `web-storefront`，`api` 显式 `DB_DRIVER: postgres`，保留 `postgres:16.13-alpine`、卷 `foxmall_pgdata`、项目名 `fox-mall`、127.0.0.1 端口）、`deploy/Dockerfile.api`、`deploy/Dockerfile.web`、`.env.example`、`package.json`、`scripts/deploy-local.ts` / `deploy-local-stop.ts` / `deploy-compose.ts`。
+- W8 变更：`packages/effect-ts/scripts/seed.ts`（固定 id upsert、4 账号 + `tenant-test-merchant`/`test-merchant` 资质 verified/`shop_profiles`）、登录 UI 提示/placeholder、scripts/e2e/accepted 凭据、文档与证据；未修改 `compose.yaml` 结构、后端业务 API/OpenAPI。
+- `docker compose config -q` 退出码 0；`--services`：`postgres`、`api`、`web-tenant`、`web-operator`、`web-storefront`；nginx 配置 `deploy/nginx/default.conf` 未变。
 
-## 2. 空卷隔离验证（项目 `fox-mall-deploytest`）
+## 2. W8 重跑：隔离空卷（项目 `fox-mall-deploytest`）
 
-隔离项目与独立卷 `fox-mall-deploytest_foxmall_pgdata`，高位端口 `18000/18010/18011/18012/18013`；日志位于 `empty-volume/`。
-
-| 步骤 | 结果 | 证据 |
-|---|---|---|
-| 空卷 `bun run deploy:local` | 退出码 0；构建 `api` + `web-tenant` + `web-operator` + `web-storefront` 镜像；5 个容器全部 healthy；打印横幅 | `empty-volume/deploy.log`、`docker-ps.txt` |
-| 空卷迁移与 seed | api 日志：`applied migrations: 3`（`baseline`、`phase1_schema`、`closed_loop`）、`seed: platform tenant + admin + support + 4 settings ready`、`outbox relay started` | `empty-volume/api-logs.txt`、`migrate-seed-idempotent.txt` |
-| 幂等 seed / migrate | 重复执行 `seed.ts` 退出码 0（`migrations applied: 0`）；重复 `migrate.ts` 退出码 0（`applied migrations: 0`）；迁移表 1/2/3，RLS 表 37 张 | `empty-volume/migrate-seed-idempotent.txt` |
-| `/health/ready` 与三端 | 直连 API `200 {"status":"ready","database":true}`；运营端/商户端/商城首页均 HTTP 200；三端 `/healthz` 200；三端 `/api/health/ready` 200（nginx 反代） | `empty-volume/http-checks.txt`、`curl.txt` |
-| 三端可登录/访问（经 nginx `/api`） | HTTP 断言 24/24 PASS：运营端 `platform-admin@foxmall.test` 登录 200 + `/auth/me`（`platform_admin`）；商城 `/register` 注册消费者 200 + 登录 + `/auth/me`（`customer`）+ 地址簿 200；商城 `/api/storefront/home` 与 `/api/storefront/products` 200；商户端 `/apply` 公开 `POST /api/onboarding/applications` 200；运营端审核通过 200（application `approved`、tenant `active`）；商户管理员登录 200 + `/auth/me`（`merchant_admin`）+ `/api/merchant/products` 200；`/apply`、`/register`、`/products`、`/login` SPA 路由 200 | `empty-volume/http-checks.txt`、`http-checks.json`、`curl.txt` |
-| `deploy:local:stop` | 退出码 0；容器与网络停止并移除；卷 `fox-mall-deploytest_foxmall_pgdata` 保留；停止后无容器、卷仍在 | `empty-volume/stop.log`、`after-stop.txt` |
-| 停止后重新 `deploy:local` | 退出码 0；复用既有卷；api 日志 `applied migrations: 0` 与 seed 幂等；数据仍在：消费者/商户仍可登录、已通过入驻申请仍存在（3/3 PASS）；DB 迁移 1/2/3、users=4、RLS 表 37 | `empty-volume/redeploy.log`、`api-logs-after-restart.txt`、`post-restart-checks.txt`、`post-restart-db.txt` |
-| 清理隔离项目 | `docker compose -p fox-mall-deploytest down -v` 退出码 0；无 `fox-mall-deploytest` 容器/卷/网络残留；`fox-mall_foxmall_pgdata` 仍在 | `empty-volume/cleanup.txt` |
-
-## 3. 默认项目验证（项目 `fox-mall`，既有卷 `fox-mall_foxmall_pgdata`）
-
-验证时宿主默认端口 `8010–8013` 被主仓已有的 `bun run dev` 演示栈占用（非本次任务启动，未停止、未干扰）；按协调器指示以高位端口 env 覆盖运行默认项目，项目名与卷保持默认，既有卷未被删除；日志位于 `default-stack/`。
+独立项目与卷 `fox-mall-deploytest_foxmall_pgdata`，高位端口 `18000/18010–18013`；日志位于 `empty-volume/`。
 
 | 步骤 | 结果 | 证据 |
 |---|---|---|
-| 验证前状态 | 无 `fox-mall` 容器；既有卷 `fox-mall_foxmall_pgdata` 存在（创建于 `2026-12-24T09:35:25Z`，W3 旧数据） | `default-stack/precheck.txt` |
-| 默认项目 `bun run deploy:local`（`FOX_*_PORT=18000/18010–18013`，未设 `FOX_COMPOSE_PROJECT`） | 退出码 0；打印横幅（项目 `fox-mall`、数据卷 `fox-mall_foxmall_pgdata`、`bun run deploy:local:stop` 提示）；5 个容器全部 healthy | `default-stack/deploy.log`、`docker-ps.txt` |
-| 旧卷迁移与 seed | api 日志：`applied migrations: 1`（在既有 W3 卷上应用 `0003_closed_loop`）、`seed: platform tenant + admin + support + 4 settings ready`、`outbox relay started`；迁移表 1/2/3；RLS 表 37 张；旧数据保留（tenants=3、users=6、identities=6、settings=4） | `default-stack/api-logs.txt`、`db-state.txt` |
-| 三端与 API 冒烟（curl） | API `/health/ready` 200 `{"status":"ready","database":true}`；运营端/商户端/商城首页均 200；商城 `/api/health/ready` 200；商城 `/api/storefront/home` 200；`/api/storefront/products?limit=5` 200 且返回旧卷既有商品数据；运营端 `/api/auth/login`（平台管理员）200；`/apply`、`/register`、`/products`、`/login` 200 | `default-stack/curl.txt` |
-| `deploy:local:stop` | 退出码 0；`fox-mall` 容器与网络移除；卷 `fox-mall_foxmall_pgdata` 保留；高位端口释放；主仓 dev 栈仍监听 `8010–8013`（未受影响） | `default-stack/stop.log`、`after-stop.txt` |
+| 空卷 `bun run deploy:local` | 退出码 0；构建镜像、5 个容器 healthy、横幅显示 W8 新账号 | `empty-volume/deploy.log`、`docker-ps.txt` |
+| 空卷迁移与 seed | api 日志：`applied migrations: 3`、`seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)`、`outbox relay started` | `empty-volume/api-logs.txt` |
+| 幂等 migrate / seed | 容器内重复 `migrate.ts` / `scripts/seed.ts` 均退出码 0（`applied migrations: 0`、`migrations applied: 0`） | `empty-volume/migrate-seed-idempotent.txt` |
+| 账号与接口断言（经 nginx `/api`） | `verify-compose-accounts.mjs` 23/23 PASS：`/health/ready`、三端首页、运营端 `admin@fox.dev`/`Abcd1234` 200（`platform-admin-user`、`platform_admin`、`/auth/me` 200）；旧 `platform-admin@foxmall.test` 401；平台客服旧密码 401、`platform-support@foxmall.test`/`Abcd1234` 200；商城 `13800000000`/`Abcd1234` 200（`test-customer-user`、`customer`、tenant `platform`）+ `/api/storefront/addresses|cart|orders` 200；商户端 `13900000000`/`Abcd1234` 200（`test-merchant-admin-user`、`merchant_admin`、tenant `tenant-test-merchant`/`test-merchant`）+ `/api/merchant/products|orders|shop-profile|finance/balance` 200 | `empty-volume/http-checks.txt`、`curl.txt` |
+| DB 状态 | IdP 4 行（`admin@fox.dev`、`platform-support@foxmall.test`、`13800000000`、`13900000000`）；租户 `platform` + `tenant-test-merchant`（`test-merchant`「测试商户」active）；资质 `TEST-LIC-2026-0001` verified | `empty-volume/db-identities.txt`、`db-tenants.txt`、`db-qualifications.txt` |
+| `deploy:local:stop` + 清理隔离项目 | 停止退出码 0；`docker compose -p fox-mall-deploytest down -v` 退出码 0；无 `fox-mall-deploytest` 容器/卷/网络残留 | `empty-volume/stop.log`、`cleanup.txt` |
 
-默认栈验证后已停止（`deploy:local:stop`），未保留运行中容器；`fox-mall_foxmall_pgdata` 卷保留。
+## 3. W8 重跑：默认项目既有卷（项目 `fox-mall`，卷 `fox-mall_foxmall_pgdata`）
 
-## 4. 门禁与回归
+校验时宿主端口空闲，使用默认项目名/默认端口 `8000/8010–8013`；日志位于 `default-stack/`。
+
+| 步骤 | 结果 | 证据 |
+|---|---|---|
+| 旧卷 `bun run deploy:local` | 退出码 0；复用既有卷 `fox-mall_foxmall_pgdata`，5 个容器 healthy | `default-stack/deploy.log`、`ps.txt` |
+| 旧卷 seed upsert | api 日志：`applied migrations: 0`、`seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)`、`outbox relay started` | `default-stack/api-logs.txt`、`postgres-logs.txt` |
+| 旧账号升级与旧数据保留 | IdP 表：`idp-platform-admin` 已更新为 `admin@fox.dev` + 新哈希、`idp-platform-support` 更新哈希、`idp-test-customer` / `idp-test-merchant-admin` 新增；W7 旧 e2e 用户/租户/资质仍保留；`tenant-test-merchant` active、资质 `TEST-LIC-2026-0001` verified、`shop_profiles`「测试商户」写入 | `default-stack/db-identities.txt`、`db-users.txt`、`db-tenants.txt`、`db-qualifications.txt`、`db-shop-profiles.txt` |
+| 账号与接口断言（经 nginx `/api`） | `verify-compose-accounts.mjs` 23/23 PASS；`admin@fox.dev`、`13900000000`、`13800000000` 均可登录并访问需登录接口；旧 `platform-admin@foxmall.test` 401；平台客服旧密码 401 / 新密码 200 | `default-stack/verify.txt` |
+| `deploy:local:stop` | 退出码 0；容器与网络移除；卷 `fox-mall_foxmall_pgdata` 保留 | `default-stack/stop.txt` |
+
+验证后无 `fox-mall` / `fox-mall-deploytest` 运行中容器；默认卷 `fox-mall_foxmall_pgdata` 保留，`fox-mall-deploytest_foxmall_pgdata` 已删除；除本验证外未触碰其它项目容器/卷。
+
+## 4. W7 历史记录（2026-12-24，原始输出归档于 `empty-volume-w7/`、`default-stack-w7/`）
+
+- 隔离空卷 `fox-mall-deploytest`：W7 曾验证 5 容器 healthy、空卷迁移 3 个、幂等 seed、`/health/ready` + 三端首页/`/healthz`/`/api/health/ready`、24/24 HTTP 断言（旧账号登录、注册、入驻申请/审核、商户登录与商品接口）、停止保留卷、重启数据保留、`down -v` 清理。
+- 默认项目 `fox-mall`：W7 曾在既有卷上应用 `0003_closed_loop`、验证旧数据保留与 curl 冒烟、停止保留卷。W7 原始文件（含旧凭据）位于 `-w7` 归档目录，其 README 已注明历史性质与当前账号位置。
+
+## 5. 门禁与回归（W8）
 
 | 检查 | 结果 | 证据 |
 |---|---|---|
-| `bun run typecheck` | 退出码 0（后端 + 三个前端 + e2e） | `gates.txt` |
-| `bun run lint` | 退出码 0（仅既有 `require-yield` 警告，无错误） | `gates.txt` |
-| `bun run verify:openapi` | 退出码 0（`docs/openapi.json` 与 `schema.d.ts` 无 diff） | `gates.txt` |
-| scripts 临时严格 `tsc --noEmit` | 退出码 0（`scripts/deploy-compose.ts` / `deploy-local.ts` / `deploy-local-stop.ts`） | `gates.txt` |
-| `bun run ci` | 退出码 0：typecheck + lint + build:web + test（effect-ts 12 files / 72 tests + 前端 22 tests）+ acceptance（7 个脚本全 PASS，`allPassed=true`） | `ci-output.txt` |
-| `bun run dev` / `e2e:blackbox` | 相关文件未改动（`scripts/dev.ts`、`scripts/e2e-run.ts`、`e2e/`、`playwright.config.ts`）；本轮未重跑：`8010–8013` 被主仓已有 dev 演示栈占用且不能停止，未干扰该栈（验证结束时其仍在监听） | `git diff --name-only`、`default-stack/after-stop.txt` |
+| `bun run ci` | 退出码 0：typecheck（后端 + 三前端 + e2e）→ lint → build:web → test → acceptance（8 个脚本含新增 `seed-accounts`，`allPassed=true`） | `docs/adr/evidence/credentials/ci-output.txt`、`docs/adr/evidence/phase1/summary.md` |
+| `bun run verify:openapi` | 退出码 0（`docs/openapi.json` 103 paths、`schema.d.ts` 无 diff） | `docs/adr/evidence/credentials/verify-openapi.txt` |
+| `bun run e2e:blackbox` ×2 | 连续两次从空 `.data/pglite` 退出码 0（Run 1 71.3s，Run 2 90.4s；Playwright 1 passed / 60 steps） | `docs/adr/evidence/closed-loop/summary.md`、`run-meta.json`、`run-1-meta.json`、`run-2-meta.json` |
+| `bun run demo` | 退出码 0（`admin@fox.dev` 登录；`demo.txt` 已更新） | `docs/adr/evidence/phase1/demo.txt` |
+| `bun run dev` 冒烟 + 手机号/邮箱登录 UI | 空 `.data/pglite` seed 两次幂等；三端登录与 API 检查全 PASS；真实 Chromium 三端 `/login` 输入 `admin@fox.dev` / `13900000000` / `13800000000` + `Abcd1234` 提交成功 | `docs/adr/evidence/credentials/`（`fresh-seed` 等）、`docs/adr/evidence/closed-loop/dev-stack.txt` |
 
-## 5. 遗留风险与注意
+## 6. 遗留风险与注意
 
-- compose 仍为本地形态：不含云 / K8s / 域名 TLS / 托管 Postgres 清单（仍待 owner 决定）。
-- 旧卷兼容：W3 旧卷 `fox-mall_foxmall_pgdata` 上 `0003_closed_loop` 可正常应用、seed 幂等且旧数据保留；但迁移前建议备份卷，重置数据只能 `deploy:local:stop` 后显式 `docker volume rm fox-mall_foxmall_pgdata`，**不要对默认项目使用 `docker compose down -v`**，也不要删除其它项目/仓库的卷。
-- `deploy:local` 与 `bun run dev` 共用宿主端口 `8000/8010–8013`（默认），不能同时运行；若端口被占用可用 `FOX_*_PORT` 覆盖，或先停止另一栈。
-- 镜像构建需要联网拉取基础镜像/依赖（`oven/bun:1.4.5`、`nginx:1.27-alpine`、bun 依赖）；离线环境需预热镜像或构建缓存。
-- Windows/Docker Desktop 与 Linux CI 的路径/权限/端口映射存在环境差异；本轮验证环境为 Windows + Docker Desktop 29.1.2。
-- 前端构建仍有 chunk 体积提示（>500 kB）但非错误；`Dockerfile.web` 已复制 `tsconfig.base.json`，容器内 Vite 构建不再报 tsconfig 缺失警告。
-- 本轮未重跑 `bun run e2e:blackbox`（三端 Playwright 60 步），原因为主仓 dev 栈占用端口且不可停止；相关文件未改动，`bun run ci` 中单元/验收测试通过。
+- compose 仍为本地形态（不含云 / K8s / 域名 TLS / 托管 Postgres 清单）。
+- 旧卷升级：seed upsert 只更新预置固定 id / `tenant-test-merchant` 相关行，不改动其它商户数据与 `platform_settings`；迁移前仍建议备份卷；重置数据只能 `deploy:local:stop` 后显式 `docker volume rm fox-mall_foxmall_pgdata`，**不要对默认项目使用 `docker compose down -v`**，也不要删除其它项目/仓库的卷。
+- `deploy:local` 与 `bun run dev` 共用宿主端口 `8000/8010–8013`（默认），不能同时运行；端口占用可用 `FOX_*_PORT` 覆盖或先停另一栈。
+- 镜像构建需要基础镜像/依赖缓存；离线环境需预热镜像或构建缓存。
+- W8 重跑期间停止了主仓遗留的空闲 `bun run dev` 进程（占用 8010–8013），以便进行 `dev`/`e2e:blackbox` 验证；未触碰其它容器/卷。

@@ -1,0 +1,27 @@
+PASS  API /health/ready 200 ready
+PASS  GET operator 200
+PASS  GET tenant 200
+PASS  GET storefront 200
+PASS  GET storefront /api/health/ready 200
+PASS  operator /api/auth/login admin@fox.dev 200
+PASS  admin actor platform-admin-user/admin@fox.dev
+PASS  admin roles platform_admin tenant platform
+INFO  admin login -> actor=platform-admin-user/admin@fox.dev roles=platform_admin tenant=platform
+PASS  operator /api/auth/me 200 admin@fox.dev
+PASS  old platform-admin@foxmall.test rejected 401
+PASS  support old password rejected 401
+PASS  support platform-support@foxmall.test / Abcd1234 200
+PASS  storefront /api/storefront/auth/login 13800000000 200
+PASS  customer test-customer-user customer platform
+INFO  customer login -> actor=test-customer-user/13800000000@foxmall.test roles=customer tenant=platform
+PASS  storefront /api/storefront/addresses 200
+PASS  storefront /api/storefront/cart 200
+PASS  storefront /api/storefront/orders 200
+PASS  tenant /api/auth/login 13900000000 200
+PASS  merchant test-merchant-admin-user merchant_admin test-merchant
+INFO  merchant login -> actor=test-merchant-admin-user/13900000000@foxmall.test roles=merchant_admin tenant=tenant-test-merchant/test-merchant
+PASS  tenant GET /api/merchant/products 200
+PASS  tenant GET /api/merchant/orders 200
+PASS  tenant GET /api/merchant/shop-profile 200
+PASS  tenant GET /api/merchant/finance/balance 200
+SUMMARY failures=0

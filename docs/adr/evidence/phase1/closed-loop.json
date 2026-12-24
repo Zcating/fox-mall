@@ -18,7 +18,7 @@
   "violations": 0,
   "amounts": {
     "orderA": {
-      "id": "703deeaf-4fc4-4a92-88b7-f019f82d177b",
+      "id": "6d4ade32-5acb-469e-a4f0-4fc5d81166ad",
       "subtotalCents": 8000,
       "discountCents": 500,
       "payableCents": 7500,
@@ -26,16 +26,16 @@
       "receivableCents": 7125
     },
     "orderB": {
-      "id": "a0fa80e2-6fd1-48de-b253-9f0bc99ff7fd",
+      "id": "6c126cee-96b9-4019-a326-2a9211db6195",
       "subtotalCents": 3000,
       "discountCents": 0,
       "payableCents": 3000,
       "commissionCents": 150,
       "refundedCents": 3000,
-      "refundId": "88ff57e2-f0ab-43d0-9279-5759aab6fa0e"
+      "refundId": "fcc8e15d-7eeb-4a18-95aa-bcd79291cfdc"
     },
     "orderB2": {
-      "id": "9f7f0e6f-1443-46a2-b458-e31391078197",
+      "id": "0c081ef2-7ca7-4a97-afa8-e67b0f7c2b26",
       "subtotalCents": 3000,
       "payableCents": 3000,
       "commissionCents": 150,
@@ -49,13 +49,13 @@
   "reconciliation": {
     "businessDate": "2026-12-24",
     "runA": {
-      "id": "0fb9616d-d5f8-4788-b442-adc916fca1f0",
+      "id": "c3a62cd6-5572-4465-983d-dda27aef72be",
       "status": "matched",
       "exceptionCount": 0,
       "netCents": 7500
     },
     "runB": {
-      "id": "c21e99bc-e078-436f-af47-cc168eedcf18",
+      "id": "0017a9b9-e18d-4aa8-8b36-63e7dd8b7c0c",
       "status": "matched",
       "exceptionCount": 0,
       "netCents": 3000
@@ -99,9 +99,9 @@
     }
   },
   "ledger": {
-    "paymentTransactionId": "3c47327b-38ac-4823-9b4c-a907b13bb395",
-    "settlementTransactionId": "39df94dd-c96e-4f75-a701-4480368843d6",
-    "withdrawalTransactionId": "010dc18d-13ed-41fa-8c0f-d504086115c5",
+    "paymentTransactionId": "e580ea86-e7b1-4aba-9d12-d58577117675",
+    "settlementTransactionId": "23de635b-ad30-46d6-996a-435e00bbf058",
+    "withdrawalTransactionId": "0901442d-bd5b-4576-890f-08113666e65b",
     "invariantsHold": true
   },
   "rbac": {
@@ -110,8 +110,8 @@
     "supportBannerCreateStatus": 403
   },
   "content": {
-    "bannerId": "b3d6e3c4-6f5b-4100-abef-0bc4e866e697",
-    "recommendationSlotKey": "home-my1pw4w0lmsn",
-    "activityId": "6e95a60d-a5a9-40c4-a56d-6778a7e5f974"
+    "bannerId": "0268526a-7419-4515-86f8-53ee2658c4a4",
+    "recommendationSlotKey": "home-my1t2yewybtu",
+    "activityId": "a4e23e1d-ce70-483d-9a9f-4d16e2f82743"
   }
 }

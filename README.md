@@ -81,12 +81,27 @@ bun run e2e:blackbox # 清空 .data/pglite → 起 dev → 三端 Playwright 7 �
 bun run dev:reset    # 删除本地 PGlite 数据目录（下次 dev 会重新迁移 + seed）
 ```
 
-- 启动后访问：运营端 <http://localhost:8011>、商户端 <http://localhost:8012>、消费者商城 <http://localhost:8013>、API <http://127.0.0.1:8010>（`/health/ready` 返回 `{"status":"ready","database":true}`）；页面路由与演示账号见下文「本地一键部署」小节（平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员走 `/apply` → 运营端 `/onboarding`；消费者走商城 `/register`）。
+- 启动后访问：运营端 <http://localhost:8011>、商户端 <http://localhost:8012>、消费者商城 <http://localhost:8013>、API <http://127.0.0.1:8010>（`/health/ready` 返回 `{"status":"ready","database":true}`）；页面路由见下文「本地一键部署」小节，预置账号见下文「演示/测试账号」。
 - `bun run dev` 行为：预检 8010/8011/8012/8013 端口占用；强制后端 `DB_DRIVER=pglite`（移除 `DATABASE_URL`/`APP_DATABASE_URL`，`HOST=127.0.0.1`、`PORT=8010`）；先以独立子进程跑迁移 + 幂等 seed（`packages/effect-ts/scripts/seed.ts`），再起 API（`packages/effect-ts/src/main.ts`）与三个 Vite（`VITE_API_PROXY_TARGET=http://127.0.0.1:8010`）；轮询 `/health/ready` 与三端首页 200；打印就绪横幅（URL + 演示账号）；日志带 `[seed] [api] [operator] [tenant] [storefront]` 前缀；`Ctrl+C`/SIGTERM 清理整个进程树（Windows `taskkill /pid <pid> /T /F`）；端口占用、子进程提前退出、seed 失败、就绪超时都会给出明确错误并以退出码 1 退出。
 - 数据目录：默认 `.data/pglite`（已 gitignore），可用 `PGLITE_DATA_DIR` 覆盖（相对路径按仓库根解析）；PGlite 单连接，同一时间只允许一个进程占用，停止服务后再删目录/备份。
 - 单独起某端/后端：`bun run dev:api`（仅后端，默认 8080，可 `PORT=8010`）、`bun run dev:storefront`（8013）、`bun run dev:tenant`（8012）、`bun run dev:operator`（8011）。
 - 闭环黑盒需要 Chromium：`bunx playwright install chromium`，或设置 `E2E_CHROMIUM_EXECUTABLE` 指向本机已有的 Chromium 可执行文件（本机缓存为 `chromium-1208` 而 `@playwright/test` 1.66.1 默认找 `chromium-1260`，需该变量或安装匹配版本）；证据与最近一次结果见 `docs/adr/evidence/closed-loop/`（`summary.md`、`playwright-report.json`、`html-report/`、`screenshots/`、`export/`）。
 - 详细步骤、备份与排障见 `docs/runbook.md` 第 0 节与第 9 节。
+
+### 演示/测试账号
+
+所有预置账号密码均为 `Abcd1234`；登录输入接受手机号或邮箱（占位 `请输入手机号或邮箱`），注册仍要求邮箱：
+
+| 用途/角色 | 登录入口 | 账号 | 密码 | 说明 |
+|---|---|---|---|---|
+| 平台管理员 `platform_admin` | 运营端 `/login`（<http://localhost:8011>） | `admin@fox.dev` | `Abcd1234` | 固定用户 id `platform-admin-user`、IdP `idp-platform-admin`；可写全部运营功能 |
+| 平台客服 `platform_support` | 运营端 `/login`（<http://localhost:8011>） | `platform-support@foxmall.test` | `Abcd1234` | 固定用户 id `platform-support-user`、IdP `idp-platform-support`；运营端只读，写操作 403 |
+| 测试消费者 `customer` | 商城 `/login`（<http://localhost:8013>） | `13800000000`（或 `13800000000@foxmall.test`） | `Abcd1234` | 固定用户 id `test-customer-user`、IdP `idp-test-customer`；平台租户 `platform`，角色 `customer` |
+| 测试商户管理员 `merchant_admin` | 商户端 `/login`（<http://localhost:8012>） | `13900000000`（或 `13900000000@foxmall.test`） | `Abcd1234` | 固定用户 id `test-merchant-admin-user`、IdP `idp-test-merchant-admin`；商户租户 `tenant-test-merchant`（slug `test-merchant`，名称「测试商户」，kind merchant，status active，资质 verified，含 `shop_profiles`） |
+
+- 旧账号 `platform-admin@foxmall.test` / `platform-admin-pass` 已移除，旧密码 `platform-support-pass` 已失效，请使用上表账号。
+- seed 对预置记录（平台租户、测试商户租户、4 个用户 + 4 个 `mock_idp_identities`、测试商户 `merchant_qualifications` 与 `shop_profiles`）按固定 id（`shop_profiles` 按 `tenant_id`）幂等 upsert（`ON CONFLICT DO UPDATE`）：在旧 `.data/pglite` 或已有 compose 卷 `fox-mall_foxmall_pgdata` 上重新运行 seed（或 `bun run dev` / `bun run deploy:local`）会自动更新用户名/邮箱/密码哈希/名称/角色，不删除其它数据；`platform_settings` 仍 `ON CONFLICT (key) DO NOTHING`（不覆盖已修改的配置），其它商户的 `shop_profiles` 保持 DO NOTHING。
+- seed 成功日志：`seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: N)`。
 
 ## 5 分钟 demo
 
@@ -95,7 +110,7 @@ bun install
 bun run demo
 ```
 
-一条命令完成：启动真实 Postgres（Docker，随机端口；若已设置 `DATABASE_URL` 则用该库）→ 迁移 + seed（平台租户/管理员/默认配置）→ 启动真实 HTTP 服务（含 outbox relay）→ 通过真实 HTTP API 走完：
+一条命令完成：启动真实 Postgres（Docker，随机端口；若已设置 `DATABASE_URL` 则用该库）→ 迁移 + seed（平台租户、测试商户租户、4 个预置账号、测试商户资质与店铺资料、默认配置）→ 启动真实 HTTP 服务（含 outbox relay）→ 通过真实 HTTP API 走完：
 
 1. 平台管理员登录 → 商户入驻申请（onboarding）→ 平台审核通过（租户激活、资质 verified）
 2. 商户管理员登录 → 创建仓库/商品（带 `categoryId`）/SKU → 提交审核 → 平台商品审核通过 → 入库
@@ -130,9 +145,9 @@ bun run deploy:local:stop     # compose down（不带 -v：停容器、保留卷
 - 商户端 <http://127.0.0.1:8012>：`/login`、`/apply`（提交入驻申请）、`/products`（商品/SKU/多仓库存/二级类目/编辑）、`/orders`（列表/详情、发货、退款）、`/refund-requests`（售后退款申请审核）、`/finance`（余额/结算单/提现申请与记录）、`/shop-profile`（店铺资料）。
 - 运营端 <http://127.0.0.1:8011>：`/login`、`/onboarding`（入驻审核）、`/merchants`（商户/资质/店铺资料 + 费率/政策配置）、`/products`（全局商品审核）、`/reconciliation`（日终对账/异常队列/结算预览 + 数据导出）、`/categories`（两级类目管理）、`/content`（banner/推荐位/活动专区运营位）、`/settlements`（结算单确认）、`/withdrawals`（提现审批/拒绝）。
 - 消费者商城 <http://127.0.0.1:8013>（compose 内为 nginx 静态站，`/api/` 反代 `api:8080`；本地 dev 走 Vite。）：`/`（banner 轮播、两级类目、推荐位、活动专区）、`/products`（关键词/类目/价格区间/排序/分页）、`/products/:id`（SKU/收藏/加购/评价分页）、`/shops` 与 `/shops/:slug`、`/activities/:id`、`/login`、`/register`、`/cart`（跨商户分组/每商户一张券/改量/删除）、`/checkout`（地址选择/新增、按商户券与应付、拆单）、`/pay/:tenantId/:orderId/:paymentId`（模拟收银台）、`/orders` 与 `/orders/:tenantId/:orderId`（支付/取消未支付/确认收货/退款申请/评价）、`/favorites`、`/addresses`。
-- 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员通过商户端 `/apply` 申请，运营端 `/onboarding` 审核通过后即可登录；消费者在商城 `/register` 自助注册（角色 `customer`）。
+- 演示账号：见上文「演示/测试账号」表（4 个预置账号，密码均为 `Abcd1234`）；旧 `platform-admin@foxmall.test` / `platform-admin-pass` 与 `platform-support-pass` 不再有效；登录接受手机号或邮箱。仍可通过商户端 `/apply` 申请新商户、运营端 `/onboarding` 审核后登录，或在商城 `/register` 自助注册消费者。
 - 端口与项目名覆盖（`.env.example` 已含 `FOX_STOREFRONT_PORT=8013` 与 `FOX_API_PORT` / `FOX_OPERATOR_PORT` / `FOX_TENANT_PORT` / `FOX_POSTGRES_PORT`）：复制 `.env.example` 为 `.env` 改端口，或直接以环境变量覆盖；`FOX_COMPOSE_PROJECT`（默认 `fox-mall`）可指定独立 compose 项目（独立容器名与卷名，例如 `FOX_COMPOSE_PROJECT=fox-mall-deploytest` 的卷为 `fox-mall-deploytest_foxmall_pgdata`）；脚本的检查与横幅同样按这些环境变量取值。
-- 数据卷与幂等：默认项目 `fox-mall` 的数据持久化在卷 `fox-mall_foxmall_pgdata`；重复执行 `bun run deploy:local` 会重建镜像并复用已有卷，不会清空数据（迁移/seed 幂等，已修改的配置不被覆盖）。`deploy:local` / `deploy:local:stop` 都不会删除卷。
+- 数据卷与幂等：默认项目 `fox-mall` 的数据持久化在卷 `fox-mall_foxmall_pgdata`；重复执行 `bun run deploy:local` 会重建镜像并复用已有卷，不会清空数据（迁移幂等；seed 对预置租户/账号/资质/店铺资料按固定 id 幂等 upsert，旧卷升级后自动更新为新账号；`platform_settings` 已修改的配置不被覆盖，其它商户店铺资料不覆盖）。`deploy:local` / `deploy:local:stop` 都不会删除卷。
 - 空卷 / 重置：不要对默认项目执行 `docker compose down -v`（会删除共享/已有数据卷）。需要空卷验证时使用隔离项目与高位端口，验证完只清理隔离项目：
 
 ```bash
@@ -219,7 +234,7 @@ bun run --cwd packages/effect-ts seed
 bun run --cwd packages/effect-ts dev     # 也可 bun run --cwd packages/effect-ts start
 ```
 
-seed 默认平台管理员：`platform-admin@foxmall.test` / `platform-admin-pass`（平台客服 `platform-support@foxmall.test` / `platform-support-pass`）；seed 幂等，不覆盖已修改的配置。详见 `docs/runbook.md` 与 `.env.example`。
+seed 预置账号见上文「演示/测试账号」表（4 个账号密码均为 `Abcd1234`；旧 `platform-admin@foxmall.test` / `platform-admin-pass` / `platform-support-pass` 不再有效，登录接受手机号或邮箱）；seed 对预置记录幂等 upsert，旧 `.data/pglite` 或 compose 卷重跑后自动更新，`platform_settings` 不覆盖已修改配置，其它商户店铺资料不覆盖。详见 `docs/runbook.md` 与 `.env.example`。
 
 无 Docker/Postgres 时可改用 PGlite 本地开发模式（未设置 `DATABASE_URL` 即自动启用）：
 
@@ -275,7 +290,7 @@ curl http://127.0.0.1:8080/openapi.json    # 运行时 OpenAPI 文档（与 docs
 - **PGlite 本地开发模式**：未设置 `DATABASE_URL` 或 `DB_DRIVER=pglite` 时使用进程内 PGlite（单连接、持久化 `PGLITE_DATA_DIR`，默认 `.data/pglite`），无需 Docker/Postgres：
 
 ```bash
-bun run --cwd packages/effect-ts seed     # 首次：迁移 + 幂等 seed（平台租户/管理员/客服/默认配置）
+bun run --cwd packages/effect-ts seed     # 首次：迁移 + 幂等 seed（平台租户/测试商户租户/4 个预置账号/默认配置）
 bun run --cwd packages/effect-ts dev      # 默认 http://127.0.0.1:8080；自动迁移 + HTTP + outbox relay
 curl http://127.0.0.1:8080/health/ready   # {"status":"ready","database":true}
 ```
@@ -291,6 +306,7 @@ bun run scripts/acceptance/inventory-concurrency.ts   # 也可单脚本独立运
 
 | 脚本 | 验收点 |
 |---|---|
+| `scripts/acceptance/seed-accounts.ts` | W8 预置账号 + seed upsert：`admin@fox.dev`/`Abcd1234` 平台管理员、`platform-support@foxmall.test`/`Abcd1234` 平台客服（旧密码 `platform-support-pass` 401）、旧 `platform-admin@foxmall.test` 401、商城 `13800000000` 消费者、商户端 `13900000000` 商户管理员（`test-merchant` 资质 verified + 店铺资料）；对应需登录接口 200；重复 `seed` 不重复插入且账号仍可登录 |
 | `scripts/acceptance/inventory-concurrency.ts` | 100 并发抢最后 1 件库存（真实 HTTP + 真实 Postgres）：恰好 1 单成功、无负库存、订单/库存一致 |
 | `scripts/acceptance/cross-tenant-isolation.ts` | ≥10 个跨租户读/写/列表/聚合/导出/配置/对账/outbox/审计越权用例 100% 被拒，列表与导出不泄漏他租户数据 |
 | `scripts/acceptance/payment-callback.ts` | 同一支付 100 次回调（重复/乱序）+ 坏签名/缺签名：订单一致、仅 1 次账本过账（借贷平衡）、仅 1 张发货单 |
@@ -301,8 +317,9 @@ bun run scripts/acceptance/inventory-concurrency.ts   # 也可单脚本独立运
 
 每个脚本输出可读断言摘要与最终 `ACCEPTANCE_RESULT` JSON，并在 `docs/adr/evidence/phase1/<name>.json` 写入结构化结果；`run-all.ts` 额外归档每个脚本原始 stdout/stderr 到 `<name>.txt` 并生成 `summary.json` / `summary.md`。
 
-最近一次本地运行（2026-12-24，`bun run acceptance`，全部 PASS）：
+最近一次本地运行（2026-12-25，W8，`bun run ci` 含 `bun run acceptance`，全部 PASS）：
 
+- 预置账号（`seed-accounts.ts`）：新/旧/测试账号登录、角色与租户、商城/商户需登录接口、`test-merchant` 资质/店铺资料、重复 seed 幂等全部 PASS（`failures=0` / `allPassed=true`）。
 - 库存并发：100 并发抢最后 1 件 → HTTP 200×1、422×99；库存 `onHand=1, reserved=1, available=0`，无负库存；订单 1 单；库存流水 2 条无负值。
 - 跨租户隔离：22 个越权/RBAC 用例全部被拒（403/404，0 个 2xx）；30 项非泄漏聚合检查全部通过，`leaks=[]`；无部分写入。
 - 支付回调：100 次并发重复/乱序签名回调全部 200（`applied=3, duplicate=97`），坏签名/缺签名 422；`payment.captured` 单次账本过账（10000 = 500 佣金 + 9500 商户应收，借贷平衡）、1 笔渠道流水、1 张发货单；订单 `fulfilling`、支付 `captured`。
@@ -313,7 +330,7 @@ bun run scripts/acceptance/inventory-concurrency.ts   # 也可单脚本独立运
 
 W4 单元/集成测试：`bun run --cwd packages/effect-ts test:pglite` 11 个测试文件 / 71 项通过（新增 `storefrontRead.test.ts`、`closedLoopStorefront.test.ts` 8 项、`closedLoopFinance.test.ts` 9 项；`migrations.postgres.test.ts` 与 `test:pg` 需 Docker 保留）。PGlite 本地冒烟证据见 `docs/adr/evidence/closed-loop-backend/`。
 
-完整数字与原始输出见 `docs/adr/evidence/phase1/summary.md`、`summary.json` 及各 `<name>.json` / `<name>.txt`。
+完整数字与原始输出见 `docs/adr/evidence/phase1/summary.md`、`summary.json` 及各 `<name>.json` / `<name>.txt`。W8 预置账号/seed upsert/旧数据升级/`dev` 冒烟与手机号登录 UI 的原始输出见 `docs/adr/evidence/credentials/`；W8 重跑的 `deploy:local` 证据见 `docs/adr/evidence/deploy-local/`、`e2e:blackbox` 证据见 `docs/adr/evidence/closed-loop/`。
 
 ## 门禁与 CI
 

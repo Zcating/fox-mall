@@ -48,13 +48,23 @@ export interface LoginResponseShape {
 }
 
 export const SEED_ADMIN = {
-  username: "platform-admin@foxmall.test",
-  password: "platform-admin-pass"
+  username: "admin@fox.dev",
+  password: "Abcd1234"
 } as const
 
 export const SEED_SUPPORT = {
   username: "platform-support@foxmall.test",
-  password: "platform-support-pass"
+  password: "Abcd1234"
+} as const
+
+export const SEED_CUSTOMER = {
+  username: "13800000000",
+  password: "Abcd1234"
+} as const
+
+export const SEED_MERCHANT_ADMIN = {
+  username: "13900000000",
+  password: "Abcd1234"
 } as const
 
 export const WEBHOOK_SECRET = "acceptance-webhook-secret"

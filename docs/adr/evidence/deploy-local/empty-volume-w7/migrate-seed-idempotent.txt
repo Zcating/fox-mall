@@ -1,0 +1,22 @@
+$ docker compose -p fox-mall-deploytest exec -T api sh -c "cd /app/packages/effect-ts && bun run scripts/seed.ts"   # 重复 seed 幂等验证
+[16:11:15.904] INFO (#2): seed: platform tenant + admin + support + 4 settings ready (migrations applied: 0)
+EXIT=0
+
+$ docker compose -p fox-mall-deploytest exec -T api sh -c "cd /app/packages/effect-ts && bun run src/infra/db/migrate.ts"   # 重复迁移幂等验证
+[16:11:16.898] INFO (#2): applied migrations: 0
+EXIT=0
+
+$ docker compose -p fox-mall-deploytest exec -T postgres psql -U postgres -d fox_mall -c "SELECT migration_id, name FROM effect_sql_migrations ORDER BY migration_id;"
+ migration_id |     name      
+--------------+---------------
+            1 | baseline
+            2 | phase1_schema
+            3 | closed_loop
+(3 rows)
+
+$ docker compose -p fox-mall-deploytest exec -T postgres psql -U postgres -d fox_mall -c "SELECT count(*) AS rls_tables FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;"
+ rls_tables 
+------------
+         37
+(1 row)
+

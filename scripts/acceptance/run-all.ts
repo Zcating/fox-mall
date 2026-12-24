@@ -14,6 +14,7 @@ interface ScriptOutcome {
 }
 
 const scripts: ReadonlyArray<ScriptSpec> = [
+  { name: "seed-accounts", file: "seed-accounts.ts" },
   { name: "inventory-concurrency", file: "inventory-concurrency.ts" },
   { name: "cross-tenant-isolation", file: "cross-tenant-isolation.ts" },
   { name: "payment-callback", file: "payment-callback.ts" },

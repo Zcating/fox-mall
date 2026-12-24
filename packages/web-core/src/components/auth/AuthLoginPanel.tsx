@@ -85,7 +85,7 @@ export const AuthLoginPanel = ({
             id="login-username"
             name="username"
             autoComplete="username"
-            placeholder="请输入邮箱账号"
+            placeholder="请输入手机号或邮箱"
             data-testid="login-username-input"
             value={username}
             onChange={(event) => setUsername(event.target.value)}

@@ -10,7 +10,7 @@ export const LoginPage = () => {
         appName="fox-mall 商户端"
         title="商户登录"
         description="管理商品、库存、订单履约与退款。新商户请先提交入驻申请。"
-        demoHint="使用入驻申请时填写的管理员邮箱与密码登录；账号在平台审核通过后自动开通。"
+        demoHint="测试商户管理员：13900000000 / Abcd1234（商户 test-merchant，密码 Abcd1234）；也可使用入驻申请时填写的管理员邮箱与密码登录，账号在平台审核通过后自动开通。"
         footer={
           <p className="text-muted-foreground">
             还没有商户账号？

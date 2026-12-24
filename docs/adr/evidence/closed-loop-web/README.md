@@ -1,5 +1,7 @@
 # W5 三端前端冒烟与页面截图证据（closed-loop-web）
 
+> **历史归档说明**：本目录是 W5（2026-12-24）的历史前端验证归档，原始输出与截图仍提到旧管理员凭据（`platform-admin@foxmall.test` / `platform-admin-pass` 等）。这些**不是**当前凭据；当前账号见根 `README.md`「演示/测试账号」与 `docs/runbook.md`。原始输出文件保持原样，不做改写。
+
 - 日期：2026-12-24
 - 环境：Windows，Bun 1.4.5，Node 26.15.1；API `bun run --cwd packages/effect-ts dev` 运行 PGlite 模式（未设置 `DATABASE_URL`，`PORT=8010`，数据目录 `packages/effect-ts/.data/pglite`）；三端 Vite 本地 dev 运行在 `http://localhost:8011`（运营端）、`8012`（商户端）、`8013`（消费者商城），`/api` 代理到 `http://127.0.0.1:8010`。
 - 相关文档：`README.md`（W5 功能与路由）、`docs/runbook.md`（第 7/8 节与第 8 节命令表）、`docs/adr/0009-closed-loop.md`。
