@@ -1,0 +1,18 @@
+$ docker ps -a --filter label=com.docker.compose.project=fox-mall
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker volume ls --filter name=fox-mall_foxmall_pgdata
+DRIVER    VOLUME NAME
+local     fox-mall_foxmall_pgdata
+
+$ docker network ls --filter name=fox-mall_default
+NETWORK ID   NAME      DRIVER    SCOPE
+
+$ docker ps --filter label=com.docker.compose.project=fox-mall-deploytest
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ netstat listener check on 18000/18010/18011/18012/18013 (owner dev stack on 8010-8013 left untouched)
+  TCP    127.0.0.1:8010         0.0.0.0:0              LISTENING       42932
+  TCP    [::1]:8011             [::]:0                 LISTENING       47648
+  TCP    [::1]:8012             [::]:0                 LISTENING       48120
+  TCP    [::1]:8013             [::]:0                 LISTENING       34560

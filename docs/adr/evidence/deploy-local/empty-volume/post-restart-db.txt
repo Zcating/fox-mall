@@ -1,0 +1,22 @@
+$ docker compose -p fox-mall-deploytest exec -T postgres psql -U postgres -d fox_mall -c "SELECT migration_id, name FROM effect_sql_migrations ORDER BY migration_id;"
+ migration_id |     name      
+--------------+---------------
+            1 | baseline
+            2 | phase1_schema
+            3 | closed_loop
+(3 rows)
+
+
+$ docker compose -p fox-mall-deploytest exec -T postgres psql -U postgres -d fox_mall -c "SELECT count(*) AS users_after_restart FROM users;"
+ users_after_restart 
+---------------------
+                   4
+(1 row)
+
+
+$ docker compose -p fox-mall-deploytest exec -T postgres psql -U postgres -d fox_mall -c "SELECT count(*) AS rls_tables FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;"
+ rls_tables 
+------------
+         37
+(1 row)
+

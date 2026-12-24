@@ -1,0 +1,5 @@
+PASS  Persisted customer can still login after stop/redeploy (storefront nginx /api)  HTTP 200 email=deploy-verify-emptyvol3@foxmall.test
+PASS  Persisted merchant admin can still login after stop/redeploy (tenant nginx /api)  HTTP 200 tenantSlug=deploy-verify-emptyvol3
+PASS  Persisted approved onboarding application still present after stop/redeploy  HTTP 200 applicationId=5c724911-ec68-476d-8fbb-121e5c2aa15a found=true
+# failed=0
+PERSIST_CHECKS_EXIT=0

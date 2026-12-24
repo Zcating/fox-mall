@@ -1,0 +1,46 @@
+$ curl -sS -i http://127.0.0.1:18010/health/ready
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 24 Dec 2026 16:09:44 GMT
+Content-Length: 34
+
+{"status":"ready","database":true}
+$ curl -sS -o /dev/null -w "operator / -> HTTP %{http_code}, %{size_download} bytes\n" http://127.0.0.1:18011/
+operator / -> HTTP 200, 617 bytes
+tenant / -> HTTP 200, 590 bytes
+storefront / -> HTTP 200, 515 bytes
+
+$ curl -sS -i http://127.0.0.1:18013/api/health/ready
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 24 Dec 2026 16:09:44 GMT
+Content-Type: application/json
+Content-Length: 34
+Connection: keep-alive
+
+{"status":"ready","database":true}
+$ curl -sS -i http://127.0.0.1:18013/api/storefront/home
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 24 Dec 2026 16:09:44 GMT
+Content-Type: application/json
+Content-Length: 324
+Connection: keep-alive
+
+{"banners":[],"categories":[{"id":"cat-general","slug":"general","name":"默认分类","sort":0,"active":true,"children":[{"id":"cat-general-default","parentId":"cat-general","slug":"general-default","name":"默认二级分类","sort":0,"active":true,"createdAtMs":0,"updatedAtMs":0}]}],"recommendations":[],"activities":[]}
+$ curl -sS -o <tmp>/products.json -w "storefront /api/storefront/products?limit=5 -> HTTP %{http_code}\n" "http://127.0.0.1:18013/api/storefront/products?limit=5"
+storefront /api/storefront/products?limit=5 -> HTTP 200
+{"items":[{"id":"6bbe747f-34d6-4c63-9434-8507b00449ab","tenantId":"748e4bba-f8fe-43de-b93b-b918ca8f49ab","title":"E2E 商品 my1dr9b72","description":"黑盒测试商品","categoryId":"cat-general-default","category":{"id":"cat-general-default","slug":"general-default","name":"默认二级分类"},"
+
+$ curl -sS -o <tmp>/login.json -w "POST operator /api/auth/login platform-admin -> HTTP %{http_code}\n" -H "content-type: application/json" -d "{\"username\":\"platform-admin@foxmall.test\",\"password\":\"platform-admin-pass\"}" http://127.0.0.1:18011/api/auth/login
+POST operator /api/auth/login platform-admin -> HTTP 200
+{"token":"eyJzdWIiOiJwbGF0Zm9ybS1hZG1pbi11c2VyIiwidGlkIjoicGxhdGZvcm0iLCJleHAiOjE3OTgyMTQ5ODUxMDcsInJvbGVzIjpbInBsYXRmb3JtX2FkbWluIl19.ad64ed264aed4c8d0b6a212f9
+
+$ curl -sS -o /dev/null -w "tenant /apply -> HTTP %{http_code}\n" http://127.0.0.1:18012/apply
+tenant /apply -> HTTP 200
+$ curl -sS -o /dev/null -w "storefront /register -> HTTP %{http_code}\n" http://127.0.0.1:18013/register
+storefront /register -> HTTP 200
+$ curl -sS -o /dev/null -w "storefront /products -> HTTP %{http_code}\n" http://127.0.0.1:18013/products
+storefront /products -> HTTP 200
+$ curl -sS -o /dev/null -w "operator /login -> HTTP %{http_code}\n" http://127.0.0.1:18011/login
+operator /login -> HTTP 200

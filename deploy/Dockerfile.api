@@ -7,6 +7,7 @@ COPY packages/effect-ts/package.json packages/effect-ts/package.json
 COPY packages/web-core/package.json packages/web-core/package.json
 COPY packages/web-tenant/package.json packages/web-tenant/package.json
 COPY packages/web-operator/package.json packages/web-operator/package.json
+COPY packages/web-storefront/package.json packages/web-storefront/package.json
 
 RUN bun install --frozen-lockfile --production --ignore-scripts
 

@@ -1,8 +1,8 @@
-# fox-mall 运行手册（Phase 1 + 前端 / 本地部署 + W4 闭环后端 / PGlite）
+# fox-mall 运行手册（Phase 1 + 前端 / 本地 PGlite 开发栈 / W7 Compose 部署 + W4 闭环后端）
 
 本手册面向本地开发、演示与黑盒验收；生产部署形态（云 / K8s / 托管 Postgres）仍待 owner 决定（见 `docs/choices-for-owner.md`）。
 
-## 0. 本地开发两种运行形态
+## 0. 本地运行形态（PGlite 开发栈 / Postgres Compose 部署 / 黑盒）
 
 ### 0.1 一键本地开发栈 `bun run dev`（W6，推荐）
 
@@ -67,44 +67,54 @@ curl http://127.0.0.1:8080/storefront/home
 - 局限（见 ADR-0009 对 ADR-0003 的追加修订）：单连接、写事务串行、无 RLS 双角色，租户隔离靠应用层 `TenantTx` + `tenant_id` 过滤；仅用于本地开发/演示。真 Postgres RLS 证据仍由 `bun run --cwd packages/effect-ts test:pg` 与 Docker 验收脚本产生。
 - W4 本地 PGlite 冒烟证据归档在 `docs/adr/evidence/closed-loop-backend/`。
 
-### B. Postgres 模式（Docker Compose，原 Phase 1 / W3 路径保留）
+### B. Postgres Compose 部署（W7 更新，`bun run deploy:local`）
 
-前置：Docker（Compose v2）、Bun `1.4.5`、Node `26.15.1`。本仓宿主端口固定占用 80xx 且只绑定 `127.0.0.1`，不碰其它仓端口（见下方「本地一键部署」）。设置 `DATABASE_URL`（owner/migrate）与 `APP_DATABASE_URL`（`app_user` 应用角色）即走原有 RLS 双连接路径。
-
-前置：Docker（Compose v2）、Bun `1.4.5`、Node `26.15.1`。本仓宿主端口固定占用 80xx 且只绑定 `127.0.0.1`，不碰其它仓端口：
-
-| 服务 | 宿主端口 | 说明 |
-|---|---|---|
-| postgres | `8000` | `postgres:16.13-alpine`，卷 `fox-mall_foxmall_pgdata` |
-| api | `8010` | 容器入口自动执行 迁移 → seed → 启动 HTTP（含 outbox relay） |
-| operator（运营端） | `8011` | nginx 静态站 + `/api/` 反向代理到 `api:8080` |
-| tenant（商户端） | `8012` | nginx 静态站 + `/api/` 反向代理到 `api:8080` |
+本地整栈 Docker Compose 路径：真实 Postgres 16.13 + `app_user`/RLS 双连接 + 容器化 API（入口依次 `migrate` → `seed` → `main`）+ 三端 nginx 静态站。前置：Docker（Compose v2）、Bun `1.4.5`、Node `26.15.1`。本仓宿主端口固定占用 80xx 且只绑定 `127.0.0.1`，不碰其它仓端口。
 
 ```bash
-# 可选：复制 .env 覆盖端口/密钥；不复制时使用默认值（见 .env.example）
-docker compose up -d --build --wait
-curl http://127.0.0.1:8010/health/ready      # {"status":"ready","database":true}
-curl http://127.0.0.1:8012/api/health/ready  # 经前端 nginx 代理同样可达
+bun install
+bun run deploy:local        # 预检 docker/compose → compose up -d --build --wait → 轮询就绪 → 打印横幅
+bun run deploy:local:stop   # compose down（不带 -v：停容器，保留卷与数据）
 ```
+
+- `bun run deploy:local`（`scripts/deploy-local.ts`）：检查 `docker` 与 `docker compose version`（缺失时明确报错并退出非 0）；在仓库根执行 `docker compose -p <project> up -d --build --wait --wait-timeout 300` 并流式输出构建/启动日志；失败时打印关键错误与相关容器日志尾部并退出非 0；随后轮询 API `GET http://127.0.0.1:${FOX_API_PORT:-8010}/health/ready`（要求 HTTP 200 且 `{"status":"ready","database":true}`）与运营端/商户端/商城首页 HTTP 200（带超时重试）；就绪后打印横幅（URL、API、Postgres、演示账号、数据卷说明、停止提示）。可选参数：`--no-build`（跳过镜像构建）、`--help`。
+- `bun run deploy:local:stop`（`scripts/deploy-local-stop.ts`）：执行 `docker compose -p <project> down`，**不带 `-v`**，只停容器并保留卷与数据；失败退出非 0。
+
+| 服务 | 宿主端口（默认） | 说明 |
+|---|---|---|
+| postgres | `${FOX_POSTGRES_PORT:-8000}` | `postgres:16.13-alpine`，卷 `fox-mall_foxmall_pgdata`（compose 内名 `foxmall_pgdata`），健康检查 `pg_isready` |
+| api | `${FOX_API_PORT:-8010}` | `deploy/Dockerfile.api`；入口 `migrate` → `seed` → `main`（含 outbox relay）；真实 Postgres + `app_user`/RLS 双连接，`PAYMENT_PROVIDER=mock`、`MERCHANT_OF_RECORD=platform`、`DB_DRIVER=postgres`、`LOG_FORMAT=json`；`depends_on` postgres healthy；健康检查 HTTP `/health/ready` |
+| web-operator（运营端） | `${FOX_OPERATOR_PORT:-8011}` | <http://127.0.0.1:8011>；`deploy/Dockerfile.web`（`APP=web-operator`），nginx 静态站 + `/api/` 反代 `api:8080`，`depends_on` api healthy |
+| web-tenant（商户端） | `${FOX_TENANT_PORT:-8012}` | <http://127.0.0.1:8012>；`APP=web-tenant`，同上 nginx 配置，`depends_on` api healthy |
+| web-storefront（消费者商城） | `${FOX_STOREFRONT_PORT:-8013}` | <http://127.0.0.1:8013>；`APP=web-storefront`，同上 nginx 配置（`/api/` 反代、SPA fallback、`/healthz`），`depends_on` api healthy |
+
+- 环境变量覆盖：`.env.example` 含 `FOX_API_PORT=8010`、`FOX_OPERATOR_PORT=8011`、`FOX_TENANT_PORT=8012`、`FOX_STOREFRONT_PORT=8013`、`FOX_POSTGRES_PORT=8000`；复制为根 `.env` 或直接以环境变量覆盖（两脚本也会读取根 `.env`）。`FOX_COMPOSE_PROJECT`（默认 `fox-mall`）指定 compose 项目名，用于隔离验证（如 `FOX_COMPOSE_PROJECT=fox-mall-deploytest` 的卷为 `fox-mall-deploytest_foxmall_pgdata`）。脚本的 URL 检查与横幅按这些值输出。
+- 幂等与数据保留：重复执行 `bun run deploy:local` 会重建镜像并复用已有卷，迁移/seed 幂等，不清空数据（已修改的配置不被覆盖）；`deploy:local` 与 `deploy:local:stop` 均不删除卷。
+- 空卷首次启动约 20–40 秒（等待 postgres healthy → api 健康检查 → 三个前端就绪）。
+- 验证证据：W7 在隔离空卷项目 `fox-mall-deploytest`（高位端口 18000/18010–18013）与默认项目 `fox-mall`（已有 `fox-mall_foxmall_pgdata` 卷，因 8000/8010–8013 被占用同样用高位端口覆盖）上验证，记录见 `docs/adr/evidence/deploy-local/`（`summary.md`、`README.md`、compose config、`docker ps`、curl 结果与运行日志）。
+- 直接使用 compose（等价于脚本底层命令，注意默认项目名 `fox-mall`）：`docker compose up -d --build --wait`、`docker compose ps`、`docker compose down`。
+- 与 `bun run dev` 的区别与切换：`bun run dev`（0.1）使用进程内 PGlite（单连接、无 RLS 强制）+ 三端 Vite dev server，零 Docker，适合快速本地开发与 `e2e:blackbox`；compose 模式使用真实 Postgres + `app_user`/RLS 双连接、容器化 API 与三端 nginx 静态构建产物。两者占用相同宿主端口 8010–8013（及 Postgres 8000），**不能同时运行**：从 dev 切到 compose 先 `Ctrl+C` 停 dev 栈；从 compose 切到 dev 先 `bun run deploy:local:stop`。
+
+#### 演示账号与入口
 
 - 商户端：<http://127.0.0.1:8012>（`/login`、`/apply` 入驻申请、`/products` 商品/类目/编辑、`/orders`、`/refund-requests`、`/finance`、`/shop-profile`）
 - 运营端：<http://127.0.0.1:8011>（`/login`、`/onboarding`、`/merchants`、`/products`、`/reconciliation`、`/categories`、`/content`、`/settlements`、`/withdrawals`）
-- 消费者商城：本地 dev <http://127.0.0.1:8013>（`packages/web-storefront`：`/`、`/products`、`/products/:id`、`/shops`、`/shops/:slug`、`/activities/:id`、`/login`、`/register`、`/cart`、`/checkout`、`/pay/:tenantId/:orderId/:paymentId`、`/orders`、`/orders/:tenantId/:orderId`、`/favorites`、`/addresses`；本轮 `compose.yaml` 未新增商城静态站）
-- 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员通过 `/apply` 入驻申请并由平台审核后开通。
-- 空卷首次启动约 20–40 秒（等待 postgres healthy → api 健康检查 → 两个前端就绪）。
-- 浏览器不直接跨域访问 8010：前端统一请求同源 `/api/*`，由 nginx 去掉 `/api` 前缀反代到后端，因此无需后端 CORS。
+- 消费者商城：<http://127.0.0.1:8013>（compose 内为 nginx 静态站，`/api/` 反代 `api:8080`；`packages/web-storefront`：`/`、`/products`、`/products/:id`、`/shops`、`/shops/:slug`、`/activities/:id`、`/login`、`/register`、`/cart`、`/checkout`、`/pay/:tenantId/:orderId/:paymentId`、`/orders`、`/orders/:tenantId/:orderId`、`/favorites`、`/addresses`）
+- 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员走商户端 `/apply` → 运营端 `/onboarding`；消费者走商城 `/register`。
+- 浏览器不直接跨域访问 8010：前端统一请求同源 `/api/*`，由 nginx 去掉 `/api` 前缀反代到 `api:8080`，因此无需后端 CORS。
 
-### 重置本地数据
+#### 重置本地数据（Compose 模式）
 
 ```bash
-docker compose down                                     # 停服务，保留数据卷
-docker volume rm fox-mall_foxmall_pgdata                # 仅重置本仓卷；下次 up 会重新迁移 + seed
-docker compose up -d --wait --build
+bun run deploy:local:stop                         # 停服务，保留卷
+docker volume ls | Select-String foxmall_pgdata   # 先确认卷名（默认项目为 fox-mall_foxmall_pgdata）
+docker volume rm fox-mall_foxmall_pgdata          # 仅显式删除本仓默认项目卷；下次 deploy:local 重新迁移 + seed
+bun run deploy:local
 ```
 
-> `docker compose down -v` 会删除本 compose 项目（`name: fox-mall`）下的卷 `fox-mall_foxmall_pgdata`，等价但波及整个项目；若同机还有共享卷或其它项目复用该卷名，请勿使用 `down -v`，改用上面显式 `docker volume rm` 并先 `docker volume ls` 确认卷名。不要删除其它仓的卷。
+> 警告：不要随意执行 `docker compose down -v`——它会删除当前 compose 项目的数据卷，可能连带影响共享/其它数据；默认项目请按上面先 `bun run deploy:local:stop` 再显式 `docker volume rm fox-mall_foxmall_pgdata`，且不要删除其它仓/其它项目的卷。仅隔离验证项目（如 `FOX_COMPOSE_PROJECT=fox-mall-deploytest`）在验证结束后可用 `docker compose -p fox-mall-deploytest down -v` 安全清理自身卷。
 
-### 本地开发（不经 nginx）
+#### 本地开发（不经 nginx）
 
 ```bash
 bun install
@@ -116,7 +126,7 @@ bun run dev:storefront                 # Vite 8013，/api 代理到 127.0.0.1:80
 
 PGlite 模式（无需 Docker）同样可配合三端前端：先 `bun run --cwd packages/effect-ts seed`，再 `PORT=8010 bun run --cwd packages/effect-ts dev`，随后按需启动 `dev:storefront` / `dev:tenant` / `dev:operator`（默认代理目标均为 `http://127.0.0.1:8010`）。
 
-如果 compose 的前端容器已占用 8011/8012，先 `docker compose stop web-tenant web-operator`。改后端代码后重建：`docker compose up -d --build api`。
+如果 compose 的前端容器已占用 8011/8012/8013，先 `docker compose stop web-tenant web-operator web-storefront`（或直接 `bun run deploy:local:stop`）。改后端代码后重建：`bun run deploy:local`（全栈重建）或 `docker compose up -d --build api`。
 
 ## 1. 环境变量
 
@@ -211,7 +221,7 @@ curl http://127.0.0.1:8080/health/ready
 - **店铺资料与内容**：`GET/PUT /merchant/shop-profile`（`storefront.manage`）；平台运营端 `GET/POST/PUT/DELETE /platform/categories`、`/platform/banners`、`/platform/recommendation-slots`、`/platform/activity-sections`（`storefront.manage`，平台客服只读、写 403）。
 - **售后退款申请**：消费者 `POST /storefront/orders/:tenantId/:orderId/refund-requests`（`refund.request`，不改订单状态）；商户 `GET /merchant/refund-requests`、`POST /merchant/refund-requests/:id/approve|reject`（`refund.decide`，仅商户管理员）；同意时调用既有退款服务（走退款政策/库存回补/账本冲回），拒绝需 `note` 且不动账本/库存。既有商户直退 `/merchant/orders/:id/refund` 保持不变。
 - **结算与提现**：对账 run 为 `matched` 时自动生成 pending 结算单（金额 = 商户应收账本净额 − pending 结算单合计，≤0 不建）；平台 `GET /platform/finance/settlements`、`POST /platform/finance/settlements/:id/confirm`（`finance.manage`，过账 借 `merchant_receivable` / 贷 `merchant_balance`）、`GET /platform/finance/withdrawals`、`POST /platform/finance/withdrawals/:id/approve|reject`（同意 mock 打款 `MOCK-PAYOUT-<id>` 并过账 借 `merchant_balance` / 贷 `merchant_payout`）；商户 `GET /merchant/finance/balance`、`GET /merchant/finance/settlements`、`GET /merchant/finance/withdrawals`、`POST /merchant/finance/withdrawals`（`finance.manage`，可用余额 = 商户余额 − pending 提现合计）。
-- **前端入口（W5）**：消费者商城 `packages/web-storefront`（8013，`/login`、`/register` 走 `/storefront/auth/*`，`customer` 角色）覆盖首页/类目/搜索/商品详情/店铺/活动/购物车/结算/模拟收银台/订单/退款申请/评价/收藏/地址簿；商户端补齐 `/refund-requests`、`/finance`、`/shop-profile` 与商品类目/编辑；运营端补齐 `/categories`、`/content`（banner/推荐位/活动专区）、`/settlements`、`/withdrawals` 与商户店铺资料展示。平台客服/商户客服在前端对写操作只读（按钮禁用并提示，服务端仍强制 403）。
+- **前端入口（W5 / W7）**：消费者商城 `packages/web-storefront`（8013，`/login`、`/register` 走 `/storefront/auth/*`，`customer` 角色）覆盖首页/类目/搜索/商品详情/店铺/活动/购物车/结算/模拟收银台/订单/退款申请/评价/收藏/地址簿；商户端补齐 `/refund-requests`、`/finance`、`/shop-profile` 与商品类目/编辑；运营端补齐 `/categories`、`/content`（banner/推荐位/活动专区）、`/settlements`、`/withdrawals` 与商户店铺资料展示。平台客服/商户客服在前端对写操作只读（按钮禁用并提示，服务端仍强制 403）。W7 起 compose 部署包含三端 nginx 静态站（商城 8013 经 `/api/` 反代 `api:8080`）。
 - **权限**：新增 `storefront.read`、`storefront.manage`、`finance.read`、`finance.manage`、`refund.decide`、`customer.profile`；`platform_admin`/`merchant_admin` 可写，`platform_support`/`merchant_support` 对相应组只读（写 403），`customer` 仅本人数据与商城操作。详见 `docs/adr/0009-closed-loop.md`。
 
 ## 7.2 对账异常与结算、PGlite 排障
@@ -233,6 +243,8 @@ curl http://127.0.0.1:8080/health/ready
 | `bun run verify:openapi` | 重新生成 OpenAPI 与前端类型客户端并 `git diff --exit-code`（CI 防漂移） |
 | `bun run dev` | 一键本地开发栈（W6）：PGlite seed + API 8010 + 三端 Vite 8011/8012/8013；端口预检、日志前缀、`Ctrl+C` 清理进程树 |
 | `bun run dev:reset` | 删除本地 PGlite 数据目录（`.data/pglite` 或 `PGLITE_DATA_DIR`）并提示下一步；先停止运行中的 dev 栈 |
+| `bun run deploy:local` | W7 本地 Compose 部署（`scripts/deploy-local.ts`）：检查 `docker` / `docker compose version` → `docker compose -p <project> up -d --build --wait --wait-timeout 300` → 轮询 `/health/ready` 为 `{"status":"ready","database":true}` 且三端首页 200 → 打印横幅；支持 `--no-build`、`--help`；环境变量 `FOX_COMPOSE_PROJECT` 与 `FOX_*_PORT` 覆盖；不删除卷 |
+| `bun run deploy:local:stop` | W7 停止 Compose 栈（`scripts/deploy-local-stop.ts`）：`docker compose -p <project> down`，不带 `-v`，保留 `fox-mall_foxmall_pgdata` 卷与数据 |
 | `bun run dev:api` | 仅启动后端（等价 `bun run --cwd packages/effect-ts dev`；默认 8080，`PORT=8010`） |
 | `bun run dev:storefront` / `bun run dev:tenant` / `bun run dev:operator` | 前端本地 Vite 开发（8013 / 8012 / 8011，`/api` 代理到 `VITE_API_PROXY_TARGET`，默认 `http://127.0.0.1:8010`） |
 | `bun run e2e:blackbox` | W6 闭环黑盒：清证据 → 删 `.data/pglite` → 起 `scripts/dev.ts` → Playwright 7 阶段 60 步 → 拆栈；证据写入 `docs/adr/evidence/closed-loop/`（`E2E_REUSE_STACK=1` 复用已运行栈） |
@@ -244,13 +256,27 @@ curl http://127.0.0.1:8080/health/ready
 | `bun run openapi`（或 `bun run --cwd packages/effect-ts openapi`） | 重新生成 `docs/openapi.json` |
 | `bun run acceptance`（可附脚本名，如 `bun run acceptance closed-loop`） | 依次运行 `scripts/acceptance/` 全部验收（含 `closed-loop.ts`）并归档证据 |
 
-验收证据归档在 `docs/adr/evidence/phase1/`：每个脚本独立运行，输出可读摘要与最后一行 `ACCEPTANCE_RESULT <name> <json>`，并写入 `<name>.json`；`scripts/acceptance/run-all.ts` 额外保存每个脚本原始 stdout/stderr 到 `<name>.txt` 以及 `summary.json` / `summary.md`；demo 原始输出保存为 `demo.txt`。W4 PGlite 本地开发冒烟（seed 幂等、`/health/ready`、关键 API 与重启持久化）原始输出归档在 `docs/adr/evidence/closed-loop-backend/`；W6 闭环黑盒证据与门禁输出归档在 `docs/adr/evidence/closed-loop/`（旧 `docs/adr/evidence/blackbox/` 仅作 W3 历史保留）。
+验收证据归档在 `docs/adr/evidence/phase1/`：每个脚本独立运行，输出可读摘要与最后一行 `ACCEPTANCE_RESULT <name> <json>`，并写入 `<name>.json`；`scripts/acceptance/run-all.ts` 额外保存每个脚本原始 stdout/stderr 到 `<name>.txt` 以及 `summary.json` / `summary.md`；demo 原始输出保存为 `demo.txt`。W4 PGlite 本地开发冒烟（seed 幂等、`/health/ready`、关键 API 与重启持久化）原始输出归档在 `docs/adr/evidence/closed-loop-backend/`；W6 闭环黑盒证据与门禁输出归档在 `docs/adr/evidence/closed-loop/`（旧 `docs/adr/evidence/blackbox/` 仅作 W3 历史保留）；W7 本地 compose 部署（隔离空卷项目 `fox-mall-deploytest` + 默认项目 `fox-mall`）验证证据归档在 `docs/adr/evidence/deploy-local/`（`summary.md`、`README.md`、compose config、`docker ps`、curl 结果与运行日志）。
 
 ## 9. 故障排查
 
-- compose 端口被占用：改 `.env` 的 `FOX_API_PORT` / `FOX_OPERATOR_PORT` / `FOX_TENANT_PORT` / `FOX_POSTGRES_PORT`（或 `.env.example` 对应默认值），重新 `docker compose up -d`；e2e 可用 `E2E_API_URL` / `E2E_TENANT_URL` / `E2E_OPERATOR_URL` 指向改后的地址。
-- `api` 容器不 healthy：`docker compose logs api`。入口依次执行 `src/infra/db/migrate.ts` → `scripts/seed.ts` → `src/main.ts`；常见原因是 postgres 尚未 ready、`DATABASE_URL`/`APP_DATABASE_URL` 写错、或 `MERCHANT_OF_RECORD` 非法。
-- 前端打开但 `/api/*` 502：`api` 容器未 healthy 或 nginx 反代目标不是 `api:8080`（compose 网络内服务名）。`curl http://127.0.0.1:8010/health/ready` 与 `docker compose logs web-tenant web-operator` 定位。
+- **compose 端口被占用**（8000 / 8010–8013）：可能是另一个 `bun run dev`、compose 栈、Vite 或其它服务占着端口。用 `Get-NetTCPConnection -LocalPort 8000,8010,8011,8012,8013` 定位并停掉占用方（另一栈：compose 用 `bun run deploy:local:stop`，dev 栈 `Ctrl+C`）；或改 `.env` / 环境变量 `FOX_POSTGRES_PORT` / `FOX_API_PORT` / `FOX_OPERATOR_PORT` / `FOX_TENANT_PORT` / `FOX_STOREFRONT_PORT`（模板见 `.env.example`）后重新 `bun run deploy:local`。e2e 可用 `E2E_API_URL` / `E2E_TENANT_URL` / `E2E_OPERATOR_URL` / `E2E_STOREFRONT_URL` 指向改后的地址。宿主端口只绑 `127.0.0.1`，探测与 curl 请用 `127.0.0.1` 而非 `localhost`（Windows 可能解析到 `::1`）。
+- **compose 模式查看日志**：`docker compose ps` 看各服务状态/健康检查；`docker compose logs api postgres web-storefront`（可加 `--tail 100`、`-f` 跟随）；`bun run deploy:local` 失败时会自动打印关键错误与相关容器日志尾部。
+- **健康检查**：`curl http://127.0.0.1:8010/health/ready` 应为 `{"status":"ready","database":true}`；前端 nginx 探活 `curl http://127.0.0.1:8013/healthz`（运营端/商户端同理），经 nginx 代理的 API `curl http://127.0.0.1:8013/api/health/ready`。
+- **`api` 容器不 healthy**：`docker compose logs api --tail 100`。入口依次执行 `src/infra/db/migrate.ts` → `scripts/seed.ts` → `src/main.ts`；常见原因是 postgres 尚未 ready、`DATABASE_URL`/`APP_DATABASE_URL` 写错或角色/密码不匹配、迁移 `0003_closed_loop` 或 seed 失败、`MERCHANT_OF_RECORD` 非法。
+- **前端打开但 `/api/*` 502**：`api` 容器未 healthy 或 nginx 反代目标不是 `api:8080`（compose 网络内服务名）。`curl http://127.0.0.1:8010/health/ready` 与 `docker compose logs web-tenant web-operator web-storefront` 定位。
+- **重建/更新镜像**：改代码后 `bun run deploy:local` 会默认重建镜像（`up -d --build`）；只重建不重启可用 `docker compose build`（或 `docker compose build api`）；确信镜像已最新、只想启动/重启服务时用 `bun run deploy:local -- --no-build`（或直接 `bun run scripts/deploy-local.ts --no-build`）。
+- **数据卷备份**（先停止写入：`bun run deploy:local:stop`，或只停 `api`）：
+
+```bash
+docker compose exec -T postgres pg_dump -U postgres -d fox_mall -Fc > foxmall.dump   # 需容器运行中
+# 或容器已停止时从卷复制数据目录
+docker run --rm -v fox-mall_foxmall_pgdata:/from -v "${PWD}:/to" alpine \
+  tar czf /to/foxmall_pgdata.tar.gz -C /from .
+```
+
+  （隔离验证项目的卷名为 `fox-mall-deploytest_foxmall_pgdata`。）
+- **切换 dev / compose 栈**：`bun run dev` 与 compose 共用 8010–8013 端口；启动一方前先停另一方（`bun run deploy:local:stop` 或 dev 的 `Ctrl+C`），否则脚本会报端口占用/就绪失败。
 - 前端构建找不到 `tw-animate-css` / `@fontsource-variable/geist`：执行 `bun install`（三个前端各自声明了这两个依赖；Bun 隔离 node_modules 不会把 web-core 的依赖借给应用）。
 - e2e 报浏览器缺失（`Executable doesn't exist`，期望 `chromium-1260` / `chromium_headless_shell-1260`）：本机 ms-playwright 缓存可能只有其它版本（如 `chromium-1208`）。两种解法：`bunx playwright install chromium` 安装 1.66.1 期望的版本；或设置 `E2E_CHROMIUM_EXECUTABLE=<本机 chrome.exe 绝对路径>` 复用已有 Chromium（`playwright.config.ts` 仅在该变量存在时传 `launchOptions.executablePath`）。证据/报告/下载文件位于 `docs/adr/evidence/closed-loop/`（`screenshots/`、`html-report/`、`playwright-report.json`、`export/`、`run.log`、`run-meta.json`、`state.json`、`run-events.log`、`dev-stack.log`）；W3 历史证据在 `docs/adr/evidence/blackbox/`。
 - `bun run dev` / `e2e:blackbox` 报端口被占用：占用 8010（或 `PORT`）、8011、8012、8013 的旧 dev 栈/compose 前端/Vite 未退出；先停掉对应进程（Windows 可用 `Get-NetTCPConnection -LocalPort 8010` 定位并结束）再重试。`e2e:blackbox` 可先用 `Get-NetTCPConnection -LocalPort 8010,8011,8012,8013` 确认无残留。

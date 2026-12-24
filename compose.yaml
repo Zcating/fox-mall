@@ -26,6 +26,7 @@ services:
       PORT: "8080"
       DATABASE_URL: postgres://postgres:postgres@postgres:5432/fox_mall
       APP_DATABASE_URL: postgres://app_user:app_user@postgres:5432/fox_mall
+      DB_DRIVER: postgres
       PAYMENT_PROVIDER: mock
       PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-mock-webhook-secret}
       MERCHANT_OF_RECORD: platform
@@ -71,6 +72,18 @@ services:
         APP: web-operator
     ports:
       - "127.0.0.1:${FOX_OPERATOR_PORT:-8011}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web-storefront:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+      args:
+        APP: web-storefront
+    ports:
+      - "127.0.0.1:${FOX_STOREFRONT_PORT:-8013}:80"
     depends_on:
       api:
         condition: service_healthy

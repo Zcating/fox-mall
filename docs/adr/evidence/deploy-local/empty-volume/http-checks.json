@@ -1,0 +1,137 @@
+{
+  "startedAt": 1798128678105,
+  "finishedAt": 1798128678302,
+  "ports": {
+    "postgres": 18000,
+    "api": 18010,
+    "operator": 18011,
+    "tenant": 18012,
+    "storefront": 18013
+  },
+  "suffix": "emptyvol3",
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "GET api /health/ready (direct)",
+      "ok": true,
+      "detail": "HTTP 200 {\"status\":\"ready\",\"database\":true}"
+    },
+    {
+      "name": "GET operator / (nginx static SPA)",
+      "ok": true,
+      "detail": "HTTP 200 bytes=563 hasRoot=true"
+    },
+    {
+      "name": "GET operator /healthz",
+      "ok": true,
+      "detail": "HTTP 200 ok"
+    },
+    {
+      "name": "GET operator /api/health/ready (nginx -> api proxy)",
+      "ok": true,
+      "detail": "HTTP 200 {\"status\":\"ready\",\"database\":true}"
+    },
+    {
+      "name": "GET tenant / (nginx static SPA)",
+      "ok": true,
+      "detail": "HTTP 200 bytes=554 hasRoot=true"
+    },
+    {
+      "name": "GET tenant /healthz",
+      "ok": true,
+      "detail": "HTTP 200 ok"
+    },
+    {
+      "name": "GET tenant /api/health/ready (nginx -> api proxy)",
+      "ok": true,
+      "detail": "HTTP 200 {\"status\":\"ready\",\"database\":true}"
+    },
+    {
+      "name": "GET storefront / (nginx static SPA)",
+      "ok": true,
+      "detail": "HTTP 200 bytes=471 hasRoot=true"
+    },
+    {
+      "name": "GET storefront /healthz",
+      "ok": true,
+      "detail": "HTTP 200 ok"
+    },
+    {
+      "name": "GET storefront /api/health/ready (nginx -> api proxy)",
+      "ok": true,
+      "detail": "HTTP 200 {\"status\":\"ready\",\"database\":true}"
+    },
+    {
+      "name": "GET storefront /api/storefront/home (public data via nginx)",
+      "ok": true,
+      "detail": "HTTP 200 keys=banners,categories,recommendations,activities"
+    },
+    {
+      "name": "GET storefront /api/storefront/products (public data via nginx)",
+      "ok": true,
+      "detail": "HTTP 200 keys=items,total,page,pageSize"
+    },
+    {
+      "name": "POST operator /api/auth/login platform-admin",
+      "ok": true,
+      "detail": "HTTP 200 email=platform-admin@foxmall.test tokenLength=189"
+    },
+    {
+      "name": "GET operator /api/auth/me with token",
+      "ok": true,
+      "detail": "HTTP 200 roles=[\"platform_admin\"]"
+    },
+    {
+      "name": "GET operator /api/platform/onboarding/applications?status=pending",
+      "ok": true,
+      "detail": "HTTP 200 count=0"
+    },
+    {
+      "name": "POST storefront /api/storefront/auth/register",
+      "ok": true,
+      "detail": "HTTP 200 email=deploy-verify-emptyvol3@foxmall.test roles=[\"customer\"]"
+    },
+    {
+      "name": "POST storefront /api/storefront/auth/login",
+      "ok": true,
+      "detail": "HTTP 200 tokenLength=204"
+    },
+    {
+      "name": "GET storefront /api/auth/me with customer token",
+      "ok": true,
+      "detail": "HTTP 200 roles=[\"customer\"]"
+    },
+    {
+      "name": "GET storefront /api/storefront/addresses with customer token",
+      "ok": true,
+      "detail": "HTTP 200 body={\"addresses\":[]}"
+    },
+    {
+      "name": "POST tenant /api/onboarding/applications (public /apply API via nginx)",
+      "ok": true,
+      "detail": "HTTP 200 id=5c724911-ec68-476d-8fbb-121e5c2aa15a status=pending slug=deploy-verify-emptyvol3"
+    },
+    {
+      "name": "POST operator /api/platform/onboarding/applications/:id/approve",
+      "ok": true,
+      "detail": "HTTP 200 application.status=approved tenant.status=active tenant.slug=deploy-verify-emptyvol3"
+    },
+    {
+      "name": "POST tenant /api/auth/login merchant admin (after onboarding approve)",
+      "ok": true,
+      "detail": "HTTP 200 tenantSlug=deploy-verify-emptyvol3 tokenLength=249"
+    },
+    {
+      "name": "GET tenant /api/auth/me with merchant token",
+      "ok": true,
+      "detail": "HTTP 200 roles=[\"merchant_admin\"]"
+    },
+    {
+      "name": "GET tenant /api/merchant/products with merchant token",
+      "ok": true,
+      "detail": "HTTP 200 body={\"products\":[]}"
+    }
+  ]
+}

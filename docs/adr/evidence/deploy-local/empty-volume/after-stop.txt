@@ -1,0 +1,6 @@
+$ docker ps -a --filter label=com.docker.compose.project=fox-mall-deploytest
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker volume ls --filter name=fox-mall-deploytest
+DRIVER    VOLUME NAME
+local     fox-mall-deploytest_foxmall_pgdata
