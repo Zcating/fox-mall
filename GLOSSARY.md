@@ -1,41 +1,53 @@
-# fox-mall Marketplace
+# fox-mall 术语表
 
-fox-mall 是在 Medusa 之上叠加的多卖家交易市场：平台方（Operator）经营整个市场，Seller 以店铺身份通过 Master Product 与 Offer 售卖商品，买家在 Store 下单后系统按 Seller 拆单。以下术语是产品、权限与 API 讨论中的统一语言。
+**Tenant（租户）**:
+平台上独立经营的一个商户；数据、配置、权限都按租户隔离。
+_Avoid_: 店铺（口语可用）、商家账号（账号 ≠ 租户）
 
-## Language
+**Platform / Super-tenant（平台方）**:
+经营整个市场的运营方；可跨租户管理，但每次越租户访问都要显式授权并留痕。
 
-**Operator**:
-平台方的运营人员，通过 Admin Panel 与 Admin API 管理整个市场、所有 Seller 与所有 Master Product。
-_Avoid_: Admin user, 平台管理员
+**Operator（平台运营）**:
+平台方的工作人员，使用运营端；负责商户入驻审核、费率配置、全局商品审核与对账。
+_Avoid_: 管理员（有歧义）
 
-**Seller**:
-市场中的一个店铺实体，拥有成员、库存地点、Shipping Profile 与 Offer；Vendor Portal 与 Vendor API 中的所有读写都限定在单个 Seller 范围内。
-_Avoid_: Vendor, Store, 商家, 店铺
+**Merchant Admin（商户管理员）**:
+单个租户内的管理员，只能读写本租户数据。
+_Avoid_: 店主、selller admin
 
-**Member**:
-属于某个 Seller 的登录用户，可以同时属于多个 Seller 并通过切换店铺进入不同上下文；每个 Seller 至少有一个 admin Member。
-_Avoid_: User, Admin, 店员
+**Support（客服）**:
+受限角色，只能在授权范围内查看/处理订单问题。
 
-**Master Product**:
-共享商品目录中的商品定义，不属于任何 Seller；包含标题、描述、属性、变体、分类等目录信息，本身不带 Seller 专属的价格与库存。
-_Avoid_: Product, 商品, 店铺商品
+**SKU**:
+可售的最小单元（同一商品的不同规格）；带价格与库存。
 
-**Product–Seller Link**:
-`product_seller` 表中把 Master Product 与 Seller 关联起来的一行，是 Operator 把产品分配给 Seller 的 allowlist 记录。
-_Avoid_: Product seller restriction, eligibility, 限制表
+**Warehouse（仓库）**:
+库存归属的物理或逻辑地点；一个 SKU 可以有多个仓库的库存。
 
-**My Product（我的产品）**:
-对某个 Seller 而言满足任一条件的 Master Product：Seller 自己创建提交的、Operator 通过 Product–Seller Link 分配给该 Seller 的、或该 Seller 已经在其上有 Offer 的。Vendor API 的读写与创建 Offer 都只对 My Product 生效，其余产品对外表现为不存在。
-_Avoid_: Visible product, Seller product, Owned product, 可售商品
+**Inventory Reservation（库存预占）**:
+下单到支付期间对库存的临时占用；释放与扣减只能由显式事件触发。
 
-**Offer**:
-Seller 针对某个 Master Product 的变体发布的一条售卖信息，承载 Seller 自己的 SKU、由 Offer 限定作用域的 Price 与 Inventory、以及 Shipping Profile；购物车与订单行项记录所购买的 Offer。
-_Avoid_: Listing, 商品, SKU
+**Order（订单）**:
+消费者的一次购买承诺；状态只由显式事件推进：
+`created → pending_payment → paid → fulfilling → completed / cancelled / refunding / refunded`。
 
-**Product Change**:
-产品编辑审核流水线中的不可变记录，把每一次产品改动拆成带类型的 Action（如 `PRODUCT_ADD`、`UPDATE`、`VARIANT_ADD`），并记录提交者、状态与审批结果。
-_Avoid_: Edit request, 修改申请
+**Payment（支付）**:
+针对订单的一次收款；经支付适配器与渠道交互，渠道结果只通过回调进入系统。
 
-**Order Group**:
-一次跨 Seller 购物车结算后生成的父级记录，聚合按 Seller 拆分出的多个子订单、Payment 与整体状态。
-_Avoid_: Parent order, 主订单
+**Payment Callback（支付回调）**:
+渠道的异步通知；重复、乱序、伪造签名都可能出现，必须幂等处理。
+
+**Refund（退款）**:
+全额、部分或超时触发的退款；必须同时调整库存、金额与账本。
+
+**Ledger（账本）**:
+复式记账；每笔交易 `sum(debit) = sum(credit)`；金额用整数最小货币单位。常见账户：用户支付、平台佣金、商户应收、退款。
+
+**Outbox**:
+与业务写同一事务提交的事件记录，再由后台异步投递；保证至少一次投递。
+
+**Reconciliation（对账）**:
+日结时对比渠道流水、账本与订单；差异进入异常队列。
+
+**Merchant of Record**:
+法律上向消费者收款的一方：平台（平台收款再分账）或商户（商户直收）。差异见 `docs/choices-for-owner.md`。
