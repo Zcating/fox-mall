@@ -1,7 +1,7 @@
 # ADR-0009 完整闭环：消费者商城、售后申请、资金结算/提现与 PGlite 本地开发
 
 - 日期：2026-12-24
-- 状态：已接受（W4 交付记录；未推翻 ADR-0001–0008，对 ADR-0003 与 ADR-0006 作追加修订）
+- 状态：已接受（W4 交付记录 + W6 闭环集成验收；未推翻 ADR-0001–0008，对 ADR-0003 与 ADR-0006 作追加修订）
 
 ## 问题
 
@@ -131,3 +131,49 @@
 - 真 Postgres 验收（Docker + 真实 HTTP）：`scripts/acceptance/closed-loop.ts`（W4 闭环全流程）、既有 6 个验收脚本（已适配 `categoryId`、发货 `{carrier, trackingNo}` 与 `shipped`）；`bun run demo` 全链路通过。原始证据归档在 `docs/adr/evidence/phase1/`（`closed-loop.json`/`.txt`、`summary.json`/`summary.md`、`demo.txt` 等）。
 - PGlite 本地开发冒烟（无 Docker/Postgres）：`seed` 两次幂等、`dev` 启动 `/health/ready`、公开只读/平台管理员/消费者注册登录/地址/购物车/订单 API、重启后数据持久化；原始输出与说明见 `docs/adr/evidence/closed-loop-backend/README.md` 及同目录 `pglite-*.txt`。
 - 门禁：`bun run ci`（typecheck + lint + build:web + test + acceptance）、`bun run verify:openapi`（`docs/openapi.json` 103 路径与 `packages/web-core/src/api/schema.d.ts` 无漂移）、`bun run demo`、PGlite 冒烟。
+- **W6 闭环集成验收（2026-12-24 追加）**：`bun run e2e:blackbox` 三端真实浏览器黑盒（7 阶段 60 步、`retries: 0`）连续两次从空 `.data/pglite` 全绿；证据 `docs/adr/evidence/closed-loop/`（`summary.md`、`playwright-report.json`、`html-report/`、`screenshots/`、`export/`、`run*.log`、`run*-meta.json`、`state*.json`、`run-events.log`、`dev-stack.log`、`dev-stack.txt`）；门禁原始输出 `verify-openapi.txt`、`ci-output.txt`，退出码见 `gate-exit.txt`。旧 W3 用例 `e2e/blackbox.spec.ts` 已退役，覆盖并入 W6 各阶段；`docs/adr/evidence/blackbox/` 仅作 W3 历史证据保留。
+
+## W6 完整闭环集成验收（2026-12-24 追加）
+
+### 1. `bun run dev` 本地 PGlite 单命令栈
+
+- 实现：`scripts/dev.ts` 从空数据目录一条命令拉起完整本地栈——预检 8010（`PORT` 可覆盖）/8011/8012/8013 端口占用 → 独立子进程运行 `packages/effect-ts/scripts/seed.ts`（迁移 + 幂等 seed）→ 启动 API（`packages/effect-ts/src/main.ts`，强制 `DB_DRIVER=pglite`、移除 `DATABASE_URL`/`APP_DATABASE_URL`、`HOST=127.0.0.1`、`PORT=8010`、`PGLITE_DATA_DIR` 默认 `<repo>/.data/pglite`）与三端 Vite（`VITE_API_PROXY_TARGET=http://127.0.0.1:8010`）→ 轮询 `/health/ready` 与三端首页 200 → 打印 URL 与演示账号横幅；`Ctrl+C`/SIGTERM 清理整个进程树（Windows `taskkill /pid <pid> /T /F`）；端口占用/子进程提前退出/seed 失败/就绪超时均明确报错并退出 1。`scripts/dev-reset.ts`（`bun run dev:reset`）删除 `.data/pglite`（或 `PGLITE_DATA_DIR`）。
+- 与 ADR-0003 的关系（沿用第 8 节结论，不改变）：PGlite 模式仍为单连接、无 RLS 双角色强制，租户隔离依赖应用层 `TenantTx` + 显式 `tenant_id` 过滤 + 越权测试；真 Postgres `app_user` + RLS 双连接路径与 `test:pg`/Docker 验收保留为 RLS 证据，不因本地栈而弱化。`compose.yaml` 本轮未修改、未验证（部署时再走）。
+
+### 2. 三端真实浏览器黑盒（`bun run e2e:blackbox`）
+
+- `scripts/e2e-run.ts`：清理证据生成物 → 删除 `.data/pglite`（`E2E_REUSE_STACK=1` 时跳过）→ 启动 `scripts/dev.ts` → 等就绪 → `playwright test -c playwright.config.ts` → tee 到 `run.log` → 写 `run-meta.json` → 清理 dev 进程树 → 返回 Playwright 退出码。`playwright.config.ts`：`testDir ./e2e`、workers 1、`fullyParallel: false`、`retries: 0`、`forbidOnly: true`、超时 900s、list + JSON + HTML 报告、`E2E_CHROMIUM_EXECUTABLE` 仅在其存在时作为 `launchOptions.executablePath`。
+- 用例：`e2e/closed-loop.spec.ts` 单条顺序用例，7 个阶段 `e2e/phases/01-onboarding.ts` … `07-wrapup.ts`，共 60 步；每步同时断言 UI 与后端状态（API/数据库结果一致）。测试 URL 默认 operator `http://localhost:8011`、tenant `http://localhost:8012`、storefront `http://localhost:8013`、API `http://127.0.0.1:8010`，可用 `E2E_*_URL` 覆盖。
+- 结果：连续两次从空 `.data/pglite` 运行均退出码 0，Playwright `expected=1, unexpected=0, skipped=0, flaky=0`，60 步通过；Run 1 `durationMs=63505`（用例 56.6s），Run 2 `durationMs=76830`（报告总耗时 67.4s、用例 66.3s）。最终证据来自 Run 2（suffix `my1ppmte91v`），`state-1.json`/`state-2.json` 保留两次运行 ID。
+- W3 旧用例 `e2e/blackbox.spec.ts` 已退役，其覆盖（登录封面 SVG `<text>` 数为 0、入驻申请/审核、仓库/商品/SKU/送审/审核、mock 支付、发货、退款、对账、导出）并入上述阶段并扩展到三端真实浏览器与消费者商城全链路；`docs/adr/evidence/blackbox/` 仅作 W3 历史存档。
+
+### 3. 最终 Run 2 验证数字（`state-2.json` / `export/`）
+
+- 商户与内容：商户 A `E2E 星河优选 my1ppmte91v`（slug `e2e-shop-a-my1ppmte91v`，tenant `533ef2f9-8986-4301-81d2-e1ab4f5ab2c8`，仓库 `WH-A-MY1PPMTE91V`，店铺名 `星河优选旗舰店`、公告 `满 99 包邮，7 天无理由退换。`）；商户 B `E2E 山野风物 my1ppmte91v`（slug `e2e-shop-b-my1ppmte91v`，tenant `d3e4a4b9-daff-414f-8533-f3ac90fc6945`，仓库 `WH-B-MY1PPMTE91V`）；新建两级类目 `e2e-picks-my1ppmte91v` / `e2e-fragrance-my1ppmte91v` 且 seed 默认 `cat-general` / `cat-general-default` 保留；Banner、推荐位（3 商品 A1/A2/B1）、活动专区（标签 `限时活动`）生效；商品 A1 ¥199.00×20、A2 ¥59.00×30、B1 ¥69.00×40 + 13 个分页商品（该类目共 15 个，页大小 12 → 12 + 1）。
+- 购物与拆单：购物车按 2 个商户分组，各选一张 WELCOME 券（小计 19900 + 6900 = 26800，各减 500，应付 25800：A 19400 / B 6400）；一次结算拆 2 单（幂等键），两单经模拟收银台支付 → `fulfilling`，5% 佣金 A 970 / B 320。
+- 履约、评价、取消：商户 A 对 a1 发货（`顺丰速运` / `SFmy1ppmte91vA1`）→ `shipped`，消费者看到承运商/运单号并确认收货 → `completed`；5 星评价 `包装精致，香气干净，物流很快。`，商品详情平均 5.0、1 条评价、作者脱敏 `E***`（无邮箱/`userId`）；A2 未支付订单（小计 5900 − 500 = 应付 5400）取消 → `cancelled`，库存预占 1→0、可用 29→30。
+- 售后退款申请：a1 部分申请 3000 分（`包装盒边角轻微磕碰，申请部分补偿。`）被商户 A 拒绝 → 订单仍 `completed`、`refundedCents=0`、无退款行、账本不变（A 1 笔 / 3 条）、A1 库存不变（19/19）；b1 全额申请 6400 分（`不想要了，申请全额退款。`）经商户 B 同意 → 订单 `refunded`、退款 `succeeded`（6400、`reason=full`）、申请 approved + `refundId`、支付 `refunded`，退款交易 借 `platform_commission` 320 + `merchant_receivable` 6080 / 贷 `refund` 6400（平衡），B 应收净 0，B1 库存 39→40。
+- 对账：业务日 `2026-12-24`，商户 A `matched`（`channelNetCents = ledgerNetCents = ordersNetCents = 19400`，异常 0），商户 B `matched`（三净额 0，异常 0），异常队列空。
+- 结算：仅商户 A 自动生成 pending 结算单 18430（19400 − 970 佣金；B 净额 0 不建单，符合设计）；运营端 UI 确认 → `confirmed`，账本 借 `merchant_receivable` 18430 / 贷 `merchant_balance` 18430；余额 API `balanceCents=18430, receivableCents=0, pendingSettlementCents=0, availableCents=18430`。
+- 提现：商户 A 经 UI 申请 10000 + 5000（待处理 15000、可用 3430）；运营端同意 10000 → `paid`、`payoutRef=MOCK-PAYOUT-9e05b0a8-a226-4b4e-8893-cb3d1b1f87d4`，账本 借 `merchant_balance` 10000 / 贷 `merchant_payout` 10000，余额 `balanceCents=8430, pendingWithdrawalCents=5000, availableCents=3430`；拒绝 5000（填原因）→ `rejected`，余额不变（8430 / 0 / 8430），账本不新增（仍 3 笔 / 7 条）。商户 B 余额全 0。
+- 导出与账本：运营端 UI 下载商户 A 导出包（`export/export-533ef2f9-8986-4301-81d2-e1ab4f5ab2c8.json`）：2 笔订单（a1 `completed` + 未支付 `cancelled`）、3 笔账本交易 / 7 条分录、每笔交易借贷平衡；带符号账户合计 `user_payment +19400`、`platform_commission −970`、`merchant_receivable 0`、`merchant_balance −8430`、`merchant_payout −10000`、`refund 0`，总和 0。
+- 权限与隔离：消费者令牌 `GET /merchant/products` 200（平台租户目录，不含商户 B 商品），覆盖 `x-tenant` 到商户租户 403，`/merchant/finance/balance`、`/merchant/orders`、`/platform/tenants`、结算确认均 403；商户 A 读商户 B 商品/订单 404、`/platform/tenants` 403；平台客服只读 `/platform/finance/settlements` 200，提现同意/创建类目 403；全新浏览器上下文商城登录后打开商户端 `/products` 或运营端 `/onboarding` 重定向 `/login`（`screenshots/permission-redirect.png`）；商户 A 列表 15 商品 / 2 订单，跨租户读取被拒。
+
+### 4. 与 W4 决定的对照
+
+- `shipped` 状态机端到端验证：`fulfilling → shipped → completed`（含承运商/运单号、消费者确认收货、评价、未支付取消回补库存）。
+- 账本新增账户与模板验证：`merchant_balance`/`merchant_payout` 与 `settlement`/`withdrawal` 交易过账平衡，结算/提现/退款/支付合计为 0；结算单仅 `matched` 生成、`≤0` 不建单、确认幂等语义由单测/验收与本次 UI 流程共同覆盖。
+- 已结算后退款边界不变（W4 第 6 节）：本次新开空库在结算确认前完成全额退款，未在 W6 真实浏览器流程中重演「结算后退款」场景；该边界仍由单元/验收测试覆盖（`closedLoopFinance.test.ts`、`scripts/acceptance/closed-loop.ts`），口径不改。
+
+### 5. 证据与门禁
+
+- 入口：`docs/adr/evidence/closed-loop/summary.md`、`README.md`、`playwright-report.json`、`html-report/`、`screenshots/`（56 张编号截图 + `permission-redirect.png`）、`export/`、`run.log` / `run-1.log` / `run-2.log`、`run-1-meta.json` / `run-2-meta.json` / `run-meta.json`、`state.json` / `state-1.json` / `state-2.json`、`run-events.log`、`dev-stack.log`、`dev-stack.txt`。
+- 门禁：`bun run verify:openapi`（`docs/openapi.json` 103 路径、`schema.d.ts` 生成）与 `bun run ci`（typecheck + lint + build:web + test + acceptance）原始输出为 `verify-openapi.txt`、`ci-output.txt`；`gate-exit.txt` 记录 `verify:openapi exit=0`、`ci exit=0`（acceptance 7 个脚本全部 PASS，`allPassed=true`）。
+
+### 6. 遗留风险与重评触发
+
+- PGlite 单连接栈仅用于本地开发/演示，不适用于生产；`compose.yaml`/K8s/云部署本轮未修改、未验证（部署时再走并重评）。
+- 真实支付渠道/MoR/产品规则（手续费、最低提现、负应收追偿、售后仲裁、评价图片、类目层级、内容个性化等）仍待 owner 决定（`docs/choices-for-owner.md`）。
+- W6 黑盒跑在 PGlite 上，未覆盖 Postgres RLS 双角色路径；RLS 证据仍由真 Postgres 测试与验收脚本提供。
+- 单条顺序用例 60 步耗时约 1 分钟（加起栈/拆栈约 63–77s）；若拆分为多用例或并行，需重评状态隔离与端口策略。
+- 浏览器版本漂移：`@playwright/test` 1.66.1 期望 `chromium-1260`，本机缓存为 `chromium-1208` 时需 `E2E_CHROMIUM_EXECUTABLE` 或 `bunx playwright install chromium`；CI/新环境应固定安装匹配版本。

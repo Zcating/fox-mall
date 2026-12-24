@@ -1,0 +1,10 @@
+{
+  "exitCode": 0,
+  "startedAtMs": 1798125851835,
+  "durationMs": 76830,
+  "reuseStack": false,
+  "apiPort": 8010,
+  "dataDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\closed-loop-e2e\\.data\\pglite",
+  "node": "v26.3.0",
+  "bun": "1.4.5"
+}

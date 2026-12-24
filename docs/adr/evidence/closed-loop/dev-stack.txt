@@ -1,0 +1,112 @@
+﻿# dev 栈实测（从空数据目录，手动命令留档）— 2026-12-24 23:26:21
+
+环境：Windows，Bun 1.4.5，Node 26.15.1；仓库 closed-loop-e2e worktree；端口 api 8010 / operator 8011 / tenant 8012 / storefront 8013。
+
+## 1. 重置 + 启动
+
+```powershell
+Remove-Item -Recurse -Force .data/pglite
+bun run dev
+```
+
+[dev] 数据目录: C:\Users\zcati\orca\workspaces\fox-mall\closed-loop-e2e\.data\pglite
+[dev] 运行迁移 + seed...
+[seed] [23:08:49.763] INFO (#2): seed: platform tenant + admin + support + 4 settings ready (migrations applied: 3)
+[dev] 迁移 + seed 完成
+[dev] 等待服务就绪...
+[tenant] 
+[tenant]   VITE v8.4.6  ready in 366 ms
+[tenant] 
+[operator] 
+[operator]   VITE v8.4.6  ready in 372 ms
+[operator] 
+[operator]   ➜  Local:   http://localhost:8011/
+[operator]   ➜  Network: use --host to expose
+[tenant]   ➜  Local:   http://localhost:8012/
+[tenant]   ➜  Network: use --host to expose
+[storefront] 
+[storefront]   VITE v8.4.6  ready in 377 ms
+[storefront] 
+[storefront]   ➜  Local:   http://localhost:8013/
+[storefront]   ➜  Network: use --host to expose
+[api] [23:08:50.497] INFO (#2): database: pglite at C:\Users\zcati\orca\workspaces\fox-mall\closed-loop-e2e\.data\pglite
+[api] [23:08:50.917] INFO (#56): Listening on http://127.0.0.1:8010
+[api] [23:08:50.918] INFO (#76): fox-mall HTTP server listening on http://127.0.0.1:8010
+[api] [23:08:50.919] INFO (#51): outbox relay started
+[api] [23:08:51.023] INFO (#77) http.span=7ms: Sent HTTP response {
+[api]   "http.method": "GET",
+[api]   "http.url": "/health/ready",
+[api]   "http.status": 200,
+[api] }
+
+============================================================
+ fox-mall 本地开发栈已就绪
+============================================================
+ 数据目录: C:\Users\zcati\orca\workspaces\fox-mall\closed-loop-e2e\.data\pglite
+ API:      http://127.0.0.1:8010
+ 运营端:   http://localhost:8011
+ 商户端:   http://localhost:8012
+ 消费者商城: http://localhost:8013
+
+ 演示账号:
+  平台管理员  platform-admin@foxmall.test / platform-admin-pass（运营端登录）
+  平台客服    platform-support@foxmall.test / platform-support-pass（运营端只读）
+  商户管理员  商户端 /apply 提交入驻申请 → 运营端 /onboarding 审核通过后登录
+  消费者      商城 /register 自助注册（角色 customer）
+
+ Ctrl+C 可干净关闭全部进程
+============================================================
+
+[api] [23:08:51.031] INFO (#78) http.span=3ms: Sent HTTP response {
+[api]   "http.method": "GET",
+[api]   "http.url": "/health/ready",
+[api]   "http.status": 200,
+[api] }
+[api] [23:08:51.220] INFO (#79) http.span=13ms: Sent HTTP response {
+[api]   "http.method": "POST",
+[api]   "http.url": "/auth/login",
+[api]   "http.status": 200,
+[api] }
+[api] [23:08:51.319] INFO (#84) http.span=11ms: Sent HTTP response {
+[api]   "http.method": "GET",
+[api]   "http.url": "/storefront/home",
+[api]   "http.status": 200,
+[api] }
+
+
+（stderr）
+
+
+## 2. 就绪探测（同一进程内 curl/Invoke-WebRequest）
+
+- GET http://127.0.0.1:8010/health/ready -> HTTP 200  {"status":"ready","database":true}
+- GET http://localhost:8011/ -> HTTP 200（运营端 Vite index，687 bytes）
+- GET http://localhost:8012/ -> HTTP 200（商户端 Vite index，660 bytes）
+- GET http://localhost:8013/ -> HTTP 200（消费者商城 Vite index，672 bytes）
+- POST http://127.0.0.1:8010/auth/login {"username":"platform-admin@foxmall.test","password":"platform-admin-pass"} -> HTTP 200（actor=platform-admin@foxmall.test，tenant=platform，返回会话令牌）
+- API 日志记录 GET /storefront/home -> 200
+
+## 3. 端到端黑盒自动化（scripts/e2e-run.ts）
+
+`bun run e2e:blackbox` 每次删除 .data/pglite → 启动 scripts/dev.ts（同上 seed/API/三端 Vite）→ 探测 ready/三端 200 → 运行 Playwright → 结束后 taskkill 进程树；dev 栈原始日志在同目录 dev-stack.log，运行日志 run.log / run-1.log / run-2.log，运行元数据 run-1-meta.json / run-2-meta.json。两次连续从空数据运行均通过（见 summary.md）。
+
+## 4. 关闭与重置
+
+- 结束 dev 栈后探测 8010/8011/8012/8013 均无监听（taskkill /pid <pid> /T /F 清理进程树）。
+```powershell
+bun run dev:reset
+```
+
+已删除 C:\Users\zcati\orca\workspaces\fox-mall\closed-loop-e2e\.data\pglite
+下次运行 bun run dev 会重新迁移并 seed（请先确认没有正在运行的 dev 栈占用该目录）
+
+## 5. 浏览器可执行文件说明
+
+本机 ms-playwright 缓存为 chromium-1208，而 @playwright/test 1.66.1 默认寻找 chromium-1260/chromium_headless_shell-1260；未设置 E2E_CHROMIUM_EXECUTABLE 时 Playwright 报 Executable doesn't exist。本次黑盒通过环境变量复用已安装的 Chromium：
+
+```powershell
+$env:E2E_CHROMIUM_EXECUTABLE = "$env:LOCALAPPDATA\ms-playwright\chromium-1208\chrome-win64\chrome.exe"
+bun run e2e:blackbox
+```
+
+或先执行 `bunx playwright install chromium` 下载匹配版本（慢时可继续用上述环境变量）。playwright.config.ts 仅在设置 E2E_CHROMIUM_EXECUTABLE 时传 launchOptions.executablePath。

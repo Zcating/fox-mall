@@ -107,3 +107,30 @@ outbox 事件在最大尝试次数后仍投递失败的状态；平台管理员�
 **Idempotency Key（幂等键）**:
 客户端或事件携带的唯一键；写入以唯一约束/查重保证重复请求返回一致结果，冲突时明确报错（如 `IdempotencyConflictError`）。
 
+**本地开发栈（`bun run dev`）**:
+W6 引入的单命令本地运行形态：`scripts/dev.ts` 从空数据预检端口 → PGlite 迁移 + 幂等 seed → 启动 API（`127.0.0.1:8010`）与三端 Vite（运营端 8011 / 商户端 8012 / 消费者商城 8013）→ 探活并打印就绪横幅；日志前缀 `[seed] [api] [operator] [tenant] [storefront]`，`Ctrl+C` 清理整个进程树。无需 Docker/Postgres。
+
+**`dev:reset`**:
+`bun run dev:reset`（`scripts/dev-reset.ts`）：删除本地 PGlite 数据目录（默认 `.data/pglite`，或 `PGLITE_DATA_DIR`）并提示下一步；须先停止占用该目录的进程，下次 `bun run dev` 会重新迁移 + seed。
+
+**PGlite 数据目录（`PGLITE_DATA_DIR`）**:
+PGlite 持久化目录，默认 `<repo>/.data/pglite`（gitignore）；相对路径按仓库根解析。PGlite 单连接，同一时间只允许一个进程占用；备份在停栈后复制该目录即可。
+
+**闭环黑盒（`e2e:blackbox`）**:
+`bun run e2e:blackbox`（`scripts/e2e-run.ts`）：清证据 → 删 `.data/pglite` → 起本地 dev 栈 → Playwright 跑 `e2e/closed-loop.spec.ts`（7 阶段 60 步、workers 1、`retries: 0`、三端真实浏览器 + 后端断言）→ 写 `run-meta.json` → 拆栈并返回退出码；证据写入 `docs/adr/evidence/closed-loop/`。`E2E_REUSE_STACK=1` 复用已运行栈；`bun run e2e:blackbox:only` 仅跑 Playwright。
+
+**`E2E_CHROMIUM_EXECUTABLE`**:
+可选环境变量，设置后 `playwright.config.ts` 将其作为 `launchOptions.executablePath`，用于复用本机已有 Chromium（如 `chromium-1208`），避免 `@playwright/test` 1.66.1 默认查找的 `chromium-1260` 缺失报错；替代方案 `bunx playwright install chromium`。
+
+**拆单（Split Orders）**:
+一次跨商户结算按商户拆成多笔订单（每商户一单、每单最多一张该商户有效券、派生幂等键 `${key}:${merchantId}`）；每单独立支付与履约，不是跨商户原子事务。
+
+**结算单确认（Settlement Confirm）**:
+平台管理员在运营端确认 `pending` 结算单 → `confirmed`，过账 借 `merchant_receivable` / 贷 `merchant_balance`（幂等键 `settlement:<statementId>`）；重复确认幂等返回且不再记账。
+
+**提现打款（Mock Payout，`MOCK-PAYOUT-<id>`）**:
+平台同意提现申请时生成的占位打款单号（尚无真实打款渠道）；同时过账 借 `merchant_balance` / 贷 `merchant_payout`（幂等键 `withdrawal:<withdrawalId>`），拒绝需填写原因且不动账本。
+
+**已结算后退款（Post-settlement Refund）**:
+结算确认后发生退款时，只冲回 `merchant_receivable`（可为负，代表商户对平台欠款），不自动扣 `merchant_balance`、不冻结提现；负值由后续销售应收在后续结算单中抵消。该边界由单元/验收测试覆盖，W6 新开库黑盒未重演。
+

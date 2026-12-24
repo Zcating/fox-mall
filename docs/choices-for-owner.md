@@ -3,13 +3,21 @@
 > 本文件只列尚未由 owner 决定的事项；本轮实现用**可配置占位**跑通，不替 owner 做最终选择。
 > 每项后面写清：当前占位、需要 owner 决定什么、选完后要改哪里。
 
+## 0. 本轮（W5 + W6）已结项、不再待决
+
+- **前端与视觉**：W5 已交付消费者商城 `packages/web-storefront`（8013）并补齐商户端/运营端全部业务页面；视觉按「克制但完整」交付（统一登录封面/壳层/组件，三端页面有加载/空/错误状态、真实接通后端 API）；W6 已用三端真实浏览器闭环黑盒验收（7 阶段 60 步，连续两次从空数据全绿，证据 `docs/adr/evidence/closed-loop/`）。
+- **本地运行**：`bun run dev` 一条命令从空数据起 PGlite 栈（seed + API 8010 + 三端 Vite 8011/8012/8013），`bun run dev:reset` 重置；无需 Docker/Postgres。`bun run e2e:blackbox` 自动重置 + 起栈 + 三端 Playwright + 拆栈。
+- **W4 闭环占位**：店铺资料、类目、内容运营位、跨商户购物车/拆单/券、模拟收银台、`shipped`/确认收货、评价、售后退款申请、对账、结算单确认、提现 mock 打款/拒绝、导出、RBAC 均已在三端 UI + API 上验证通过（数字见 `docs/adr/evidence/closed-loop/summary.md`）。
+- **仍待 owner 决定**：真实支付渠道（第 2 节）、云/K8s/域名 TLS 部署（第 4 节；`compose.yaml` 本轮未修改/未验证，部署时再走）、商户 MoR（第 5 节）、以及产品规则类（手续费、最低提现、负应收追偿、售后仲裁/退货物流、评价图片、类目层级、内容个性化/素材上传，见第 3、6 节）。
+
 ## 1. 是否做前端与视觉设计
 
 - 现状（owner 2026-12-24 指定）：本轮做两个可运行前端（`packages/web-tenant` 商户端、`packages/web-operator` 运营端）+ 最小业务页（登录/入驻申请、商品与库存、订单与发货/退款、入驻审核、商户与配置、商品审核、对账与导出），不做大量视觉设计投入；保留原登录封面（左封面右 584px 表单）。
-- 已交付：两个前端共用 `packages/web-core`（由 `docs/openapi.json` 生成的类型化客户端、会话封装、登录封面、基础组件与壳层）；页面只覆盖最小业务闭环。
-- W4 追加：后端已补齐消费者商城 API（公开只读、注册/登录、地址簿/收藏/评价、购物车/拆单/支付/收货、售后退款申请）、商户店铺/内容与资金接口、平台内容与结算/提现接口；**消费者端前端页面未做**（本轮仅后端 + 既有两端最小适配），留待 W5。
-- 待 owner 决定：后续是否投入完整前端与视觉设计、页面范围与优先级（如消费者商城前端、运营看板、消息通知、完整权限管理）。
-- 占位：无（前端按最小业务页交付）。
+- 已交付（W3/W5）：两个前端共用 `packages/web-core`（由 `docs/openapi.json` 生成的类型化客户端、会话封装、登录封面、基础组件与壳层）；页面只覆盖最小业务闭环。
+- W4 追加：后端已补齐消费者商城 API（公开只读、注册/登录、地址簿/收藏/评价、购物车/拆单/支付/收货、售后退款申请）、商户店铺/内容与资金接口、平台内容与结算/提现接口；消费者端前端页面已在 W5 交付。
+- W5 已交付：消费者商城 `packages/web-storefront`（8013）与商户端（退款审核、资金、店铺资料、商品类目/编辑）、运营端（类目、内容运营位、结算、提现）页面；视觉「克制但完整」。
+- W6 已验证：`bun run e2e:blackbox` 三端真实浏览器闭环（7 阶段 60 步）连续两次从空 `.data/pglite` 全绿；`bun run dev` 本地 PGlite 一键栈可用；本项本轮无待决。
+- 若后续仍要扩展（如运营看板、消息通知、完整权限管理、视觉深化），可另立优先级；当前范围已闭环验收。
 
 ## 2. 支付渠道的最终商务选择
 
@@ -33,7 +41,7 @@
 
 ## 4. 部署目标
 
-- 现状：只做本地 docker 部署（本地演示 + 黑盒测试）；已提供 `compose.yaml` + `deploy/Dockerfile.api` / `deploy/Dockerfile.web`（空卷起 Postgres + 迁移/seed + 后端 + 两个 nginx 前端，宿主端口 8000/8010/8011/8012，均绑定 127.0.0.1）；无 K8s/云清单。
+- 现状：只做本地部署（W3 的 `compose.yaml` + `deploy/Dockerfile.api` / `deploy/Dockerfile.web`，空卷起 Postgres + 迁移/seed + 后端 + 两个 nginx 前端，宿主端口 8000/8010/8011/8012，均绑定 127.0.0.1）；W6 本地闭环验证改走 `bun run dev`（PGlite 单进程栈，无需 Docker），**`compose.yaml` 本轮未修改、未验证（部署时再走）**；无 K8s/云清单。
 - 待 owner 决定：云 / 自建 / K8s；托管 Postgres 与对象存储；GitHub Actions 之外的发布方式；外网入口的 TLS/域名/反代与 CORS 策略。
 - 占位：`.env.example` + `docs/runbook.md`；无 K8s/云清单。
 - 改哪里：在 `compose.yaml` / `deploy/` 上新增云或 K8s 清单；应用只需 `DATABASE_URL`、`APP_DATABASE_URL` 与 `.env.example` 中其余变量。
@@ -72,5 +80,6 @@
 - **已结算后退款**：只冲回 `merchant_receivable`（可为负），不自动从 `merchant_balance` 扣回、不冻结提现；负值由未来销售应收在后续结算抵消。若 owner 希望自动扣余额/冻结或追偿，需改结算与提现口径。
 - **售后退款申请**：独立 `refund_requests`，商户同意才调用既有退款政策；每单每商户一张券；默认无图片评价、无退货物流、无仲裁流程。
 - **类目/内容**：两级全局类目；banner/推荐位/活动专区为全局运营内容（无商户自定义）；静态字段无对象存储上传。
-- **PGlite 本地开发**：单连接、应用层租户过滤，仅本地开发/演示；生产/并发证据以 Postgres RLS 路径为准。
-- 待 owner 决定：真实打款/提现审核风控、结算周期与手续费（是否向商户收取）、负应收追偿、售后仲裁/退货物流、评价图片与审核、类目层级扩展、内容个性化与素材上传。改哪里：`packages/effect-ts/src/domain/finance.ts`、`domain/ledger.ts`、`infra/finance.ts`、`infra/storefront*.ts` 与相关验收/文档。
+- **PGlite 本地开发**：单连接、应用层租户过滤，仅本地开发/演示；W6 已提供 `bun run dev` 一键本地栈与 `bun run e2e:blackbox` 三端闭环黑盒（跑在 PGlite 上）；生产/并发/RLS 证据以 Postgres RLS 路径为准。
+- 状态：以上 W4 占位已由 W5 页面 + W6 三端真实浏览器闭环验证（见 `docs/adr/evidence/closed-loop/summary.md`），但仍是占位口径而非最终产品决定。
+- 待 owner 决定：真实打款/提现审核风控、结算手续费/最低提现金额、负应收追偿、售后仲裁/退货物流、评价图片与审核、类目层级扩展、内容个性化与素材上传。改哪里：`packages/effect-ts/src/domain/finance.ts`、`domain/ledger.ts`、`infra/finance.ts`、`infra/storefront*.ts` 与相关验收/文档。
