@@ -1,0 +1,45 @@
+$ docker compose config --services
+postgres
+api
+web-tenant
+web-operator
+web-storefront
+
+$ docker compose config -q
+EXIT=0
+
+$ docker compose config   # 关键字段摘要 (name / services / build / ports / env / depends_on / healthcheck / volume)
+name: fox-mall
+  api:
+      dockerfile: deploy/Dockerfile.api
+        condition: service_healthy
+      APP_DATABASE_URL: postgres://app_user:app_user@postgres:5432/fox_mall
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/fox_mall
+      DB_DRIVER: postgres
+      LOG_FORMAT: json
+      MERCHANT_OF_RECORD: platform
+      PAYMENT_PROVIDER: mock
+    healthcheck:
+      test:
+        published: "8010"
+  postgres:
+    healthcheck:
+      test:
+        published: "8000"
+        source: foxmall_pgdata
+  web-operator:
+      dockerfile: deploy/Dockerfile.web
+        APP: web-operator
+        condition: service_healthy
+        published: "8011"
+  web-storefront:
+      dockerfile: deploy/Dockerfile.web
+        APP: web-storefront
+        condition: service_healthy
+        published: "8013"
+  web-tenant:
+      dockerfile: deploy/Dockerfile.web
+        APP: web-tenant
+        condition: service_healthy
+        published: "8012"
+  default:

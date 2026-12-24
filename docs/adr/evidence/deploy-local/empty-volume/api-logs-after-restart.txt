@@ -1,0 +1,26 @@
+api-1  | [16:11:40.187] INFO (#2): applied migrations: 0
+api-1  | [16:11:41.508] INFO (#2): seed: platform tenant + admin + support + 4 settings ready (migrations applied: 0)
+api-1  | [16:11:42.592] INFO (#2): applied migrations: 0
+api-1  | [16:11:42.834] INFO (#60): Listening on http://0.0.0.0:8080
+api-1  | [16:11:42.844] INFO (#80): fox-mall HTTP server listening on http://0.0.0.0:8080
+api-1  | [16:11:42.861] INFO (#55): outbox relay started
+api-1  | [16:11:44.537] INFO (#88) http.span=6ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/health/ready",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:11:47.593] INFO (#90) http.span=2ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/health/ready",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:11:50.693] INFO (#91) http.span=1ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/health/ready",
+api-1  |   "http.status": 200,
+api-1  | }
+api-1  | [16:11:51.056] INFO (#92) http.span=1ms: Sent HTTP response {
+api-1  |   "http.method": "GET",
+api-1  |   "http.url": "/health/ready",
+api-1  |   "http.status": 200,
+api-1  | }

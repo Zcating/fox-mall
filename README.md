@@ -1,6 +1,6 @@
 # fox-mall
 
-以 Effect v4 重建的 B2B2C 多租户商城后端，外加三个可运行前端与本地一键部署。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档；W3 新增 `packages/web-tenant`（商户端）、`packages/web-operator`（运营端）、共享 `packages/web-core`、`compose.yaml` 本地部署与 Playwright 黑盒测试；W4 补齐完整闭环后端：消费者商城公开只读/注册登录/地址/收藏/评价/跨商户购物车与拆单/支付/收货、订单 `shipped` 状态与承运商/运单号、独立售后退款申请、商户店铺资料与平台内容运营、对账驱动的结算单与提现闭环，以及无需 Docker/Postgres 的 PGlite 本地开发模式；W5 新增消费者商城前端 `packages/web-storefront`（8013）并补齐商户端（退款审核、资金提现、店铺资料、商品类目/编辑）与运营端（类目、运营位、结算、提现、商户店铺资料）页面；W6 新增 `bun run dev` 本地 PGlite 单命令开发栈（seed + API + 三端 Vite，零 Docker）与 `bun run e2e:blackbox` 三端真实浏览器闭环黑盒（7 阶段 60 步，连续两次从空数据全绿，证据 `docs/adr/evidence/closed-loop/`）。
+以 Effect v4 重建的 B2B2C 多租户商城后端，外加三个可运行前端与本地一键部署。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档；W3 新增 `packages/web-tenant`（商户端）、`packages/web-operator`（运营端）、共享 `packages/web-core`、`compose.yaml` 本地部署与 Playwright 黑盒测试；W4 补齐完整闭环后端：消费者商城公开只读/注册登录/地址/收藏/评价/跨商户购物车与拆单/支付/收货、订单 `shipped` 状态与承运商/运单号、独立售后退款申请、商户店铺资料与平台内容运营、对账驱动的结算单与提现闭环，以及无需 Docker/Postgres 的 PGlite 本地开发模式；W5 新增消费者商城前端 `packages/web-storefront`（8013）并补齐商户端（退款审核、资金提现、店铺资料、商品类目/编辑）与运营端（类目、运营位、结算、提现、商户店铺资料）页面；W6 新增 `bun run dev` 本地 PGlite 单命令开发栈（seed + API + 三端 Vite，零 Docker）与 `bun run e2e:blackbox` 三端真实浏览器闭环黑盒（7 阶段 60 步，连续两次从空数据全绿，证据 `docs/adr/evidence/closed-loop/`）；W7 将本地 Docker Compose 部署更新到 W4–W6 代码：`compose.yaml` 新增消费者商城 `web-storefront`（8013）共 5 个服务（真实 Postgres 16.13 + `app_user`/RLS 双连接、容器入口 `migrate → seed → main`、三端 nginx 静态站），新增根命令 `bun run deploy:local` / `bun run deploy:local:stop` 一键构建、启动、轮询就绪与停止（保留数据卷），已在隔离空卷与默认卷（`fox-mall_foxmall_pgdata`）上验证，证据 `docs/adr/evidence/deploy-local/`。
 
 - 架构决定见 `docs/adr/0001-rebuild-scope-and-layout.md` 至 `0007-event-delivery.md`、`0008-frontends-and-local-deploy.md` 与 `0009-closed-loop.md`（对 ADR-0003/0006 作追加修订）。
 - 术语见 `GLOSSARY.md`，待 owner 决定的产品/部署选项与当前占位见 `docs/choices-for-owner.md`。
@@ -34,8 +34,8 @@ packages/web-storefront/      消费者商城（8013）：/ 首页（banner/两�
   src/lib/                    labels（订单/退款/发货状态与能力判断、banner 链接、地址格式化）、search（商品列表查询参数解析）
 packages/web-tenant/          商户端（8012）：/login、/apply 入驻申请、/products 商品/SKU/多仓库存/二级类目/编辑、/orders 与详情发货/退款、/refund-requests 退款审核、/finance 余额/结算/提现、/shop-profile 店铺资料
 packages/web-operator/        运营端（8011）：/login、/onboarding 入驻审核、/merchants 商户+费率/政策配置+店铺资料、/products 全局商品审核、/reconciliation 对账+导出、/categories 类目管理、/content 运营位（banner/推荐位/活动专区）、/settlements 结算管理、/withdrawals 提现管理
-compose.yaml                  本地部署：postgres(8000) + api(8010) + web-operator(8011) + web-tenant(8012)（W6 本轮未修改/未验证，部署时再走；商城本地 dev 8013）
-deploy/                       Dockerfile.api / Dockerfile.web / nginx 反代配置
+compose.yaml                  本地部署（项目名 fox-mall，卷 fox-mall_foxmall_pgdata）：postgres(8000) + api(8010) + web-operator(8011) + web-tenant(8012) + web-storefront(8013)，全部带健康检查、宿主端口仅绑 127.0.0.1
+deploy/                       Dockerfile.api / Dockerfile.web（APP=web-operator|web-tenant|web-storefront）/ nginx 反代配置
 e2e/                          Playwright 闭环黑盒（三端真实浏览器 + API 断言）
   closed-loop.spec.ts         唯一顺序用例（W6）；旧 W3 blackbox.spec.ts 已退役
   phases/01-onboarding.ts … 07-wrapup.ts  7 个阶段（60 步）
@@ -43,6 +43,9 @@ e2e/                          Playwright 闭环黑盒（三端真实浏览器 + 
 playwright.config.ts          闭环黑盒配置（workers 1、retries 0、报告/证据写入 docs/adr/evidence/closed-loop/）
 scripts/dev.ts                一键本地开发栈：PGlite seed + API(8010) + 三端 Vite(8011/8012/8013)
 scripts/dev-reset.ts          删除 PGlite 数据目录（.data/pglite）
+scripts/deploy-local.ts       deploy:local：检查 docker/compose → `docker compose -p <project> up -d --build --wait` → 轮询 API /health/ready 与三端 200 → 打印横幅（支持 --no-build / --help）
+scripts/deploy-local-stop.ts  deploy:local:stop：`docker compose -p <project> down`（不带 -v，保留卷与数据）
+scripts/deploy-compose.ts     deploy-local 共享辅助：docker/compose 预检、.env/端口/项目名解析、流式输出与失败日志尾部诊断
 scripts/e2e-run.ts            e2e:blackbox 编排：清证据 → 删数据 → 起 dev → Playwright → 拆栈
 scripts/acceptance/           根级验收脚本（独立可运行）与 run-all.ts
 experiments/<id>/             六组 Phase 0 实验（各自独立 bun 包，不在根 workspace）
@@ -52,6 +55,7 @@ docs/adr/evidence/phase1/     Phase 1 / W4 验收证据（每脚本 JSON + 原�
 docs/adr/evidence/closed-loop-backend/ W4 闭环验收 + PGlite 本地开发冒烟原始输出证据
 docs/adr/evidence/closed-loop-web/     W5 三端前端页面截图与冒烟说明
 docs/adr/evidence/closed-loop/         W6 闭环黑盒证据（summary、Playwright JSON/HTML 报告、56 张阶段截图、导出包、run 日志/元数据/状态、门禁输出）
+docs/adr/evidence/deploy-local/        W7 本地 compose 部署证据（summary/README、compose config、docker ps、curl 结果、空卷与默认卷运行日志）
 docs/adr/evidence/blackbox/   W3 历史黑盒证据（仅存档，已被 closed-loop 取代）
 docs/openapi.json             由 Api.ts 生成的 OpenAPI 3.1 规范（103 路径）
 docs/runbook.md               运行手册（本地部署/重置、环境变量、RLS、迁移/回滚、outbox 重放、对账异常）
@@ -103,38 +107,56 @@ bun run demo
 
 每一步打印实际 HTTP 输出与关键数值；任一步失败即非 0 退出。替换完整步骤与真实输出见 `docs/adr/evidence/phase1/demo.txt`（Phase 1 交付时归档）。
 
-## 本地一键部署（compose 两个前端 + 后端 + Postgres，空环境可重现）
+## 本地一键部署（Docker Compose：Postgres + 后端 + 三端静态站）
 
-前置：Docker（Compose v2）、Bun `1.4.5`、Node `26.15.1`。宿主端口仅绑定 `127.0.0.1`，不与其它仓端口冲突：
+前置：Docker（Compose v2）、Bun `1.4.5`、Node `26.15.1`。宿主端口固定 80xx 且仅绑定 `127.0.0.1`，不与其它仓端口冲突：
+
+```bash
+bun install
+bun run deploy:local          # 预检 docker/compose → compose up -d --build --wait → 轮询就绪 → 打印横幅（URL/账号/数据卷/停止提示）
+bun run deploy:local:stop     # compose down（不带 -v：停容器、保留卷与数据）
+```
+
+`bun run deploy:local` 行为（`scripts/deploy-local.ts`）：先检查 `docker` 与 `docker compose version` 可用（缺失时给出明确错误并非 0 退出）；在仓库根执行 `docker compose -p <project> up -d --build --wait --wait-timeout 300` 并流式输出构建/启动日志；失败时打印关键错误与相关容器日志尾部并非 0 退出；随后轮询 API `http://127.0.0.1:${FOX_API_PORT:-8010}/health/ready`，要求 HTTP 200 且 `{"status":"ready","database":true}`，并确认运营端/商户端/商城端口 HTTP 200（带超时重试）；全部就绪后打印横幅（各 URL、API、Postgres、演示账号、数据卷持久化说明、停止提示）。可选参数：`--no-build`（跳过镜像构建）、`--help`。`bun run deploy:local:stop` 只执行 `docker compose -p <project> down`（不带 `-v`），停止容器并保留数据卷。两个命令都支持 `FOX_COMPOSE_PROJECT`（默认 `fox-mall`）与 `FOX_*_PORT` 环境变量覆盖（也会从根 `.env` 读取）。
 
 | 服务 | 宿主端口 | 地址 / 说明 |
 |---|---|---|
-| postgres | `8000` | `postgres:16.13-alpine`，卷 `fox-mall_foxmall_pgdata` |
-| api | `8010` | 容器入口自动 `migrate` → `seed` → 启动 HTTP（含 outbox relay），`/health/ready` |
-| operator（运营端） | `8011` | <http://127.0.0.1:8011>，nginx 静态站 + `/api/` 反代 `api:8080` |
-| tenant（商户端） | `8012` | <http://127.0.0.1:8012>，同上 |
-| storefront（消费者商城，本地 dev） | `8013` | <http://127.0.0.1:8013>，`bun run dev:storefront`（Vite，`/api` 代理 8010）；`compose.yaml` 本轮未修改/未验证（部署时再走），未新增商城静态站 |
-
-> 说明：`compose.yaml` 本轮（W6）**未修改、未验证**（本地闭环改由上面的 `bun run dev` PGlite 栈覆盖）；compose 部署路径保留，待部署时重新验证。
-
-```bash
-docker compose up -d --build --wait
-curl http://127.0.0.1:8010/health/ready        # {"status":"ready","database":true}
-```
+| postgres | `${FOX_POSTGRES_PORT:-8000}` | `postgres:16.13-alpine`，卷 `fox-mall_foxmall_pgdata`（compose 内名 `foxmall_pgdata`），健康检查 `pg_isready` |
+| api | `${FOX_API_PORT:-8010}` | 镜像 `deploy/Dockerfile.api`，容器入口自动 `migrate` → `seed` → 启动 HTTP（含 outbox relay），真实 Postgres + `app_user`/RLS 双连接，`PAYMENT_PROVIDER=mock`、`MERCHANT_OF_RECORD=platform`、`DB_DRIVER=postgres`、`LOG_FORMAT=json`；`depends_on` postgres healthy；健康检查 HTTP `/health/ready` |
+| web-operator（运营端） | `${FOX_OPERATOR_PORT:-8011}` | <http://127.0.0.1:8011>，镜像 `deploy/Dockerfile.web`（`APP=web-operator`）：nginx 静态站 + `/api/` 反代 `api:8080`，`depends_on` api healthy |
+| web-tenant（商户端） | `${FOX_TENANT_PORT:-8012}` | <http://127.0.0.1:8012>，`APP=web-tenant`，同上 nginx 配置，`depends_on` api healthy |
+| web-storefront（消费者商城） | `${FOX_STOREFRONT_PORT:-8013}` | <http://127.0.0.1:8013>，`APP=web-storefront`，上述 nginx 配置（`/api/` 反代、SPA fallback、`/healthz`），`depends_on` api healthy |
 
 - 商户端 <http://127.0.0.1:8012>：`/login`、`/apply`（提交入驻申请）、`/products`（商品/SKU/多仓库存/二级类目/编辑）、`/orders`（列表/详情、发货、退款）、`/refund-requests`（售后退款申请审核）、`/finance`（余额/结算单/提现申请与记录）、`/shop-profile`（店铺资料）。
 - 运营端 <http://127.0.0.1:8011>：`/login`、`/onboarding`（入驻审核）、`/merchants`（商户/资质/店铺资料 + 费率/政策配置）、`/products`（全局商品审核）、`/reconciliation`（日终对账/异常队列/结算预览 + 数据导出）、`/categories`（两级类目管理）、`/content`（banner/推荐位/活动专区运营位）、`/settlements`（结算单确认）、`/withdrawals`（提现审批/拒绝）。
-- 消费者商城 <http://127.0.0.1:8013>：`/`（banner 轮播、两级类目、推荐位、活动专区）、`/products`（关键词/类目/价格区间/排序/分页）、`/products/:id`（SKU/收藏/加购/评价分页）、`/shops` 与 `/shops/:slug`、`/activities/:id`、`/login`、`/register`、`/cart`（跨商户分组/每商户一张券/改量/删除）、`/checkout`（地址选择/新增、按商户券与应付、拆单）、`/pay/:tenantId/:orderId/:paymentId`（模拟收银台）、`/orders` 与 `/orders/:tenantId/:orderId`（支付/取消未支付/确认收货/退款申请/评价）、`/favorites`、`/addresses`。
-- 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员通过 `/apply` 申请，运营端审核通过后即可登录；消费者在商城 `/register` 自助注册（角色 `customer`）。
-- 可选 `.env` 覆盖端口/密钥（模板见 `.env.example`，不创建时使用全部默认值）。重置本地数据、本地 dev、排障见 `docs/runbook.md` 第 0 节。
+- 消费者商城 <http://127.0.0.1:8013>（compose 内为 nginx 静态站，`/api/` 反代 `api:8080`；本地 dev 走 Vite。）：`/`（banner 轮播、两级类目、推荐位、活动专区）、`/products`（关键词/类目/价格区间/排序/分页）、`/products/:id`（SKU/收藏/加购/评价分页）、`/shops` 与 `/shops/:slug`、`/activities/:id`、`/login`、`/register`、`/cart`（跨商户分组/每商户一张券/改量/删除）、`/checkout`（地址选择/新增、按商户券与应付、拆单）、`/pay/:tenantId/:orderId/:paymentId`（模拟收银台）、`/orders` 与 `/orders/:tenantId/:orderId`（支付/取消未支付/确认收货/退款申请/评价）、`/favorites`、`/addresses`。
+- 演示账号：平台管理员 `platform-admin@foxmall.test` / `platform-admin-pass`；平台客服 `platform-support@foxmall.test` / `platform-support-pass`；商户管理员通过商户端 `/apply` 申请，运营端 `/onboarding` 审核通过后即可登录；消费者在商城 `/register` 自助注册（角色 `customer`）。
+- 端口与项目名覆盖（`.env.example` 已含 `FOX_STOREFRONT_PORT=8013` 与 `FOX_API_PORT` / `FOX_OPERATOR_PORT` / `FOX_TENANT_PORT` / `FOX_POSTGRES_PORT`）：复制 `.env.example` 为 `.env` 改端口，或直接以环境变量覆盖；`FOX_COMPOSE_PROJECT`（默认 `fox-mall`）可指定独立 compose 项目（独立容器名与卷名，例如 `FOX_COMPOSE_PROJECT=fox-mall-deploytest` 的卷为 `fox-mall-deploytest_foxmall_pgdata`）；脚本的检查与横幅同样按这些环境变量取值。
+- 数据卷与幂等：默认项目 `fox-mall` 的数据持久化在卷 `fox-mall_foxmall_pgdata`；重复执行 `bun run deploy:local` 会重建镜像并复用已有卷，不会清空数据（迁移/seed 幂等，已修改的配置不被覆盖）。`deploy:local` / `deploy:local:stop` 都不会删除卷。
+- 空卷 / 重置：不要对默认项目执行 `docker compose down -v`（会删除共享/已有数据卷）。需要空卷验证时使用隔离项目与高位端口，验证完只清理隔离项目：
+
+```bash
+FOX_COMPOSE_PROJECT=fox-mall-deploytest FOX_POSTGRES_PORT=18000 FOX_API_PORT=18010 \
+FOX_OPERATOR_PORT=18011 FOX_TENANT_PORT=18012 FOX_STOREFRONT_PORT=18013 bun run deploy:local
+docker compose -p fox-mall-deploytest down -v   # 仅隔离验证项目可这样清理
+```
+
+  重置默认项目数据见 `docs/runbook.md` 第 0 节（先 `bun run deploy:local:stop`，再显式 `docker volume rm fox-mall_foxmall_pgdata`，最后重新 `bun run deploy:local`）。
+- 与 `bun run dev` 的关系与区别：`bun run dev`（W6）使用进程内 PGlite（单连接、无 RLS 强制）+ 三端 Vite dev server，零 Docker，适合快速本地开发与 `e2e:blackbox`；compose 部署使用真实 Postgres 16.13 + `app_user`/RLS 双连接、容器化 API（入口 `migrate + seed + main`）与三端 nginx 静态构建产物，用于验证接近部署形态的整栈。两者暴露相同的宿主端口 80xx（127.0.0.1），**不能同时运行**：切换前先停止另一方（compose 用 `bun run deploy:local:stop`，dev 栈用 `Ctrl+C`）。
 - 前端与后端同源：浏览器只访问各自前端端口的 `/api/*`，nginx（或 Vite dev 代理）去前缀反代到 `api:8080` / `127.0.0.1:8010`，无需后端 CORS。
-- 三端前端本地开发（后端用 compose 或 PGlite 起在 8010）：
+- 三端前端本地开发（后端用 compose 的 `postgres`+`api` 或 PGlite 起在 8010；此时不要再启动 compose 前端容器，占用端口时先 `bun run deploy:local:stop` 或 `docker compose stop web-tenant web-operator web-storefront`）：
 
 ```bash
 bun run dev:storefront   # 商城 8013
 bun run dev:tenant       # 商户端 8012
 bun run dev:operator     # 运营端 8011
 ```
+
+### 重新验证（W7）
+
+- 证据目录：`docs/adr/evidence/deploy-local/`（`summary.md`、`README.md`、compose config 摘要、`docker ps`、curl 结果，以及隔离空卷与默认项目两次运行的构建/启动日志）。
+- 隔离空卷验证：按上面 `FOX_COMPOSE_PROJECT=fox-mall-deploytest` + 高位端口（18000/18010–18013）执行 `bun run deploy:local`；确认构建成功、空 Postgres 卷上迁移（含 `0003_closed_loop`）与幂等 seed、`/health/ready` 为 `{"status":"ready","database":true}`、三端首页 200、经 nginx `/api` 登录/调用 API、`deploy:local:stop` 后卷仍在、再次 `deploy:local` 数据仍在；最后只对隔离项目执行 `docker compose -p fox-mall-deploytest down -v`。
+- 默认项目验证：若 8000/8010–8013 被本机其它 dev 栈占用，用高位端口环境变量（同上 18000/18010–18013）对默认项目 `fox-mall` 执行 `bun run deploy:local`，在已有 `fox-mall_foxmall_pgdata` 卷上验证迁移/seed、横幅、三端与商城 nginx `/api`；不要删除该卷。具体数值见 `docs/adr/evidence/deploy-local/summary.md`。
 
 ### 三个前端如何接入后端
 
@@ -150,13 +172,13 @@ bun run dev:operator     # 运营端 8011
 
 | 端（包 / 端口） | 路由 | 关键交互 |
 |---|---|---|
-| 消费者商城 `packages/web-storefront`（8013，本地 dev） | `/`、`/products`、`/products/$productId`、`/shops`、`/shops/$slug`、`/activities/$activityId`、`/login`、`/register`、`/cart`、`/checkout`、`/pay/$tenantId/$orderId/$paymentId`、`/orders`、`/orders/$tenantId/$orderId`、`/favorites`、`/addresses` | 公开只读首页/搜索（类目、关键词、价格区间、排序、分页）/详情（SKU、收藏、加购、评价分页）/店铺/活动；消费者注册登录（`customer`）；跨商户购物车按商户分组、每商户一张券试算、改量/删除；结算选/新增地址、按商户展示券与应付、拆单；每单一次 mock 支付（模拟收银台确认）；订单列表/详情（`shipped`、取消未支付、确认收货、退款申请、已完成订单逐项 1–5 星+文字评价、承运商/运单号、地址快照、退款申请/退款记录）；收藏；地址簿 CRUD 与设默认 |
+| 消费者商城 `packages/web-storefront`（8013，compose nginx 静态站 / 本地 dev） | `/`、`/products`、`/products/$productId`、`/shops`、`/shops/$slug`、`/activities/$activityId`、`/login`、`/register`、`/cart`、`/checkout`、`/pay/$tenantId/$orderId/$paymentId`、`/orders`、`/orders/$tenantId/$orderId`、`/favorites`、`/addresses` | 公开只读首页/搜索（类目、关键词、价格区间、排序、分页）/详情（SKU、收藏、加购、评价分页）/店铺/活动；消费者注册登录（`customer`）；跨商户购物车按商户分组、每商户一张券试算、改量/删除；结算选/新增地址、按商户展示券与应付、拆单；每单一次 mock 支付（模拟收银台确认）；订单列表/详情（`shipped`、取消未支付、确认收货、退款申请、已完成订单逐项 1–5 星+文字评价、承运商/运单号、地址快照、退款申请/退款记录）；收藏；地址簿 CRUD 与设默认 |
 | 商户端 `packages/web-tenant`（8012） | 原有 `/login`、`/apply`、`/products`、`/orders`、`/orders/$orderId` + 新增 `/refund-requests`、`/finance`、`/shop-profile` | 商品表单两级类目（拉取 `/storefront/categories` 二级类目，默认首个，创建/编辑均带 `categoryId`，新增商品编辑 `PUT /merchant/products/:id`）；发货对话框承运商+运单号与 `shipped` 展示（W4 已适配，本轮复核）；退款申请审核（筛选/详情/同意/拒绝填必填原因）；资金页（可用余额、结算单、提现申请与记录）；店铺资料编辑（displayName/logoUrl/announcement） |
 | 运营端 `packages/web-operator`（8011） | 原有 `/login`、`/onboarding`、`/merchants`、`/products`、`/reconciliation` + 新增 `/categories`、`/content`、`/settlements`、`/withdrawals` | 两级类目树 CRUD 与校验错误展示；运营位管理（banner CRUD、推荐位与已审核商品关联、活动专区 CRUD + 标签/排序/时间窗/上下线）；结算单按商户/状态筛选与确认结算；提现列表、同意 mock 打款、拒绝填原因；`/merchants` 展示店铺资料（logo/名称/公告） |
 
 - 新增/修改的自动化测试：`packages/web-storefront/src/lib/labels.test.ts`（订单/退款/发货标签与能力判断、banner 链接、地址格式化、查询解析）、`packages/web-tenant/src/lib/labels.test.ts`、`packages/web-operator/src/lib/labels.test.ts`；`bun run typecheck`、`bun run lint`、`bun run build:web`、`bun run test`、`bun run verify:openapi`、`bun run ci` 全绿。
 - 页面截图与冒烟记录归档在 `docs/adr/evidence/closed-loop-web/`（商城首页/商品详情/购物车/结算/模拟收银台/订单详情/评价/收藏/地址，运营端类目/运营位/结算/提现，商户端退款审核/资金/店铺资料/商品类目与编辑）；W3 黑盒用例保持原有路由与关键文案/封面不变，三端完整闭环黑盒已由 W6 覆盖（见「黑盒测试」与 `docs/adr/evidence/closed-loop/`），W3 旧 spec 已退役。
-- 后端接口无缺口，W5 未修改 `docs/openapi.json`、`packages/web-core/src/api/schema.d.ts` 与 `compose.yaml`；`bun run verify:openapi` 通过。
+- 后端接口无缺口，W5 当时未修改 `docs/openapi.json`、`packages/web-core/src/api/schema.d.ts` 与 `compose.yaml`；`bun run verify:openapi` 通过（W7 已更新 `compose.yaml` / Dockerfile 纳入商城静态站与 `deploy:local`，`docs/openapi.json` 未变）。
 
 ## 黑盒测试（Playwright，三端完整闭环）
 
@@ -308,6 +330,8 @@ bun run dev:api         # 仅后端（等价 bun run --cwd packages/effect-ts de
 bun run dev:storefront  # 商城本地 Vite 8013（/api 代理 8010）
 bun run dev:tenant      # 商户端本地 Vite 8012（/api 代理 8010）
 bun run dev:operator    # 运营端本地 Vite 8011（/api 代理 8010）
+bun run deploy:local    # 本地 compose 部署：Postgres 8000 + api 8010 + 运营端 8011 + 商户端 8012 + 商城 8013（127.0.0.1，带健康检查与就绪轮询；支持 --no-build / --help）
+bun run deploy:local:stop  # 停止 compose 栈（docker compose down，不带 -v，保留数据卷）
 bun run acceptance      # 验收脚本（每个脚本独立启动随机端口 Postgres + 真实服务子进程）
 bun run verify:openapi  # 重新生成 docs/openapi.json 与前端类型客户端并检查无 diff（CI 执行）
 bun run e2e:blackbox    # 三端闭环黑盒：清证据/数据 → 起 dev(PGlite) → Playwright 7 阶段 60 步 → 拆栈（不在 bun run ci 内）
@@ -316,7 +340,7 @@ bun run e2e:blackbox:only  # 仅跑 Playwright（需 8010/8011/8012/8013 已就�
 
 `bun run ci` 在 GitHub Actions（`.github/workflows/ci.yml`，bun 1.4.5）执行，前置 `bun run verify:openapi`；ubuntu runner 使用自带 Docker 启动随机端口容器；目标总时长 ≤ ~20 分钟。W6 门禁原始输出见 `docs/adr/evidence/closed-loop/verify-openapi.txt`、`ci-output.txt`、`gate-exit.txt`（本次 `verify:openapi exit=0`、`ci exit=0`）。
 
-测试与证据文档索引：`docs/adr/evidence/closed-loop/summary.md`（W6 闭环黑盒）、`docs/adr/evidence/closed-loop/README.md`（证据目录说明）、`docs/adr/evidence/phase1/summary.md`（验收脚本）、`docs/adr/evidence/closed-loop-backend/README.md`（W4 PGlite 冒烟）、`docs/adr/evidence/closed-loop-web/`（W5 页面截图）、`docs/adr/evidence/blackbox/`（W3 历史）。
+测试与证据文档索引：`docs/adr/evidence/closed-loop/summary.md`（W6 闭环黑盒）、`docs/adr/evidence/closed-loop/README.md`（证据目录说明）、`docs/adr/evidence/deploy-local/summary.md`（W7 本地 compose 部署：空卷隔离项目 + 默认项目验证）、`docs/adr/evidence/phase1/summary.md`（验收脚本）、`docs/adr/evidence/closed-loop-backend/README.md`（W4 PGlite 冒烟）、`docs/adr/evidence/closed-loop-web/`（W5 页面截图）、`docs/adr/evidence/blackbox/`（W3 历史）。
 
 ## OpenAPI 与前端类型化客户端
 
@@ -347,8 +371,8 @@ cd experiments/e1-version-compat && bun install && bun run <script>
 
 ## 已知边界与待 owner 决定
 
-- 不接真实支付渠道（仅 mock 适配器）；不包含 K8s/云清单；W5 已交付消费者商城前端（`packages/web-storefront`，8013 本地 dev）并补齐商户端/运营端页面；W6 已交付 `bun run dev` 本地 PGlite 单命令栈与三端真实浏览器闭环黑盒（`docs/adr/evidence/closed-loop/`，连续两次全绿）。`compose.yaml` 本轮未修改、未验证（部署时再走），商城静态站未纳入 compose；旧 W3 黑盒 spec 已退役（覆盖并入 W6 7 阶段）；商品无图片字段（商城用渐变占位，banner 使用运营配置的 `imageUrl`），评价无图片/退货物流。
-- 本地闭环黑盒跑在 PGlite（单连接、无 RLS 强制）之上，RLS 双角色证据仍由真 Postgres 测试与验收脚本提供；PGlite 仅用于本地开发/演示。
+- 不接真实支付渠道（仅 mock 适配器）；不包含 K8s/云清单；W5 已交付消费者商城前端（`packages/web-storefront`，8013）并补齐商户端/运营端页面；W6 已交付 `bun run dev` 本地 PGlite 单命令栈与三端真实浏览器闭环黑盒（`docs/adr/evidence/closed-loop/`，连续两次全绿）；W7 已将 `compose.yaml` 与 `deploy/` 更新到 W4–W6 代码（新增 `web-storefront` 服务 8013，共 5 服务）并新增 `bun run deploy:local` / `bun run deploy:local:stop`，已在隔离空卷与默认卷上验证（`docs/adr/evidence/deploy-local/`），`docs/openapi.json` 未变、`verify:openapi` 仍为门禁；旧 W3 黑盒 spec 已退役（覆盖并入 W6 7 阶段）；`bun run deploy:local` 仅本地形态，云/K8s/域名 TLS/生产 Postgres 仍待 owner 决定；商品无图片字段（商城用渐变占位，banner 使用运营配置的 `imageUrl`），评价无图片/退货物流。
+- `bun run dev` 本地闭环黑盒跑在 PGlite（单连接、无 RLS 强制）之上，RLS 双角色证据由真 Postgres 测试、验收脚本与 W7 compose 部署（真实 Postgres 16.13 + `app_user`）提供；PGlite 仅用于本地开发/演示。
 - `MERCHANT_OF_RECORD` 当前仅实现 `platform`（平台收钱再分账）；`merchant` 模式影响与改动点见 `docs/choices-for-owner.md` 第 5 节。
 - 对账异常处理为人工核对流程（Phase 1 不提供自动冲正接口）；详见 `docs/runbook.md`。
 - 其余 owner 待决事项与当前占位见 `docs/choices-for-owner.md`（真实支付渠道、云/K8s/域名 TLS、商户 MoR、商品规则如手续费/最低提现/负应收追偿/售后仲裁等仍待决定）。

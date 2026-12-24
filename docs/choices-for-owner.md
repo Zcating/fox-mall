@@ -3,12 +3,13 @@
 > 本文件只列尚未由 owner 决定的事项；本轮实现用**可配置占位**跑通，不替 owner 做最终选择。
 > 每项后面写清：当前占位、需要 owner 决定什么、选完后要改哪里。
 
-## 0. 本轮（W5 + W6）已结项、不再待决
+## 0. 本轮（W5 + W6 + W7）已结项、不再待决
 
 - **前端与视觉**：W5 已交付消费者商城 `packages/web-storefront`（8013）并补齐商户端/运营端全部业务页面；视觉按「克制但完整」交付（统一登录封面/壳层/组件，三端页面有加载/空/错误状态、真实接通后端 API）；W6 已用三端真实浏览器闭环黑盒验收（7 阶段 60 步，连续两次从空数据全绿，证据 `docs/adr/evidence/closed-loop/`）。
 - **本地运行**：`bun run dev` 一条命令从空数据起 PGlite 栈（seed + API 8010 + 三端 Vite 8011/8012/8013），`bun run dev:reset` 重置；无需 Docker/Postgres。`bun run e2e:blackbox` 自动重置 + 起栈 + 三端 Playwright + 拆栈。
+- **W7 本地 Compose 部署**：`compose.yaml` 与 `deploy/Dockerfile.*` 已更新到 W4–W6 代码：5 个服务（`postgres` 8000 + `api` 8010 + `web-operator` 8011 + `web-tenant` 8012 + 新增 `web-storefront` 8013，均带健康检查、宿主端口仅绑 `127.0.0.1`），保留真实 Postgres 16.13 + `app_user`/RLS 双连接与容器入口 `migrate → seed → main`；新增 `bun run deploy:local` / `bun run deploy:local:stop`（构建/启动/轮询就绪/打印横幅；停止不带 `-v`、保留卷 `fox-mall_foxmall_pgdata`），支持 `FOX_COMPOSE_PROJECT` 与 `FOX_*_PORT` 覆盖。已在隔离空卷项目 `fox-mall-deploytest` 与默认卷 `fox-mall_foxmall_pgdata` 上验证，证据 `docs/adr/evidence/deploy-local/`。`bun run dev`（PGlite + Vite）与 `bun run e2e:blackbox` 不变；两栈共用 8010–8013 端口，不可同时运行。
 - **W4 闭环占位**：店铺资料、类目、内容运营位、跨商户购物车/拆单/券、模拟收银台、`shipped`/确认收货、评价、售后退款申请、对账、结算单确认、提现 mock 打款/拒绝、导出、RBAC 均已在三端 UI + API 上验证通过（数字见 `docs/adr/evidence/closed-loop/summary.md`）。
-- **仍待 owner 决定**：真实支付渠道（第 2 节）、云/K8s/域名 TLS 部署（第 4 节；`compose.yaml` 本轮未修改/未验证，部署时再走）、商户 MoR（第 5 节）、以及产品规则类（手续费、最低提现、负应收追偿、售后仲裁/退货物流、评价图片、类目层级、内容个性化/素材上传，见第 3、6 节）。
+- **仍待 owner 决定**：真实支付渠道（第 2 节）、云/K8s/域名 TLS/生产 Postgres/对象存储部署（第 4 节；本地 Compose 已更新验证，但仍无云/K8s 清单与生产部署形态）、商户 MoR（第 5 节）、以及产品规则类（手续费、最低提现、负应收追偿、售后仲裁/退货物流、评价图片、类目层级、内容个性化/素材上传，见第 3、6 节）。
 
 ## 1. 是否做前端与视觉设计
 
@@ -41,8 +42,8 @@
 
 ## 4. 部署目标
 
-- 现状：只做本地部署（W3 的 `compose.yaml` + `deploy/Dockerfile.api` / `deploy/Dockerfile.web`，空卷起 Postgres + 迁移/seed + 后端 + 两个 nginx 前端，宿主端口 8000/8010/8011/8012，均绑定 127.0.0.1）；W6 本地闭环验证改走 `bun run dev`（PGlite 单进程栈，无需 Docker），**`compose.yaml` 本轮未修改、未验证（部署时再走）**；无 K8s/云清单。
-- 待 owner 决定：云 / 自建 / K8s；托管 Postgres 与对象存储；GitHub Actions 之外的发布方式；外网入口的 TLS/域名/反代与 CORS 策略。
+- 现状：只做本地部署；W7 已将 `compose.yaml` + `deploy/Dockerfile.api` / `deploy/Dockerfile.web` 更新到 W4–W6 代码并验证（真实 Postgres 16.13 + `app_user`/RLS 双连接、容器入口 `migrate → seed → main`、5 个服务含 `web-storefront` 8013；宿主端口 8000/8010/8011/8012/8013 均绑定 `127.0.0.1`；根命令 `bun run deploy:local` / `bun run deploy:local:stop`，证据 `docs/adr/evidence/deploy-local/`）；W6 的 `bun run dev` PGlite 单进程栈保留用于本地开发/黑盒；仍无 K8s/云/生产清单。
+- 待 owner 决定：云 / 自建 / K8s；托管 Postgres 与对象存储；GitHub Actions 之外的发布方式；外网入口的 TLS/域名/反代与 CORS 策略；生产形态仍需独立设计（本地 compose 不能直接当生产用）。
 - 占位：`.env.example` + `docs/runbook.md`；无 K8s/云清单。
 - 改哪里：在 `compose.yaml` / `deploy/` 上新增云或 K8s 清单；应用只需 `DATABASE_URL`、`APP_DATABASE_URL` 与 `.env.example` 中其余变量。
 

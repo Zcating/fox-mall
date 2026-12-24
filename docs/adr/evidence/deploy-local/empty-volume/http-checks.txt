@@ -1,0 +1,28 @@
+# HTTP verification at 2026-12-24T16:11:18.105Z suffix=emptyvol3
+# ports: {"postgres":18000,"api":18010,"operator":18011,"tenant":18012,"storefront":18013}
+PASS  GET api /health/ready (direct)  HTTP 200 {"status":"ready","database":true}
+PASS  GET operator / (nginx static SPA)  HTTP 200 bytes=563 hasRoot=true
+PASS  GET operator /healthz  HTTP 200 ok
+PASS  GET operator /api/health/ready (nginx -> api proxy)  HTTP 200 {"status":"ready","database":true}
+PASS  GET tenant / (nginx static SPA)  HTTP 200 bytes=554 hasRoot=true
+PASS  GET tenant /healthz  HTTP 200 ok
+PASS  GET tenant /api/health/ready (nginx -> api proxy)  HTTP 200 {"status":"ready","database":true}
+PASS  GET storefront / (nginx static SPA)  HTTP 200 bytes=471 hasRoot=true
+PASS  GET storefront /healthz  HTTP 200 ok
+PASS  GET storefront /api/health/ready (nginx -> api proxy)  HTTP 200 {"status":"ready","database":true}
+PASS  GET storefront /api/storefront/home (public data via nginx)  HTTP 200 keys=banners,categories,recommendations,activities
+PASS  GET storefront /api/storefront/products (public data via nginx)  HTTP 200 keys=items,total,page,pageSize
+PASS  POST operator /api/auth/login platform-admin  HTTP 200 email=platform-admin@foxmall.test tokenLength=189
+PASS  GET operator /api/auth/me with token  HTTP 200 roles=["platform_admin"]
+PASS  GET operator /api/platform/onboarding/applications?status=pending  HTTP 200 count=0
+PASS  POST storefront /api/storefront/auth/register  HTTP 200 email=deploy-verify-emptyvol3@foxmall.test roles=["customer"]
+PASS  POST storefront /api/storefront/auth/login  HTTP 200 tokenLength=204
+PASS  GET storefront /api/auth/me with customer token  HTTP 200 roles=["customer"]
+PASS  GET storefront /api/storefront/addresses with customer token  HTTP 200 body={"addresses":[]}
+PASS  POST tenant /api/onboarding/applications (public /apply API via nginx)  HTTP 200 id=5c724911-ec68-476d-8fbb-121e5c2aa15a status=pending slug=deploy-verify-emptyvol3
+PASS  POST operator /api/platform/onboarding/applications/:id/approve  HTTP 200 application.status=approved tenant.status=active tenant.slug=deploy-verify-emptyvol3
+PASS  POST tenant /api/auth/login merchant admin (after onboarding approve)  HTTP 200 tenantSlug=deploy-verify-emptyvol3 tokenLength=249
+PASS  GET tenant /api/auth/me with merchant token  HTTP 200 roles=["merchant_admin"]
+PASS  GET tenant /api/merchant/products with merchant token  HTTP 200 body={"products":[]}
+# total=24 passed=24 failed=0
+HTTP_CHECKS_EXIT=0

@@ -26,7 +26,9 @@
     "openapi": "bun run --cwd packages/effect-ts openapi",
     "acceptance": "bun run scripts/acceptance/run-all.ts",
     "e2e:blackbox": "bun run scripts/e2e-run.ts",
-    "e2e:blackbox:only": "playwright test -c playwright.config.ts"
+    "e2e:blackbox:only": "playwright test -c playwright.config.ts",
+    "deploy:local": "bun run scripts/deploy-local.ts",
+    "deploy:local:stop": "bun run scripts/deploy-local-stop.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

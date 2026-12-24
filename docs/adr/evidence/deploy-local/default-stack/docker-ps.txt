@@ -1,0 +1,22 @@
+$ docker compose -p fox-mall ps -a
+NAME                        IMAGE                     COMMAND                   SERVICE          CREATED          STATUS                    PORTS
+fox-mall-api-1              fox-mall-api              "/usr/local/bin/dock…"   api              34 seconds ago   Up 31 seconds (healthy)   127.0.0.1:18010->8080/tcp
+fox-mall-postgres-1         postgres:16.13-alpine     "docker-entrypoint.s…"   postgres         35 seconds ago   Up 34 seconds (healthy)   127.0.0.1:18000->5432/tcp
+fox-mall-web-operator-1     fox-mall-web-operator     "/docker-entrypoint.…"   web-operator     34 seconds ago   Up 25 seconds (healthy)   127.0.0.1:18011->80/tcp
+fox-mall-web-storefront-1   fox-mall-web-storefront   "/docker-entrypoint.…"   web-storefront   34 seconds ago   Up 25 seconds (healthy)   127.0.0.1:18013->80/tcp
+fox-mall-web-tenant-1       fox-mall-web-tenant       "/docker-entrypoint.…"   web-tenant       34 seconds ago   Up 25 seconds (healthy)   127.0.0.1:18012->80/tcp
+
+$ docker ps --filter label=com.docker.compose.project=fox-mall
+CONTAINER ID   IMAGE                     COMMAND                   CREATED          STATUS                    PORTS                       NAMES
+c0d84369553c   fox-mall-web-operator     "/docker-entrypoint.…"   34 seconds ago   Up 25 seconds (healthy)   127.0.0.1:18011->80/tcp     fox-mall-web-operator-1
+444b2333f245   fox-mall-web-storefront   "/docker-entrypoint.…"   34 seconds ago   Up 25 seconds (healthy)   127.0.0.1:18013->80/tcp     fox-mall-web-storefront-1
+f6545562cb21   fox-mall-web-tenant       "/docker-entrypoint.…"   34 seconds ago   Up 25 seconds (healthy)   127.0.0.1:18012->80/tcp     fox-mall-web-tenant-1
+5fe34041bc32   fox-mall-api              "/usr/local/bin/dock…"   34 seconds ago   Up 31 seconds (healthy)   127.0.0.1:18010->8080/tcp   fox-mall-api-1
+5696fc4f21bd   postgres:16.13-alpine     "docker-entrypoint.s…"   35 seconds ago   Up 34 seconds (healthy)   127.0.0.1:18000->5432/tcp   fox-mall-postgres-1
+
+$ docker volume ls --filter name=fox-mall_foxmall_pgdata
+DRIVER    VOLUME NAME
+local     fox-mall_foxmall_pgdata
+
+$ docker ps --filter label=com.docker.compose.project=fox-mall-deploytest
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

@@ -1,0 +1,10 @@
+{
+  "suffix": "emptyvol3",
+  "customerEmail": "deploy-verify-emptyvol3@foxmall.test",
+  "customerPassword": "deploy-verify-pass",
+  "merchantSlug": "deploy-verify-emptyvol3",
+  "merchantEmail": "deploy-verify-merchant-emptyvol3@foxmall.test",
+  "merchantPassword": "deploy-verify-merchant-pass",
+  "applicationId": "5c724911-ec68-476d-8fbb-121e5c2aa15a",
+  "recordedAt": "2026-12-24T16:11:18.301Z"
+}

@@ -1,0 +1,11 @@
+$ docker compose -p fox-mall-deploytest ps -a
+NAME                                   IMAGE                                COMMAND                   SERVICE          CREATED          STATUS                    PORTS
+fox-mall-deploytest-api-1              fox-mall-deploytest-api              "/usr/local/bin/dock…"   api              16 seconds ago   Up 12 seconds (healthy)   127.0.0.1:18010->8080/tcp
+fox-mall-deploytest-postgres-1         postgres:16.13-alpine                "docker-entrypoint.s…"   postgres         16 seconds ago   Up 15 seconds (healthy)   127.0.0.1:18000->5432/tcp
+fox-mall-deploytest-web-operator-1     fox-mall-deploytest-web-operator     "/docker-entrypoint.…"   web-operator     16 seconds ago   Up 6 seconds (healthy)    127.0.0.1:18011->80/tcp
+fox-mall-deploytest-web-storefront-1   fox-mall-deploytest-web-storefront   "/docker-entrypoint.…"   web-storefront   16 seconds ago   Up 7 seconds (healthy)    127.0.0.1:18013->80/tcp
+fox-mall-deploytest-web-tenant-1       fox-mall-deploytest-web-tenant       "/docker-entrypoint.…"   web-tenant       16 seconds ago   Up 6 seconds (healthy)    127.0.0.1:18012->80/tcp
+
+$ docker volume ls --filter name=fox-mall-deploytest
+DRIVER    VOLUME NAME
+local     fox-mall-deploytest_foxmall_pgdata

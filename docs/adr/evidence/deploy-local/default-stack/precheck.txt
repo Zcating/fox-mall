@@ -1,0 +1,9 @@
+$ docker ps -a --filter label=com.docker.compose.project=fox-mall
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker volume ls --filter name=fox-mall_foxmall_pgdata
+DRIVER    VOLUME NAME
+local     fox-mall_foxmall_pgdata
+
+$ docker volume inspect fox-mall_foxmall_pgdata --format "{{.Name}} {{.CreatedAt}} {{.Mountpoint}}"
+fox-mall_foxmall_pgdata 2026-12-24T09:35:25Z /var/lib/docker/volumes/fox-mall_foxmall_pgdata/_data
