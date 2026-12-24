@@ -1,10 +1,15 @@
 import { BunRuntime, BunServices } from "@effect/platform-bun"
+import { PgClient } from "@effect/sql-pg"
 import { Effect, Layer } from "effect"
 import { AppConfig } from "../../config/AppConfig.ts"
-import { PgSqlLive } from "./Database.ts"
 import { runPgMigrations } from "./Migrations.ts"
 
-const layer = PgSqlLive.pipe(
+const layer = Layer.unwrap(
+  Effect.map(AppConfig, (config) =>
+    PgClient.layer({ url: config.databaseUrl, applicationName: "fox-mall-migrate" })
+  )
+).pipe(
+  Layer.orDie,
   Layer.provide(AppConfig.layer),
   Layer.provideMerge(BunServices.layer)
 )

@@ -1,27 +1,32 @@
 # fox-mall
 
-以 Effect v4 重建的 B2B2C 多租户商城后端（Phase 0：仓库骨架 + 六组实验/ADR）。
+以 Effect v4 重建的 B2B2C 多租户商城后端。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档。
 
-- 架构决定见 `docs/adr/0001-rebuild-scope-and-layout.md`（清空旧 Mercur 实现，按 `domain / application / infra / transport` 分层重建后端）。
-- 术语见 `GLOSSARY.md`，待 owner 决定的产品/部署选项见 `docs/choices-for-owner.md`。
-- Effect v4（4.2.2）真实 API 笔记见 `docs/effect-v4-notes.md`。
-- 当前范围：只有 `packages/effect-ts` 后端骨架；`packages/web-tenant`、`packages/web-operator` 由后续 worker 创建。Phase 1 的业务切片（M1–M5）尚未实现。
+- 架构决定见 `docs/adr/0001-rebuild-scope-and-layout.md` 至 `0007-event-delivery.md`（Phase 1 未改变任何 ADR 结论，仅在 ADR-0004 追加「实施后修订」）。
+- 术语见 `GLOSSARY.md`，待 owner 决定的产品/部署选项与当前占位见 `docs/choices-for-owner.md`。
+- Effect v4（4.2.2）真实 API 笔记见 `docs/effect-v4-notes.md`；运行/运维手册见 `docs/runbook.md`。
+- 前端（`packages/web-tenant`、`packages/web-operator`）由后续 worker 实现；Phase 1 交付后端、OpenAPI 与前端接入说明（见下）。
 
 ## 目录
 
 ```
 packages/effect-ts/           后端唯一项目（Bun + Effect v4）
   src/domain/                 纯领域模型/规则（禁止 import application/infra/transport）
-  src/application/            用例/服务接口（禁止 import infra 具体实现与 transport）
-  src/infra/                  数据库、迁移、外部适配器（可依赖 application/domain）
-  src/transport/              HTTP/API 路由与装配（可依赖 application/domain/infra）
+  src/application/            用例/服务接口与核心纯服务（禁止 import infra 具体实现与 transport）
+  src/infra/                  Postgres/PGlite、迁移、repos、外部适配器、装配（appLayers.ts）
+  src/transport/              HttpApi 定义（Api.ts）、handlers、Bun HTTP server
   src/config/                 环境配置（Config）
-  src/main.ts                 入口（启动 HTTP + 迁移 + 优雅停机）
-  migrations/                 SQL 迁移文件（<id>_<name>.ts，默认导出 Effect）
+  src/main.ts                 入口（先迁移，再启动 HTTP + outbox relay + 优雅停机）
+  migrations/                 SQL 迁移（<id>_<name>.ts，默认导出 Effect）
+  scripts/                    seed.ts / demo.ts / openapi.ts / lifecycle-check.ts
   test/                       @effect/vitest 测试（PGlite 进程内 + 真 Postgres）
+scripts/acceptance/           根级验收脚本（独立可运行）与 run-all.ts
 experiments/<id>/             六组 Phase 0 实验（各自独立 bun 包，不在根 workspace）
 docs/adr/                     ADR 0001–0007
 docs/adr/evidence/<id>/       实验与骨架的原始输出证据
+docs/adr/evidence/phase1/     Phase 1 验收证据（每脚本 JSON + 原始输出 + summary）
+docs/openapi.json             由 Api.ts 生成的 OpenAPI 3.1 规范
+docs/runbook.md               运行手册（环境变量、RLS、迁移/回滚、outbox 重放、对账异常）
 docs/effect-v4-notes.md       Effect v4.2.2 API 实测笔记
 .github/workflows/ci.yml      GitHub Actions（bun 1.4.5，跑 bun run ci）
 ```
@@ -30,60 +35,124 @@ docs/effect-v4-notes.md       Effect v4.2.2 API 实测笔记
 
 - Bun `1.4.5`（根 `package.json` 用 `packageManager: bun@1.4.5` 固定；CI 同样固定）
 - Node `26.15.1`（vitest 测试运行在 Node 上）
-- Docker（真 Postgres 测试用 testcontainers 启动 `postgres:16.13-alpine`；本机已有该镜像）
+- Docker（真 Postgres 测试、`bun run demo`、`bun run acceptance` 默认用 testcontainers/`docker` 启动随机宿主端口容器；本机已有 `postgres:16.13-alpine`；验收脚本也可用外部 `DATABASE_URL` 覆盖）
 
-## 跑门禁
+## 5 分钟 demo
 
 ```bash
 bun install
-bun run ci         # typecheck + lint + test（test 含 PGlite 与真 Postgres 容器测试）
-bun run typecheck  # 只 typecheck（strict + noUncheckedIndexedAccess + exactOptionalPropertyTypes 等）
-bun run lint       # oxlint：no-restricted-imports 强制分层边界 + 禁止 any
-bun run test       # 只测试
+bun run demo
 ```
 
-`bun run ci` 在 GitHub Actions（`.github/workflows/ci.yml`）同样执行；ubuntu runner 自带 Docker，真 Postgres smoke 测试会拉起随机端口的容器。
+一条命令完成：启动真实 Postgres（Docker，随机端口；若已设置 `DATABASE_URL` 则用该库）→ 迁移 + seed（平台租户/管理员/默认配置）→ 启动真实 HTTP 服务（含 outbox relay）→ 通过真实 HTTP API 走完：
 
-### 分层边界的机械强制
+1. 平台管理员登录 → 商户入驻申请（onboarding）→ 平台审核通过（租户激活、资质 verified）
+2. 商户管理员登录 → 创建仓库/商品/SKU → 提交审核 → 平台商品审核通过 → 入库
+3. 消费者注册/登录 → 加购物车 → 领券结算下单 → 发起支付（mock 渠道）→ 模拟渠道回调确认
+4. 支付确认入账：佣金拆分（默认 5%）与商户应收、outbox 投递 → 自动创建发货单（订单 `fulfilling`）
+5. 商户发货（订单 `completed`）→ 全额退款（订单 `refunded`、支付 `refunded`、库存回补）
+6. 平台日终对账（渠道流水 ↔ 账本 ↔ 订单净额一致，`matched`，异常 0）→ 结算预览
 
-`.oxlintrc.json` 用 `no-restricted-imports` 按目录拦截越层 import：
+每一步打印实际 HTTP 输出与关键数值；任一步失败即非 0 退出。替换完整步骤与真实输出见 `docs/adr/evidence/phase1/demo.txt`（Phase 1 交付时归档）。
 
-- `src/domain/**` 禁止 import application / infra / transport / config、HTTP/SQL/平台包；
-- `src/application/**` 禁止 import infra / transport / config、HTTP/SQL 驱动/平台包；
-- `src/infra/**` 禁止 import transport、http-api、fastify；
-- `src/config/**` 禁止 import application/infra/transport 与 HTTP/SQL 驱动。
-
-越层样例与实测拦截输出见 `docs/adr/evidence/skeleton/lint-boundary-violation.txt`。
-
-## 启动后端骨架
-
-1. 起一个本地 Postgres（随机宿主端口，避免与其它项目的容器冲突）：
+## 手动启动后端
 
 ```bash
-docker run --rm -d --name fox-mall-pg \
-  -p 127.0.0.1::5432 \
-  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=fox_mall \
-  postgres:16.13-alpine
+docker run --rm -d --name fox-mall-pg -p 127.0.0.1::5432 \
+  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=fox_mall postgres:16.13-alpine
 docker port fox-mall-pg 5432/tcp     # 取映射出的 127.0.0.1:<port>
-```
 
-2. 设置环境变量（参考 `.env.example`）并启动：
-
-```bash
 export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:<port>/fox_mall
-export PORT=8080                      # 可选；fox-mall 用 80xx，避开 7000/7030/9000/9230
-bun run --cwd packages/effect-ts dev
+export APP_DATABASE_URL=postgres://app_user:app_user@127.0.0.1:<port>/fox_mall
+bun run --cwd packages/effect-ts migrate
+bun run --cwd packages/effect-ts seed
+bun run --cwd packages/effect-ts dev     # 也可 bun run --cwd packages/effect-ts start
 ```
 
-3. 验证：
+seed 默认平台管理员：`platform-admin@foxmall.test` / `platform-admin-pass`（平台客服 `platform-support@foxmall.test` / `platform-support-pass`）；seed 幂等，不覆盖已修改的配置。详见 `docs/runbook.md` 与 `.env.example`。
+
+验证：
 
 ```bash
 curl http://127.0.0.1:8080/health/live     # {"status":"ok"}
-curl http://127.0.0.1:8080/health/ready    # {"status":"ready","database":true}；数据库不可用返回 503
-curl http://127.0.0.1:8080/openapi.json    # HttpApi 生成的 OpenAPI 文档
+curl http://127.0.0.1:8080/health/ready    # {"status":"ready","database":true}；数据库/迁移未就绪返回 503
+curl http://127.0.0.1:8080/openapi.json    # 运行时 OpenAPI 文档（与 docs/openapi.json 同源）
 ```
 
-启动时 `DatabaseLive` 会先跑 `migrations/` 下的迁移（空库幂等，重放无副作用）；`Ctrl+C` / SIGTERM 由 `BunRuntime.runMain` + `Layer.launch` 触发优雅停机（等待 `gracefulShutdownTimeout` = 10s 让在途请求结束）。也可以单独跑迁移：`bun run --cwd packages/effect-ts migrate`。
+启动时 `src/main.ts` 先在 `DATABASE_URL`（owner/超级用户）重放迁移，再由 `AppLive` 启动 HTTP 与 outbox relay；`Ctrl+C` / SIGTERM 触发优雅停机（`gracefulShutdownTimeout` 10s），outbox relay finalizer 记录停止日志。请求日志为结构化 JSON（`tenant_id` / `order_id` / `request_id` 注解）；设置 `OTEL_EXPORTER_OTLP_ENDPOINT` 后导出 OTLP traces。
+
+## Phase 1 业务切片
+
+| 切片 | 能力 | OpenAPI 组 |
+|---|---|---|
+| M1 | mock OIDC/IdP 登录、HMAC 会话、租户解析（`x-tenant` 头或子域名）、RBAC、跨租户拒绝与审计、平台租户开通（幂等）、消费者注册 | `auth`、`platformTenants` |
+| M2 | 商品/SKU/仓库、商品审核、库存入库/预占/确认/释放/回补、库存流水 | `catalog`、`merchantCatalog` |
+| M3 | 购物车、结算（幂等、优惠券）、订单状态机、支付发起、mock 渠道回调（验签/幂等/乱序缓冲/状态机）、复式账本分账、退款（全额/部分/超时）、发货单（outbox 消费） | `cart`、`orders`、`payments` |
+| M4 | 日终对账（渠道/账本/订单净额、异常队列、结算预览、幂等）、租户数据导出、outbox 租户/平台查询与死信重放 | `reconciliation` |
+| M5 | 商户入驻申请→审核→激活/拒绝、资质管理、商户汇总、平台/商户配置（佣金、结算周期、退款政策、优惠券规则） | `onboarding`、`platformMerchants`、`configAdmin` |
+
+- 分层边界由 `.oxlintrc.json` 的 `no-restricted-imports` 机械强制；错误只在 transport 边界映射为 HTTP（`src/transport/http/errors.ts`）；金额一律整数最小货币单位；领域状态机只由显式事件推进。
+- 租户隔离：30 张租户表启用并强制 Postgres RLS（策略 `tenant_id = current_setting('app.tenant_id', true)`），应用请求走 `app_user` 连接（每租户事务 `set_config`）；平台操作走 owner 连接 + `authorize` + 审计。全局表清单（`tenants`、`platform_settings`、`app_meta`、`effect_sql_migrations`）由 `test/schema-rls.test.ts` 守卫。
+- 配置化不改代码：平台默认 + 商户覆盖（`commission_bps`、`settlement_cycle`、`refund_policy`、`coupon_rules`），默认值见 `src/domain/config.ts` 与 `docs/choices-for-owner.md`。
+
+## 验收
+
+```bash
+bun run acceptance                 # 依次运行 scripts/acceptance/*.ts 并归档证据
+bun run scripts/acceptance/inventory-concurrency.ts   # 也可单脚本独立运行
+```
+
+| 脚本 | 验收点 |
+|---|---|
+| `scripts/acceptance/inventory-concurrency.ts` | 100 并发抢最后 1 件库存（真实 HTTP + 真实 Postgres）：恰好 1 单成功、无负库存、订单/库存一致 |
+| `scripts/acceptance/cross-tenant-isolation.ts` | ≥10 个跨租户读/写/列表/聚合/导出/配置/对账/outbox/审计越权用例 100% 被拒，列表与导出不泄漏他租户数据 |
+| `scripts/acceptance/payment-callback.ts` | 同一支付 100 次回调（重复/乱序）+ 坏签名/缺签名：订单一致、仅 1 次账本过账（借贷平衡）、仅 1 张发货单 |
+| `scripts/acceptance/ledger-property.ts` | ≥100,000 次随机账本操作守恒性质测试 + 真实链路的支付/退款日终对账与 mock 渠道一致 |
+| `scripts/acceptance/refund-consistency.ts` | 全额/多次部分/超时退款：库存、订单金额、佣金冲回、账本分录、渠道流水一致 |
+| `scripts/acceptance/config-behavior.ts` | 改配置不改代码：佣金比例、退款政策、结算周期、优惠券规则改变真实行为（含越界值拒绝/恢复） |
+
+每个脚本输出可读断言摘要与最终 `ACCEPTANCE_RESULT` JSON，并在 `docs/adr/evidence/phase1/<name>.json` 写入结构化结果；`run-all.ts` 额外归档每个脚本原始 stdout/stderr 到 `<name>.txt` 并生成 `summary.json` / `summary.md`。
+
+最近一次本地运行（2026-12-24，`bun run acceptance`，全部 PASS）：
+
+- 库存并发：100 并发抢最后 1 件 → HTTP 200×1、422×99；库存 `onHand=1, reserved=1, available=0`，无负库存；订单 1 单；库存流水 2 条无负值。
+- 跨租户隔离：22 个越权/RBAC 用例全部被拒（403/404，0 个 2xx）；30 项非泄漏聚合检查全部通过，`leaks=[]`；无部分写入。
+- 支付回调：100 次并发重复/乱序签名回调全部 200（`applied=3, duplicate=97`），坏签名/缺签名 422；`payment.captured` 单次账本过账（10000 = 500 佣金 + 9500 商户应收，借贷平衡）、1 笔渠道流水、1 张发货单；订单 `fulfilling`、支付 `captured`。
+- 账本属性：120,000 次随机操作 / 17,689 订单 / 102,311 次退款 / 4,972,027 项守恒检查，0 违例；真实链路 3 单（含部分/全额退款）对账 `matched`，渠道=账本=订单净额 9000，结算预览商户 8550 / 佣金 450 / 退款 6000。
+- 退款一致性：全额/两次部分/全额补退/超时退款（提前被拒 422、到期后成功）；库存时间线 7→8→8→9→10，退款后渠道净额与账本净额均为 0，借贷平衡，累计退款 15000。
+- 配置行为：佣金 500→平台 800→商户覆盖 1200→清除回 800 实际入账 800/1200/800；非法值 400；关闭部分退款后 422 且全额退款不回补库存；结算周期 T+1(2026-12-25)→T+0(2026-12-24)→weekly(2026-12-28)；自定义券 `SAVE1000` 减 1000、禁用后下单 400。
+
+完整数字与原始输出见 `docs/adr/evidence/phase1/summary.md`、`summary.json` 及各 `<name>.json` / `<name>.txt`。
+
+## 门禁与 CI
+
+```bash
+bun install
+bun run ci         # typecheck + lint + test（PGlite + 真 Postgres）+ acceptance
+bun run typecheck  # strict + noUncheckedIndexedAccess + exactOptionalPropertyTypes 等
+bun run lint       # oxlint：no-restricted-imports 强制分层边界 + 禁止 any
+bun run test       # vitest：单元/集成（PGlite）+ 真 Postgres 迁移（testcontainers）
+bun run acceptance # 验收脚本（每个脚本独立启动随机端口 Postgres + 真实服务子进程）
+```
+
+`bun run ci` 在 GitHub Actions（`.github/workflows/ci.yml`，bun 1.4.5）执行，ubuntu runner 使用自带 Docker 启动随机端口容器；目标总时长 ≤ ~15 分钟。
+
+## OpenAPI 与前端类型化客户端
+
+- 规范文件：`docs/openapi.json`（OpenAPI 3.1.0，52+ 路径），由 `bun run openapi` 通过 `OpenApi.fromApi(Api)` 从 `packages/effect-ts/src/transport/http/Api.ts` 重新生成；服务运行时同样暴露 `GET /openapi.json`。
+- 前端（后续 worker，TypeScript）推荐两种接入方式：
+  1. **与后端共享 Effect Schema 的类型化客户端（零生成步骤）**：前端包依赖 workspace 的 `effect`（精确 pin `4.2.2`）并复用 `Api` 定义（把 `Api.ts` 与 `src/domain/*.ts` 作为共享契约，或从 `packages/effect-ts` 导入）：
+     ```ts
+     import { Effect } from "effect"
+     import { FetchHttpClient } from "effect/http"
+     import { HttpApiClient } from "effect/http-api"
+     import { Api } from "effect-ts/src/transport/http/Api"
+
+     const client = yield* HttpApiClient.make(Api, { baseUrl: "http://127.0.0.1:8080" })
+     const products = yield* client.catalog.listPublicProducts()
+     ```
+     登录后对需要认证的调用，在 `HttpClient` 上追加 `Authorization: Bearer <token>`（及平台/跨租户场景的 `x-tenant: <slug>`）请求头；响应与错误均为 Schema 解码后的类型（错误为 `ApiError` 联合，状态码已映射）。
+  2. **只依赖 `docs/openapi.json` 生成**：用 `openapi-typescript` / `openapi-fetch` 等工具从 `docs/openapi.json` 生成类型；每次后端改 API 后运行 `bun run openapi` 并提交规范文件，前端在 CI 中比对生成结果是否漂移。
 
 ## 实验（不属于 `bun run ci`）
 
@@ -102,8 +171,9 @@ cd experiments/e1-version-compat && bun install && bun run <script>
 | `experiments/e5-ledger` | 复式账本属性测试（≥10 万随机操作） | `docs/adr/0006-ledger.md` | `docs/adr/evidence/e5-ledger/` |
 | `experiments/e6-event-delivery` | outbox vs 直接调用、故障补偿与重放 | `docs/adr/0007-event-delivery.md` | `docs/adr/evidence/e6-event-delivery/` |
 
-## 待补（Phase 1）
+## 已知边界与待 owner 决定
 
-- 本 README 的「5 分钟 demo」：M1–M5 业务切片完成后由 Phase 1 worker 补全登录、商品/订单、商户审核、对账等演示步骤。
-- 业务表迁移（当前 `migrations/0001_baseline.ts` 只建系统元数据表 `app_meta`，不建业务表）。
-- 优雅停机的在途请求排空细节、可观测性与部署 compose（见 `docs/choices-for-owner.md`）。
+- 不接真实支付渠道（仅 mock 适配器）；不包含前端代码、K8s/云清单。
+- `MERCHANT_OF_RECORD` 当前仅实现 `platform`（平台收钱再分账）；`merchant` 模式影响与改动点见 `docs/choices-for-owner.md` 第 5 节。
+- 对账异常处理为人工核对流程（Phase 1 不提供自动冲正接口）；详见 `docs/runbook.md`。
+- 其余 owner 待决事项与当前占位见 `docs/choices-for-owner.md`。

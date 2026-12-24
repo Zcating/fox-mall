@@ -7,10 +7,14 @@
     "packages/*"
   ],
   "scripts": {
-    "ci": "bun run typecheck && bun run lint && bun run test",
+    "ci": "bun run typecheck && bun run lint && bun run test && bun run acceptance",
     "typecheck": "bun run --filter './packages/*' typecheck",
     "lint": "oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test",
-    "test": "bun run --filter './packages/*' test"
+    "test": "bun run --filter './packages/*' test",
+    "demo": "bun run --cwd packages/effect-ts demo",
+    "seed": "bun run --cwd packages/effect-ts seed",
+    "openapi": "bun run --cwd packages/effect-ts openapi",
+    "acceptance": "bun run scripts/acceptance/run-all.ts"
   },
   "devDependencies": {
     "oxlint": "1.99.0",

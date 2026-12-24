@@ -1,0 +1,27 @@
+{
+  "name": "payment-callback",
+  "scenario": "100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP",
+  "callbackDeliveries": 100,
+  "badSignatureRejected": true,
+  "missingSignatureRejected": true,
+  "badSignatureStatus": 422,
+  "missingSignatureStatus": 422,
+  "allAccepted": true,
+  "deliveryStatusCounts": {
+    "200": 100
+  },
+  "outcomes": {
+    "applied": 3,
+    "duplicate": 97
+  },
+  "appliedEvents": 3,
+  "ledgerPostings": 1,
+  "ledgerBalanced": true,
+  "amountCents": 10000,
+  "commissionCents": 500,
+  "receivableCents": 9500,
+  "shipmentCount": 1,
+  "channelPaymentTxns": 1,
+  "orderStatus": "fulfilling",
+  "paymentStatus": "captured"
+}

@@ -7,9 +7,14 @@
     "dev": "bun run src/main.ts",
     "start": "bun run src/main.ts",
     "migrate": "bun run src/infra/db/migrate.ts",
+    "seed": "bun run scripts/seed.ts",
+    "demo": "bun run scripts/demo.ts",
+    "openapi": "bun run scripts/openapi.ts",
+    "acceptance": "bun run ../../scripts/acceptance/run-all.ts",
     "lifecycle:check": "bun run scripts/lifecycle-check.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
+    "test:pglite": "vitest run --exclude test/migrations.postgres.test.ts",
     "test:pg": "vitest run test/migrations.postgres.test.ts"
   },
   "dependencies": {
