@@ -169,6 +169,9 @@ export const IdentityLive = Layer.effectContext(
           if (row === undefined) {
             return yield* new UnauthorizedError({ message: "invalid credentials" })
           }
+          if (row.disabled) {
+            return yield* new UnauthorizedError({ message: "account disabled" })
+          }
           if (!constantTimeEqual(hashPassword(input.password), row.passwordHash)) {
             return yield* new UnauthorizedError({ message: "invalid credentials" })
           }

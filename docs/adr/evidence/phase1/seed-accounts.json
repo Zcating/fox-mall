@@ -34,6 +34,6 @@
   "shopProfileDisplayNameMatches": true,
   "merchantTenantNameMatches": true,
   "seedRerunExitCode": 0,
-  "seedRerunLog": "[00:57:11.014] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)",
-  "tenantsAfterReseed": 2
+  "seedRerunLog": "[18:52:17.901] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)",
+  "tenantsAfterReseed": 3
 }

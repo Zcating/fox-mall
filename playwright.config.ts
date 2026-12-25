@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test"
 
 const chromiumExecutable = process.env["E2E_CHROMIUM_EXECUTABLE"]
-const evidenceRoot = "docs/adr/evidence/closed-loop"
+const evidenceRoot = process.env["E2E_EVIDENCE_ROOT"] ?? "docs/adr/evidence/closed-loop"
 
 export default defineConfig({
   testDir: "./e2e",

@@ -18,4 +18,11 @@ export { Stepper } from "./stepper"
 export type { StepperProps } from "./stepper"
 export { Tabs } from "./tabs"
 export type { TabItem, TabsProps } from "./tabs"
+export {
+  ProductGroupBuys,
+  PromoBadgeBar,
+  PromoBadgeStrip,
+  PromoHubSection,
+  useStorefrontPromos
+} from "./promo"
 export { StorefrontLayout } from "./layout"

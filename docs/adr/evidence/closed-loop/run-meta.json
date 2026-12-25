@@ -1,10 +1,10 @@
 {
   "exitCode": 0,
-  "startedAtMs": 1798130490578,
-  "durationMs": 90399,
+  "startedAtMs": 1798197163089,
+  "durationMs": 251239,
   "reuseStack": false,
-  "apiPort": 8010,
-  "dataDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\credentials\\.data\\pglite",
+  "apiPort": 18310,
+  "dataDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\merchant-ui\\.data\\pglite-e2e",
   "node": "v26.3.0",
   "bun": "1.4.5"
 }

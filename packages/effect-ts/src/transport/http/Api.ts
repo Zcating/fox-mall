@@ -118,9 +118,72 @@ import {
   WithdrawalsResponse
 } from "../../domain/finance.ts"
 import { ApiErrorSchemas } from "./errors.ts"
+import {
+  AdvanceCollabInput,
+  CampaignsView,
+  ChatConversation,
+  ChatConversationsResponse,
+  ChatMessagesResponse,
+  ClaimCouponInput,
+  CollabItem,
+  CollabView,
+  CompletenessView,
+  ContractActionInput,
+  ContractsView,
+  CouponGrantView,
+  CreateCampaignInput,
+  CreateCollabItemInput,
+  CreateContractInput,
+  CreateConversationInput,
+  CreateCrmFollowupInput,
+  CreateDocTemplateInput,
+  CreateLedgerDocInput,
+  CreateLedgerPeriodInput,
+  CreateMyExpenseInput,
+  CreateMyRequestInput,
+  CreateOfflineRecordInput,
+  CreatePurchaseInput,
+  CreateSubaccountInput,
+  CreateSupplierInput,
+  CrmView,
+  DashboardTodo,
+  DashboardView,
+  DocTemplate,
+  DocTemplatesResponse,
+  DocTemplateVersionsResponse,
+  ExportCsvResponse,
+  GroupBuyJoinResult,
+  ImportProductsInput,
+  ImportProductsResult,
+  JoinGroupBuyInput,
+  LedgerView,
+  MyCenterView,
+  OfflineView,
+  PurchasesView,
+  ReplyReviewInput,
+  ReviewOfflineInput,
+  ReviewsView,
+  SendChatMessageInput,
+  SendMemberCouponInput,
+  SettingsView,
+  StorefrontPromoView,
+  SubaccountsResponse,
+  SubmitOfflineInput,
+  ToggleTodoInput,
+  UpdateCampaignInput,
+  UpdateCampaignStatusInput,
+  UpdateDocTemplateInput,
+  UpdateLedgerDocStatusInput,
+  UpdateMyProfileInput,
+  UpdateNotificationSettingsInput,
+  UpdatePurchaseStatusInput,
+  UpdateReviewSettingsInput,
+  UpdateSettingsProfileInput
+} from "../../domain/merchantUi.ts"
 import { HealthGroup } from "./HealthApi.ts"
 
 const IdParams = Schema.Struct({ id: Schema.String })
+const CustomerIdParams = Schema.Struct({ customerId: Schema.String })
 const KeyParams = Schema.Struct({ key: Schema.String })
 const TenantIdParams = Schema.Struct({ tenantId: Schema.String })
 const ProviderParams = Schema.Struct({ provider: Schema.String })
@@ -889,6 +952,320 @@ export class PlatformFinanceGroup extends HttpApiGroup.make("platformFinance")
     })
   ) {}
 
+export class MerchantOpsCoreGroup extends HttpApiGroup.make("merchantOpsCore")
+  .add(
+    HttpApiEndpoint.get("getDashboard", "/merchant/ops/dashboard", {
+      success: DashboardView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("toggleTodo", "/merchant/ops/todos/:id", {
+      params: IdParams,
+      payload: ToggleTodoInput,
+      success: DashboardTodo,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getMyCenter", "/merchant/ops/my", {
+      success: MyCenterView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateMyProfile", "/merchant/ops/my/profile", {
+      payload: UpdateMyProfileInput,
+      success: MyCenterView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createMyRequest", "/merchant/ops/my/requests", {
+      payload: CreateMyRequestInput,
+      success: MyCenterView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("withdrawMyRequest", "/merchant/ops/my/requests/:id/withdraw", {
+      params: IdParams,
+      success: MyCenterView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createMyExpense", "/merchant/ops/my/expenses", {
+      payload: CreateMyExpenseInput,
+      success: MyCenterView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getCompleteness", "/merchant/ops/completeness", {
+      success: CompletenessView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("remindCompleteness", "/merchant/ops/completeness/:id/remind", {
+      params: IdParams,
+      success: CompletenessView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getLedger", "/merchant/ops/ledger", {
+      success: LedgerView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createLedgerDoc", "/merchant/ops/ledger/docs", {
+      payload: CreateLedgerDocInput,
+      success: LedgerView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("updateLedgerDocStatus", "/merchant/ops/ledger/docs/:id/status", {
+      params: IdParams,
+      payload: UpdateLedgerDocStatusInput,
+      success: LedgerView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createLedgerPeriod", "/merchant/ops/ledger/periods", {
+      payload: CreateLedgerPeriodInput,
+      success: LedgerView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("advanceLedgerPeriod", "/merchant/ops/ledger/periods/:id/advance", {
+      params: IdParams,
+      success: LedgerView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getTemplates", "/merchant/ops/templates", {
+      success: DocTemplatesResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createTemplate", "/merchant/ops/templates", {
+      payload: CreateDocTemplateInput,
+      success: DocTemplate,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateTemplate", "/merchant/ops/templates/:id", {
+      params: IdParams,
+      payload: UpdateDocTemplateInput,
+      success: DocTemplate,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("toggleTemplate", "/merchant/ops/templates/:id/toggle", {
+      params: IdParams,
+      success: DocTemplate,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("duplicateTemplate", "/merchant/ops/templates/:id/duplicate", {
+      params: IdParams,
+      success: DocTemplate,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getTemplateVersions", "/merchant/ops/templates/:id/versions", {
+      params: IdParams,
+      success: DocTemplateVersionsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getCollab", "/merchant/ops/collab", {
+      success: CollabView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createCollabItem", "/merchant/ops/collab", {
+      payload: CreateCollabItemInput,
+      success: CollabItem,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("advanceCollabItem", "/merchant/ops/collab/:id/advance", {
+      params: IdParams,
+      payload: AdvanceCollabInput,
+      success: CollabItem,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getChatConversations", "/merchant/ops/chat/conversations", {
+      success: ChatConversationsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createChatConversation", "/merchant/ops/chat/conversations", {
+      payload: CreateConversationInput,
+      success: ChatConversation,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getChatMessages", "/merchant/ops/chat/conversations/:id/messages", {
+      params: IdParams,
+      success: ChatMessagesResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("sendChatMessage", "/merchant/ops/chat/conversations/:id/messages", {
+      params: IdParams,
+      payload: SendChatMessageInput,
+      success: ChatMessagesResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getOffline", "/merchant/ops/offline", {
+      success: OfflineView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createOfflineRecord", "/merchant/ops/offline", {
+      payload: CreateOfflineRecordInput,
+      success: OfflineView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("submitOfflineRecord", "/merchant/ops/offline/:id/submit", {
+      params: IdParams,
+      payload: SubmitOfflineInput,
+      success: OfflineView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("reviewOfflineRecord", "/merchant/ops/offline/:id/review", {
+      params: IdParams,
+      payload: ReviewOfflineInput,
+      success: OfflineView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getSubaccounts", "/merchant/ops/subaccounts", {
+      success: SubaccountsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createSubaccount", "/merchant/ops/subaccounts", {
+      payload: CreateSubaccountInput,
+      success: SubaccountsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("toggleSubaccount", "/merchant/ops/subaccounts/:id/toggle", {
+      params: IdParams,
+      success: SubaccountsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("resetSubaccountPassword", "/merchant/ops/subaccounts/:id/reset-password", {
+      params: IdParams,
+      success: SubaccountsResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("exportCsv", "/merchant/ops/export", {
+      query: Schema.Struct({ kind: Schema.String }),
+      success: ExportCsvResponse,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("importProducts", "/merchant/ops/products/import", {
+      payload: ImportProductsInput,
+      success: ImportProductsResult,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
+export class StorefrontPromoGroup extends HttpApiGroup.make("storefrontPromo")
+  .add(
+    HttpApiEndpoint.get("getPromos", "/storefront/promos", {
+      success: StorefrontPromoView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getMyPromos", "/storefront/promos/mine", {
+      success: StorefrontPromoView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("claimCoupon", "/storefront/promos/coupons/claim", {
+      payload: ClaimCouponInput,
+      success: CouponGrantView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("joinGroupBuy", "/storefront/promos/group-buys/join", {
+      payload: JoinGroupBuyInput,
+      success: GroupBuyJoinResult,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
+export class MerchantOpsBizGroup extends HttpApiGroup.make("merchantOpsBiz")
+  .add(
+    HttpApiEndpoint.get("getCrm", "/merchant/ops/crm", {
+      success: CrmView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createCrmFollowup", "/merchant/ops/crm/:customerId/followups", {
+      params: CustomerIdParams,
+      payload: CreateCrmFollowupInput,
+      success: CrmView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("sendMemberCoupon", "/merchant/ops/crm/:customerId/coupon", {
+      params: CustomerIdParams,
+      payload: SendMemberCouponInput,
+      success: CrmView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getReviews", "/merchant/ops/reviews", {
+      success: ReviewsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("replyReview", "/merchant/ops/reviews/:id/reply", {
+      params: IdParams,
+      payload: ReplyReviewInput,
+      success: ReviewsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateReviewSettings", "/merchant/ops/reviews/settings", {
+      payload: UpdateReviewSettingsInput,
+      success: ReviewsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getCampaigns", "/merchant/ops/campaigns", {
+      success: CampaignsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createCampaign", "/merchant/ops/campaigns", {
+      payload: CreateCampaignInput,
+      success: CampaignsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateCampaign", "/merchant/ops/campaigns/:id", {
+      params: IdParams,
+      payload: UpdateCampaignInput,
+      success: CampaignsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("updateCampaignStatus", "/merchant/ops/campaigns/:id/status", {
+      params: IdParams,
+      payload: UpdateCampaignStatusInput,
+      success: CampaignsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getPurchases", "/merchant/ops/purchases", {
+      success: PurchasesView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createPurchase", "/merchant/ops/purchases", {
+      payload: CreatePurchaseInput,
+      success: PurchasesView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("updatePurchaseStatus", "/merchant/ops/purchases/:id/status", {
+      params: IdParams,
+      payload: UpdatePurchaseStatusInput,
+      success: PurchasesView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createSupplier", "/merchant/ops/purchases/suppliers", {
+      payload: CreateSupplierInput,
+      success: PurchasesView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getContracts", "/merchant/ops/contracts", {
+      success: ContractsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("createContract", "/merchant/ops/contracts", {
+      payload: CreateContractInput,
+      success: ContractsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.post("contractAction", "/merchant/ops/contracts/:id/action", {
+      params: IdParams,
+      payload: ContractActionInput,
+      success: ContractsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.get("getSettings", "/merchant/ops/settings", {
+      success: SettingsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateSettingsProfile", "/merchant/ops/settings/profile", {
+      payload: UpdateSettingsProfileInput,
+      success: SettingsView,
+      error: ApiErrorSchemas
+    }),
+    HttpApiEndpoint.put("updateNotificationSettings", "/merchant/ops/settings/notifications", {
+      payload: UpdateNotificationSettingsInput,
+      success: SettingsView,
+      error: ApiErrorSchemas
+    })
+  ) {}
+
 export class Api extends HttpApi.make("fox-mall-api")
   .add(HealthGroup)
   .add(AuthGroup)
@@ -909,6 +1286,9 @@ export class Api extends HttpApi.make("fox-mall-api")
   .add(ReconciliationGroup)
   .add(PlatformContentGroup)
   .add(PlatformFinanceGroup)
+  .add(MerchantOpsCoreGroup)
+  .add(MerchantOpsBizGroup)
+  .add(StorefrontPromoGroup)
   .annotateMerge(
     OpenApi.annotations({
       title: "fox-mall API",

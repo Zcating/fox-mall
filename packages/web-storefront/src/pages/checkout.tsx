@@ -38,7 +38,7 @@ import {
   type CustomerAddress
 } from "@fox-mall/web-core"
 import { api } from "@/app-services"
-import { OrderStatusBadge, Price, ShopHeader } from "@/components"
+import { OrderStatusBadge, Price, PromoBadgeBar, ShopHeader } from "@/components"
 import { canPayOrder, couponIneligibleReason } from "@/lib/labels"
 import {
   clearCouponSelection,
@@ -305,6 +305,7 @@ export const CheckoutPage = () => {
       setPayError(undefined)
       void queryClient.invalidateQueries({ queryKey: ["storefront", "cart"] })
       void queryClient.invalidateQueries({ queryKey: ["storefront", "orders"] })
+      void queryClient.invalidateQueries({ queryKey: ["storefront", "promos"] })
     }
   })
 
@@ -421,6 +422,8 @@ export const CheckoutPage = () => {
               </Button>
             }
           />
+
+          <PromoBadgeBar checkoutNote />
 
           {cartQuery.isPending ? (
             <LoadingState label="正在加载结算信息…" />
@@ -763,6 +766,50 @@ export const CheckoutPage = () => {
                         </li>
                       ))}
                     </ul>
+                    <div className="mt-4 flex flex-col gap-1.5 border-t border-border/70 pt-3 text-sm">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-muted-foreground">商品小计</span>
+                        <span className="tabular-nums text-foreground">
+                          {formatCents(entry.order.subtotalCents, entry.order.currency)}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-muted-foreground">
+                          优惠金额
+                          {entry.order.couponCode === null
+                            ? ""
+                            : `（优惠券 ${entry.order.couponCode}）`}
+                        </span>
+                        <span
+                          className={cn(
+                            "tabular-nums",
+                            entry.order.discountCents > 0
+                              ? "text-rose-600"
+                              : "text-muted-foreground"
+                          )}
+                        >
+                          {entry.order.discountCents > 0
+                            ? `-${formatCents(entry.order.discountCents, entry.order.currency)}`
+                            : formatCents(0, entry.order.currency)}
+                        </span>
+                      </div>
+                      {entry.order.couponCode === null ? null : (
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-muted-foreground">优惠券</span>
+                          <span className="font-medium tracking-wide text-foreground">
+                            {entry.order.couponCode}
+                          </span>
+                        </div>
+                      )}
+                      <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-2">
+                        <span className="font-medium text-foreground">应付金额</span>
+                        <Price
+                          cents={entry.order.payableCents}
+                          currency={entry.order.currency}
+                          size="md"
+                        />
+                      </div>
+                    </div>
                   </CardContent>
                   {payError?.key === key ? (
                     <div className="px-5 pb-2">

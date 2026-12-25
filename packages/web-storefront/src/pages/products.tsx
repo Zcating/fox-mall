@@ -17,7 +17,7 @@ import {
   type StorefrontCategory
 } from "@fox-mall/web-core"
 import { api } from "@/app-services"
-import { ProductCard } from "@/components"
+import { ProductCard, PromoBadgeBar } from "@/components"
 import { PRODUCT_SORT_OPTIONS, type ProductListSearch } from "@/lib/search"
 
 export interface ProductsPageProps {
@@ -193,6 +193,8 @@ export const ProductsPage = ({ search, onSearchChange }: ProductsPageProps) => {
         description="逛遍多店好物，按关键词、分类、价格与排序快速筛选。"
         className="mb-0"
       />
+
+      <PromoBadgeBar />
 
       <form
         onSubmit={handleSubmit}

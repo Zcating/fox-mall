@@ -14,8 +14,8 @@
     "ordersNetCents": 9000,
     "settlement": {
       "settlementCycle": "T+1",
-      "businessDate": "2026-12-24",
-      "nextSettlementDate": "2026-12-25",
+      "businessDate": "2026-12-25",
+      "nextSettlementDate": "2026-12-26",
       "merchantNetCents": 8550,
       "commissionCents": 450,
       "refundCents": 6000

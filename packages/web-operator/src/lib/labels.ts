@@ -24,7 +24,10 @@ export const roleLabels: Readonly<Record<Role, string>> = {
   platform_admin: "平台管理员",
   platform_support: "平台客服",
   merchant_admin: "商户管理员",
+  merchant_order: "商户订单员",
+  merchant_goods: "商户商品员",
   merchant_support: "商户客服",
+  merchant_finance: "商户财务员",
   customer: "消费者"
 }
 

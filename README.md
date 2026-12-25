@@ -1,8 +1,8 @@
 # fox-mall
 
-以 Effect v4 重建的 B2B2C 多租户商城后端，外加三个可运行前端与本地一键部署。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档；W3 新增 `packages/web-tenant`（商户端）、`packages/web-operator`（运营端）、共享 `packages/web-core`、`compose.yaml` 本地部署与 Playwright 黑盒测试；W4 补齐完整闭环后端：消费者商城公开只读/注册登录/地址/收藏/评价/跨商户购物车与拆单/支付/收货、订单 `shipped` 状态与承运商/运单号、独立售后退款申请、商户店铺资料与平台内容运营、对账驱动的结算单与提现闭环，以及无需 Docker/Postgres 的 PGlite 本地开发模式；W5 新增消费者商城前端 `packages/web-storefront`（8013）并补齐商户端（退款审核、资金提现、店铺资料、商品类目/编辑）与运营端（类目、运营位、结算、提现、商户店铺资料）页面；W6 新增 `bun run dev` 本地 PGlite 单命令开发栈（seed + API + 三端 Vite，零 Docker）与 `bun run e2e:blackbox` 三端真实浏览器闭环黑盒（7 阶段 60 步，连续两次从空数据全绿，证据 `docs/adr/evidence/closed-loop/`）；W7 将本地 Docker Compose 部署更新到 W4–W6 代码：`compose.yaml` 新增消费者商城 `web-storefront`（8013）共 5 个服务（真实 Postgres 16.13 + `app_user`/RLS 双连接、容器入口 `migrate → seed → main`、三端 nginx 静态站），新增根命令 `bun run deploy:local` / `bun run deploy:local:stop` 一键构建、启动、轮询就绪与停止（保留数据卷），已在隔离空卷与默认卷（`fox-mall_foxmall_pgdata`）上验证，证据 `docs/adr/evidence/deploy-local/`。
+以 Effect v4 重建的 B2B2C 多租户商城后端，外加三个可运行前端与本地一键部署。Phase 0 完成仓库骨架 + 六组实验/ADR；Phase 1 在 `packages/effect-ts` 实现 M1–M5 业务切片、迁移与 seed、验收脚本、OpenAPI、demo 与文档；W3 新增 `packages/web-tenant`（商户端）、`packages/web-operator`（运营端）、共享 `packages/web-core`、`compose.yaml` 本地部署与 Playwright 黑盒测试；W4 补齐完整闭环后端：消费者商城公开只读/注册登录/地址/收藏/评价/跨商户购物车与拆单/支付/收货、订单 `shipped` 状态与承运商/运单号、独立售后退款申请、商户店铺资料与平台内容运营、对账驱动的结算单与提现闭环，以及无需 Docker/Postgres 的 PGlite 本地开发模式；W5 新增消费者商城前端 `packages/web-storefront`（8013）并补齐商户端（退款审核、资金提现、店铺资料、商品类目/编辑）与运营端（类目、运营位、结算、提现、商户店铺资料）页面；W6 新增 `bun run dev` 本地 PGlite 单命令开发栈（seed + API + 三端 Vite，零 Docker）与 `bun run e2e:blackbox` 三端真实浏览器闭环黑盒（7 阶段 60 步，连续两次从空数据全绿，证据 `docs/adr/evidence/closed-loop/`）；W7 将本地 Docker Compose 部署更新到 W4–W6 代码：`compose.yaml` 新增消费者商城 `web-storefront`（8013）共 5 个服务（真实 Postgres 16.13 + `app_user`/RLS 双连接、容器入口 `migrate → seed → main`、三端 nginx 静态站），新增根命令 `bun run deploy:local` / `bun run deploy:local:stop` 一键构建、启动、轮询就绪与停止（保留数据卷），已在隔离空卷与默认卷（`fox-mall_foxmall_pgdata`）上验证，证据 `docs/adr/evidence/deploy-local/`。W9 按原型「狐助理企业端」把商户端 `packages/web-tenant` 扩展为 18 页真实 API 后台（新路由 `/dashboard`、`/my`、`/completeness`、`/crm`、`/reviews`、`/marketing`、`/purchase`、`/contract`、`/ledger`、`/templates`、`/collab`、`/chat`、`/offline`，旧 5 页重写保留旧功能，`/` 默认 `/dashboard`），后端新增 `merchantOps` / `storefrontPromo` 服务与迁移 `0004_merchant_ui`、独立演示租户「中山火炬母婴生活馆」（账号 `13900000001`–`13900000005`，密码 `Abcd1234`），消费者商城联动优惠券/秒杀/满减/拼团，新增 `--group merchant-ui` 验收与 `e2e/merchant-ui.spec.ts`，详见 `docs/adr/0010-merchant-ui.md`。
 
-- 架构决定见 `docs/adr/0001-rebuild-scope-and-layout.md` 至 `0007-event-delivery.md`、`0008-frontends-and-local-deploy.md` 与 `0009-closed-loop.md`（对 ADR-0003/0006 作追加修订）。
+- 架构决定见 `docs/adr/0001-rebuild-scope-and-layout.md` 至 `0007-event-delivery.md`、`0008-frontends-and-local-deploy.md`、`0009-closed-loop.md` 与 `0010-merchant-ui.md`（对 ADR-0003/0006 作追加修订）。
 - 术语见 `GLOSSARY.md`，待 owner 决定的产品/部署选项与当前占位见 `docs/choices-for-owner.md`。
 - Effect v4（4.2.2）真实 API 笔记见 `docs/effect-v4-notes.md`；运行/运维手册见 `docs/runbook.md`。
 - 同业对比（Medusa/Mercur、Saleor、Shopware、Spryker、Adobe Commerce）见 `docs/comparison.md`。
@@ -32,7 +32,7 @@ packages/web-core/            共享前端契约（React 19 + Vite 8 + Tailwind 
 packages/web-storefront/      消费者商城（8013）：/ 首页（banner/两级类目/推荐位/活动专区）、/products 搜索筛选排序分页、/products/:id 详情+评价、/shops 与 /shops/:slug、/activities/:id、/login /register、/cart、/checkout、/pay/:tenantId/:orderId/:paymentId 模拟收银台、/orders 与详情（支付/取消/收货/退款申请/评价）、/favorites、/addresses
   src/components/             商城组件：StorefrontLayout、ProductCard、Price、Rating/RatingInput、ProductImage、BannerCarousel、Section、ShopHeader、Stepper、Tabs、OrderStatusBadge
   src/lib/                    labels（订单/退款/发货状态与能力判断、banner 链接、地址格式化）、search（商品列表查询参数解析）
-packages/web-tenant/          商户端（8012）：/login、/apply 入驻申请、/products 商品/SKU/多仓库存/二级类目/编辑、/orders 与详情发货/退款、/refund-requests 退款审核、/finance 余额/结算/提现、/shop-profile 店铺资料
+packages/web-tenant/          商户端（8012，ADR-0010 18 页）：/login、/apply、/dashboard、/my、/completeness、/products、/orders（+详情）、/refund-requests、/crm、/reviews、/marketing、/purchase、/contract、/finance、/ledger、/templates、/collab、/chat、/offline、/shop-profile
 packages/web-operator/        运营端（8011）：/login、/onboarding 入驻审核、/merchants 商户+费率/政策配置+店铺资料、/products 全局商品审核、/reconciliation 对账+导出、/categories 类目管理、/content 运营位（banner/推荐位/活动专区）、/settlements 结算管理、/withdrawals 提现管理
 compose.yaml                  本地部署（项目名 fox-mall，卷 fox-mall_foxmall_pgdata）：postgres(8000) + api(8010) + web-operator(8011) + web-tenant(8012) + web-storefront(8013)，全部带健康检查、宿主端口仅绑 127.0.0.1
 deploy/                       Dockerfile.api / Dockerfile.web（APP=web-operator|web-tenant|web-storefront）/ nginx 反代配置
@@ -49,7 +49,7 @@ scripts/deploy-compose.ts     deploy-local 共享辅助：docker/compose 预检�
 scripts/e2e-run.ts            e2e:blackbox 编排：清证据 → 删数据 → 起 dev → Playwright → 拆栈
 scripts/acceptance/           根级验收脚本（独立可运行）与 run-all.ts
 experiments/<id>/             六组 Phase 0 实验（各自独立 bun 包，不在根 workspace）
-docs/adr/                     ADR 0001–0009
+docs/adr/                     ADR 0001–0010
 docs/adr/evidence/<id>/       实验与骨架的原始输出证据
 docs/adr/evidence/phase1/     Phase 1 / W4 验收证据（每脚本 JSON + 原始输出 + summary）
 docs/adr/evidence/closed-loop-backend/ W4 闭环验收 + PGlite 本地开发冒烟原始输出证据
@@ -331,6 +331,16 @@ bun run scripts/acceptance/inventory-concurrency.ts   # 也可单脚本独立运
 W4 单元/集成测试：`bun run --cwd packages/effect-ts test:pglite` 11 个测试文件 / 71 项通过（新增 `storefrontRead.test.ts`、`closedLoopStorefront.test.ts` 8 项、`closedLoopFinance.test.ts` 9 项；`migrations.postgres.test.ts` 与 `test:pg` 需 Docker 保留）。PGlite 本地冒烟证据见 `docs/adr/evidence/closed-loop-backend/`。
 
 完整数字与原始输出见 `docs/adr/evidence/phase1/summary.md`、`summary.json` 及各 `<name>.json` / `<name>.txt`。W8 预置账号/seed upsert/旧数据升级/`dev` 冒烟与手机号登录 UI 的原始输出见 `docs/adr/evidence/credentials/`；W8 重跑的 `deploy:local` 证据见 `docs/adr/evidence/deploy-local/`、`e2e:blackbox` 证据见 `docs/adr/evidence/closed-loop/`。
+
+## 商家端 18 页（狐助理企业端，ADR-0010）
+
+详见 `docs/adr/0010-merchant-ui.md`。要点：
+
+- **页面/路由**：`packages/web-tenant` 18 页，保留旧 `/products`、`/orders`（+`/orders/$orderId`）、`/refund-requests`、`/finance`、`/shop-profile`、`/login`、`/apply`；新增 `/dashboard`、`/my`、`/completeness`、`/crm`、`/reviews`、`/marketing`、`/purchase`、`/contract`、`/ledger`、`/templates`、`/collab`、`/chat`、`/offline`；`/` 与登录成功默认 `/dashboard`。视觉只用 `@fox-mall/web-core` 组件 + `theme.css` token；菜单按 5 个角色权限（`merchant_admin`/`merchant_order`/`merchant_goods`/`merchant_support`/`merchant_finance`）隐藏，后端二次校验。
+- **后端**：`MerchantOpsCoreService`（37 端点）、`MerchantOpsBizService`（20 端点）、`StorefrontPromoService`（4 端点）；迁移 `packages/effect-ts/migrations/0004_merchant_ui.ts`（39 张租户表 + 4 张 keyed 表全部 RLS、`tenant_id` 索引、`mock_idp_identities.disabled`）；`bun run openapi` + `bun run gen:client` 同步 `docs/openapi.json` 与 `schema.d.ts`。
+- **演示租户/账号**：独立租户 `tenant-demo-zhongshan`（slug `zhongshan-muying`，「中山火炬母婴生活馆」）；`13900000001` 张经理（主管理员）、`13900000002` 林晓（订单）、`13900000003` 陈果（商品）、`13900000004` 周敏（客服）、`13900000005` 赵会计（财务）、`13900000009` 停用账号；密码均为 `Abcd1234`。`13900000000` 仍为 `test-merchant` 主管理员；旧闭环 seed（`test-merchant` 等）行为不变，演示数据按固定 id 幂等 upsert。
+- **端口覆盖**：`scripts/dev.ts`、`scripts/e2e-run.ts` 与三端 `vite.config.ts` 读取 `FOX_API_PORT`（或 `PORT`）、`FOX_OPERATOR_PORT`、`FOX_TENANT_PORT`、`FOX_STOREFRONT_PORT`（默认 8010–8013）；三个 `web-*/package.json` 的 `dev`/`preview` 不再硬编码端口；`PGLITE_DATA_DIR` 可指定数据目录。
+- **验证**：`scripts/acceptance/merchant-ui.ts` 已注册为 `scripts/acceptance/run-all.ts` 的 `--group merchant-ui`，证据 `docs/adr/evidence/phase1/merchant-ui.{json,txt}`；新增 Playwright `e2e/merchant-ui.spec.ts`（截图/汇总归档 `docs/adr/evidence/merchant-ui/`）；全量门禁 `typecheck` / `lint` / `build:web` / `test` / `acceptance` / `e2e:blackbox` 通过状态由全量门禁验证。
 
 ## 门禁与 CI
 

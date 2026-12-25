@@ -1,12 +1,12 @@
 # Acceptance Summary
 
-Generated: 2026-12-24T16:58:49.728Z
+Generated: 2026-12-25T10:54:33.006Z
 
 All passed: yes
 
 | Script | Exit | Result | Key metrics |
 | --- | ---: | --- | --- |
-| seed-accounts.ts | 0 | PASS | adminLogin=200, adminRoles=[1], supportLogin=200, supportOldPasswordRejected=401, oldAdminRejected=[2], customerLogin=200, customerUserId=test-customer-user, customerTenant=platform, customerEndpoints=[4], merchantLogin=200, merchantUserId=test-merchant-admin-user, merchantTenant=tenant-test-merchant, merchantTenantSlug=test-merchant, merchantEndpoints=[4], qualificationStatus=verified, qualificationLicenseMatches=true, shopProfileDisplayNameMatches=true, merchantTenantNameMatches=true, seedRerunExitCode=0, seedRerunLog=[00:57:11.014] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0), tenantsAfterReseed=2 |
+| seed-accounts.ts | 0 | PASS | adminLogin=200, adminRoles=[1], supportLogin=200, supportOldPasswordRejected=401, oldAdminRejected=[2], customerLogin=200, customerUserId=test-customer-user, customerTenant=platform, customerEndpoints=[4], merchantLogin=200, merchantUserId=test-merchant-admin-user, merchantTenant=tenant-test-merchant, merchantTenantSlug=test-merchant, merchantEndpoints=[4], qualificationStatus=verified, qualificationLicenseMatches=true, shopProfileDisplayNameMatches=true, merchantTenantNameMatches=true, seedRerunExitCode=0, seedRerunLog=[18:52:17.901] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0), tenantsAfterReseed=3 |
 | inventory-concurrency.ts | 0 | PASS | scenario=100 concurrent checkouts for last unit via HTTP, concurrency=100, successes=1, rejected=99, negativeStock=false, ordersCreated=1, movementsCount=2, invariantOk=true |
 | cross-tenant-isolation.ts | 0 | PASS | scenario=cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP, casesTotal=22, rejectedCount=22, allRejected=true, cases=[22], crossTenantAllowed=false, leakChecks=30, leaks=[0] |
 | payment-callback.ts | 0 | PASS | scenario=100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP, callbackDeliveries=100, badSignatureRejected=true, missingSignatureRejected=true, badSignatureStatus=422, missingSignatureStatus=422, allAccepted=true, appliedEvents=3, ledgerPostings=1, ledgerBalanced=true, amountCents=10000, commissionCents=500, receivableCents=9500, shipmentCount=1, channelPaymentTxns=1, orderStatus=fulfilling, paymentStatus=captured |
@@ -14,6 +14,7 @@ All passed: yes
 | refund-consistency.ts | 0 | PASS | ordersTested=3, stockTimeline=[7], ledgerBalanced=true, channelNetZeroForRefundedOrders=true, inventoryRestored=true, totalRefundedCents=15000, violations=0 |
 | config-behavior.ts | 0 | PASS | violations=0 |
 | closed-loop.ts | 0 | PASS | merchants=2, orders=3, paidOrders=3, shippedOrders=1, completedOrders=1, reviewCount=1, refundRequests=2, refundRequestsApproved=1, refundRequestsRejected=1, refundRequestsPending=0, settlementsConfirmed=1, withdrawalsPaid=1, withdrawalsRejected=1, ledgerChecked=true, allPassed=true, violations=0 |
+| merchant-ui.ts | 0 | PASS | demoAccountsLogin=5, disabledLoginStatus=401, adminDomainGets=14, dashboardMetrics=[4], dashboardTrend=7, dashboardTodos=4, dashboardHotProducts=3, todoToggled=true, myProfileUpdated=true, myRequestWithdrawn=true, myExpenseCreated=true, completenessReminded=true, crmFollowupCreated=true, crmCouponSent=true, reviewReplied=true, reviewSettingsUpdated=true, campaignSummaryGmvCents=3842000, campaignLifecycle=true, purchaseCreated=true, purchaseWithoutContractStatus=422, purchaseStatusFlow=true, contractRemindWorked=true, contractIllegalTransitionRejected=true, ledgerDocCreated=true, ledgerDocStatusUpdated=true, ledgerPeriodAdvanced=true, collabAdvanced=true, chatMessageSent=true, offlineApproved=true, offlineRejected=true, offlineIllegalReviewStatus=422, subaccountsSeeded=6, subaccountLifecycle=true, disabledSubaccountLoginStatus=401, primaryAdminImmutable=true, adminSubaccountCreateStatus=400, exportKinds=17, exportChecked=17, financeExportRows=2, importCreatedCount=2, importErrorCount=2, promoBadges=3, promoCoupons=3, promoGroupBuys=1, couponClaimed=true, couponDuplicateStatus=422, groupBuyFormed=true, groupBuyDuplicateStatus=422, checks=549 |
 
 ## seed-accounts
 
@@ -53,8 +54,8 @@ All passed: yes
   "shopProfileDisplayNameMatches": true,
   "merchantTenantNameMatches": true,
   "seedRerunExitCode": 0,
-  "seedRerunLog": "[00:57:11.014] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)",
-  "tenantsAfterReseed": 2
+  "seedRerunLog": "[18:52:17.901] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)",
+  "tenantsAfterReseed": 3
 }
 ```
 
@@ -99,7 +100,7 @@ All passed: yes
     {
       "case": "read_cross_tenant_order_by_id",
       "method": "GET",
-      "path": "/merchant/orders/b2460677-5515-4a65-be85-9e2acb56ef34",
+      "path": "/merchant/orders/bcb777c8-2b8b-488c-a3f6-ef05a57e8005",
       "status": 404,
       "rejected": true
     },
@@ -113,7 +114,7 @@ All passed: yes
     {
       "case": "read_cross_tenant_product_by_id",
       "method": "GET",
-      "path": "/merchant/products/bb6ad946-9cff-4a30-9e8f-8bc32f2d227a",
+      "path": "/merchant/products/c248241e-4df2-48c1-8874-c09848afbad5",
       "status": 404,
       "rejected": true
     },
@@ -127,7 +128,7 @@ All passed: yes
     {
       "case": "submit_cross_tenant_product",
       "method": "POST",
-      "path": "/merchant/products/bb6ad946-9cff-4a30-9e8f-8bc32f2d227a/submit",
+      "path": "/merchant/products/c248241e-4df2-48c1-8874-c09848afbad5/submit",
       "status": 404,
       "rejected": true
     },
@@ -141,7 +142,7 @@ All passed: yes
     {
       "case": "add_sku_to_cross_tenant_product",
       "method": "POST",
-      "path": "/merchant/products/bb6ad946-9cff-4a30-9e8f-8bc32f2d227a/skus",
+      "path": "/merchant/products/c248241e-4df2-48c1-8874-c09848afbad5/skus",
       "status": 404,
       "rejected": true
     },
@@ -169,7 +170,7 @@ All passed: yes
     {
       "case": "read_cross_tenant_reconciliation_run_by_id",
       "method": "GET",
-      "path": "/merchant/reconciliation/runs/ee47e9ae-7062-454f-9fd6-9e23ce5f666a",
+      "path": "/merchant/reconciliation/runs/fa278d98-1683-4208-ab2f-7dfecf8882a5",
       "status": 404,
       "rejected": true
     },
@@ -197,35 +198,35 @@ All passed: yes
     {
       "case": "export_cross_tenant_bundle_via_header",
       "method": "GET",
-      "path": "/merchant/export?from=0&to=1798131509297",
+      "path": "/merchant/export?from=0&to=1798196020119",
       "status": 403,
       "rejected": true
     },
     {
       "case": "refund_cross_tenant_order",
       "method": "POST",
-      "path": "/merchant/orders/b2460677-5515-4a65-be85-9e2acb56ef34/refund",
+      "path": "/merchant/orders/bcb777c8-2b8b-488c-a3f6-ef05a57e8005/refund",
       "status": 404,
       "rejected": true
     },
     {
       "case": "deliver_cross_tenant_order",
       "method": "POST",
-      "path": "/merchant/orders/b2460677-5515-4a65-be85-9e2acb56ef34/deliver",
+      "path": "/merchant/orders/bcb777c8-2b8b-488c-a3f6-ef05a57e8005/deliver",
       "status": 404,
       "rejected": true
     },
     {
       "case": "customer_read_cross_tenant_order_merchant_route",
       "method": "GET",
-      "path": "/merchant/orders/b2460677-5515-4a65-be85-9e2acb56ef34",
+      "path": "/merchant/orders/bcb777c8-2b8b-488c-a3f6-ef05a57e8005",
       "status": 404,
       "rejected": true
     },
     {
       "case": "customer_read_cross_tenant_order_customer_route",
       "method": "GET",
-      "path": "/orders/b2460677-5515-4a65-be85-9e2acb56ef34",
+      "path": "/orders/bcb777c8-2b8b-488c-a3f6-ef05a57e8005",
       "status": 404,
       "rejected": true
     },
@@ -255,13 +256,13 @@ All passed: yes
   "leakChecks": 30,
   "leaks": [],
   "setup": {
-    "aTenantId": "8dcba421-626d-4a49-ae24-c4bc183e7d98",
-    "bTenantId": "159ccd55-1e3b-439b-9e72-20f7ba5f6c75",
-    "orderAId": "51108f45-97ca-43bd-92cd-ee1d339a1184",
-    "orderBId": "b2460677-5515-4a65-be85-9e2acb56ef34",
-    "runAId": "f275adaa-817f-41d3-ab00-f038b1399b72",
-    "runBId": "ee47e9ae-7062-454f-9fd6-9e23ce5f666a",
-    "businessDate": "2026-12-24"
+    "aTenantId": "ee14d5e1-ecb6-4cf6-a7da-a5b2665d6287",
+    "bTenantId": "6b520452-ca55-4aaf-8e24-1c73f40808e1",
+    "orderAId": "37a2cc35-a834-4799-bb7f-e52afe0b824e",
+    "orderBId": "bcb777c8-2b8b-488c-a3f6-ef05a57e8005",
+    "runAId": "b9eb1df5-0568-4d2e-a8fd-db91bd96fe97",
+    "runBId": "fa278d98-1683-4208-ab2f-7dfecf8882a5",
+    "businessDate": "2026-12-25"
   }
 }
 ```
@@ -315,8 +316,8 @@ All passed: yes
     "ordersNetCents": 9000,
     "settlement": {
       "settlementCycle": "T+1",
-      "businessDate": "2026-12-24",
-      "nextSettlementDate": "2026-12-25",
+      "businessDate": "2026-12-25",
+      "nextSettlementDate": "2026-12-26",
       "merchantNetCents": 8550,
       "commissionCents": 450,
       "refundCents": 6000
@@ -331,8 +332,8 @@ All passed: yes
 {
   "ordersTested": 3,
   "fullRefund": {
-    "orderId": "2901a880-22c9-49e3-98d7-37c416802a2a",
-    "refundId": "2394c224-d4f1-41c9-8115-2744a0a14b20",
+    "orderId": "1e10522e-7aab-4c5c-a62d-9f3f1bfa404a",
+    "refundId": "e46aa624-c2dc-4e8d-8d6f-2dc07b38f6bd",
     "amountCents": 5000,
     "commissionReversalCents": 250,
     "receivableReversalCents": 4750,
@@ -342,7 +343,7 @@ All passed: yes
     "ledgerNetCents": 0
   },
   "partialRefunds": {
-    "orderId": "5e714cd9-34f2-4ef4-862b-ba1cdfa0b8bc",
+    "orderId": "feebe94a-09b0-43de-9aae-a6dc0f04c58c",
     "count": 2,
     "amountsCents": [
       1000,
@@ -364,7 +365,7 @@ All passed: yes
     "finalOrderStatus": "refunded"
   },
   "timeoutRefund": {
-    "orderId": "d5cdc11e-e5a3-4710-b878-f3e912b2ff4b",
+    "orderId": "c792dc1e-ddb3-4c10-85b1-e9584ac2ddab",
     "blockedBeforeDeadline": true,
     "blockedStatus": 422,
     "succeededAfterDeadline": true,
@@ -482,15 +483,15 @@ All passed: yes
   "settlement": {
     "default": {
       "cycle": "T+1",
-      "businessDate": "2026-12-24",
-      "nextSettlementDate": "2026-12-25",
+      "businessDate": "2026-12-25",
+      "nextSettlementDate": "2026-12-26",
       "merchantNetCents": 18000,
       "commissionCents": 2000,
       "refundCents": 10000
     },
     "afterT0": {
       "cycle": "T+0",
-      "nextSettlementDate": "2026-12-24"
+      "nextSettlementDate": "2026-12-25"
     },
     "afterWeekly": {
       "cycle": "weekly",
@@ -498,7 +499,7 @@ All passed: yes
     },
     "afterClear": {
       "cycle": "T+1",
-      "nextSettlementDate": "2026-12-25"
+      "nextSettlementDate": "2026-12-26"
     }
   },
   "coupon": {
@@ -535,7 +536,7 @@ All passed: yes
   "violations": 0,
   "amounts": {
     "orderA": {
-      "id": "6d4ade32-5acb-469e-a4f0-4fc5d81166ad",
+      "id": "72b10894-bf4a-4114-8359-ce835b69433f",
       "subtotalCents": 8000,
       "discountCents": 500,
       "payableCents": 7500,
@@ -543,16 +544,16 @@ All passed: yes
       "receivableCents": 7125
     },
     "orderB": {
-      "id": "6c126cee-96b9-4019-a326-2a9211db6195",
+      "id": "6dfebb1f-cad0-4e8a-bbc7-6d6a2db94138",
       "subtotalCents": 3000,
       "discountCents": 0,
       "payableCents": 3000,
       "commissionCents": 150,
       "refundedCents": 3000,
-      "refundId": "fcc8e15d-7eeb-4a18-95aa-bcd79291cfdc"
+      "refundId": "c46da784-587f-4ec5-bfbb-dfa1e17cd889"
     },
     "orderB2": {
-      "id": "0c081ef2-7ca7-4a97-afa8-e67b0f7c2b26",
+      "id": "fe176cb7-3469-4139-a499-0ff8935a2f4e",
       "subtotalCents": 3000,
       "payableCents": 3000,
       "commissionCents": 150,
@@ -564,15 +565,15 @@ All passed: yes
     "withdrawalRejected": 1000
   },
   "reconciliation": {
-    "businessDate": "2026-12-24",
+    "businessDate": "2026-12-25",
     "runA": {
-      "id": "c3a62cd6-5572-4465-983d-dda27aef72be",
+      "id": "9701c727-59ab-4b89-b2db-2e44d7fced56",
       "status": "matched",
       "exceptionCount": 0,
       "netCents": 7500
     },
     "runB": {
-      "id": "0017a9b9-e18d-4aa8-8b36-63e7dd8b7c0c",
+      "id": "50e14097-04e6-427d-a8e5-c8428eed8413",
       "status": "matched",
       "exceptionCount": 0,
       "netCents": 3000
@@ -616,9 +617,9 @@ All passed: yes
     }
   },
   "ledger": {
-    "paymentTransactionId": "e580ea86-e7b1-4aba-9d12-d58577117675",
-    "settlementTransactionId": "23de635b-ad30-46d6-996a-435e00bbf058",
-    "withdrawalTransactionId": "0901442d-bd5b-4576-890f-08113666e65b",
+    "paymentTransactionId": "874b324f-7583-4556-a5ad-7504ad9e9e76",
+    "settlementTransactionId": "684f5887-66d4-4c33-adba-effb651fdca0",
+    "withdrawalTransactionId": "ff53c489-a556-4676-bf53-a5acc9f7c895",
     "invariantsHold": true
   },
   "rbac": {
@@ -627,10 +628,144 @@ All passed: yes
     "supportBannerCreateStatus": 403
   },
   "content": {
-    "bannerId": "0268526a-7419-4515-86f8-53ee2658c4a4",
-    "recommendationSlotKey": "home-my1t2yewybtu",
-    "activityId": "a4e23e1d-ce70-483d-9a9f-4d16e2f82743"
+    "bannerId": "27851ef3-e241-48ae-bc8e-ef4c9e53254c",
+    "recommendationSlotKey": "home-my2vi0g3v740",
+    "activityId": "ec8ffd08-a1ca-4449-a6d4-42bd4816c239"
   }
+}
+```
+
+## merchant-ui
+
+```json
+{
+  "demoAccountsLogin": 5,
+  "disabledLoginStatus": 401,
+  "legacyAccountsLogin": {
+    "merchantAdmin": "merchant_admin",
+    "customer": "customer",
+    "platformAdmin": "platform_admin"
+  },
+  "rbacDenied": {
+    "orderCreateSubaccount": 403,
+    "goodsCreateContract": 403,
+    "supportApproveRefund": 403,
+    "financeCreateCampaign": 403
+  },
+  "adminDomainGets": 14,
+  "dashboardMetrics": [
+    {
+      "label": "今日成交额",
+      "value": "¥12,860"
+    },
+    {
+      "label": "待发货订单",
+      "value": "23"
+    },
+    {
+      "label": "待处理售后",
+      "value": "5"
+    },
+    {
+      "label": "在售商品",
+      "value": "68"
+    }
+  ],
+  "dashboardTrend": 7,
+  "dashboardTodos": 4,
+  "dashboardHotProducts": 3,
+  "todoToggled": true,
+  "myProfileUpdated": true,
+  "myRequestWithdrawn": true,
+  "myExpenseCreated": true,
+  "completenessReminded": true,
+  "crmFollowupCreated": true,
+  "crmCouponSent": true,
+  "reviewReplied": true,
+  "reviewSettingsUpdated": true,
+  "campaignSummaryGmvCents": 3842000,
+  "campaignActiveCounts": {
+    "coupon": 3,
+    "seckill": 1,
+    "groupbuy": 1,
+    "fullreduce": 1
+  },
+  "campaignLifecycle": true,
+  "purchaseCreated": true,
+  "purchaseWithoutContractStatus": 422,
+  "purchaseStatusFlow": true,
+  "contractQuotaInitial": {
+    "total": 300,
+    "used": 114,
+    "remaining": 186
+  },
+  "contractQuotaReleased": {
+    "total": 300,
+    "used": 114,
+    "remaining": 186
+  },
+  "contractQuotaActive": {
+    "total": 300,
+    "used": 115,
+    "remaining": 185
+  },
+  "contractRemindWorked": true,
+  "contractIllegalTransitionRejected": true,
+  "ledgerDocCreated": true,
+  "ledgerDocStatusUpdated": true,
+  "ledgerPeriodAdvanced": true,
+  "templateLifecycle": {
+    "version": 2,
+    "toggled": false,
+    "duplicated": true,
+    "versions": 2
+  },
+  "collabAdvanced": true,
+  "chatMessageSent": true,
+  "offlineApproved": true,
+  "offlineRejected": true,
+  "offlineIllegalReviewStatus": 422,
+  "subaccountsSeeded": 6,
+  "subaccountLifecycle": true,
+  "disabledSubaccountLoginStatus": 401,
+  "primaryAdminImmutable": true,
+  "adminSubaccountCreateStatus": 400,
+  "exportKinds": 17,
+  "exportChecked": 17,
+  "financeExportRows": 2,
+  "importCreatedCount": 2,
+  "importErrorCount": 2,
+  "promoBadges": 3,
+  "promoCoupons": 3,
+  "promoGroupBuys": 1,
+  "couponClaimed": true,
+  "couponDuplicateStatus": 422,
+  "groupBuyFormed": true,
+  "groupBuyDuplicateStatus": 422,
+  "seckillOrder": {
+    "subtotalCents": 3980,
+    "discountCents": 0,
+    "payableCents": 3980,
+    "unitPriceCents": 1990
+  },
+  "fullreduceOrder": {
+    "subtotalCents": 25600,
+    "discountCents": 3000,
+    "payableCents": 22600
+  },
+  "couponOrder": {
+    "subtotalCents": 9800,
+    "discountCents": 500,
+    "payableCents": 9300,
+    "couponCode": "CP-8C0AC3BF"
+  },
+  "groupBuyOrder": {
+    "subtotalCents": 8900,
+    "discountCents": 0,
+    "payableCents": 8900,
+    "unitPriceCents": 8900
+  },
+  "checks": 549
 }
 ```
 

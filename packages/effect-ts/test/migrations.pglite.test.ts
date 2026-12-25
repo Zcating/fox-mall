@@ -10,7 +10,7 @@ const PgliteLive = Layer.mergeAll(PgliteClient.layer(), NodeServices.layer)
 it.effect("pglite: migrations apply on an empty database and are idempotent", () =>
   Effect.gen(function*() {
     const first = yield* runPgliteMigrations
-    assert.deepStrictEqual(first, [[1, "baseline"], [2, "phase1_schema"], [3, "closed_loop"]])
+    assert.deepStrictEqual(first, [[1, "baseline"], [2, "phase1_schema"], [3, "closed_loop"], [4, "merchant_ui"]])
 
     const second = yield* runPgliteMigrations
     assert.deepStrictEqual(second, [])
@@ -27,7 +27,8 @@ it.effect("pglite: migrations apply on an empty database and are idempotent", ()
     assert.deepStrictEqual(recorded, [
       { name: "baseline" },
       { name: "phase1_schema" },
-      { name: "closed_loop" }
+      { name: "closed_loop" },
+      { name: "merchant_ui" }
     ])
   }).pipe(Effect.provide(PgliteLive))
 )

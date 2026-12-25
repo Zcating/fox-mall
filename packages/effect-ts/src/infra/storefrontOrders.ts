@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto"
-import { Clock, Effect, Layer } from "effect"
+import { Clock, Effect, Layer, Schema } from "effect"
+import type { SqlClient } from "effect/sql"
 import { AuditService } from "../application/audit.ts"
 import { authorize } from "../application/authorize.ts"
 import { InventoryService } from "../application/catalog.ts"
@@ -53,9 +54,12 @@ import {
   type Order,
   type OrderView
 } from "../domain/orders.ts"
+import { CampaignRule } from "../domain/merchantUi.ts"
 import { OUTBOX_MAX_ATTEMPTS, type OutboxEvent } from "../domain/outbox.ts"
 import type { CallbackResult, MockConfirmResult, Payment } from "../domain/payments.ts"
 import { PlatformDb } from "./db/Database.ts"
+import { parseJson } from "./repos/util.ts"
+import { loadActiveCampaignsForTenant, type ActiveCampaign } from "./storefrontPromo.ts"
 import {
   deleteCartItem,
   findCheckoutAddress,
@@ -71,6 +75,8 @@ import {
   readSku,
   readSkus,
   sumPendingRefundRequests,
+  withPlatformSql,
+  withSql,
   type SellableSkuInfo
 } from "./storefrontOrdersSql.ts"
 
@@ -96,6 +102,108 @@ const authorizeCustomer = (
       return yield* new ForbiddenError({ message: `customer_role_required (${action})` })
     }
   })
+
+const seckillUnitPrice = (
+  campaigns: ReadonlyArray<ActiveCampaign>,
+  sku: { readonly skuId: string; readonly productId: string },
+  qty: number,
+  basePriceCents: number
+): number => {
+  let best: number | undefined
+  for (const campaign of campaigns) {
+    if (campaign.type !== "seckill") continue
+    const rule = campaign.rule
+    if (rule.priceCents === undefined || rule.priceCents < 0) continue
+    const matchesSku = rule.skuId !== undefined && rule.skuId === sku.skuId
+    const matchesProduct = rule.productId !== undefined && rule.productId === sku.productId
+    if (!matchesSku && !matchesProduct) continue
+    if (rule.limitPerUser !== undefined && qty > rule.limitPerUser) continue
+    if (best === undefined || rule.priceCents < best) best = rule.priceCents
+  }
+  if (best === undefined) return basePriceCents
+  return Math.min(best, basePriceCents)
+}
+
+const fullreduceDiscountCentsFor = (
+  campaigns: ReadonlyArray<ActiveCampaign>,
+  subtotalCents: number
+): number => {
+  let best = 0
+  for (const campaign of campaigns) {
+    if (campaign.type !== "fullreduce") continue
+    const rule = campaign.rule
+    const tiers =
+      rule.tiers !== undefined && rule.tiers.length > 0
+        ? rule.tiers
+        : rule.thresholdCents !== undefined && rule.discountCents !== undefined
+          ? [{ thresholdCents: rule.thresholdCents, discountCents: rule.discountCents }]
+          : []
+    for (const tier of tiers) {
+      if (subtotalCents >= tier.thresholdCents && tier.discountCents > best) {
+        best = tier.discountCents
+      }
+    }
+  }
+  return Math.max(best, 0)
+}
+
+const couponGrantDiscountCents = (
+  rule: CampaignRule,
+  subtotalCents: number,
+  fullreduceCents: number
+): number => {
+  const base = Math.max(subtotalCents - fullreduceCents, 0)
+  if (base < (rule.thresholdCents ?? 0)) return 0
+  if (rule.discountCents !== undefined) return Math.max(rule.discountCents, 0)
+  if (rule.discountBps !== undefined) return Math.max(Math.floor((base * rule.discountBps) / 10000), 0)
+  return 0
+}
+
+interface ClaimedCouponGrant {
+  readonly id: string
+  readonly code: string
+  readonly campaignId: string
+  readonly rule: CampaignRule
+}
+
+const grantRowSchema = Schema.Struct({
+  grant_id: Schema.String,
+  code: Schema.String,
+  campaign_id: Schema.String,
+  rule: Schema.String
+})
+
+const loadClaimedGrants = (
+  sql: SqlClient.SqlClient,
+  tenantId: string,
+  customerId: string,
+  nowMs: number
+): Effect.Effect<ReadonlyArray<ClaimedCouponGrant>, AppError> =>
+  withPlatformSql(sql, (client) =>
+    client
+      .unsafe<Record<string, unknown>>(
+        `SELECT g.id AS grant_id, g.code, g.campaign_id, c.rule::text AS rule
+         FROM merchant_coupon_grants g
+         JOIN merchant_campaigns c ON c.id = g.campaign_id AND c.tenant_id = g.tenant_id
+         WHERE g.tenant_id = $1 AND g.customer_id = $2 AND g.status = 'claimed'
+           AND c.type = 'coupon' AND c.start_at_ms <= $3 AND c.end_at_ms >= $3
+         ORDER BY g.claimed_at_ms ASC, g.id ASC`,
+        [tenantId, customerId, nowMs]
+      )
+      .pipe(
+        Effect.map((rows) =>
+          rows.map((row) => {
+            const decoded = Schema.decodeUnknownSync(grantRowSchema)(row)
+            return {
+              id: decoded.grant_id,
+              code: decoded.code,
+              campaignId: decoded.campaign_id,
+              rule: Schema.decodeUnknownSync(CampaignRule)(parseJson(decoded.rule))
+            }
+          })
+        )
+      )
+  )
 
 const orderPaymentView = (payment: Payment | undefined): OrderView["payment"] =>
   payment === undefined
@@ -147,12 +255,18 @@ interface GroupDraft {
   readonly currency: string
   readonly lines: ReadonlyArray<CartResolvedLine>
   readonly subtotalCents: number
+  readonly effectiveUnitPriceBySku: ReadonlyMap<string, number>
+  readonly fullreduceDiscountCents: number
 }
 
 interface GroupPlan extends GroupDraft {
   readonly discountCents: number
   readonly payableCents: number
   readonly couponCode: string | null
+  readonly grantId: string | null
+  readonly grantCampaignId: string | null
+  readonly legacyDiscountCents: number
+  readonly grantDiscountCents: number
 }
 
 interface LoadedOrderCore {
@@ -225,20 +339,11 @@ export const StorefrontCartLive = Layer.effect(
         }
         const skuIds = [...new Set(snapshot.items.map((item) => item.skuId))]
         const skuMap = yield* readSkus(platformDb.sql, skuIds)
-        const linesByTenant = new Map<
-          string,
-          Array<{
-            readonly item: CartItem
-            readonly sku: SellableSkuInfo
-            readonly unitPriceCents: number
-            readonly lineTotalCents: number
-          }>
-        >()
+        const linesByTenant = new Map<string, Array<CartResolvedLine>>()
         for (const item of snapshot.items) {
           const sku = skuMap.get(item.skuId)
           if (sku === undefined) continue
-          const unitPriceCents = sku.sellable ? sku.priceCents : item.unitPriceCents
-          const line = { item, sku, unitPriceCents, lineTotalCents: item.qty * unitPriceCents }
+          const line: CartResolvedLine = { item, sku }
           const existing = linesByTenant.get(sku.tenantId)
           if (existing === undefined) linesByTenant.set(sku.tenantId, [line])
           else existing.push(line)
@@ -249,10 +354,16 @@ export const StorefrontCartLive = Layer.effect(
         let totalItems = 0
         for (const tenantId of tenantIds) {
           const lines = linesByTenant.get(tenantId) ?? []
+          const campaigns = yield* loadActiveCampaignsForTenant(platformDb.sql, tenantId, nowMs)
           let subtotalCents = 0
           const items: Array<StorefrontCartLine> = []
           for (const line of lines) {
-            subtotalCents += line.lineTotalCents
+            const baseUnitPriceCents = line.sku.sellable ? line.sku.priceCents : line.item.unitPriceCents
+            const unitPriceCents = line.sku.sellable
+              ? seckillUnitPrice(campaigns, line.sku, line.item.qty, baseUnitPriceCents)
+              : baseUnitPriceCents
+            const lineTotalCents = line.item.qty * unitPriceCents
+            subtotalCents += lineTotalCents
             totalItems += line.item.qty
             items.push({
               tenantId,
@@ -260,9 +371,9 @@ export const StorefrontCartLive = Layer.effect(
               productId: line.sku.productId,
               productTitle: line.sku.productTitle,
               skuName: line.sku.skuName,
-              unitPriceCents: line.unitPriceCents,
+              unitPriceCents,
               qty: line.item.qty,
-              lineTotalCents: line.lineTotalCents,
+              lineTotalCents,
               available: line.sku.sellable ? line.sku.available : 0,
               inStock: line.sku.sellable && line.sku.available >= line.item.qty
             })
@@ -517,7 +628,9 @@ export const StorefrontCartLive = Layer.effect(
         const lines = linesByTenant.get(tenantId) ?? []
         const firstCurrency = lines[0]?.sku.currency
         if (firstCurrency === undefined) continue
+        const campaigns = yield* loadActiveCampaignsForTenant(platformDb.sql, tenantId, nowMs)
         let subtotalCents = 0
+        const effectiveUnitPriceBySku = new Map<string, number>()
         for (const line of lines) {
           if (line.sku.currency !== firstCurrency) {
             return yield* new ValidationError({ message: "currency mismatch" })
@@ -529,9 +642,24 @@ export const StorefrontCartLive = Layer.effect(
               available: line.sku.available
             })
           }
-          subtotalCents += line.item.qty * line.sku.priceCents
+          const effectiveUnitPrice = seckillUnitPrice(
+            campaigns,
+            line.sku,
+            line.item.qty,
+            line.sku.priceCents
+          )
+          effectiveUnitPriceBySku.set(line.item.skuId, effectiveUnitPrice)
+          subtotalCents += line.item.qty * effectiveUnitPrice
         }
-        drafts.push({ tenantId, currency: firstCurrency, lines, subtotalCents })
+        const fullreduceDiscountCents = fullreduceDiscountCentsFor(campaigns, subtotalCents)
+        drafts.push({
+          tenantId,
+          currency: firstCurrency,
+          lines,
+          subtotalCents,
+          effectiveUnitPriceBySku,
+          fullreduceDiscountCents
+        })
       }
       const plans: Array<GroupPlan> = []
       for (const draft of drafts) {
@@ -546,15 +674,50 @@ export const StorefrontCartLive = Layer.effect(
         if (!coupon.ok) {
           return yield* new ValidationError({ message: `coupon rejected: ${coupon.reason}` })
         }
-        const payableCents = draft.subtotalCents - coupon.discountCents
+        const maxDiscount = Math.max(draft.subtotalCents - 1, 0)
+        const legacyDiscountCents = Math.min(coupon.discountCents, maxDiscount)
+        const fullreduceDiscount = Math.min(
+          draft.fullreduceDiscountCents,
+          maxDiscount - legacyDiscountCents
+        )
+        let grant: ClaimedCouponGrant | undefined
+        let grantDiscountCents = 0
+        const remainingForGrant = maxDiscount - legacyDiscountCents - fullreduceDiscount
+        if (coupon.code === null && remainingForGrant > 0) {
+          const grants = yield* loadClaimedGrants(
+            platformDb.sql,
+            draft.tenantId,
+            ctx.actor.userId,
+            nowMs
+          )
+          for (const candidate of grants) {
+            const rawDiscount = couponGrantDiscountCents(
+              candidate.rule,
+              draft.subtotalCents,
+              fullreduceDiscount
+            )
+            const capped = Math.min(rawDiscount, remainingForGrant)
+            if (capped > grantDiscountCents) {
+              grantDiscountCents = capped
+              grant = candidate
+            }
+          }
+        }
+        const discountCents = legacyDiscountCents + fullreduceDiscount + grantDiscountCents
+        const payableCents = draft.subtotalCents - discountCents
         if (payableCents <= 0) {
           return yield* new ValidationError({ message: "payable must be positive" })
         }
         plans.push({
           ...draft,
-          discountCents: coupon.discountCents,
+          fullreduceDiscountCents: fullreduceDiscount,
+          legacyDiscountCents,
+          grantDiscountCents,
+          discountCents,
           payableCents,
-          couponCode: coupon.code
+          couponCode: grant?.code ?? coupon.code,
+          grantId: grant?.id ?? null,
+          grantCampaignId: grant?.campaignId ?? null
         })
       }
       const createdOrders: Array<{ readonly tenantId: string; readonly orderId: string }> = []
@@ -567,6 +730,23 @@ export const StorefrontCartLive = Layer.effect(
             if (existing !== undefined) return existing.id
             const orderNowMs = yield* Clock.currentTimeMillis
             const newOrderId = randomUUID()
+            if (plan.grantId !== null) {
+              const marked = yield* withSql((sql) =>
+                sql.unsafe<Record<string, unknown>>(
+                  `UPDATE merchant_coupon_grants
+                   SET status = 'used', order_id = $2, used_at_ms = $3
+                   WHERE tenant_id = $1 AND id = $4 AND status = 'claimed'
+                   RETURNING id`,
+                  [plan.tenantId, newOrderId, orderNowMs, plan.grantId]
+                )
+              )
+              if (marked.length === 0) {
+                return yield* new PolicyRejectedError({
+                  code: "coupon_already_used",
+                  message: "优惠券已被使用"
+                })
+              }
+            }
             const newOrder: Order = {
               id: newOrderId,
               tenantId: plan.tenantId,
@@ -614,7 +794,7 @@ export const StorefrontCartLive = Layer.effect(
                 skuId: reserved.skuId,
                 warehouseId: reserved.warehouseId,
                 qty: reserved.qty,
-                unitPriceCents: line.sku.priceCents,
+                unitPriceCents: plan.effectiveUnitPriceBySku.get(reserved.skuId) ?? line.sku.priceCents,
                 productTitle: line.sku.productTitle,
                 skuName: line.sku.skuName,
                 restocked: false,
@@ -641,7 +821,13 @@ export const StorefrontCartLive = Layer.effect(
               details: {
                 payableCents: plan.payableCents,
                 discountCents: plan.discountCents,
-                couponCode: plan.couponCode
+                couponCode: plan.couponCode,
+                subtotalCents: plan.subtotalCents,
+                legacyDiscountCents: plan.legacyDiscountCents,
+                fullreduceDiscountCents: plan.fullreduceDiscountCents,
+                grantDiscountCents: plan.grantDiscountCents,
+                grantId: plan.grantId,
+                grantCampaignId: plan.grantCampaignId
               }
             })
             return newOrderId

@@ -508,10 +508,11 @@ export const runPhase06 = async (ctx: PhaseContext): Promise<void> => {
     await page.goto(`${urls.tenant}/login`)
     await page.evaluate(() => window.localStorage.clear())
     await ctx.loginUi(urls.tenant, merchantA.adminEmail, merchantA.adminPassword)
-    await expect(page).toHaveURL(/\/products$/)
+    await expect(page).toHaveURL(/\/dashboard$/)
     expect(new URL(page.url()).origin, "tenant origin after login").toBe(urls.tenant)
     await page.goto(`${urls.tenant}/finance`)
     await expect(page.getByTestId("finance-page")).toBeVisible()
+    await page.getByTestId("finance-tab-funds").click()
     await expect(page.getByTestId("finance-balance-available")).toContainText("¥184.30")
     const settlementRow = page
       .getByTestId("settlement-row")

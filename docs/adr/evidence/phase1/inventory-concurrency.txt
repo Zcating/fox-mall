@@ -1,7 +1,7 @@
 command: bun run scripts/acceptance/inventory-concurrency.ts
 exitCode: 0
 --- stdout ---
-[inventory] provisioning merchant race-my1t172ozg5r
+[inventory] provisioning merchant race-my2vfucu3da8
 [inventory] stock before race: {"onHand":1,"reserved":0,"available":1}
 [inventory] registering 100 customers and preparing carts
 [inventory] prepared 100 carts; firing concurrent checkouts

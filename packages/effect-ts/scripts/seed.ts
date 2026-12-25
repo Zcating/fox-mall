@@ -7,6 +7,7 @@ import { AppConfig, type AppConfigService } from "../src/config/AppConfig.ts"
 import { defaultSettingEntries } from "../src/domain/config.ts"
 import { runPgMigrations, runPgliteMigrations } from "../src/infra/db/Migrations.ts"
 import { pgliteClientLayer } from "../src/infra/db/Database.ts"
+import { seedMerchantDemo } from "./seedMerchantDemo.ts"
 
 const hashPassword = (password: string): string =>
   createHash("sha256").update(password).digest("hex")
@@ -198,6 +199,8 @@ const seedData = Effect.gen(function*() {
       updated_by = EXCLUDED.updated_by,
       updated_at_ms = EXCLUDED.updated_at_ms
   `
+
+  yield* seedMerchantDemo(sql, nowMs)
 
   return settings.length
 })

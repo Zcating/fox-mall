@@ -46,15 +46,15 @@
   "settlement": {
     "default": {
       "cycle": "T+1",
-      "businessDate": "2026-12-24",
-      "nextSettlementDate": "2026-12-25",
+      "businessDate": "2026-12-25",
+      "nextSettlementDate": "2026-12-26",
       "merchantNetCents": 18000,
       "commissionCents": 2000,
       "refundCents": 10000
     },
     "afterT0": {
       "cycle": "T+0",
-      "nextSettlementDate": "2026-12-24"
+      "nextSettlementDate": "2026-12-25"
     },
     "afterWeekly": {
       "cycle": "weekly",
@@ -62,7 +62,7 @@
     },
     "afterClear": {
       "cycle": "T+1",
-      "nextSettlementDate": "2026-12-25"
+      "nextSettlementDate": "2026-12-26"
     }
   },
   "coupon": {

@@ -206,10 +206,10 @@ export const runPhase01 = async (ctx: PhaseContext): Promise<void> => {
     ctx.persist()
   })
 
-  await test.step("商户 A 管理员通过商户端 UI 登录进入商品与库存页", async () => {
+  await test.step("商户 A 管理员通过商户端 UI 登录进入工作台", async () => {
     await ctx.loginUi(urls.tenant, merchantA.adminEmail, merchantA.adminPassword)
-    await expect(page).toHaveURL(/\/products$/)
-    await expect(page.getByRole("heading", { name: "商品与库存", exact: true })).toBeVisible()
+    await expect(page).toHaveURL(/\/dashboard$/)
+    await expect(page.getByTestId("page-dashboard")).toBeVisible()
 
     const merchantConfig = expectRecord(
       await ctx.api({ path: "/merchant/config", token: merchantA.adminToken }),

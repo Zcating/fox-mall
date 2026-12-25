@@ -15,7 +15,7 @@ bun run dev        # 预检端口 → seed/migrate 子进程 → API + 三 Vite 
 
 | 项 | 说明 |
 |---|---|
-| 端口 | API `127.0.0.1:8010`（`PORT` 可覆盖）、运营端 8011、商户端 8012、商城 8013（固定）；启动前探测 `127.0.0.1`/`::1` 占用，占用则报错退出 1 |
+| 端口 | 默认 API `127.0.0.1:8010`、运营端 8011、商户端 8012、商城 8013；可用 `FOX_API_PORT`（回退 `PORT`）、`FOX_OPERATOR_PORT`、`FOX_TENANT_PORT`、`FOX_STOREFRONT_PORT` 覆盖（见 0.3）；启动前探测 `127.0.0.1`/`::1` 占用，占用则报错退出 1 |
 | 数据目录 | `PGLITE_DATA_DIR`，默认 `<repo>/.data/pglite`（gitignore；相对路径按仓库根解析）；后端子进程强制 `DB_DRIVER=pglite`、移除 `DATABASE_URL`/`APP_DATABASE_URL`、`HOST=127.0.0.1` |
 | 启动顺序 | 先以独立子进程运行 `packages/effect-ts/scripts/seed.ts`（迁移 + 幂等 seed，输出 `seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 3)`），完成后再起 API 与三端 Vite（`VITE_API_PROXY_TARGET=http://127.0.0.1:8010`） |
 | 就绪判断 | 轮询 API `/health/ready` = 200 `{"status":"ready","database":true}` 与 `http://localhost:8011|8012|8013/` = 200；120s 超时 |
@@ -47,6 +47,12 @@ bun run e2e:blackbox
   - 对账与导出：运营端 `/reconciliation` 触发并查看异常/导出（`POST /platform/reconciliation/run`、`GET /platform/tenants/:tenantId/export`）。
   - 结算：运营端 `/settlements` 确认（`POST /platform/finance/settlements/:id/confirm`）；商户端 `/finance` 查看余额/结算单。
   - 提现：商户端 `/finance` 申请（`POST /merchant/finance/withdrawals`）→ 运营端 `/withdrawals` 同意 mock 打款 `MOCK-PAYOUT-<id>` 或拒绝填原因（`POST /platform/finance/withdrawals/:id/approve|reject`）。
+
+### 0.3 端口、数据目录与证据目录覆盖（ADR-0010）
+
+- `FOX_API_PORT`（`scripts/dev.ts` 在未设置时回退 `PORT`）、`FOX_OPERATOR_PORT`、`FOX_TENANT_PORT`、`FOX_STOREFRONT_PORT`：默认 8010/8011/8012/8013。`scripts/dev.ts`、`scripts/e2e-run.ts` 与三个前端 `vite.config.ts` 都读取这些变量；三个 `web-*/package.json` 的 `dev`/`preview` 已去掉硬编码 `--port`，使覆盖对单独启动（`bun run dev:tenant` 等）与 e2e 同样生效（外端 `strictPort` 仍会拒绝端口冲突）。改端口后如需让 e2e 点击/断言指向对应地址，同时设置 `E2E_API_URL` / `E2E_TENANT_URL` / `E2E_OPERATOR_URL` / `E2E_STOREFRONT_URL`。
+- `PGLITE_DATA_DIR`：PGlite 数据目录，默认 `<repo>/.data/pglite`；相对路径按仓库根解析（`dev`/`e2e-run` 均如此），需与 `seed`/`migrate` 使用同一目录；PGlite 单连接，同一目录不可并发占用。
+- `E2E_EVIDENCE_ROOT`：可选覆盖 e2e 证据输出根目录（默认 `docs/adr/evidence/closed-loop`；商家端 spec 证据归档在 `docs/adr/evidence/merchant-ui`），清证据/写入报告/下载文件时按该根目录落盘；未设置时保持既有默认位置。
 
 ### A. PGlite 模式（无需 Docker / Postgres，W4 新增）
 

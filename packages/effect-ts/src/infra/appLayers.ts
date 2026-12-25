@@ -6,12 +6,15 @@ import { CoreReposLive, CoreServicesLive, OutboxServiceLayer } from "./core.ts"
 import { DbsFromConfigLive, type PlatformDb, type TenantDb } from "./db/Database.ts"
 import { FinanceLive, RefundRequestLive } from "./finance.ts"
 import { IdentityLive } from "./identity.ts"
+import { MerchantOpsBizLive } from "./merchantOpsBiz.ts"
+import { MerchantOpsCoreLive } from "./merchantOpsCore.ts"
 import { OnboardingLive } from "./onboarding.ts"
 import { OrdersLive } from "./orders.ts"
 import { OutboxRelayLive } from "./OutboxRelayLive.ts"
 import { MockPaymentsLive } from "./payments.ts"
 import { ReadinessLive } from "./ReadinessLive.ts"
 import { ReconciliationLive } from "./reconciliation.ts"
+import { StorefrontPromoLive } from "./storefrontPromo.ts"
 import { CustomerProfileLive, PublicStorefrontLive } from "./storefrontRead.ts"
 import { StorefrontCartLive, StorefrontOrderLive } from "./storefrontOrders.ts"
 
@@ -41,7 +44,12 @@ export const appLayersFor = <R>(dbs: Layer.Layer<PlatformDb | TenantDb, never, R
     StorefrontOrderLive,
     RefundRequestLive
   ).pipe(Layer.provideMerge(Orders))
-  return OutboxServiceLayer.pipe(Layer.provideMerge(ClosedLoop))
+  const MerchantUi = Layer.mergeAll(
+    MerchantOpsCoreLive,
+    MerchantOpsBizLive,
+    StorefrontPromoLive
+  ).pipe(Layer.provideMerge(ClosedLoop))
+  return OutboxServiceLayer.pipe(Layer.provideMerge(MerchantUi))
 }
 
 export const AppLayersLive = appLayersFor(DbsFromConfigLive)

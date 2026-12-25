@@ -162,10 +162,10 @@ export const runPhase05 = async (ctx: PhaseContext): Promise<void> => {
     await page.goto(`${urls.tenant}/login`)
     await page.evaluate(() => window.localStorage.clear())
     await ctx.loginUi(urls.tenant, merchantA.adminEmail, merchantA.adminPassword)
-    await expect(page).toHaveURL(/\/products$/)
+    await expect(page).toHaveURL(/\/dashboard$/)
 
     await page.goto(`${urls.tenant}/orders`)
-    await expect(page.getByRole("heading", { name: "订单与履约" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "订单中心" })).toBeVisible()
     const orderRow = page.getByTestId("order-row").filter({ hasText: orderA1.orderNo })
     await expect(orderRow).toBeVisible()
     await ctx.shot("tenant-orders")
@@ -177,9 +177,12 @@ export const runPhase05 = async (ctx: PhaseContext): Promise<void> => {
 
     const carrier = "顺丰速运"
     const trackingNo = `SF${ctx.state.suffix}A1`
-    await page.getByTestId("order-deliver-carrier-input").fill(carrier)
-    await page.getByTestId("order-deliver-tracking-input").fill(trackingNo)
     await page.getByTestId("order-deliver-button").click()
+    await expect(page.getByTestId("order-deliver-dialog")).toBeVisible()
+    await page.getByTestId("order-deliver-carrier-input").selectOption(carrier)
+    await page.getByTestId("order-deliver-tracking-input").fill(trackingNo)
+    await page.getByTestId("order-deliver-confirm").click()
+    await expect(page.getByTestId("order-deliver-dialog")).toBeHidden()
     await expect(status).toHaveAttribute("data-status", "shipped")
     await ctx.shot("tenant-order-shipped")
 
@@ -628,7 +631,7 @@ export const runPhase05 = async (ctx: PhaseContext): Promise<void> => {
     }
     await page.evaluate(() => window.localStorage.clear())
     await ctx.loginUi(urls.tenant, merchantB.adminEmail, merchantB.adminPassword)
-    await expect(page).toHaveURL(/\/products$/)
+    await expect(page).toHaveURL(/\/dashboard$/)
     await page.goto(`${urls.tenant}/refund-requests`)
     await expect(page.getByTestId("refund-requests-page")).toBeVisible()
     const approveRow = page.getByTestId("refund-request-row").filter({ hasText: fullRefundReason })

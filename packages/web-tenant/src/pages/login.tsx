@@ -20,7 +20,7 @@ export const LoginPage = () => {
           </p>
         }
         onSuccess={() => {
-          void navigate({ to: "/products", replace: true })
+          void navigate({ to: "/dashboard", replace: true })
         }}
       />
     </AuthLayout>

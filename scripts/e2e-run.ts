@@ -8,12 +8,22 @@ const evidenceDir = path.join(root, "docs", "adr", "evidence", "closed-loop")
 const dataDir = process.env["PGLITE_DATA_DIR"] !== undefined && process.env["PGLITE_DATA_DIR"].length > 0
   ? path.resolve(root, process.env["PGLITE_DATA_DIR"])
   : path.join(root, ".data", "pglite")
-const apiPort = Number(process.env["PORT"] ?? "8010")
+const readPortEnv = (name: string, fallback: number): number => {
+  const raw = process.env[name]
+  if (raw === undefined || raw.trim() === "") return fallback
+  const value = Number(raw)
+  return Number.isInteger(value) && value > 0 && value <= 65535 ? value : fallback
+}
+
+const apiPort = readPortEnv("FOX_API_PORT", readPortEnv("PORT", 8010))
+const operatorPort = readPortEnv("FOX_OPERATOR_PORT", 8011)
+const tenantPort = readPortEnv("FOX_TENANT_PORT", 8012)
+const storefrontPort = readPortEnv("FOX_STOREFRONT_PORT", 8013)
 const apiBase = `http://127.0.0.1:${apiPort}`
 const frontends = [
-  { name: "operator", url: "http://localhost:8011/" },
-  { name: "tenant", url: "http://localhost:8012/" },
-  { name: "storefront", url: "http://localhost:8013/" }
+  { name: "operator", url: `http://localhost:${operatorPort}/` },
+  { name: "tenant", url: `http://localhost:${tenantPort}/` },
+  { name: "storefront", url: `http://localhost:${storefrontPort}/` }
 ] as const
 const reuseStack = process.env["E2E_REUSE_STACK"] === "1"
 
@@ -116,6 +126,10 @@ const main = async (): Promise<number> => {
         if (value !== undefined) devEnv[key] = value
       }
       devEnv["PORT"] = String(apiPort)
+      devEnv["FOX_API_PORT"] = String(apiPort)
+      devEnv["FOX_OPERATOR_PORT"] = String(operatorPort)
+      devEnv["FOX_TENANT_PORT"] = String(tenantPort)
+      devEnv["FOX_STOREFRONT_PORT"] = String(storefrontPort)
       devChild = spawn(process.execPath, ["run", "scripts/dev.ts"], {
         cwd: root,
         env: devEnv,
@@ -127,7 +141,7 @@ const main = async (): Promise<number> => {
         devLog?.write(`\n[dev-stack exited code=${String(code)}]\n`)
       })
 
-      console.log("[e2e] starting dev stack (PGlite, ports 8010/8011/8012/8013)...")
+      console.log(`[e2e] starting dev stack (PGlite, ports ${apiPort}/${operatorPort}/${tenantPort}/${storefrontPort})...`)
       const tail = (): string => {
         if (devChild !== undefined && !isAlive(devChild)) {
           return `dev stack exited early with code ${String(devChild.exitCode)}`
@@ -148,7 +162,7 @@ const main = async (): Promise<number> => {
           return undefined
         })
       }
-      console.log("[e2e] dev stack ready: api 8010 + operator 8011 + tenant 8012 + storefront 8013")
+      console.log(`[e2e] dev stack ready: api ${apiPort} + operator ${operatorPort} + tenant ${tenantPort} + storefront ${storefrontPort}`)
     } else {
       console.log("[e2e] E2E_REUSE_STACK=1: using already running local stack")
     }
@@ -156,7 +170,14 @@ const main = async (): Promise<number> => {
     const runLog = fs.createWriteStream(path.join(evidenceDir, "run.log"))
     const playwright = spawn(process.execPath, ["run", "e2e:blackbox:only"], {
       cwd: root,
-      env: { ...process.env, PORT: String(apiPort) },
+      env: {
+        ...process.env,
+        PORT: String(apiPort),
+        E2E_API_URL: apiBase,
+        E2E_OPERATOR_URL: `http://localhost:${operatorPort}`,
+        E2E_TENANT_URL: `http://localhost:${tenantPort}`,
+        E2E_STOREFRONT_URL: `http://localhost:${storefrontPort}`
+      },
       stdio: ["ignore", "pipe", "pipe"]
     })
     playwright.stdout?.on("data", (chunk: Buffer) => {

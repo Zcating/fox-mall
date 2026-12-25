@@ -17,7 +17,7 @@ import {
   type StorefrontRecommendation
 } from "@fox-mall/web-core"
 import { api } from "@/app-services"
-import { BannerCarousel, ProductCard, Section } from "@/components"
+import { BannerCarousel, ProductCard, PromoHubSection, Section } from "@/components"
 
 const Reveal = ({
   children,
@@ -285,6 +285,7 @@ const HomeContent = ({ home }: { readonly home: StorefrontHome }) => {
             </Button>
           }
         />
+        <PromoHubSection />
       </>
     )
   }
@@ -295,6 +296,7 @@ const HomeContent = ({ home }: { readonly home: StorefrontHome }) => {
       <Reveal delayMs={60}>
         <ServiceStrip />
       </Reveal>
+      <PromoHubSection />
       {home.categories.length > 0 ? (
         <Reveal delayMs={110}>
           <CategoryDirectory categories={home.categories} />

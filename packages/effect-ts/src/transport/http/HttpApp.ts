@@ -10,6 +10,8 @@ import { ConfigHandlers } from "./handlers/ConfigHandlers.ts"
 import { HealthHandlers } from "./handlers/HealthHandlers.ts"
 import { MerchantCatalogHandlers } from "./handlers/MerchantCatalogHandlers.ts"
 import { MerchantFinanceHandlers } from "./handlers/MerchantFinanceHandlers.ts"
+import { MerchantOpsBizHandlers } from "./handlers/MerchantOpsBizHandlers.ts"
+import { MerchantOpsCoreHandlers } from "./handlers/MerchantOpsCoreHandlers.ts"
 import { MerchantStorefrontHandlers } from "./handlers/MerchantStorefrontHandlers.ts"
 import { OnboardingHandlers } from "./handlers/OnboardingHandlers.ts"
 import { OrdersHandlers } from "./handlers/OrdersHandlers.ts"
@@ -22,7 +24,8 @@ import { ReconciliationHandlers } from "./handlers/ReconciliationHandlers.ts"
 import {
   CustomerHandlers,
   StorefrontAuthHandlers,
-  StorefrontHandlers
+  StorefrontHandlers,
+  StorefrontPromoHandlers
 } from "./handlers/StorefrontHandlers.ts"
 
 const AllHandlersLive = Layer.mergeAll(
@@ -31,6 +34,7 @@ const AllHandlersLive = Layer.mergeAll(
   StorefrontAuthHandlers,
   StorefrontHandlers,
   CustomerHandlers,
+  StorefrontPromoHandlers,
   PlatformTenantsHandlers,
   OnboardingHandlers,
   PlatformMerchantsHandlers,
@@ -44,7 +48,9 @@ const AllHandlersLive = Layer.mergeAll(
   PaymentsHandlers,
   ReconciliationHandlers,
   PlatformContentHandlers,
-  PlatformFinanceHandlers
+  PlatformFinanceHandlers,
+  MerchantOpsCoreHandlers,
+  MerchantOpsBizHandlers
 )
 
 export const HttpApiLive = HttpApiBuilder.layer(Api, {

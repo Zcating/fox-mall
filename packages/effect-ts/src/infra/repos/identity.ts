@@ -157,7 +157,8 @@ const idpRowSchema = Schema.Struct({
   email: Schema.String,
   name: Schema.String,
   roles: Schema.String,
-  password_hash: Schema.String
+  password_hash: Schema.String,
+  disabled: Schema.Boolean
 })
 
 interface IdpRow {
@@ -167,6 +168,7 @@ interface IdpRow {
   readonly name: string
   readonly roles: string
   readonly password_hash: string
+  readonly disabled: boolean
 }
 
 const decodeIdpRow = (row: unknown): IdpIdentityRow => {
@@ -177,7 +179,8 @@ const decodeIdpRow = (row: unknown): IdpIdentityRow => {
     email: decoded.email,
     name: decoded.name,
     roles: decodeRoles(parseJson(decoded.roles)),
-    passwordHash: decoded.password_hash
+    passwordHash: decoded.password_hash,
+    disabled: decoded.disabled
   }
 }
 
@@ -202,7 +205,7 @@ export const IdpRepoLive = Layer.effect(
     const findByUsername: IdpRepo["Service"]["findByUsername"] = (username) =>
       withSql((sql) =>
         sql<IdpRow>`
-          SELECT subject, tenant_id, email, name, roles::text AS roles, password_hash
+          SELECT subject, tenant_id, email, name, roles::text AS roles, password_hash, disabled
           FROM mock_idp_identities WHERE username = ${username}
         `.pipe(Effect.map((rows) => (rows[0] === undefined ? undefined : decodeIdpRow(rows[0]))))
       )

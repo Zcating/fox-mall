@@ -23,8 +23,11 @@ export type WithdrawalStatus = MerchantWithdrawal["status"]
 export const roleLabels: Readonly<Record<Role, string>> = {
   platform_admin: "平台管理员",
   platform_support: "平台客服",
-  merchant_admin: "商户管理员",
-  merchant_support: "商户客服",
+  merchant_admin: "主管理员",
+  merchant_order: "订单专员",
+  merchant_goods: "商品运营",
+  merchant_support: "客服售后",
+  merchant_finance: "财务对账",
   customer: "消费者"
 }
 

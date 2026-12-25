@@ -125,6 +125,7 @@ export interface IdpIdentityRow {
   readonly name: string
   readonly roles: ReadonlyArray<string>
   readonly passwordHash: string
+  readonly disabled: boolean
 }
 
 export class IdpRepo extends Context.Service<

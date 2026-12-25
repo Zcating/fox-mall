@@ -1,0 +1,1267 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\zcati\\.vite-plus\\js_runtime\\node\\26.15.1\\node.exe",
+      "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\merchant-ui\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/merchant-ui.spec.ts"
+    ],
+    "configFile": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\merchant-ui\\playwright.config.ts",
+    "rootDir": "C:/Users/zcati/orca/workspaces/fox-mall/merchant-ui/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/zcati/orca/workspaces/fox-mall/merchant-ui/docs/adr/evidence/merchant-ui/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/zcati/orca/workspaces/fox-mall/merchant-ui/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 900000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\merchant-ui\\docs\\adr\\evidence\\merchant-ui\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\merchant-ui\\e2e",
+        "snapshotDir": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\merchant-ui\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 900000,
+        "use": {
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "actionTimeout": 20000,
+          "navigationTimeout": 45000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "launchOptions": {
+            "executablePath": "C:\\Users\\zcati\\AppData\\Local\\ms-playwright\\chromium-1208\\chrome-win64\\chrome.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/adr/evidence/merchant-ui/playwright-report.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "docs/adr/evidence/merchant-ui/html-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "merchant-ui.spec.ts",
+      "file": "merchant-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "商户端壳层与登录",
+          "file": "merchant-ui.spec.ts",
+          "line": 219,
+          "column": 6,
+          "specs": [
+            {
+              "title": "壳层与登录：账号登录、导航分组、页面搜索与退出",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3062,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:47:51.188Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-5f1fb0b2c83a74cd81da",
+              "file": "merchant-ui.spec.ts",
+              "line": 220,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "角色权限与子账号",
+          "file": "merchant-ui.spec.ts",
+          "line": 281,
+          "column": 6,
+          "specs": [
+            {
+              "title": "RBAC 菜单可见性 · 主管理员（13900000001）",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1040,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:47:54.431Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-41488b30708a0f1c9f07",
+              "file": "merchant-ui.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "RBAC 菜单可见性 · 订单管理员（13900000002）",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 941,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:47:55.474Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-60dabf334f4333734fc7",
+              "file": "merchant-ui.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "RBAC 菜单可见性 · 商品管理员（13900000003）",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 921,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:47:56.418Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-8c7a59c55751a8a4d887",
+              "file": "merchant-ui.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "RBAC 菜单可见性 · 客服管理员（13900000004）",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 896,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:47:57.342Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-bbc71488d2641cbccecd",
+              "file": "merchant-ui.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "RBAC 菜单可见性 · 财务管理员（13900000005）",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 948,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:47:58.241Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-39f40bd84324b38bf5fc",
+              "file": "merchant-ui.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "权限校验：跨角色调用写接口与受限读接口返回 403",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 73,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:47:59.191Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-000a1ff83d13eea68931",
+              "file": "merchant-ui.spec.ts",
+              "line": 362,
+              "column": 3
+            },
+            {
+              "title": "禁用账号无法登录并返回 account disabled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 872,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:47:59.266Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-7420f32b897bc2dfc95f",
+              "file": "merchant-ui.spec.ts",
+              "line": 444,
+              "column": 3
+            },
+            {
+              "title": "子账号生命周期：创建、停用启用、重置密码与主管理员保护",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 89,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:00.145Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-3af4edf3610fb8fcb5a7",
+              "file": "merchant-ui.spec.ts",
+              "line": 455,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "商户端页面 · 工作台与个人",
+          "file": "merchant-ui.spec.ts",
+          "line": 613,
+          "column": 6,
+          "specs": [
+            {
+              "title": "工作台：指标、趋势、待办切换、热销商品、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1637,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:00.236Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-77d313f0ee6f3d98da86",
+              "file": "merchant-ui.spec.ts",
+              "line": 614,
+              "column": 3
+            },
+            {
+              "title": "我的中心：资料、请假申请撤回、报销提交与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3609,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:01.876Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-985e097dee3a2915f13c",
+              "file": "merchant-ui.spec.ts",
+              "line": 652,
+              "column": 3
+            },
+            {
+              "title": "资料完整度：指标、部门提醒、明细提醒、刷新与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1851,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:05.488Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-548d38d82a51e853f488",
+              "file": "merchant-ui.spec.ts",
+              "line": 732,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "商户端页面 · 客户与营销",
+          "file": "merchant-ui.spec.ts",
+          "line": 766,
+          "column": 6,
+          "specs": [
+            {
+              "title": "会员与客户：等级规则、跟进与发券留痕、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:07.342Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-fd37fea69e0d9cedfa39",
+              "file": "merchant-ui.spec.ts",
+              "line": 767,
+              "column": 3
+            },
+            {
+              "title": "评价管理：回复、状态筛选、自动回复设置、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2508,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:10.645Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-bfebf2b42b007ef44ccc",
+              "file": "merchant-ui.spec.ts",
+              "line": 833,
+              "column": 3
+            },
+            {
+              "title": "营销活动：历史筛选、创建编辑结束活动、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2915,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:13.156Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-a9b42b3d1d9559b278f1",
+              "file": "merchant-ui.spec.ts",
+              "line": 902,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "商户端页面 · 供应链与合同",
+          "file": "merchant-ui.spec.ts",
+          "line": 966,
+          "column": 6,
+          "specs": [
+            {
+              "title": "采购管理：供应商新增、合同拦截、采购流转入库、筛选、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:16.074Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-f191b655500f8d16058f",
+              "file": "merchant-ui.spec.ts",
+              "line": 967,
+              "column": 3
+            },
+            {
+              "title": "合同与电子签：模板库、发起合同、会签审核签署、存证、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5883,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:20.441Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-55d6a6ac9e3623c55944",
+              "file": "merchant-ui.spec.ts",
+              "line": 1066,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "商户端页面 · 财务与台账",
+          "file": "merchant-ui.spec.ts",
+          "line": 1144,
+          "column": 6,
+          "specs": [
+            {
+              "title": "结算对账：确认结算、提现申请、余额变动、对账运行、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "known-backend-bug",
+                      "description": "GET /merchant/reconciliation/runs/:runId returns 400 invalid date (YYYY-MM-DD) for seeded monthly businessDate 2026-12; detail shows 请求参数无效 instead of 对账结果/结算预览"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4017,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:26.327Z",
+                      "annotations": [
+                        {
+                          "type": "known-backend-bug",
+                          "description": "GET /merchant/reconciliation/runs/:runId returns 400 invalid date (YYYY-MM-DD) for seeded monthly businessDate 2026-12; detail shows 请求参数无效 instead of 对账结果/结算预览"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-089e5672694ca6fa40ea",
+              "file": "merchant-ui.spec.ts",
+              "line": 1145,
+              "column": 3
+            },
+            {
+              "title": "结算对账 · 财务管理员只读视图",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1777,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:30.346Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-13f1b53a074f4d0e1a95",
+              "file": "merchant-ui.spec.ts",
+              "line": 1293,
+              "column": 3
+            },
+            {
+              "title": "台账中心：新建单据流转归档、新建账期锁账归档、导出打印与台账视图",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4304,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:32.125Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-85f6c633e506207b791d",
+              "file": "merchant-ui.spec.ts",
+              "line": 1315,
+              "column": 3
+            },
+            {
+              "title": "单据模板：新建、复制、编辑、版本、停启用、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3864,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:36.432Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-747892f9c16cd6e09259",
+              "file": "merchant-ui.spec.ts",
+              "line": 1408,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "商户端页面 · 协作与沟通",
+          "file": "merchant-ui.spec.ts",
+          "line": 1485,
+          "column": 6,
+          "specs": [
+            {
+              "title": "协作看板：指标、筛选、新建协作、推进闭环、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4003,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:40.299Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-90ff6f5b351cf21c7418",
+              "file": "merchant-ui.spec.ts",
+              "line": 1486,
+              "column": 3
+            },
+            {
+              "title": "协同沟通：会话筛选、新建会话、发送消息与成员提示",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2863,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:44.303Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-d6296b102313aabd10ed",
+              "file": "merchant-ui.spec.ts",
+              "line": 1628,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "商户端页面 · 离线与补录",
+          "file": "merchant-ui.spec.ts",
+          "line": 1769,
+          "column": 6,
+          "specs": [
+            {
+              "title": "离线与补录：规则与记录、补录创建、提交复核、驳回重提通过、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4374,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:47.169Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-e54fc52b207f6a330b30",
+              "file": "merchant-ui.spec.ts",
+              "line": 1770,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "商户端页面 · 店铺设置",
+          "file": "merchant-ui.spec.ts",
+          "line": 1932,
+          "column": 6,
+          "specs": [
+            {
+              "title": "店铺设置：店铺信息保存、通知开关、员工账号生命周期、店铺资料、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5388,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:51.548Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-fe904aafad3729b7b8fd",
+              "file": "merchant-ui.spec.ts",
+              "line": 1933,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "C 端联动 · 优惠活动与结算",
+          "file": "merchant-ui.spec.ts",
+          "line": 2192,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C 端联动：注册、领券、参团与三笔订单优惠结算",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "limitation",
+                      "description": "demo-groupbuy-1 已无可参团记录，跳过参团并校验公开接口与活动角标一致"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6267,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:48:56.939Z",
+                      "annotations": [
+                        {
+                          "type": "limitation",
+                          "description": "demo-groupbuy-1 已无可参团记录，跳过参团并校验公开接口与活动角标一致"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-f7ebb5dbd17194de0d5f",
+              "file": "merchant-ui.spec.ts",
+              "line": 2193,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "商户端页面 · 商品与订单履约",
+          "file": "merchant-ui.spec.ts",
+          "line": 2377,
+          "column": 6,
+          "specs": [
+            {
+              "title": "商品管理：统计、导入校验、批量上架、库存入库、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7474,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:49:03.209Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-42e9320ef01d83c26f35",
+              "file": "merchant-ui.spec.ts",
+              "line": 2378,
+              "column": 3
+            },
+            {
+              "title": "订单中心：统计筛选、详情跳转、真实发货、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3559,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:49:10.685Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-c5a0a52fded1d3dfd662",
+              "file": "merchant-ui.spec.ts",
+              "line": 2568,
+              "column": 3
+            },
+            {
+              "title": "订单详情：步骤、收货与明细、发货与取消、返回、打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3728,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:49:14.246Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-37c6b2420b361bb40165",
+              "file": "merchant-ui.spec.ts",
+              "line": 2672,
+              "column": 3
+            },
+            {
+              "title": "售后服务：KPI、流程、详情与筛选、同意与拒绝、导出与打印",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3680,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T10:49:17.977Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c565a88f5ef3101f917-66f02b9c4d27b5acc99f",
+              "file": "merchant-ui.spec.ts",
+              "line": 2780,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-25T10:47:50.482Z",
+    "duration": 91389.41799999999,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

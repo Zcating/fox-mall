@@ -80,7 +80,7 @@ const createWarehouseViaUi = async (
   await page.getByTestId("warehouse-name-input").fill(input.name)
   await page.getByTestId("warehouse-create-submit").click()
   await expect(page.getByRole("dialog")).toBeHidden()
-  await expect(page.getByText(input.code, { exact: true }).first()).toBeVisible()
+  await expect(page.getByTestId("products-warehouse-strip")).toContainText(input.code)
 }
 
 const receiveStockViaUi = async (
@@ -190,6 +190,7 @@ export const runPhase03 = async (ctx: PhaseContext): Promise<void> => {
     const shopLogoUrl = `${urls.storefront}/banners/banner-home.svg`
     const shopAnnouncement = "满 99 包邮，7 天无理由退换。"
     await page.goto(`${urls.tenant}/shop-profile`)
+    await page.getByTestId("shop-profile-tab-profile").click()
     await expect(page.getByTestId("shop-profile-page")).toBeVisible()
     await page.getByTestId("shop-profile-name-input").fill(shopDisplayName)
     await page.getByTestId("shop-profile-logo-input").fill(shopLogoUrl)
@@ -436,7 +437,8 @@ export const runPhase03 = async (ctx: PhaseContext): Promise<void> => {
     await page.goto(`${urls.tenant}/login`)
     await page.evaluate(() => window.localStorage.clear())
     await ctx.loginUi(urls.tenant, merchantB.adminEmail, merchantB.adminPassword)
-    await expect(page).toHaveURL(/\/products$/)
+    await expect(page).toHaveURL(/\/dashboard$/)
+    await page.goto(`${urls.tenant}/products`)
     await expect(page.getByTestId("product-create-button")).toBeVisible()
   })
 

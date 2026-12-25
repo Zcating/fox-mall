@@ -1,13 +1,14 @@
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { AuthService } from "../../../application/identity.ts"
+import { StorefrontPromoService } from "../../../application/merchantOps.ts"
 import {
   CustomerProfileService,
   PublicStorefrontService,
   StorefrontCartService,
   StorefrontOrderService
 } from "../../../application/storefront.ts"
-import type { AppError } from "../../../domain/errors.ts"
+import { ForbiddenError, type AppError } from "../../../domain/errors.ts"
 import type { RequestContext } from "../../../domain/identity.ts"
 import type { OrderStatus } from "../../../domain/orders.ts"
 import { Api } from "../Api.ts"
@@ -236,6 +237,49 @@ export const CustomerHandlers = HttpApiBuilder.group(
         run(request, params.tenantId, (ctx) =>
           profile.createReview(ctx, params.tenantId, params.orderId, params.itemId, payload)
         )
+    })
+  })
+)
+
+export const StorefrontPromoHandlers = HttpApiBuilder.group(
+  Api,
+  "storefrontPromo",
+  Effect.fn(function*(handlers) {
+    const auth = yield* AuthService
+    const promos = yield* StorefrontPromoService
+
+    const run = <A, E extends AppError | ApiError>(
+      request: Parameters<typeof readRequestMeta>[0],
+      effect: (ctx: RequestContext) => Effect.Effect<A, E>
+    ) =>
+      Effect.gen(function*() {
+        const meta = readRequestMeta(request)
+        return yield* annotateRequest(
+          meta,
+          "platform",
+          undefined,
+          handleApi(
+            Effect.gen(function*() {
+              const ctx = yield* auth.authenticate(meta, { homeTenantOnly: true })
+              return yield* effect(ctx)
+            })
+          )
+        )
+      })
+
+    return handlers.handleAll({
+      getPromos: ({ request }) => {
+        const meta = readRequestMeta(request)
+        return annotateRequest(meta, undefined, undefined, handleApi(promos.getPromos(undefined)))
+      },
+      getMyPromos: ({ request }) =>
+        run(request, (ctx) =>
+          ctx.actor.roles.includes("customer")
+            ? promos.getPromos(ctx.actor.userId)
+            : Effect.fail(new ForbiddenError({ message: "customer_role_required (promo.mine)" }))
+        ),
+      claimCoupon: ({ request, payload }) => run(request, (ctx) => promos.claimCoupon(ctx, payload)),
+      joinGroupBuy: ({ request, payload }) => run(request, (ctx) => promos.joinGroupBuy(ctx, payload))
     })
   })
 )

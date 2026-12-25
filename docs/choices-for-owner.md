@@ -84,3 +84,20 @@
 - **PGlite 本地开发**：单连接、应用层租户过滤，仅本地开发/演示；W6 已提供 `bun run dev` 一键本地栈与 `bun run e2e:blackbox` 三端闭环黑盒（跑在 PGlite 上）；生产/并发/RLS 证据以 Postgres RLS 路径为准。
 - 状态：以上 W4 占位已由 W5 页面 + W6 三端真实浏览器闭环验证（见 `docs/adr/evidence/closed-loop/summary.md`），但仍是占位口径而非最终产品决定。
 - 待 owner 决定：真实打款/提现审核风控、结算手续费/最低提现金额、负应收追偿、售后仲裁/退货物流、评价图片与审核、类目层级扩展、内容个性化与素材上传。改哪里：`packages/effect-ts/src/domain/finance.ts`、`domain/ledger.ts`、`infra/finance.ts`、`infra/storefront*.ts` 与相关验收/文档。
+
+## 7. 本轮（商家端 18 页，ADR-0010）已交付范围与仍待决定占位
+
+- **已交付不再待决**：18 页范围、路由/菜单分组（6 组）、5 角色 RBAC 与后端二次校验、3 个新服务（37 + 20 + 4 端点）、迁移 `0004_merchant_ui`、演示租户「中山火炬母婴生活馆」（`tenant-demo-zhongshan`）与 6 个演示账号、CSV 导出/商品导入、打印 `window.print()`、C 端优惠券/秒杀/满减/拼团展示与算价、`merchant-ui` 验收与 `e2e/merchant-ui.spec.ts`、`FOX_*_PORT` 端口覆盖。详见 `docs/adr/0010-merchant-ui.md`；通过状态由全量门禁验证。
+- **手机预览二维码**：当前占位（点击提示 toast，不生成真实二维码；本轮不做手机端）。需 owner 决定是否做 H5/移动端与二维码落地。选后改哪里：`packages/web-tenant/src/pages/shop-profile.tsx` 的预览区块 + 如需真实落地链接另加公开路由。
+- **演示 CRM 客户身份**：当前演示客户（`demo-customer-*`）只写 `users` 作为展示/统计记录，无 `mock_idp_identities` 登录身份；需登录的 C 端流程请用 `test customer`（`13800000000`）或新注册客户。需 owner 决定演示客户是否应可登录。选后改哪里：`packages/effect-ts/scripts/seedMerchantDemo.ts` 增补身份记录。
+- **商品 CSV 导入**：当前生成草稿商品 + 单一 SKU（不上架、不多规格）。需 owner 决定是否支持直接上架/多规格/更新已有商品。选后改哪里：`packages/effect-ts/src/infra/merchantOpsCore.ts` 的 `importProducts` 与商品页导入入口。
+- **CSV 导出占位列**：部分导出列无真实来源时写占位 `—`（售后原因/联系人/合同号/查看/开票等），`finance` 导出在无真实行时可为仅表头。需 owner 决定哪些列必须补真实数据与对账口径。选后改哪里：`merchantOpsCore.ts` 各 `kind === ...` 导出分支（`exportCsv`）。
+- **满减满赠**：活动模板沿用原型名「满减满赠」，当前仅实现多档阶梯满减算价（`fullreduce` + `tiers`），无独立赠品记录实体、不扣赠品库存。需 owner 决定是否补真正满赠（赠品选择/库存/账单）。选后改哪里：`domain/merchantUi.ts` 的 `CampaignRule`、`infra/storefrontOrders.ts` 算价、订单/库存服务。
+- **电子签**：当前为状态机假签（部门会签 → 财务审金额 → 老板终审 → 电子签归档，额度 300 总额/已用 114 真实落库；不接第三方服务商，对方同意/拒签由动作模拟）。需 owner 决定服务商与计费口径。选后改哪里：`infra/merchantOpsBiz.ts` 的 `contractAction` 增加签署适配器/回调。
+- **协同沟通与通知**：当前会话/消息与通知开关租户内落库，不接 WebSocket/推送/短信，顶栏铃铛仅为 `/chat` 入口；资料完整度提醒、CRM 发券为记录动作。需 owner 决定是否接真实推送/短信/IM。选后改哪里：`infra/merchantOpsCore.ts`（chat/offline/remind）、`infra/merchantOpsBiz.ts`（sendMemberCoupon）与新增渠道适配器。
+- **原型硬编码统计**：原型 KPI/分布/GMV 等固定字面值（如好评率 96%、评价分布、活动 GMV、售后看板数字）以 `merchant_kpi_cards`/`merchant_distribution_stats` 等 seed 值展示，不全部由实时库重算。需 owner 决定哪些改为实时聚合或保留展示口径。选后改哪里：`seedMerchantDemo.ts` 与 `merchantOpsCore.ts`/`merchantOpsBiz.ts` 对应聚合查询。
+- **子账号密码与角色**：当前 5 个固定角色（`merchant_admin`/`merchant_order`/`merchant_goods`/`merchant_support`/`merchant_finance`），新建/重置子账号临时密码固定 `Abcd1234`，无自助改密/密码强度/更细角色；主管理员不可停用/重置（422 `primary_admin_immutable`）。需 owner 决定密码策略、是否自助改密与扩展角色/权限点授权粒度。选后改哪里：`infra/merchantOpsCore.ts`（子账号）、`packages/web-tenant/src/lib/merchant-nav.ts` 与后端 `authorize`。
+- **打印与导出文件**：当前打印调用浏览器 `window.print()`，导出/导入经浏览器下载 UTF-8 BOM CSV（内容 JSON 包装 `{kind,filename,content}`），无服务端 PDF/异步导出任务。若需正式单据 PDF/批量大文件导出需 owner 决定。选后改哪里：`packages/web-tenant/src/lib/download.ts` 与 `merchantOpsCore.ts` 的 `exportCsv`/`importProducts`。
+- **离线补录设备**：当前设备状态与补录规则为 seed 数据，补录流程为人工新建 → 提交复核 → 通过/驳回，未接真实打卡机/扫码枪/PLC。需 owner 决定是否接设备/同步。选后改哪里：`merchant_offline_devices` 相关展示与 `merchantOpsCore.ts` 的 offline 分支 + 新适配器。
+
+- 状态：以上均为本轮为跑通 18 页与真实 API 的占位/口径，不是最终产品决定；改哪里与重评触发另见 `docs/adr/0010-merchant-ui.md`「取舍与已知限制 / 何时重评」。

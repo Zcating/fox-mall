@@ -33,7 +33,7 @@ it.live("postgres: migrations apply on an empty database and are idempotent", ()
 
     yield* Effect.gen(function*() {
       const first = yield* runPgMigrations
-      assert.deepStrictEqual(first, [[1, "baseline"], [2, "phase1_schema"], [3, "closed_loop"]])
+      assert.deepStrictEqual(first, [[1, "baseline"], [2, "phase1_schema"], [3, "closed_loop"], [4, "merchant_ui"]])
 
       const second = yield* runPgMigrations
       assert.deepStrictEqual(second, [])
@@ -50,7 +50,8 @@ it.live("postgres: migrations apply on an empty database and are idempotent", ()
       assert.deepStrictEqual(recorded, [
         { name: "baseline" },
         { name: "phase1_schema" },
-        { name: "closed_loop" }
+        { name: "closed_loop" },
+        { name: "merchant_ui" }
       ])
     }).pipe(Effect.provide(PostgresLive))
   })

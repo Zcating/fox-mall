@@ -1,0 +1,130 @@
+{
+  "name": "merchant-ui",
+  "demoAccountsLogin": 5,
+  "disabledLoginStatus": 401,
+  "legacyAccountsLogin": {
+    "merchantAdmin": "merchant_admin",
+    "customer": "customer",
+    "platformAdmin": "platform_admin"
+  },
+  "rbacDenied": {
+    "orderCreateSubaccount": 403,
+    "goodsCreateContract": 403,
+    "supportApproveRefund": 403,
+    "financeCreateCampaign": 403
+  },
+  "adminDomainGets": 14,
+  "dashboardMetrics": [
+    {
+      "label": "今日成交额",
+      "value": "¥12,860"
+    },
+    {
+      "label": "待发货订单",
+      "value": "23"
+    },
+    {
+      "label": "待处理售后",
+      "value": "5"
+    },
+    {
+      "label": "在售商品",
+      "value": "68"
+    }
+  ],
+  "dashboardTrend": 7,
+  "dashboardTodos": 4,
+  "dashboardHotProducts": 3,
+  "todoToggled": true,
+  "myProfileUpdated": true,
+  "myRequestWithdrawn": true,
+  "myExpenseCreated": true,
+  "completenessReminded": true,
+  "crmFollowupCreated": true,
+  "crmCouponSent": true,
+  "reviewReplied": true,
+  "reviewSettingsUpdated": true,
+  "campaignSummaryGmvCents": 3842000,
+  "campaignActiveCounts": {
+    "coupon": 3,
+    "seckill": 1,
+    "groupbuy": 1,
+    "fullreduce": 1
+  },
+  "campaignLifecycle": true,
+  "purchaseCreated": true,
+  "purchaseWithoutContractStatus": 422,
+  "purchaseStatusFlow": true,
+  "contractQuotaInitial": {
+    "total": 300,
+    "used": 114,
+    "remaining": 186
+  },
+  "contractQuotaReleased": {
+    "total": 300,
+    "used": 114,
+    "remaining": 186
+  },
+  "contractQuotaActive": {
+    "total": 300,
+    "used": 115,
+    "remaining": 185
+  },
+  "contractRemindWorked": true,
+  "contractIllegalTransitionRejected": true,
+  "ledgerDocCreated": true,
+  "ledgerDocStatusUpdated": true,
+  "ledgerPeriodAdvanced": true,
+  "templateLifecycle": {
+    "version": 2,
+    "toggled": false,
+    "duplicated": true,
+    "versions": 2
+  },
+  "collabAdvanced": true,
+  "chatMessageSent": true,
+  "offlineApproved": true,
+  "offlineRejected": true,
+  "offlineIllegalReviewStatus": 422,
+  "subaccountsSeeded": 6,
+  "subaccountLifecycle": true,
+  "disabledSubaccountLoginStatus": 401,
+  "primaryAdminImmutable": true,
+  "adminSubaccountCreateStatus": 400,
+  "exportKinds": 17,
+  "exportChecked": 17,
+  "financeExportRows": 2,
+  "importCreatedCount": 2,
+  "importErrorCount": 2,
+  "promoBadges": 3,
+  "promoCoupons": 3,
+  "promoGroupBuys": 1,
+  "couponClaimed": true,
+  "couponDuplicateStatus": 422,
+  "groupBuyFormed": true,
+  "groupBuyDuplicateStatus": 422,
+  "seckillOrder": {
+    "subtotalCents": 3980,
+    "discountCents": 0,
+    "payableCents": 3980,
+    "unitPriceCents": 1990
+  },
+  "fullreduceOrder": {
+    "subtotalCents": 25600,
+    "discountCents": 3000,
+    "payableCents": 22600
+  },
+  "couponOrder": {
+    "subtotalCents": 9800,
+    "discountCents": 500,
+    "payableCents": 9300,
+    "couponCode": "CP-8C0AC3BF"
+  },
+  "groupBuyOrder": {
+    "subtotalCents": 8900,
+    "discountCents": 0,
+    "payableCents": 8900,
+    "unitPriceCents": 8900
+  },
+  "checks": 549
+}

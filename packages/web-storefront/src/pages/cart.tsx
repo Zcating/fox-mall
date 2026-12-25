@@ -23,7 +23,7 @@ import {
   type CartItem
 } from "@fox-mall/web-core"
 import { api } from "@/app-services"
-import { Price, ProductImage, ShopHeader, Stepper } from "@/components"
+import { Price, ProductImage, PromoBadgeBar, ShopHeader, Stepper } from "@/components"
 import {
   effectiveCouponSelection,
   groupDiscountCents,
@@ -242,6 +242,8 @@ export const CartPage = () => {
           </Button>
         }
       />
+
+      <PromoBadgeBar checkoutNote />
 
       {cartQuery.isPending ? (
         <LoadingState label="正在加载购物车…" />

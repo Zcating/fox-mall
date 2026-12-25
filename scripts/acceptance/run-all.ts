@@ -21,7 +21,8 @@ const scripts: ReadonlyArray<ScriptSpec> = [
   { name: "ledger-property", file: "ledger-property.ts" },
   { name: "refund-consistency", file: "refund-consistency.ts" },
   { name: "config-behavior", file: "config-behavior.ts" },
-  { name: "closed-loop", file: "closed-loop.ts" }
+  { name: "closed-loop", file: "closed-loop.ts" },
+  { name: "merchant-ui", file: "merchant-ui.ts" }
 ]
 
 interface ScriptGroup {
@@ -36,7 +37,8 @@ const scriptGroups: ReadonlyArray<ScriptGroup> = [
     name: "inventory-isolation-payment",
     scripts: ["inventory-concurrency", "cross-tenant-isolation", "payment-callback"]
   },
-  { name: "ledger", scripts: ["ledger-property"] }
+  { name: "ledger", scripts: ["ledger-property"] },
+  { name: "merchant-ui", scripts: ["merchant-ui"] }
 ]
 
 const assertGroupsPartitionScripts = (): void => {

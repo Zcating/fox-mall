@@ -6,9 +6,20 @@ const currentDir = (import.meta as ImportMeta & { readonly dir: string }).dir
 const root = path.resolve(currentDir, "..")
 const backendDir = path.join(root, "packages", "effect-ts")
 
-const OPERATOR_PORT = 8011
-const TENANT_PORT = 8012
-const STOREFRONT_PORT = 8013
+const parsePortEnv = (name: string, fallback: number): number => {
+  const raw = process.env[name]
+  if (raw === undefined || raw.trim() === "") return fallback
+  const value = Number(raw)
+  if (!Number.isInteger(value) || value < 1 || value > 65535) {
+    console.error(`[dev] ${name} 无效: ${raw}`)
+    process.exit(1)
+  }
+  return value
+}
+
+const OPERATOR_PORT = parsePortEnv("FOX_OPERATOR_PORT", 8011)
+const TENANT_PORT = parsePortEnv("FOX_TENANT_PORT", 8012)
+const STOREFRONT_PORT = parsePortEnv("FOX_STOREFRONT_PORT", 8013)
 const READY_TIMEOUT_MS = 120_000
 const POLL_INTERVAL_MS = 250
 const TAIL_LINES = 20
@@ -22,7 +33,7 @@ const resolveDataDir = (): string => {
 }
 
 const parseApiPort = (): number => {
-  const raw = process.env.PORT
+  const raw = process.env.FOX_API_PORT ?? process.env.PORT
   if (raw === undefined || raw.trim() === "") return 8010
   const value = Number(raw)
   if (!Number.isInteger(value) || value < 1 || value > 65535) {
@@ -83,7 +94,11 @@ const backendEnv = (): NodeJS.ProcessEnv => {
 
 const frontendEnv = (): NodeJS.ProcessEnv => ({
   ...process.env,
-  VITE_API_PROXY_TARGET: `http://127.0.0.1:${apiPort}`
+  VITE_API_PROXY_TARGET: `http://127.0.0.1:${apiPort}`,
+  FOX_API_PORT: String(apiPort),
+  FOX_OPERATOR_PORT: String(OPERATOR_PORT),
+  FOX_TENANT_PORT: String(TENANT_PORT),
+  FOX_STOREFRONT_PORT: String(STOREFRONT_PORT)
 })
 
 const forwardLines = (

@@ -31,7 +31,15 @@ import {
   type StorefrontSku
 } from "@fox-mall/web-core"
 import { api } from "@/app-services"
-import { Price, ProductImage, Rating, ShopHeader, Stepper } from "@/components"
+import {
+  Price,
+  ProductGroupBuys,
+  ProductImage,
+  PromoBadgeBar,
+  Rating,
+  ShopHeader,
+  Stepper
+} from "@/components"
 
 const REVIEW_PAGE_SIZE = 5
 
@@ -253,6 +261,8 @@ export const ProductDetailPage = ({ productId }: { readonly productId: string })
         </span>
       </nav>
 
+      <PromoBadgeBar />
+
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:gap-10">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_30px_70px_-48px_rgba(15,23,42,0.5)]">
@@ -334,6 +344,8 @@ export const ProductDetailPage = ({ productId }: { readonly productId: string })
               {product.description}
             </p>
           ) : null}
+
+          <ProductGroupBuys productId={product.id} />
 
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2">

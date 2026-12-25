@@ -13,6 +13,9 @@ export const ALL_ROLES: ReadonlyArray<Role> = [
   "platform_support",
   "merchant_admin",
   "merchant_support",
+  "merchant_order",
+  "merchant_goods",
+  "merchant_finance",
   "customer"
 ]
 

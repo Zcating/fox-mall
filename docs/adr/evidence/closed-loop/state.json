@@ -1,134 +1,134 @@
 {
-  "suffix": "my1sgz1slvw",
+  "suffix": "my2w6lvctxe",
   "shotSeq": 56,
   "merchants": {
     "a": {
-      "slug": "e2e-shop-a-my1sgz1slvw",
-      "companyName": "E2E 星河优选 my1sgz1slvw",
-      "licenseNo": "LIC-A-my1sgz1slvw",
+      "slug": "e2e-shop-a-my2w6lvctxe",
+      "companyName": "E2E 星河优选 my2w6lvctxe",
+      "licenseNo": "LIC-A-my2w6lvctxe",
       "adminName": "星河管理员",
-      "adminEmail": "e2e-admin-a-my1sgz1slvw@foxmall.test",
+      "adminEmail": "e2e-admin-a-my2w6lvctxe@foxmall.test",
       "adminPassword": "e2e-admin-pass-A",
-      "applicationId": "8701596f-3ba6-4cf4-bd60-ee061ab3880a",
-      "tenantId": "da73c343-d222-41db-88f8-c59137ff5472",
-      "warehouseCode": "WH-A-MY1SGZ1SLVW",
-      "warehouseId": "c5a20d08-fd2f-4617-8e54-ae4a7a8a119f",
+      "applicationId": "7513eae7-29be-4e9e-9c47-545e385520ce",
+      "tenantId": "48c68ae8-5432-4922-8768-a3467c6b6b30",
+      "warehouseCode": "WH-A-MY2W6LVCTXE",
+      "warehouseId": "6a9c0dc2-95c1-4a02-9da8-06622f519f69",
       "shopDisplayName": "星河优选旗舰店",
       "shopAnnouncement": "满 99 包邮，7 天无理由退换。",
-      "adminToken": "eyJzdWIiOiI5MDRhMjcyZS0yNmI3LTRiNzQtODVmYS1hZjk0NzFhNzA3MmUiLCJ0aWQiOiJkYTczYzM0My1kMjIyLTQxZGItODhmOC1jNTkxMzdmZjU0NzIiLCJleHAiOjE3OTgyMTY5MDA1MzMsInJvbGVzIjpbIm1lcmNoYW50X2FkbWluIl19.7e419aa50cfb62b7a40eed2b5d1ebbde3a61ab026c226a0c8c4e99ef3f184634"
+      "adminToken": "eyJzdWIiOiIwODUyMTE1Ny1jNGZkLTRjZTMtYjA3OS1hNmE5NGE2Y2NiMzIiLCJ0aWQiOiI0OGM2OGFlOC01NDMyLTQ5MjItODc2OC1hMzQ2N2M2YjZiMzAiLCJleHAiOjE3OTgyODM2MDU0NzUsInJvbGVzIjpbIm1lcmNoYW50X2FkbWluIl19.2a7a0cb331b6532c4b75f6e00490e19faf57e72b8d8c5a9373519bab2ff46993"
     },
     "b": {
-      "slug": "e2e-shop-b-my1sgz1slvw",
-      "companyName": "E2E 山野风物 my1sgz1slvw",
-      "licenseNo": "LIC-B-my1sgz1slvw",
+      "slug": "e2e-shop-b-my2w6lvctxe",
+      "companyName": "E2E 山野风物 my2w6lvctxe",
+      "licenseNo": "LIC-B-my2w6lvctxe",
       "adminName": "山野管理员",
-      "adminEmail": "e2e-admin-b-my1sgz1slvw@foxmall.test",
+      "adminEmail": "e2e-admin-b-my2w6lvctxe@foxmall.test",
       "adminPassword": "e2e-admin-pass-B",
-      "applicationId": "a6bac92f-7660-453b-97fb-908d39bdda1a",
-      "tenantId": "70ac5940-52ce-488f-9cdc-fc2615edd570",
-      "warehouseCode": "WH-B-MY1SGZ1SLVW",
-      "warehouseId": "742844e1-bc15-44f0-b4fd-b2b606630ee7",
+      "applicationId": "f6cb6f59-6954-47e0-a3ee-27fa726a393e",
+      "tenantId": "a2c86269-62b3-4ab8-930c-58f83b0b45e6",
+      "warehouseCode": "WH-B-MY2W6LVCTXE",
+      "warehouseId": "cb768937-8565-4c7d-aba2-4393fd9c4912",
       "shopDisplayName": "",
       "shopAnnouncement": "",
-      "adminToken": "eyJzdWIiOiI5MGM1ODY1NS02MzhmLTQxNzgtOGI2OS04Njg5N2E5M2Y4MzIiLCJ0aWQiOiI3MGFjNTk0MC01MmNlLTQ4OGYtOWNkYy1mYzI2MTVlZGQ1NzAiLCJleHAiOjE3OTgyMTY5MTE4MTUsInJvbGVzIjpbIm1lcmNoYW50X2FkbWluIl19.212093263b4134f2877a9a366f1c482e493ddaaf4fef40d21278aff3de56ea73"
+      "adminToken": "eyJzdWIiOiJjNGI4YTczYi0yMGI2LTQzODItYmUzYi0yNmQxMmIxYzZlMGEiLCJ0aWQiOiJhMmM4NjI2OS02MmIzLTRhYjgtOTMwYy01OGY4M2IwYjQ1ZTYiLCJleHAiOjE3OTgyODM2MjgyMjMsInJvbGVzIjpbIm1lcmNoYW50X2FkbWluIl19.3d85bf2fa0b07821e466eff168edb88929ab4a6284ee1d06fce740044a42b1a0"
     }
   },
   "categories": {
     "root": {
-      "id": "f9a3879f-f922-4aaf-b37f-84c63c1f5fcf",
-      "slug": "e2e-picks-my1sgz1slvw",
-      "name": "E2E 精选 my1sgz1slvw"
+      "id": "1b7d4cd1-6450-4974-8ec2-f0d5b95086b3",
+      "slug": "e2e-picks-my2w6lvctxe",
+      "name": "E2E 精选 my2w6lvctxe"
     },
     "child": {
-      "id": "b367f914-8683-43d5-af1c-eef43cdc4ef9",
-      "slug": "e2e-fragrance-my1sgz1slvw",
-      "name": "E2E 香氛 my1sgz1slvw"
+      "id": "6c5f3d33-1d49-4017-aba0-b9263187638b",
+      "slug": "e2e-fragrance-my2w6lvctxe",
+      "name": "E2E 香氛 my2w6lvctxe"
     }
   },
   "content": {
-    "bannerTitle": "E2E 焕新季 my1sgz1slvw",
-    "bannerId": "68b2973e-0a34-449a-8a62-910aa6234768",
-    "slotKey": "e2e-picks-my1sgz1slvw",
+    "bannerTitle": "E2E 焕新季 my2w6lvctxe",
+    "bannerId": "48429d91-c65d-464e-b600-2bc462fc0f8b",
+    "slotKey": "e2e-picks-my2w6lvctxe",
     "slotTitle": "E2E 为你精选",
-    "slotId": "1c95525a-06ca-4060-9485-1ca23764e3f0",
+    "slotId": "e891d0d4-7215-4fb7-a0b9-b10ff6ef329e",
     "activityTitle": "E2E 冬日暖意节",
     "activityTag": "限时活动",
-    "activityId": "7236c03c-b4dd-43f4-89eb-5bc7850dfb11"
+    "activityId": "b4b136ec-7b8b-4b9e-b408-6f279eb957ac"
   },
   "products": {
     "a1": {
-      "id": "8f1313ec-8f17-4497-9850-37923dafcd9c",
-      "title": "E2E 香薰礼盒 my1sgz1slvw",
-      "skuId": "7459ed86-9696-4915-895e-cb77f6893631",
-      "skuCode": "SKU-A1-my1sgz1slvw",
+      "id": "a483c018-c41f-46a8-b4b6-29518ae300cb",
+      "title": "E2E 香薰礼盒 my2w6lvctxe",
+      "skuId": "3add092b-5818-4f1b-925a-dce9a015338b",
+      "skuCode": "SKU-A1-my2w6lvctxe",
       "skuName": "120ml 礼盒装",
       "priceCents": 19900,
       "stockQty": 20
     },
     "a2": {
-      "id": "2888d0e0-d34b-440d-a0b9-799181b29fba",
-      "title": "E2E 原木收纳盒 my1sgz1slvw",
-      "skuId": "1532c176-90ad-4250-9411-e1a46b0d8677",
-      "skuCode": "SKU-A2-my1sgz1slvw",
+      "id": "7489c7c6-2a82-4de3-8b93-2aff9e82ed0e",
+      "title": "E2E 原木收纳盒 my2w6lvctxe",
+      "skuId": "bc8137e4-ea64-4b13-b77d-259c7af6875e",
+      "skuCode": "SKU-A2-my2w6lvctxe",
       "skuName": "胡桃木色·三格",
       "priceCents": 5900,
       "stockQty": 30
     },
     "b1": {
-      "id": "6a01e92a-c1fc-4f3b-ae45-fcbc3dd27153",
-      "title": "E2E 冷萃茶包 my1sgz1slvw",
-      "skuId": "9103626d-2508-43fb-9fc8-fd9a8021fad5",
-      "skuCode": "SKU-B1-my1sgz1slvw",
+      "id": "48d2d724-729f-4813-95b9-bbc391928efa",
+      "title": "E2E 冷萃茶包 my2w6lvctxe",
+      "skuId": "17e91a03-dadd-4a49-bbae-faecf608c5c9",
+      "skuCode": "SKU-B1-my2w6lvctxe",
       "skuName": "冷萃茶包 12 袋装",
       "priceCents": 6900,
       "stockQty": 40
     }
   },
   "customer": {
-    "email": "e2e-customer-my1sgz1slvw@foxmall.test",
+    "email": "e2e-customer-my2w6lvctxe@foxmall.test",
     "password": "e2e-customer-pass",
     "name": "E2E 消费者",
-    "userId": "9a219a0c-31e0-485e-a3da-87f8f17a8123",
-    "token": "eyJzdWIiOiI5YTIxOWEwYy0zMWUwLTQ4NWUtYTNkYS04N2Y4ZjE3YTgxMjMiLCJ0aWQiOiJwbGF0Zm9ybSIsImV4cCI6MTc5ODIxNjkxOTM4OCwicm9sZXMiOlsiY3VzdG9tZXIiXX0.48c63ef45acdf87778fa6c228a1a51d1415541323a47b4aea0cf05618fbcf9a4",
-    "addressId": "664d0ed4-6c3e-4a70-960f-07f3027f9a5d",
+    "userId": "f71d2428-db1f-46ca-937f-fb4718c345ce",
+    "token": "eyJzdWIiOiJmNzFkMjQyOC1kYjFmLTQ2Y2EtOTM3Zi1mYjQ3MThjMzQ1Y2UiLCJ0aWQiOiJwbGF0Zm9ybSIsImV4cCI6MTc5ODI4MzY0NDA5MCwicm9sZXMiOlsiY3VzdG9tZXIiXX0.6734244e3fad65c56f2e424c05ee0f22012463ca6c0c033ad977706c698b5df6",
+    "addressId": "32b79339-01d0-4bf1-814f-bd9851cae3ce",
     "addressDetail": "文三路 478 号 A 座 1201"
   },
   "orders": {
     "a1": {
-      "tenantId": "da73c343-d222-41db-88f8-c59137ff5472",
-      "orderId": "9290a135-6afb-405b-bac4-86fd3aeab37f",
-      "orderNo": "ORD-1798130525915-fc721259",
-      "paymentId": "3b259402-1cc2-46cc-8503-d0ba5abd77af",
-      "itemId": "62b0420e-e0ee-4ae4-92d8-71b670d57814",
-      "skuId": "7459ed86-9696-4915-895e-cb77f6893631",
+      "tenantId": "48c68ae8-5432-4922-8768-a3467c6b6b30",
+      "orderId": "1ea89e1d-61a6-4fbb-b0a2-5ce0f9806281",
+      "orderNo": "ORD-1798197260795-95501993",
+      "paymentId": "b3beaa86-d481-4189-b17a-29ab143f1215",
+      "itemId": "16779920-72fd-42b8-b7da-a4b953657d0e",
+      "skuId": "3add092b-5818-4f1b-925a-dce9a015338b",
       "subtotalCents": 19900,
       "discountCents": 500,
       "payableCents": 19400,
       "carrier": "顺丰速运",
-      "trackingNo": "SFmy1sgz1slvwA1",
-      "refundRequestId": "39552337-7f8f-41fd-8d7b-fcb32f478be5"
+      "trackingNo": "SFmy2w6lvctxeA1",
+      "refundRequestId": "d443929e-4bdd-4b8f-b0d9-a3640369e9b3"
     },
     "b1": {
-      "tenantId": "70ac5940-52ce-488f-9cdc-fc2615edd570",
-      "orderId": "8cfa1538-dbb2-43fb-8451-90b8ea61b398",
-      "orderNo": "ORD-1798130525897-0c935291",
-      "paymentId": "2492cbee-42e1-464d-8b37-fe1819f1353d",
-      "itemId": "897994f3-ec4e-49b8-828e-0f5cb24738c8",
-      "skuId": "9103626d-2508-43fb-9fc8-fd9a8021fad5",
+      "tenantId": "a2c86269-62b3-4ab8-930c-58f83b0b45e6",
+      "orderId": "a369e277-03bf-4a61-bfb4-de0a8e6bb67b",
+      "orderNo": "ORD-1798197260865-09a653b6",
+      "paymentId": "61ff5204-0421-4b55-a688-2b178867a44f",
+      "itemId": "599d03d1-9558-40a3-8944-dfdf1dffbe51",
+      "skuId": "17e91a03-dadd-4a49-bbae-faecf608c5c9",
       "subtotalCents": 6900,
       "discountCents": 500,
       "payableCents": 6400,
       "carrier": "",
       "trackingNo": "",
-      "refundRequestId": "92c91b53-9682-4e86-a60e-09b7cd71f2b8"
+      "refundRequestId": "0d23eb6b-988e-47b3-927c-c882bc60238b"
     },
     "unpaid": {
-      "tenantId": "da73c343-d222-41db-88f8-c59137ff5472",
-      "orderId": "b1c46ca5-3462-496f-9e83-8bcd0da38854",
-      "orderNo": "ORD-1798130532405-feddbfd5",
+      "tenantId": "48c68ae8-5432-4922-8768-a3467c6b6b30",
+      "orderId": "7dcd40a1-1a07-40e0-bede-5513a0b40d71",
+      "orderNo": "ORD-1798197270838-d654741b",
       "paymentId": "",
-      "itemId": "a7a3be0b-dbf3-4848-b105-bacc01c01b2f",
-      "skuId": "1532c176-90ad-4250-9411-e1a46b0d8677",
+      "itemId": "3e4cde24-2113-4c7c-9ae3-66e17baea24c",
+      "skuId": "bc8137e4-ea64-4b13-b77d-259c7af6875e",
       "subtotalCents": 5900,
       "discountCents": 500,
       "payableCents": 5400,
@@ -138,22 +138,22 @@
     }
   },
   "finance": {
-    "businessDate": "2026-12-24",
-    "reconciliationRunA": "3bb8d91e-d0f9-4082-8303-5931eb47f85d",
-    "reconciliationRunB": "84a37e7a-2ba4-472f-badd-8d28569d54ff",
-    "settlementA": "f7b16edd-54ee-4b76-a1d0-26fdee8aaa06",
+    "businessDate": "2026-12-25",
+    "reconciliationRunA": "6003daf6-e0d1-4301-af9a-ed8b948c0336",
+    "reconciliationRunB": "682d6835-c480-410a-8dfa-7f17f6ab7e61",
+    "settlementA": "730323e8-ef7c-4994-b87d-6491117b54aa",
     "settlementB": "",
-    "withdrawalPaid": "8e929fc7-fe93-45f1-a772-bd130e44629c",
-    "withdrawalRejected": "3f774ee3-e190-4cce-bdc6-117717e449a0",
+    "withdrawalPaid": "866e2f23-dc73-4e60-af52-e33845410d38",
+    "withdrawalRejected": "083b8fea-781c-40c8-b631-1bc06e515d5a",
     "withdrawalPaidCents": 10000,
     "withdrawalRejectedCents": 5000,
     "merchantABalanceAfterSettlementCents": 18430,
     "merchantABalanceAfterPayoutCents": 8430
   },
   "refunds": {
-    "approvedRefundId": "49160404-3ca7-4a28-9c67-146b2053eabe",
+    "approvedRefundId": "d6e60af4-2cbd-43df-9bfa-30b516668684",
     "approvedAmountCents": 6400,
-    "rejectedRequestId": "39552337-7f8f-41fd-8d7b-fcb32f478be5",
+    "rejectedRequestId": "d443929e-4bdd-4b8f-b0d9-a3640369e9b3",
     "rejectedAmountCents": 3000
   },
   "notes": {}

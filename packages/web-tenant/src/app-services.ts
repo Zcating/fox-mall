@@ -9,4 +9,10 @@ export const api = createApiClient({
   getToken: () => sessionStore.getToken()
 })
 
-export const TENANT_ROLES: ReadonlyArray<Role> = ["merchant_admin", "merchant_support"]
+export const TENANT_ROLES: ReadonlyArray<Role> = [
+  "merchant_admin",
+  "merchant_support",
+  "merchant_order",
+  "merchant_goods",
+  "merchant_finance"
+]

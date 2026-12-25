@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 8011 --strictPort",
+    "dev": "vite --strictPort",
     "build": "vite build",
-    "preview": "vite preview --port 8011 --strictPort",
+    "preview": "vite preview --strictPort",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "bun test"
   },

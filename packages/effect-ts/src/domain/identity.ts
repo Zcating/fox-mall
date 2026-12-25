@@ -5,6 +5,9 @@ export const Role = Schema.Literals([
   "platform_support",
   "merchant_admin",
   "merchant_support",
+  "merchant_order",
+  "merchant_goods",
+  "merchant_finance",
   "customer"
 ])
 export type Role = typeof Role.Type
@@ -42,7 +45,36 @@ export const Permission = Schema.Literals([
   "finance.read",
   "finance.manage",
   "refund.decide",
-  "customer.profile"
+  "customer.profile",
+  "merchant.dashboard.read",
+  "merchant.my.read",
+  "merchant.my.write",
+  "merchant.completeness.read",
+  "merchant.completeness.write",
+  "merchant.crm.read",
+  "merchant.crm.write",
+  "merchant.review.read",
+  "merchant.review.write",
+  "merchant.marketing.read",
+  "merchant.marketing.write",
+  "merchant.purchase.read",
+  "merchant.purchase.write",
+  "merchant.contract.read",
+  "merchant.contract.write",
+  "merchant.ledger.read",
+  "merchant.ledger.write",
+  "merchant.template.read",
+  "merchant.template.write",
+  "merchant.collab.read",
+  "merchant.collab.write",
+  "merchant.chat.read",
+  "merchant.chat.write",
+  "merchant.offline.read",
+  "merchant.offline.write",
+  "merchant.settings.read",
+  "merchant.settings.write",
+  "merchant.subaccount.read",
+  "merchant.subaccount.write"
 ])
 export type Permission = typeof Permission.Type
 
@@ -109,7 +141,36 @@ const merchantAdminPermissions: ReadonlyArray<Permission> = [
   "audit.read",
   "outbox.read",
   "finance.read",
-  "finance.manage"
+  "finance.manage",
+  "merchant.dashboard.read",
+  "merchant.my.read",
+  "merchant.my.write",
+  "merchant.completeness.read",
+  "merchant.completeness.write",
+  "merchant.crm.read",
+  "merchant.crm.write",
+  "merchant.review.read",
+  "merchant.review.write",
+  "merchant.marketing.read",
+  "merchant.marketing.write",
+  "merchant.purchase.read",
+  "merchant.purchase.write",
+  "merchant.contract.read",
+  "merchant.contract.write",
+  "merchant.ledger.read",
+  "merchant.ledger.write",
+  "merchant.template.read",
+  "merchant.template.write",
+  "merchant.collab.read",
+  "merchant.collab.write",
+  "merchant.chat.read",
+  "merchant.chat.write",
+  "merchant.offline.read",
+  "merchant.offline.write",
+  "merchant.settings.read",
+  "merchant.settings.write",
+  "merchant.subaccount.read",
+  "merchant.subaccount.write"
 ]
 
 const merchantSupportPermissions: ReadonlyArray<Permission> = [
@@ -121,7 +182,95 @@ const merchantSupportPermissions: ReadonlyArray<Permission> = [
   "reconciliation.read",
   "export.run",
   "outbox.read",
-  "finance.read"
+  "finance.read",
+  "merchant.dashboard.read",
+  "merchant.my.read",
+  "merchant.my.write",
+  "merchant.crm.read",
+  "merchant.crm.write",
+  "merchant.review.read",
+  "merchant.review.write",
+  "merchant.collab.read",
+  "merchant.collab.write",
+  "merchant.chat.read",
+  "merchant.chat.write",
+  "merchant.offline.read",
+  "merchant.offline.write"
+]
+
+const merchantOrderPermissions: ReadonlyArray<Permission> = [
+  "onboarding.read",
+  "config.read",
+  "catalog.read",
+  "inventory.read",
+  "order.read.tenant",
+  "order.manage",
+  "export.run",
+  "merchant.dashboard.read",
+  "merchant.my.read",
+  "merchant.my.write",
+  "merchant.crm.read",
+  "merchant.crm.write",
+  "merchant.collab.read",
+  "merchant.collab.write",
+  "merchant.chat.read",
+  "merchant.chat.write",
+  "merchant.offline.read",
+  "merchant.offline.write"
+]
+
+const merchantGoodsPermissions: ReadonlyArray<Permission> = [
+  "onboarding.read",
+  "config.read",
+  "catalog.read",
+  "catalog.manage",
+  "inventory.read",
+  "inventory.manage",
+  "export.run",
+  "merchant.dashboard.read",
+  "merchant.my.read",
+  "merchant.my.write",
+  "merchant.completeness.read",
+  "merchant.completeness.write",
+  "merchant.review.read",
+  "merchant.review.write",
+  "merchant.marketing.read",
+  "merchant.marketing.write",
+  "merchant.collab.read",
+  "merchant.collab.write",
+  "merchant.chat.read",
+  "merchant.chat.write",
+  "merchant.offline.read",
+  "merchant.offline.write"
+]
+
+const merchantFinancePermissions: ReadonlyArray<Permission> = [
+  "onboarding.read",
+  "config.read",
+  "order.read.tenant",
+  "reconciliation.read",
+  "reconciliation.run",
+  "export.run",
+  "audit.read",
+  "finance.read",
+  "finance.manage",
+  "merchant.dashboard.read",
+  "merchant.my.read",
+  "merchant.my.write",
+  "merchant.purchase.read",
+  "merchant.purchase.write",
+  "merchant.contract.read",
+  "merchant.contract.write",
+  "merchant.ledger.read",
+  "merchant.ledger.write",
+  "merchant.template.read",
+  "merchant.template.write",
+  "merchant.collab.read",
+  "merchant.collab.write",
+  "merchant.chat.read",
+  "merchant.chat.write",
+  "merchant.offline.read",
+  "merchant.offline.write"
 ]
 
 const customerPermissions: ReadonlyArray<Permission> = [
@@ -139,6 +288,9 @@ export const rolePermissions: Readonly<Record<Role, ReadonlyArray<Permission>>> 
   platform_support: platformSupportPermissions,
   merchant_admin: merchantAdminPermissions,
   merchant_support: merchantSupportPermissions,
+  merchant_order: merchantOrderPermissions,
+  merchant_goods: merchantGoodsPermissions,
+  merchant_finance: merchantFinancePermissions,
   customer: customerPermissions
 }
 
