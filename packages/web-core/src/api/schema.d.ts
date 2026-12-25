@@ -17635,6 +17635,7 @@ export interface operations {
                                 id: string;
                                 name: string;
                                 recordCount: number;
+                                columns: string[];
                             }[];
                         }[];
                         docs: {
@@ -17648,6 +17649,7 @@ export interface operations {
                             status: string;
                             period: string;
                             amountCents: number;
+                            rowData: string[];
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];
@@ -17769,6 +17771,7 @@ export interface operations {
                                 id: string;
                                 name: string;
                                 recordCount: number;
+                                columns: string[];
                             }[];
                         }[];
                         docs: {
@@ -17782,6 +17785,7 @@ export interface operations {
                             status: string;
                             period: string;
                             amountCents: number;
+                            rowData: string[];
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];
@@ -17902,6 +17906,7 @@ export interface operations {
                                 id: string;
                                 name: string;
                                 recordCount: number;
+                                columns: string[];
                             }[];
                         }[];
                         docs: {
@@ -17915,6 +17920,7 @@ export interface operations {
                             status: string;
                             period: string;
                             amountCents: number;
+                            rowData: string[];
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];
@@ -18033,6 +18039,7 @@ export interface operations {
                                 id: string;
                                 name: string;
                                 recordCount: number;
+                                columns: string[];
                             }[];
                         }[];
                         docs: {
@@ -18046,6 +18053,7 @@ export interface operations {
                             status: string;
                             period: string;
                             amountCents: number;
+                            rowData: string[];
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];
@@ -18160,6 +18168,7 @@ export interface operations {
                                 id: string;
                                 name: string;
                                 recordCount: number;
+                                columns: string[];
                             }[];
                         }[];
                         docs: {
@@ -18173,6 +18182,7 @@ export interface operations {
                             status: string;
                             period: string;
                             amountCents: number;
+                            rowData: string[];
                             createdAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                             updatedAtMs: number | ("Infinity" | "-Infinity" | "NaN");
                         }[];

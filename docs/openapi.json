@@ -39283,12 +39283,19 @@
                                   "type": "integer",
                                   "minimum": -9007199254740991,
                                   "maximum": 9007199254740991
+                                },
+                                "columns": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
                                 }
                               },
                               "required": [
                                 "id",
                                 "name",
-                                "recordCount"
+                                "recordCount",
+                                "columns"
                               ],
                               "additionalProperties": false
                             }
@@ -39341,6 +39348,12 @@
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
                           },
+                          "rowData": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
                           "createdAtMs": {
                             "anyOf": [
                               {
@@ -39383,6 +39396,7 @@
                           "status",
                           "period",
                           "amountCents",
+                          "rowData",
                           "createdAtMs",
                           "updatedAtMs"
                         ],
@@ -39596,12 +39610,19 @@
                                   "type": "integer",
                                   "minimum": -9007199254740991,
                                   "maximum": 9007199254740991
+                                },
+                                "columns": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
                                 }
                               },
                               "required": [
                                 "id",
                                 "name",
-                                "recordCount"
+                                "recordCount",
+                                "columns"
                               ],
                               "additionalProperties": false
                             }
@@ -39654,6 +39675,12 @@
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
                           },
+                          "rowData": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
                           "createdAtMs": {
                             "anyOf": [
                               {
@@ -39696,6 +39723,7 @@
                           "status",
                           "period",
                           "amountCents",
+                          "rowData",
                           "createdAtMs",
                           "updatedAtMs"
                         ],
@@ -39951,12 +39979,19 @@
                                   "type": "integer",
                                   "minimum": -9007199254740991,
                                   "maximum": 9007199254740991
+                                },
+                                "columns": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
                                 }
                               },
                               "required": [
                                 "id",
                                 "name",
-                                "recordCount"
+                                "recordCount",
+                                "columns"
                               ],
                               "additionalProperties": false
                             }
@@ -40009,6 +40044,12 @@
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
                           },
+                          "rowData": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
                           "createdAtMs": {
                             "anyOf": [
                               {
@@ -40051,6 +40092,7 @@
                           "status",
                           "period",
                           "amountCents",
+                          "rowData",
                           "createdAtMs",
                           "updatedAtMs"
                         ],
@@ -40283,12 +40325,19 @@
                                   "type": "integer",
                                   "minimum": -9007199254740991,
                                   "maximum": 9007199254740991
+                                },
+                                "columns": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
                                 }
                               },
                               "required": [
                                 "id",
                                 "name",
-                                "recordCount"
+                                "recordCount",
+                                "columns"
                               ],
                               "additionalProperties": false
                             }
@@ -40341,6 +40390,12 @@
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
                           },
+                          "rowData": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
                           "createdAtMs": {
                             "anyOf": [
                               {
@@ -40383,6 +40438,7 @@
                           "status",
                           "period",
                           "amountCents",
+                          "rowData",
                           "createdAtMs",
                           "updatedAtMs"
                         ],
@@ -40624,12 +40680,19 @@
                                   "type": "integer",
                                   "minimum": -9007199254740991,
                                   "maximum": 9007199254740991
+                                },
+                                "columns": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
                                 }
                               },
                               "required": [
                                 "id",
                                 "name",
-                                "recordCount"
+                                "recordCount",
+                                "columns"
                               ],
                               "additionalProperties": false
                             }
@@ -40682,6 +40745,12 @@
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
                           },
+                          "rowData": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
                           "createdAtMs": {
                             "anyOf": [
                               {
@@ -40724,6 +40793,7 @@
                           "status",
                           "period",
                           "amountCents",
+                          "rowData",
                           "createdAtMs",
                           "updatedAtMs"
                         ],
