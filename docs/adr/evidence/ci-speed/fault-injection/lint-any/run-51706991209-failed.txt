@@ -1,0 +1,29 @@
+verify	Run bun run lint	﻿2026-12-25T02:09:07.0489201Z ##[group]Run bun run lint
+verify	Run bun run lint	2026-12-25T02:09:07.0489519Z ^[[36;1mbun run lint^[[0m
+verify	Run bun run lint	2026-12-25T02:09:07.0517545Z shell: /usr/bin/bash -e {0}
+verify	Run bun run lint	2026-12-25T02:09:07.0517936Z ##[endgroup]
+verify	Run bun run lint	2026-12-25T02:09:07.0587641Z $ oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-storefront/src packages/web-tenant/src packages/web-operator/src e2e
+verify	Run bun run lint	2026-12-25T02:09:07.1156576Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:42:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1167515Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:95:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1170391Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:298:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1172645Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:481:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1175869Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:594:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1178527Z ##[warning]packages/effect-ts/src/infra/repos/onboarding.ts:106:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1181110Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:77:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1183518Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:186:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1206249Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:243:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1208909Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:108:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1211115Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:439:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1213596Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:747:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1216247Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:967:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1218462Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:1078:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1220778Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:492:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1223010Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:656:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1225498Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:121:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1227761Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:377:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T02:09:07.1230937Z ##[error]packages/web-core/src/lib/format.ts:1:25: Unexpected `any`. Specify a different type.
+verify	Run bun run lint	2026-12-25T02:09:07.1232047Z 
+verify	Run bun run lint	2026-12-25T02:09:07.1232238Z Found 18 warnings and 1 error.
+verify	Run bun run lint	2026-12-25T02:09:07.1232693Z Finished in 19ms on 195 files with 98 rules using 4 threads.
+verify	Run bun run lint	2026-12-25T02:09:07.1233241Z error: script "lint" exited with code 1
+verify	Run bun run lint	2026-12-25T02:09:07.1236323Z ##[error]Process completed with exit code 1.

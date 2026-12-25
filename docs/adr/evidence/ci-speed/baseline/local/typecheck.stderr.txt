@@ -1,0 +1,2 @@
+$ bun run --filter './packages/*' typecheck && bun run typecheck:e2e
+$ tsc -p e2e/tsconfig.json --noEmit

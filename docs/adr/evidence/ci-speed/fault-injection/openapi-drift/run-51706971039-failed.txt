@@ -1,0 +1,25 @@
+verify	Run bun run verify:openapi	﻿2026-12-25T02:08:43.4898697Z ##[group]Run bun run verify:openapi
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.4898937Z ^[[36;1mbun run verify:openapi^[[0m
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.4931467Z shell: /usr/bin/bash -e {0}
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.4931746Z ##[endgroup]
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.5037228Z $ bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.5067296Z $ bun run --cwd packages/effect-ts openapi
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.5099881Z $ bun run scripts/openapi.ts
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.7292796Z wrote docs/openapi.json (103 paths, openapi 3.1.0)
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.7405667Z $ bun run --cwd packages/web-core gen:client
+verify	Run bun run verify:openapi	2026-12-25T02:08:43.7438604Z $ openapi-typescript ../../docs/openapi.json -o src/api/schema.d.ts
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.2287977Z ✨ openapi-typescript 7.13.0
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.5601469Z 🚀 ../../docs/openapi.json → src/api/schema.d.ts [333.1ms]
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6036291Z diff --git a/docs/openapi.json b/docs/openapi.json
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6036780Z index 4b8793b..4fc58ee 100644
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6037108Z --- a/docs/openapi.json
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6037347Z +++ b/docs/openapi.json
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6037574Z @@ -1,5 +1,5 @@
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6037781Z  {
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6037950Z -  "openapi": "3.1.1",
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6038171Z +  "openapi": "3.1.0",
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6038395Z    "info": {
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6038590Z      "title": "fox-mall API",
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6038791Z      "version": "1.0.0",
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6905385Z error: script "verify:openapi" exited with code 1
+verify	Run bun run verify:openapi	2026-12-25T02:08:44.6926098Z ##[error]Process completed with exit code 1.

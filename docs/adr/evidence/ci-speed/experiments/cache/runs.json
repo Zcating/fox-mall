@@ -1,0 +1,351 @@
+{
+  "variant": "cache",
+  "runs": [
+    {
+      "runId": 51703404607,
+      "branch": "exp/ci-cache",
+      "headSha": "674a0da1c9ea0789afe3bc0525b7b912efc78986",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "createdAt": "2026-12-25T01:40:22Z",
+      "updatedAt": "2026-12-25T01:43:01Z",
+      "wallSec": 159,
+      "timingRunDurationSec": 159,
+      "firstJobStart": "2026-12-25T01:40:29Z",
+      "maxJobSeconds": 151,
+      "jobs": [
+        {
+          "name": "ci",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:40:29Z",
+          "completedAt": "2026-12-25T01:43:00Z",
+          "seconds": 151,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run actions/cache@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "Run bun run verify:openapi",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "Run bun run ci",
+              "seconds": 133,
+              "conclusion": "success"
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/cache@v4",
+              "seconds": 5,
+              "conclusion": "success"
+            },
+            {
+              "number": 13,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "phases": {
+        "ciTotal": 133.35,
+        "typecheck": 4.61,
+        "lint": 0.07,
+        "buildWeb": 1.55,
+        "test": 37.38,
+        "acceptance": 89.75,
+        "script:seed-accounts": 7.93,
+        "script:inventory-concurrency": 5.27,
+        "script:cross-tenant-isolation": 4.58,
+        "script:payment-callback": 4.29,
+        "script:ledger-property": 37.27,
+        "script:refund-consistency": 10.76,
+        "script:config-behavior": 9.59,
+        "script:closed-loop": 10.07,
+        "vitestReported": 37.08
+      },
+      "cacheEvents": [
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache saved with key: bun-cache-Linux-843d7c8d97f6d4edbc8830f47d4a49a320e755c94200f1934e02c2d4a4a0c41c"
+      ]
+    },
+    {
+      "runId": 51704480689,
+      "branch": "exp/ci-cache",
+      "headSha": "af135f1fdcc6cf558ba61c8c44caeac92c77de96",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "createdAt": "2026-12-25T01:48:49Z",
+      "updatedAt": "2026-12-25T01:51:33Z",
+      "wallSec": 164,
+      "timingRunDurationSec": 164,
+      "firstJobStart": "2026-12-25T01:48:57Z",
+      "maxJobSeconds": 155,
+      "jobs": [
+        {
+          "name": "ci",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:48:57Z",
+          "completedAt": "2026-12-25T01:51:32Z",
+          "seconds": 155,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run actions/cache@v4",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "Run bun run verify:openapi",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "Run bun run ci",
+              "seconds": 141,
+              "conclusion": "success"
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/cache@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 13,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "phases": {
+        "ciTotal": 140.57,
+        "typecheck": 6.46,
+        "lint": 0.13,
+        "buildWeb": 2.12,
+        "test": 41.97,
+        "acceptance": 89.88,
+        "script:seed-accounts": 9.17,
+        "script:inventory-concurrency": 4.52,
+        "script:cross-tenant-isolation": 3.47,
+        "script:payment-callback": 3.17,
+        "script:ledger-property": 42.15,
+        "script:refund-consistency": 9.68,
+        "script:config-behavior": 8.55,
+        "script:closed-loop": 9.16,
+        "vitestReported": 41.55
+      },
+      "cacheEvents": [
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~100 MB (105075906 B)",
+        "Cache restored successfully",
+        "Cache restored from key: bun-cache-Linux-843d7c8d97f6d4edbc8830f47d4a49a320e755c94200f1934e02c2d4a4a0c41c"
+      ]
+    },
+    {
+      "runId": 51704865774,
+      "branch": "exp/ci-cache",
+      "headSha": "4c9dc2bcd0144150159cd6b2e259b94c71f0f1ee",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "createdAt": "2026-12-25T01:51:51Z",
+      "updatedAt": "2026-12-25T01:54:21Z",
+      "wallSec": 150,
+      "timingRunDurationSec": 150,
+      "firstJobStart": "2026-12-25T01:51:58Z",
+      "maxJobSeconds": 142,
+      "jobs": [
+        {
+          "name": "ci",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:51:58Z",
+          "completedAt": "2026-12-25T01:54:20Z",
+          "seconds": 142,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run actions/cache@v4",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "Run bun run verify:openapi",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "Run bun run ci",
+              "seconds": 131,
+              "conclusion": "success"
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/cache@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 13,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "phases": {
+        "ciTotal": 130.68,
+        "typecheck": 4.16,
+        "lint": 0.1,
+        "buildWeb": 1.83,
+        "test": 32.71,
+        "acceptance": 91.88,
+        "script:seed-accounts": 9.18,
+        "script:inventory-concurrency": 6.13,
+        "script:cross-tenant-isolation": 5.04,
+        "script:payment-callback": 4.53,
+        "script:ledger-property": 37.42,
+        "script:refund-consistency": 10.31,
+        "script:config-behavior": 9.63,
+        "script:closed-loop": 9.64,
+        "vitestReported": 32.4
+      },
+      "cacheEvents": [
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~100 MB (105075906 B)",
+        "Cache restored successfully",
+        "Cache restored from key: bun-cache-Linux-843d7c8d97f6d4edbc8830f47d4a49a320e755c94200f1934e02c2d4a4a0c41c"
+      ]
+    }
+  ]
+}

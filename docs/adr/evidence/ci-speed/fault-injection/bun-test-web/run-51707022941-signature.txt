@@ -1,0 +1,8 @@
+test Run bun run test 2026-12-25T02:09:54.6879323Z @fox-mall/web-core test: error: expect(received).toBe(expected)
+test Run bun run test 2026-12-25T02:09:54.6880605Z @fox-mall/web-core test: Expected: "¥0.00"
+test Run bun run test 2026-12-25T02:09:54.6881135Z @fox-mall/web-core test: Received: "$0.00"
+test Run bun run test 2026-12-25T02:09:54.6885934Z @fox-mall/web-core test: ::error file=packages/web-core/src/lib/format.test.ts,line=5,col=26,title=error: expect(received).toBe(expected)::Expected: "¥0.00"%0AReceived: "$0.00"%0A%0A at <anonymous> (/home/runner/work/fox-mall/fox-mall/packages/web-core/src/lib/format.test.ts:5:26)
+test Run bun run test 2026-12-25T02:10:39.5813985Z effect-ts test: Test Files 12 passed (12)
+test Run bun run test 2026-12-25T02:10:39.5815666Z effect-ts test: Tests 72 passed (72)
+test Run bun run test 2026-12-25T02:10:39.6067368Z error: script "test" exited with code 1
+test Run bun run test 2026-12-25T02:10:39.6092556Z ##[error]Process completed with exit code 1.

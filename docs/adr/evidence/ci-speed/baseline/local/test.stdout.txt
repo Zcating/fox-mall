@@ -1,0 +1,38 @@
+@fox-mall/web-core test: bun test v1.4.5 (a7733435c)
+@fox-mall/web-core test: 
+@fox-mall/web-core test:  9 pass
+@fox-mall/web-core test:  0 fail
+@fox-mall/web-core test:  32 expect() calls
+@fox-mall/web-core test: Ran 9 tests across 2 files. [137.00ms]
+@fox-mall/web-core test: Exited with code 0
+@fox-mall/web-storefront test: bun test v1.4.5 (a7733435c)
+@fox-mall/web-operator test: bun test v1.4.5 (a7733435c)
+@fox-mall/web-storefront test: 
+@fox-mall/web-storefront test:  6 pass
+@fox-mall/web-storefront test:  0 fail
+@fox-mall/web-storefront test:  37 expect() calls
+@fox-mall/web-storefront test: Ran 6 tests across 1 file. [72.00ms]
+@fox-mall/web-operator test: 
+@fox-mall/web-operator test:  3 pass
+@fox-mall/web-operator test:  0 fail
+@fox-mall/web-operator test:  32 expect() calls
+@fox-mall/web-operator test: Ran 3 tests across 1 file. [58.00ms]
+@fox-mall/web-tenant test: bun test v1.4.5 (a7733435c)
+@fox-mall/web-tenant test: 
+@fox-mall/web-tenant test:  4 pass
+@fox-mall/web-tenant test:  0 fail
+@fox-mall/web-tenant test:  29 expect() calls
+@fox-mall/web-tenant test: Ran 4 tests across 1 file. [64.00ms]
+@fox-mall/web-operator test: Exited with code 0
+@fox-mall/web-storefront test: Exited with code 0
+@fox-mall/web-tenant test: Exited with code 0
+effect-ts test: 
+effect-ts test:  RUN  v5.1.2 C:/Users/zcati/orca/workspaces/fox-mall/ci-speed/packages/effect-ts
+effect-ts test: 
+effect-ts test: 
+effect-ts test:  Test Files  12 passed (12)
+effect-ts test:       Tests  72 passed (72)
+effect-ts test:    Start at  09:25:08
+effect-ts test:    Duration  84.28s (tests 47%, import 46%, transform 6%)
+effect-ts test: 
+effect-ts test: Exited with code 0

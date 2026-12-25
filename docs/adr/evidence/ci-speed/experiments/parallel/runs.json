@@ -1,0 +1,1215 @@
+{
+  "variant": "parallel",
+  "runs": [
+    {
+      "runId": 51703419683,
+      "branch": "exp/ci-parallel",
+      "headSha": "4cc3b90ab30a81c69e945bac2c232f554b08d929",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 2,
+      "createdAt": "2026-12-25T01:40:28Z",
+      "updatedAt": "2026-12-25T01:45:01Z",
+      "wallSec": 273,
+      "timingRunDurationSec": 46,
+      "firstJobStart": "2026-12-25T01:40:36Z",
+      "maxJobSeconds": 54,
+      "jobs": [
+        {
+          "name": "acceptance (seed-accounts config-behavior)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:44:23Z",
+          "completedAt": "2026-12-25T01:45:01Z",
+          "seconds": 38,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance seed-accounts config-behavior",
+              "seconds": 29,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (inventory-concurrency cross-tenant-isolation payment-callback)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:40:36Z",
+          "completedAt": "2026-12-25T01:41:06Z",
+          "seconds": 30,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance inventory-concurrency cross-tenant-isolation payment-callback",
+              "seconds": 19,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:40:36Z",
+          "completedAt": "2026-12-25T01:41:28Z",
+          "seconds": 52,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run test",
+              "seconds": 43,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (ledger-property)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:40:36Z",
+          "completedAt": "2026-12-25T01:41:30Z",
+          "seconds": 54,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance ledger-property",
+              "seconds": 45,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:40:36Z",
+          "completedAt": "2026-12-25T01:40:54Z",
+          "seconds": 18,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run verify:openapi",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "Run bun run typecheck",
+              "seconds": 6,
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "Run bun run lint",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "Run bun run build:web",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (refund-consistency closed-loop)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:40:39Z",
+          "completedAt": "2026-12-25T01:41:30Z",
+          "seconds": 51,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 12,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance refund-consistency closed-loop",
+              "seconds": 27,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "phases": {
+        "typecheck": 5.66,
+        "lint": 0.1,
+        "test": 226.84,
+        "script:seed-accounts": 19.05,
+        "script:inventory-concurrency": 11.84,
+        "script:cross-tenant-isolation": 3.74,
+        "script:payment-callback": 3.32,
+        "script:ledger-property": 44.52,
+        "script:refund-consistency": 19.29,
+        "script:config-behavior": 10.04,
+        "script:closed-loop": 8.11,
+        "vitestReported": 42.94
+      },
+      "cacheEvents": [
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully"
+      ]
+    },
+    {
+      "runId": 51704491384,
+      "branch": "exp/ci-parallel",
+      "headSha": "143d13c2a6279f1982ed7c364bd8e11417f14feb",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "createdAt": "2026-12-25T01:48:54Z",
+      "updatedAt": "2026-12-25T01:49:56Z",
+      "wallSec": 62,
+      "timingRunDurationSec": 62,
+      "firstJobStart": "2026-12-25T01:49:00Z",
+      "maxJobSeconds": 54,
+      "jobs": [
+        {
+          "name": "test",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:49:00Z",
+          "completedAt": "2026-12-25T01:49:49Z",
+          "seconds": 49,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run test",
+              "seconds": 39,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (inventory-concurrency cross-tenant-isolation payment-callback)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:49:01Z",
+          "completedAt": "2026-12-25T01:49:37Z",
+          "seconds": 36,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance inventory-concurrency cross-tenant-isolation payment-callback",
+              "seconds": 28,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (refund-consistency closed-loop)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:49:00Z",
+          "completedAt": "2026-12-25T01:49:44Z",
+          "seconds": 44,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance refund-consistency closed-loop",
+              "seconds": 34,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (ledger-property)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:49:01Z",
+          "completedAt": "2026-12-25T01:49:55Z",
+          "seconds": 54,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance ledger-property",
+              "seconds": 45,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:49:02Z",
+          "completedAt": "2026-12-25T01:49:22Z",
+          "seconds": 20,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run verify:openapi",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "Run bun run typecheck",
+              "seconds": 6,
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "Run bun run lint",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "Run bun run build:web",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (seed-accounts config-behavior)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:49:00Z",
+          "completedAt": "2026-12-25T01:49:40Z",
+          "seconds": 40,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance seed-accounts config-behavior",
+              "seconds": 29,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "phases": {
+        "typecheck": 5.44,
+        "lint": 0.1,
+        "acceptance": 29.6,
+        "script:seed-accounts": 20.65,
+        "script:inventory-concurrency": 17.17,
+        "script:cross-tenant-isolation": 5.18,
+        "script:payment-callback": 5.51,
+        "script:ledger-property": 45.11,
+        "script:refund-consistency": 22.58,
+        "script:config-behavior": 9.12,
+        "script:closed-loop": 11.15,
+        "vitestReported": 38.38
+      },
+      "cacheEvents": [
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully"
+      ]
+    },
+    {
+      "runId": 51704874482,
+      "branch": "exp/ci-parallel",
+      "headSha": "de0dfa8f487c51b6a741ae7e0c482cc74b08c434",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "createdAt": "2026-12-25T01:51:56Z",
+      "updatedAt": "2026-12-25T01:52:59Z",
+      "wallSec": 63,
+      "timingRunDurationSec": 63,
+      "firstJobStart": "2026-12-25T01:52:02Z",
+      "maxJobSeconds": 54,
+      "jobs": [
+        {
+          "name": "test",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:52:04Z",
+          "completedAt": "2026-12-25T01:52:58Z",
+          "seconds": 54,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run test",
+              "seconds": 43,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:52:02Z",
+          "completedAt": "2026-12-25T01:52:16Z",
+          "seconds": 14,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run verify:openapi",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "Run bun run typecheck",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "Run bun run lint",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "Run bun run build:web",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (refund-consistency closed-loop)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:52:17Z",
+          "completedAt": "2026-12-25T01:52:52Z",
+          "seconds": 35,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance refund-consistency closed-loop",
+              "seconds": 25,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (seed-accounts config-behavior)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:52:14Z",
+          "completedAt": "2026-12-25T01:52:52Z",
+          "seconds": 38,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 2,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 4,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance seed-accounts config-behavior",
+              "seconds": 24,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (ledger-property)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:52:02Z",
+          "completedAt": "2026-12-25T01:52:49Z",
+          "seconds": 47,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance ledger-property",
+              "seconds": 39,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "acceptance (inventory-concurrency cross-tenant-isolation payment-callback)",
+          "conclusion": "success",
+          "startedAt": "2026-12-25T01:52:04Z",
+          "completedAt": "2026-12-25T01:52:33Z",
+          "seconds": 29,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run oven-sh/setup-bun@v2",
+              "seconds": 1,
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run bun install --frozen-lockfile",
+              "seconds": 3,
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run bun run acceptance inventory-concurrency cross-tenant-isolation payment-callback",
+              "seconds": 21,
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "Post Run oven-sh/setup-bun@v2",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "Post Run actions/checkout@v4",
+              "seconds": 0,
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "seconds": 0,
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "phases": {
+        "typecheck": 3.65,
+        "lint": 0.08,
+        "test": 12.95,
+        "acceptance": 6.34,
+        "script:seed-accounts": 15.49,
+        "script:inventory-concurrency": 11.86,
+        "script:cross-tenant-isolation": 3.67,
+        "script:payment-callback": 4.93,
+        "script:ledger-property": 38.7,
+        "script:refund-consistency": 17.48,
+        "script:config-behavior": 7.74,
+        "script:closed-loop": 8.19,
+        "vitestReported": 43.2
+      },
+      "cacheEvents": [
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully",
+        "Cache Size: ~48 MB (49962222 B)",
+        "Cache restored successfully"
+      ]
+    }
+  ]
+}

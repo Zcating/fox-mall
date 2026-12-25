@@ -1,0 +1,11 @@
+﻿{
+    "startedAt":  "2026-12-25T10:07:54.9193858+08:00",
+    "finishedAt":  "2026-12-25T10:10:37.4129300+08:00",
+    "verifyOpenapiExit":  0,
+    "verifyOpenapiSec":  1.74,
+    "ciExit":  0,
+    "ciSec":  160.76,
+    "loadBefore":  47,
+    "loadAfterVerify":  57,
+    "loadAfter":  65
+}

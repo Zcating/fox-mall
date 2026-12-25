@@ -1,0 +1,2 @@
+verify Run bun run verify:openapi 2026-12-25T02:08:44.6905385Z error: script "verify:openapi" exited with code 1
+verify Run bun run verify:openapi 2026-12-25T02:08:44.6926098Z ##[error]Process completed with exit code 1.

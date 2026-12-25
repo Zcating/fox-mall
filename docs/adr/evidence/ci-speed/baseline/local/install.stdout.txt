@@ -1,0 +1,3 @@
+bun install v1.4.5 (a7733435c)
+
+Checked 325 installs across 404 packages (no changes) [338.00ms]

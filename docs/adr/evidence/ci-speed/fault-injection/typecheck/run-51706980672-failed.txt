@@ -1,0 +1,15 @@
+verify	Run bun run typecheck	﻿2026-12-25T02:08:49.0739419Z ##[group]Run bun run typecheck
+verify	Run bun run typecheck	2026-12-25T02:08:49.0739815Z ^[[36;1mbun run typecheck^[[0m
+verify	Run bun run typecheck	2026-12-25T02:08:49.0761615Z shell: /usr/bin/bash -e {0}
+verify	Run bun run typecheck	2026-12-25T02:08:49.0761987Z ##[endgroup]
+verify	Run bun run typecheck	2026-12-25T02:08:49.1934402Z $ bun run --filter './packages/*' typecheck && bun run typecheck:e2e
+verify	Run bun run typecheck	2026-12-25T02:08:50.8389874Z effect-ts typecheck: src/domain/ledger.ts(90,9): error TS2322: Type 'number' is not assignable to type 'string'.
+verify	Run bun run typecheck	2026-12-25T02:08:50.8429777Z effect-ts typecheck: src/domain/ledger.ts(94,7): error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.
+verify	Run bun run typecheck	2026-12-25T02:08:50.8443826Z effect-ts typecheck: src/domain/ledger.ts(95,73): error TS2322: Type 'string' is not assignable to type 'number'.
+verify	Run bun run typecheck	2026-12-25T02:08:50.8445148Z effect-ts typecheck: src/domain/ledger.ts(100,29): error TS2322: Type 'string' is not assignable to type 'number'.
+verify	Run bun run typecheck	2026-12-25T02:08:50.8592238Z effect-ts typecheck: Exited with code 2
+verify	Run bun run typecheck	2026-12-25T02:08:51.9691948Z @fox-mall/web-core typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T02:08:53.2021550Z @fox-mall/web-operator typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T02:08:53.2331446Z @fox-mall/web-storefront typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T02:08:53.2363904Z @fox-mall/web-tenant typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T02:08:53.2390462Z ##[error]Process completed with exit code 2.

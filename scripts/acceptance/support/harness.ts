@@ -146,7 +146,7 @@ const startDockerPostgres = async (): Promise<{
     "-e",
     "POSTGRES_DB=fox_mall",
     "--health-cmd",
-    "pg_isready -U postgres",
+    "pg_isready -U postgres -h 127.0.0.1 -p 5432",
     "--health-interval",
     "1s",
     "--health-timeout",

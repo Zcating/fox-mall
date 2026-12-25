@@ -1,0 +1,507 @@
+test	Run bun run test	﻿2026-12-25T02:09:07.7988713Z ##[group]Run bun run test
+test	Run bun run test	2026-12-25T02:09:07.7988907Z ^[[36;1mbun run test^[[0m
+test	Run bun run test	2026-12-25T02:09:07.8017439Z shell: /usr/bin/bash -e {0}
+test	Run bun run test	2026-12-25T02:09:07.8017593Z ##[endgroup]
+test	Run bun run test	2026-12-25T02:09:07.8395952Z $ bun run --filter './packages/*' test
+test	Run bun run test	2026-12-25T02:09:07.8446027Z @fox-mall/web-core test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T02:09:07.8463175Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:07.8467851Z @fox-mall/web-core test: ::group::src/auth/session.test.ts:
+test	Run bun run test	2026-12-25T02:09:07.8513751Z @fox-mall/web-core test: (pass) sessionFromLogin accepts a complete login response [0.17ms]
+test	Run bun run test	2026-12-25T02:09:07.8514457Z @fox-mall/web-core test: (pass) sessionFromLogin rejects non-finite expiry values [0.01ms]
+test	Run bun run test	2026-12-25T02:09:07.8515052Z @fox-mall/web-core test: (pass) parseSession rejects malformed payloads [0.08ms]
+test	Run bun run test	2026-12-25T02:09:07.8516046Z @fox-mall/web-core test: (pass) session store round-trips, enforces expiry and clears invalid data [0.26ms]
+test	Run bun run test	2026-12-25T02:09:07.8516638Z @fox-mall/web-core test: (pass) store clear removes the stored session [0.06ms]
+test	Run bun run test	2026-12-25T02:09:07.8517209Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:07.8517576Z @fox-mall/web-core test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:07.8518565Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:07.8518839Z @fox-mall/web-core test: ::group::src/lib/format.test.ts:
+test	Run bun run test	2026-12-25T02:09:07.8523653Z @fox-mall/web-core test: (pass) formatCents renders integer minor units [0.23ms]
+test	Run bun run test	2026-12-25T02:09:07.8524302Z @fox-mall/web-core test: (pass) bytesToCents parses yuan input strictly [0.10ms]
+test	Run bun run test	2026-12-25T02:09:07.8524857Z @fox-mall/web-core test: (pass) formatBps renders basis points as percent [0.02ms]
+test	Run bun run test	2026-12-25T02:09:07.8525286Z @fox-mall/web-core test: (pass) date formatters use UTC [0.06ms]
+test	Run bun run test	2026-12-25T02:09:07.8525724Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:07.8525952Z @fox-mall/web-core test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:07.8526229Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:07.8526446Z @fox-mall/web-core test:  9 pass
+test	Run bun run test	2026-12-25T02:09:07.8526727Z @fox-mall/web-core test:  0 fail
+test	Run bun run test	2026-12-25T02:09:07.8527009Z @fox-mall/web-core test:  32 expect() calls
+test	Run bun run test	2026-12-25T02:09:07.8527353Z @fox-mall/web-core test: Ran 9 tests across 2 files. [8.00ms]
+test	Run bun run test	2026-12-25T02:09:07.8549639Z @fox-mall/web-core test: Exited with code 0
+test	Run bun run test	2026-12-25T02:09:07.8577809Z @fox-mall/web-operator test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T02:09:07.8623621Z @fox-mall/web-tenant test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T02:09:07.8624261Z @fox-mall/web-storefront test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T02:09:07.8624672Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T02:09:07.8624968Z @fox-mall/web-tenant test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T02:09:07.8625739Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T02:09:07.8626022Z @fox-mall/web-operator test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T02:09:07.8626324Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T02:09:07.8626607Z @fox-mall/web-storefront test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T02:09:07.8627069Z @fox-mall/web-operator test: (pass) operator status labels cover every backend state [0.09ms]
+test	Run bun run test	2026-12-25T02:09:07.8627626Z @fox-mall/web-operator test: (pass) operator content labels cover link types and active states [0.04ms]
+test	Run bun run test	2026-12-25T02:09:07.8627993Z @fox-mall/web-tenant test: (pass) tenant status labels cover every backend state [0.06ms]
+test	Run bun run test	2026-12-25T02:09:07.8628331Z @fox-mall/web-operator test: (pass) operator finance labels cover settlement and withdrawal states [0.05ms]
+test	Run bun run test	2026-12-25T02:09:07.8628600Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T02:09:07.8628756Z @fox-mall/web-operator test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:07.8629012Z @fox-mall/web-tenant test: (pass) refund request status labels and tones [0.03ms]
+test	Run bun run test	2026-12-25T02:09:07.8629455Z @fox-mall/web-tenant test: (pass) settlement status labels and tones [0.02ms]
+test	Run bun run test	2026-12-25T02:09:07.8629785Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T02:09:07.8630013Z @fox-mall/web-operator test:  3 pass
+test	Run bun run test	2026-12-25T02:09:07.8630249Z @fox-mall/web-operator test:  0 fail
+test	Run bun run test	2026-12-25T02:09:07.8630415Z @fox-mall/web-operator test:  32 expect() calls
+test	Run bun run test	2026-12-25T02:09:07.8630789Z @fox-mall/web-operator test: Ran 3 tests across 1 file. [4.00ms]
+test	Run bun run test	2026-12-25T02:09:07.8631034Z @fox-mall/web-tenant test: (pass) withdrawal status labels and tones [0.02ms]
+test	Run bun run test	2026-12-25T02:09:07.8631242Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T02:09:07.8631392Z @fox-mall/web-tenant test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:07.8631552Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T02:09:07.8631699Z @fox-mall/web-tenant test:  4 pass
+test	Run bun run test	2026-12-25T02:09:07.8631847Z @fox-mall/web-tenant test:  0 fail
+test	Run bun run test	2026-12-25T02:09:07.8632004Z @fox-mall/web-tenant test:  29 expect() calls
+test	Run bun run test	2026-12-25T02:09:07.8632207Z @fox-mall/web-tenant test: Ran 4 tests across 1 file. [4.00ms]
+test	Run bun run test	2026-12-25T02:09:07.8632504Z @fox-mall/web-storefront test: (pass) storefront order labels cover every backend state [0.05ms]
+test	Run bun run test	2026-12-25T02:09:07.8632885Z @fox-mall/web-storefront test: (pass) storefront order capabilities follow the closed-loop state machine [0.07ms]
+test	Run bun run test	2026-12-25T02:09:07.8633268Z @fox-mall/web-storefront test: (pass) coupon ineligibility reasons map to friendly Chinese copy [0.16ms]
+test	Run bun run test	2026-12-25T02:09:07.8633598Z @fox-mall/web-storefront test: (pass) banner links resolve to storefront routes [0.10ms]
+test	Run bun run test	2026-12-25T02:09:07.8633904Z @fox-mall/web-storefront test: (pass) address formatting joins region and recipient [0.02ms]
+test	Run bun run test	2026-12-25T02:09:07.8634246Z @fox-mall/web-storefront test: (pass) product list search parsing drops empty and invalid values [0.15ms]
+test	Run bun run test	2026-12-25T02:09:07.8634662Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T02:09:07.8634833Z @fox-mall/web-storefront test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:07.8634996Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T02:09:07.8635149Z @fox-mall/web-storefront test:  6 pass
+test	Run bun run test	2026-12-25T02:09:07.8635335Z @fox-mall/web-storefront test:  0 fail
+test	Run bun run test	2026-12-25T02:09:07.8636019Z @fox-mall/web-storefront test:  37 expect() calls
+test	Run bun run test	2026-12-25T02:09:07.8636284Z @fox-mall/web-storefront test: Ran 6 tests across 1 file. [5.00ms]
+test	Run bun run test	2026-12-25T02:09:07.8656050Z @fox-mall/web-tenant test: Exited with code 0
+test	Run bun run test	2026-12-25T02:09:07.8656396Z @fox-mall/web-storefront test: Exited with code 0
+test	Run bun run test	2026-12-25T02:09:07.8656702Z @fox-mall/web-operator test: Exited with code 0
+test	Run bun run test	2026-12-25T02:09:08.2449878Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:08.2451497Z effect-ts test: ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/fox-mall/fox-mall/packages/effect-ts^[[39m
+test	Run bun run test	2026-12-25T02:09:08.2451978Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:12.8048505Z effect-ts test:  ^[[31m❯^[[39m test/orders.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m | ^[[22m^[[31m5 failed^[[39m^[[2m)^[[22m^[[33m 3718^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:12.8050168Z effect-ts test:    ^[[31m❯^[[39m orders, payments, outbox, refunds ^[[2m(8)^[[22m
+test	Run bun run test	2026-12-25T02:09:12.8051137Z effect-ts test: ^[[31m     ^[[31m×^[[31m happy path: cart -> checkout -> pay -> capture -> outbox shipment -> deliver^[[39m^[[32m 146^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:12.8052181Z effect-ts test:      ^[[32m✓^[[39m duplicate callbacks are deduplicated without extra ledger or outbox writes^[[32m 146^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:12.8053251Z effect-ts test: ^[[31m     ^[[31m×^[[31m out-of-order callbacks buffer and cascade, stale and invalid callbacks are rejected^[[39m^[[32m 41^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:12.8054332Z effect-ts test: ^[[31m     ^[[31m×^[[31m full refund after delivery reverses commission and receivable and restocks inventory^[[39m^[[32m 96^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:12.8055476Z effect-ts test: ^[[31m     ^[[31m×^[[31m partial refunds reverse commission proportionally and restore previous status until fully refunded^[[39m^[[32m 70^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:12.8056699Z effect-ts test:      ^[[32m✓^[[39m timeout refund is rejected before the deadline and succeeds after it^[[32m 79^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:12.8057640Z effect-ts test: ^[[31m     ^[[31m×^[[31m config overrides change commission and disable partial refunds^[[39m^[[32m 38^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:12.8058576Z effect-ts test:      ^[[32m✓^[[39m cancel order releases inventory and checkout rejects an empty cart^[[32m 24^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0447676Z effect-ts test:  ^[[31m❯^[[39m test/closedLoopStorefront.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m | ^[[22m^[[31m2 failed^[[39m^[[2m)^[[22m^[[33m 3741^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0448415Z effect-ts test:    ^[[31m❯^[[39m closed loop storefront ^[[2m(8)^[[22m
+test	Run bun run test	2026-12-25T02:09:13.0449079Z effect-ts test:      ^[[32m✓^[[39m cart groups cross-merchant items with per-merchant coupon previews and rejects invalid items^[[32m 140^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0449927Z effect-ts test:      ^[[32m✓^[[39m checkout splits orders per merchant, applies coupons and replays idempotently^[[32m 149^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0450676Z effect-ts test: ^[[31m     ^[[31m×^[[31m payment capture, outbox shipment, delivery and receipt confirmation follow the order state machine^[[39m^[[32m 96^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0451249Z effect-ts test:      ^[[32m✓^[[39m customers can cancel unpaid orders and cancellation is rejected after payment or shipment^[[32m 101^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0451796Z effect-ts test:      ^[[32m✓^[[39m completed orders accept one review per item and expose it on order and product views^[[32m 161^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0452570Z effect-ts test:      ^[[32m✓^[[39m refund requests validate amounts, replay idempotently and cap cumulative pending requests^[[32m 131^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0453440Z effect-ts test: ^[[31m     ^[[31m×^[[31m merchant refund decisions approve through the refund service and reject with notes^[[39m^[[32m 173^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:13.0454261Z effect-ts test:      ^[[32m✓^[[39m storefront and merchant endpoints enforce role and tenant boundaries^[[32m 31^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:17.2078263Z effect-ts test:  ^[[32m✓^[[39m test/storefrontRead.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 3348^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:17.2096465Z effect-ts test:    ^[[32m✓^[[39m storefront read and customer profile ^[[2m(2)^[[22m
+test	Run bun run test	2026-12-25T02:09:17.2237508Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m public storefront reads enforce visibility, filtering, sorting and pagination^[[33m 381^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:19.3347048Z effect-ts test:  ^[[32m✓^[[39m test/onboarding.test.ts ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[33m 5817^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:21.1014382Z effect-ts test:  ^[[32m✓^[[39m test/identity.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 3074^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:25.0727143Z effect-ts test:  ^[[32m✓^[[39m test/catalog.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4650^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2633682Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopFinance.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 18988^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2635920Z effect-ts test:    ^[[32m✓^[[39m closed-loop finance ^[[2m(9)^[[22m
+test	Run bun run test	2026-12-25T02:09:28.2647641Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m issues pending settlement statements for matched runs and skips non-positive net^[[33m 3369^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2648696Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m confirms settlements for platform admins only and posts the settlement ledger once^[[33m 1745^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2649650Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m reports merchant balance fields with role-scoped visibility^[[33m 2300^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2650515Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m validates and deduplicates merchant withdrawal requests^[[33m 1778^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2651409Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m approves and rejects withdrawals with ledger postings and audit records^[[33m 1966^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2652416Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps refunds outside merchant balance and defers settlements while receivable is negative^[[33m 2054^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2653403Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps ledger invariants across settlement, withdrawal and refund flows^[[33m 2168^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2654392Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces content admin RBAC, validation and audit logging^[[33m 1683^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.2662395Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m manages merchant shop profiles lazily with tenant isolation and role checks^[[33m 1921^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.5317330Z effect-ts test:  ^[[32m✓^[[39m test/schema-rls.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 2679^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:28.5325804Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m schema guard: tenant tables have tenant_id, tenant index, forced RLS and policy^[[33m 2677^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:31.3465264Z effect-ts test:  ^[[32m✓^[[39m test/reconciliation.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 9201^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:31.3466786Z effect-ts test:    ^[[32m✓^[[39m reconciliation service ^[[2m(4)^[[22m
+test	Run bun run test	2026-12-25T02:09:31.3467570Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m matches channel, ledger, and orders for a clean day and is idempotent^[[33m 2477^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:31.3468237Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m records exceptions with kinds for mismatched days^[[33m 1540^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:31.3468881Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces tenant isolation and role permissions on run reads^[[33m 1958^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:31.3469694Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m exports tenant bundles scoped to the tenant with validated ranges^[[33m 1549^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:31.3470338Z effect-ts test:    ^[[32m✓^[[39m outbox administration ^[[2m(1)^[[22m
+test	Run bun run test	2026-12-25T02:09:31.3471075Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m dead letters failing events, redrives from platform admin, and scopes tenant lists^[[33m 1674^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:31.5281074Z effect-ts test:  ^[[32m✓^[[39m test/health.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 2188^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:31.5282281Z effect-ts test:    ^[[32m✓^[[39m http routes via web handler ^[[2m(1)^[[22m
+test	Run bun run test	2026-12-25T02:09:31.5283170Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m serves /health/live and /openapi.json^[[33m 2111^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:33.6248123Z effect-ts test:  ^[[32m✓^[[39m test/migrations.pglite.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 1733^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:33.6248682Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m pglite: migrations apply on an empty database and are idempotent^[[33m 1732^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9287652Z effect-ts test:  ^[[32m✓^[[39m test/migrations.postgres.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 10581^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9288587Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m postgres: migrations apply on an empty database and are idempotent^[[33m 10577^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9320813Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9321337Z effect-ts test: ^[[31m⎯⎯⎯⎯⎯⎯⎯^[[39m^[[1m^[[41m Failed Tests 7 ^[[49m^[[22m^[[31m⎯⎯⎯⎯⎯⎯⎯^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9321686Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9324118Z effect-ts test: ^[[41m^[[1m FAIL ^[[22m^[[49m test/closedLoopStorefront.test.ts^[[2m > ^[[22mclosed loop storefront^[[2m > ^[[22mpayment capture, outbox shipment, delivery and receipt confirmation follow the order state machine
+test	Run bun run test	2026-12-25T02:09:39.9330038Z effect-ts test: ^[[31m^[[1mAssertionError^[[22m: expected 5000 to equal 500^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9330445Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9330719Z effect-ts test: ^[[32m- Expected^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9331000Z effect-ts test: ^[[31m+ Received^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9331237Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9331475Z effect-ts test: ^[[32m- 500^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9331744Z effect-ts test: ^[[31m+ 5000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9331970Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9333248Z effect-ts test: ^[[36m ^[[2m❯^[[22m test/closedLoopStorefront.test.ts:^[[2m1067:14^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9500801Z effect-ts test:     ^[[90m1065|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(paidView^[[33m.^[[39morder^[[33m.^[[39mstatus^[[33m,^[[39m ^[[32m"paid"^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9510046Z effect-ts test:     ^[[90m1066|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(paidView^[[33m.^[[39morder^[[33m.^[[39mpaidCents^[[33m,^[[39m ^[[34m10000^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9511462Z effect-ts test:     ^[[90m1067|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(paidView^[[33m.^[[39morder^[[33m.^[[39mcommissionCents^[[33m,^[[39m ^[[34m500^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9512252Z effect-ts test:     ^[[90m   |^[[39m              ^[[31m^^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9513075Z effect-ts test:     ^[[90m1068|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(paidView^[[33m.^[[39morder^[[33m.^[[39mpaidAtMs^[[33m,^[[39m ^[[34m4_000_000^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9514024Z effect-ts test:     ^[[90m1069|^[[39m       assert.strictEqual(paidView.order.shippingAddress?.detail, "Stre…
+test	Run bun run test	2026-12-25T02:09:39.9515079Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1617:28^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9516385Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:^[[2m609:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9517532Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m765:43^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9518765Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m689:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9519797Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m672:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9520877Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m670:29^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9521908Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1311:17^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9522574Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9523258Z effect-ts test: ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9523681Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9524580Z effect-ts test: ^[[41m^[[1m FAIL ^[[22m^[[49m test/closedLoopStorefront.test.ts^[[2m > ^[[22mclosed loop storefront^[[2m > ^[[22mmerchant refund decisions approve through the refund service and reject with notes
+test	Run bun run test	2026-12-25T02:09:39.9525666Z effect-ts test: ^[[31m^[[1mAssertionError^[[22m: expected 5000 to equal 500^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9526039Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9526294Z effect-ts test: ^[[32m- Expected^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9526592Z effect-ts test: ^[[31m+ Received^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9526837Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9527334Z effect-ts test: ^[[32m- 500^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9527617Z effect-ts test: ^[[31m+ 5000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9527852Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9528271Z effect-ts test: ^[[36m ^[[2m❯^[[22m test/closedLoopStorefront.test.ts:^[[2m1810:14^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9529086Z effect-ts test:     ^[[90m1808|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(viewA^[[33m.^[[39morder^[[33m.^[[39mstatus^[[33m,^[[39m ^[[32m"refunded"^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9530047Z effect-ts test:     ^[[90m1809|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(viewA^[[33m.^[[39morder^[[33m.^[[39mrefundedCents^[[33m,^[[39m ^[[34m10000^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9531034Z effect-ts test:     ^[[90m1810|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(viewA^[[33m.^[[39morder^[[33m.^[[39mrefundedCommissionCents^[[33m,^[[39m ^[[34m500^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9531717Z effect-ts test:     ^[[90m   |^[[39m              ^[[31m^^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9532462Z effect-ts test:     ^[[90m1811|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(viewA^[[33m.^[[39morder^[[33m.^[[39mrefundedReceivableCents^[[33m,^[[39m ^[[34m9500^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9533346Z effect-ts test:     ^[[90m1812|^[[39m       assert^[[33m.^[[39m^[[34misNull^[[39m(viewA^[[33m.^[[39morder^[[33m.^[[39mpreRefundStatus)
+test	Run bun run test	2026-12-25T02:09:39.9534302Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1617:28^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9535670Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:^[[2m609:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9536692Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m765:43^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9537684Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m689:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9538635Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m672:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9539580Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m670:29^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9540518Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1311:17^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9541049Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9541384Z effect-ts test: ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9541702Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9542475Z effect-ts test: ^[[41m^[[1m FAIL ^[[22m^[[49m test/orders.test.ts^[[2m > ^[[22morders, payments, outbox, refunds^[[2m > ^[[22mhappy path: cart -> checkout -> pay -> capture -> outbox shipment -> deliver
+test	Run bun run test	2026-12-25T02:09:39.9543364Z effect-ts test: ^[[31m^[[1mAssertionError^[[22m: expected 10000 to equal 1000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9543747Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9543993Z effect-ts test: ^[[32m- Expected^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9544291Z effect-ts test: ^[[31m+ Received^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9544543Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9544777Z effect-ts test: ^[[32m- 1000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9545056Z effect-ts test: ^[[31m+ 10000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9545296Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9548322Z effect-ts test: ^[[36m ^[[2m❯^[[22m test/orders.test.ts:^[[2m468:14^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9583284Z effect-ts test:     ^[[90m466|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(view^[[33m.^[[39morder^[[33m.^[[39mstatus^[[33m,^[[39m ^[[32m"paid"^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9584194Z effect-ts test:     ^[[90m467|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(view^[[33m.^[[39morder^[[33m.^[[39mpaidCents^[[33m,^[[39m ^[[34m20000^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9585092Z effect-ts test:     ^[[90m468|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(view^[[33m.^[[39morder^[[33m.^[[39mcommissionCents^[[33m,^[[39m ^[[34m1000^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9586104Z effect-ts test:     ^[[90m   |^[[39m              ^[[31m^^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9586675Z effect-ts test:     ^[[90m469|^[[39m       assert^[[33m.^[[39m^[[34misNotNull^[[39m(view^[[33m.^[[39morder^[[33m.^[[39mpaidAtMs)
+test	Run bun run test	2026-12-25T02:09:39.9587458Z effect-ts test:     ^[[90m470|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(view^[[33m.^[[39mitems^[[33m.^[[39mlength^[[33m,^[[39m ^[[34m1^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9588448Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1617:28^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9590285Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:^[[2m609:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9591333Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m765:43^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9592300Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m689:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9593233Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m672:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9594155Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m670:29^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9595396Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1311:17^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9596060Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9596395Z effect-ts test: ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9596711Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9597488Z effect-ts test: ^[[41m^[[1m FAIL ^[[22m^[[49m test/orders.test.ts^[[2m > ^[[22morders, payments, outbox, refunds^[[2m > ^[[22mout-of-order callbacks buffer and cascade, stale and invalid callbacks are rejected
+test	Run bun run test	2026-12-25T02:09:39.9598389Z effect-ts test: ^[[31m^[[1mAssertionError^[[22m: expected 5000 to equal 500^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9598748Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9598984Z effect-ts test: ^[[32m- Expected^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9599273Z effect-ts test: ^[[31m+ Received^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9599516Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9599737Z effect-ts test: ^[[32m- 500^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9600030Z effect-ts test: ^[[31m+ 5000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9600256Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9600588Z effect-ts test: ^[[36m ^[[2m❯^[[22m test/orders.test.ts:^[[2m690:14^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9601400Z effect-ts test:     ^[[90m688|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(viewAfterCascade^[[33m.^[[39morder^[[33m.^[[39mstatus^[[33m,^[[39m ^[[32m"paid"^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9602384Z effect-ts test:     ^[[90m689|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(viewAfterCascade^[[33m.^[[39morder^[[33m.^[[39mpaidCents^[[33m,^[[39m ^[[34m10000^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9603387Z effect-ts test:     ^[[90m690|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(viewAfterCascade^[[33m.^[[39morder^[[33m.^[[39mcommissionCents^[[33m,^[[39m ^[[34m500^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9604056Z effect-ts test:     ^[[90m   |^[[39m              ^[[31m^^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9604395Z effect-ts test:     ^[[90m691|^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9605001Z effect-ts test:     ^[[90m692|^[[39m       ^[[35mconst^[[39m ledgerAfterCascade ^[[33m=^[[39m ^[[35myield^[[39m^[[33m*^[[39m ^[[34mledgerForTenant^[[39m(tenantId)
+test	Run bun run test	2026-12-25T02:09:39.9606346Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1617:28^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9607397Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:^[[2m609:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9608388Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m765:43^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9609684Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m689:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9610545Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m672:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9611411Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m670:29^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9612300Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1311:17^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9612780Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9613121Z effect-ts test: ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9613413Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9614188Z effect-ts test: ^[[41m^[[1m FAIL ^[[22m^[[49m test/orders.test.ts^[[2m > ^[[22morders, payments, outbox, refunds^[[2m > ^[[22mfull refund after delivery reverses commission and receivable and restocks inventory
+test	Run bun run test	2026-12-25T02:09:39.9615067Z effect-ts test: ^[[31m^[[1mAssertionError^[[22m: expected 5000 to equal 500^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9615416Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9615812Z effect-ts test: ^[[32m- Expected^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9616100Z effect-ts test: ^[[31m+ Received^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9616599Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9616840Z effect-ts test: ^[[32m- 500^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9617102Z effect-ts test: ^[[31m+ 5000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9617322Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9617661Z effect-ts test: ^[[36m ^[[2m❯^[[22m test/orders.test.ts:^[[2m813:14^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9618371Z effect-ts test:     ^[[90m811|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(result^[[33m.^[[39mrefund^[[33m.^[[39mreason^[[33m,^[[39m ^[[32m"full"^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9619153Z effect-ts test:     ^[[90m812|^[[39m       assert.strictEqual(result.refund.providerRefundId, `mockref_${re…
+test	Run bun run test	2026-12-25T02:09:39.9619989Z effect-ts test:     ^[[90m813|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(result^[[33m.^[[39mrefund^[[33m.^[[39mcommissionReversalCents^[[33m,^[[39m ^[[34m500^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9620666Z effect-ts test:     ^[[90m   |^[[39m              ^[[31m^^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9621377Z effect-ts test:     ^[[90m814|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(result^[[33m.^[[39mrefund^[[33m.^[[39mreceivableReversalCents^[[33m,^[[39m ^[[34m9500^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9622321Z effect-ts test:     ^[[90m815|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(result^[[33m.^[[39morder^[[33m.^[[39mstatus^[[33m,^[[39m ^[[32m"refunded"^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9623313Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1617:28^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9624329Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:^[[2m609:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9625327Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m765:43^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9626480Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m689:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9627386Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m672:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9628303Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m670:29^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9629218Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1311:17^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9629725Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9630064Z effect-ts test: ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9630828Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9631667Z effect-ts test: ^[[41m^[[1m FAIL ^[[22m^[[49m test/orders.test.ts^[[2m > ^[[22morders, payments, outbox, refunds^[[2m > ^[[22mpartial refunds reverse commission proportionally and restore previous status until fully refunded
+test	Run bun run test	2026-12-25T02:09:39.9632596Z effect-ts test: ^[[31m^[[1mAssertionError^[[22m: expected 166 to equal 16^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9632954Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9633201Z effect-ts test: ^[[32m- Expected^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9633497Z effect-ts test: ^[[31m+ Received^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9633732Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9633964Z effect-ts test: ^[[32m- 16^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9634223Z effect-ts test: ^[[31m+ 166^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9634446Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9634806Z effect-ts test: ^[[36m ^[[2m❯^[[22m test/orders.test.ts:^[[2m895:14^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9635740Z effect-ts test:     ^[[90m893|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(setup^[[33m.^[[39morder^[[33m.^[[39mpayableCents^[[33m,^[[39m ^[[34m333^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9636633Z effect-ts test:     ^[[90m894|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(setup^[[33m.^[[39morder^[[33m.^[[39mpaidCents^[[33m,^[[39m ^[[34m333^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9637499Z effect-ts test:     ^[[90m895|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(setup^[[33m.^[[39morder^[[33m.^[[39mcommissionCents^[[33m,^[[39m ^[[34m16^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9638331Z effect-ts test:     ^[[90m   |^[[39m              ^[[31m^^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9638987Z effect-ts test:     ^[[90m896|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(setup^[[33m.^[[39morder^[[33m.^[[39mstatus^[[33m,^[[39m ^[[32m"paid"^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9639552Z effect-ts test:     ^[[90m897|^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9640245Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1617:28^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9641281Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.succeedWith ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m826:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9642388Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1618:38^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9643406Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:^[[2m609:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9644411Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m765:43^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9645400Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m689:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9646465Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m672:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9646988Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9647327Z effect-ts test: ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9647643Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9648356Z effect-ts test: ^[[41m^[[1m FAIL ^[[22m^[[49m test/orders.test.ts^[[2m > ^[[22morders, payments, outbox, refunds^[[2m > ^[[22mconfig overrides change commission and disable partial refunds
+test	Run bun run test	2026-12-25T02:09:39.9649211Z effect-ts test: ^[[31m^[[1mAssertionError^[[22m: expected 10000 to equal 1000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9649587Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9649830Z effect-ts test: ^[[32m- Expected^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9650127Z effect-ts test: ^[[31m+ Received^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9650380Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9650616Z effect-ts test: ^[[32m- 1000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9650897Z effect-ts test: ^[[31m+ 10000^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9651133Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9651478Z effect-ts test: ^[[36m ^[[2m❯^[[22m test/orders.test.ts:^[[2m1044:14^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9652094Z effect-ts test:     ^[[90m1042|^[[39m       const setup = yield* setupPaidOrder(tenantId, "cust-ref-config",…
+test	Run bun run test	2026-12-25T02:09:39.9653108Z effect-ts test:     ^[[90m1043|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(setup^[[33m.^[[39morder^[[33m.^[[39mpaidCents^[[33m,^[[39m ^[[34m10000^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9654052Z effect-ts test:     ^[[90m1044|^[[39m       assert^[[33m.^[[39m^[[34mstrictEqual^[[39m(setup^[[33m.^[[39morder^[[33m.^[[39mcommissionCents^[[33m,^[[39m ^[[34m1000^[[39m)
+test	Run bun run test	2026-12-25T02:09:39.9654713Z effect-ts test:     ^[[90m   |^[[39m              ^[[31m^^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9655053Z effect-ts test:     ^[[90m1045|^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9664558Z effect-ts test:     ^[[90m1046|^[[39m       ^[[35mconst^[[39m rejected ^[[33m=^[[39m ^[[35myield^[[39m^[[33m*^[[39m refunds
+test	Run bun run test	2026-12-25T02:09:39.9665491Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1617:28^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9666604Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.succeedWith ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m826:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9667546Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m1618:38^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9668487Z effect-ts test: ^[[90m ^[[2m❯^[[22m ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:^[[2m609:30^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9669855Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m765:43^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9670803Z effect-ts test: ^[[90m ^[[2m❯^[[22m FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m689:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9671693Z effect-ts test: ^[[90m ^[[2m❯^[[22m ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:^[[2m672:23^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9672207Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9672543Z effect-ts test: ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9672844Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9673052Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9673512Z effect-ts test: ^[[2m Test Files ^[[22m ^[[1m^[[31m2 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m10 passed^[[39m^[[22m^[[90m (12)^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9674194Z effect-ts test: ^[[2m      Tests ^[[22m ^[[1m^[[31m7 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m65 passed^[[39m^[[22m^[[90m (72)^[[39m
+test	Run bun run test	2026-12-25T02:09:39.9674688Z effect-ts test: ^[[2m   Start at ^[[22m 02:09:08
+test	Run bun run test	2026-12-25T02:09:39.9675131Z effect-ts test: ^[[2m   Duration ^[[22m 31.68s^[[2m (tests 89%, import 10%, transform 2%)^[[22m
+test	Run bun run test	2026-12-25T02:09:39.9675497Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9675840Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9680234Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/closedLoopStorefront.test.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > payment capture%2C outbox shipment%2C delivery and receipt confirmation follow the order state machine,line=1067,column=14::AssertionError: expected 5000 to equal 500%0A%0A- Expected%0A+ Received%0A%0A- 500%0A+ 5000%0A%0A ❯ test/closedLoopStorefront.test.ts:1067:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A
+test	Run bun run test	2026-12-25T02:09:39.9684405Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9689125Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/closedLoopStorefront.test.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > merchant refund decisions approve through the refund service and reject with notes,line=1810,column=14::AssertionError: expected 5000 to equal 500%0A%0A- Expected%0A+ Received%0A%0A- 500%0A+ 5000%0A%0A ❯ test/closedLoopStorefront.test.ts:1810:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A
+test	Run bun run test	2026-12-25T02:09:39.9694020Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9699250Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > happy path%3A cart -> checkout -> pay -> capture -> outbox shipment -> deliver,line=468,column=14::AssertionError: expected 10000 to equal 1000%0A%0A- Expected%0A+ Received%0A%0A- 1000%0A+ 10000%0A%0A ❯ test/orders.test.ts:468:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A
+test	Run bun run test	2026-12-25T02:09:39.9702843Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9706983Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > out-of-order callbacks buffer and cascade%2C stale and invalid callbacks are rejected,line=690,column=14::AssertionError: expected 5000 to equal 500%0A%0A- Expected%0A+ Received%0A%0A- 500%0A+ 5000%0A%0A ❯ test/orders.test.ts:690:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A
+test	Run bun run test	2026-12-25T02:09:39.9710647Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9714778Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > full refund after delivery reverses commission and receivable and restocks inventory,line=813,column=14::AssertionError: expected 5000 to equal 500%0A%0A- Expected%0A+ Received%0A%0A- 500%0A+ 5000%0A%0A ❯ test/orders.test.ts:813:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A
+test	Run bun run test	2026-12-25T02:09:39.9718632Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9721978Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > partial refunds reverse commission proportionally and restore previous status until fully refunded,line=895,column=14::AssertionError: expected 166 to equal 16%0A%0A- Expected%0A+ Received%0A%0A- 16%0A+ 166%0A%0A ❯ test/orders.test.ts:895:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ FiberImpl.succeedWith ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:826:30%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1618:38%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A%0A
+test	Run bun run test	2026-12-25T02:09:39.9724353Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:39.9726986Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > config overrides change commission and disable partial refunds,line=1044,column=14::AssertionError: expected 10000 to equal 1000%0A%0A- Expected%0A+ Received%0A%0A- 1000%0A+ 10000%0A%0A ❯ test/orders.test.ts:1044:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ FiberImpl.succeedWith ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:826:30%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1618:38%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A%0A
+test	Run bun run test	2026-12-25T02:09:39.9823752Z effect-ts test: Exited with code 1
+test	Run bun run test	2026-12-25T02:09:39.9833864Z error: script "test" exited with code 1
+test	Run bun run test	2026-12-25T02:09:39.9854024Z ##[error]Process completed with exit code 1.
+acceptance (ledger)	Run bun run acceptance --group ledger	﻿2026-12-25T02:09:36.1952766Z ##[group]Run bun run acceptance --group ledger
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.1953233Z ^[[36;1mbun run acceptance --group ledger^[[0m
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.1981242Z shell: /usr/bin/bash -e {0}
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.1981617Z ##[endgroup]
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.2049309Z $ bun run scripts/acceptance/run-all.ts --group ledger
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.2126418Z === running ledger-property (scripts/acceptance/ledger-property.ts) ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3405856Z Error: ledger property violation at op 1: split commission 3465092 != 346509
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3406562Z     at check (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/ledger-property.ts:114:31)
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3407217Z     at openOrder (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/ledger-property.ts:182:5)
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3407708Z === ledger-property: pure conversation property over randomized operations ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3408232Z     at runLedgerProperty (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/ledger-property.ts:287:7)
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3408994Z     at <anonymous> (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/ledger-property.ts:725:20)
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3409621Z     at /home/runner/work/fox-mall/fox-mall/scripts/acceptance/ledger-property.ts:744:1
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3410117Z === finished ledger-property exitCode=1 ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3410501Z === acceptance summary ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3410862Z - ledger-property.ts: exit=1 status=FAIL missing result
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3411178Z allPassed=false
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3411577Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3412059Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3421151Z error: script "acceptance" exited with code 1
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T02:09:36.3437392Z ##[error]Process completed with exit code 1.
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	﻿2026-12-25T02:09:51.1142008Z ##[group]Run bun run acceptance --group accounts-config
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:09:51.1142565Z ^[[36;1mbun run acceptance --group accounts-config^[[0m
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:09:51.1166831Z shell: /usr/bin/bash -e {0}
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:09:51.1167193Z ##[endgroup]
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:09:51.1236307Z $ bun run scripts/acceptance/run-all.ts --group accounts-config
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:09:51.1334896Z === running seed-accounts (scripts/acceptance/seed-accounts.ts) ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5314635Z === seed-accounts: platform admin/support, test customer, test merchant admin ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5315419Z {
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5315889Z   "adminLogin": 200,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5316355Z   "adminRoles": [
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5316883Z     "platform_admin"
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5317325Z   ],
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5317765Z   "supportLogin": 200,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5318228Z   "supportOldPasswordRejected": 401,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5318776Z   "oldAdminRejected": [
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5319191Z     401,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5319737Z     401
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5320183Z   ],
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5320479Z   "customerLogin": 200,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5320994Z   "customerUserId": "test-customer-user",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5321507Z   "customerTenant": "platform",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5322018Z   "customerEndpoints": [
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5323441Z     "/storefront/addresses",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5323946Z     "/storefront/cart",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5324403Z     "/storefront/orders",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5324798Z     "/storefront/favorites"
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5325123Z   ],
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5325419Z   "merchantLogin": 200,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5325849Z   "merchantUserId": "test-merchant-admin-user",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5326284Z   "merchantTenant": "tenant-test-merchant",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5326733Z   "merchantTenantSlug": "test-merchant",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5327106Z   "merchantEndpoints": [
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5327444Z     "/merchant/products",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5327808Z     "/merchant/orders",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5328185Z     "/merchant/shop-profile",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5328714Z     "/merchant/finance/balance"
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5329131Z   ],
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5329647Z   "qualificationStatus": "verified",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5330174Z   "qualificationLicenseMatches": true,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5330764Z   "shopProfileDisplayNameMatches": true,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5331319Z   "merchantTenantNameMatches": true,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5331749Z   "seedRerunExitCode": 0,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5333104Z   "seedRerunLog": "[02:11:31.492] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5334599Z   "tenantsAfterReseed": 2
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5335050Z }
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5340354Z ACCEPTANCE_RESULT seed-accounts {"adminLogin":200,"adminRoles":["platform_admin"],"supportLogin":200,"supportOldPasswordRejected":401,"oldAdminRejected":[401,401],"customerLogin":200,"customerUserId":"test-customer-user","customerTenant":"platform","customerEndpoints":["/storefront/addresses","/storefront/cart","/storefront/orders","/storefront/favorites"],"merchantLogin":200,"merchantUserId":"test-merchant-admin-user","merchantTenant":"tenant-test-merchant","merchantTenantSlug":"test-merchant","merchantEndpoints":["/merchant/products","/merchant/orders","/merchant/shop-profile","/merchant/finance/balance"],"qualificationStatus":"verified","qualificationLicenseMatches":true,"shopProfileDisplayNameMatches":true,"merchantTenantNameMatches":true,"seedRerunExitCode":0,"seedRerunLog":"[02:11:31.492] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)","tenantsAfterReseed":2}
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5345732Z === finished seed-accounts exitCode=0 ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:36.5346611Z === running config-behavior (scripts/acceptance/config-behavior.ts) ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1108059Z === config-behavior: commission precedence and validation ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1108999Z Error: assertion failed: order1 commissionCents 8000 expected 800
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1110651Z     at assertCondition (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/support/harness.ts:352:15)
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1111755Z     at <anonymous> (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/config-behavior.ts:369:5)
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1112464Z === finished config-behavior exitCode=1 ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1120860Z === acceptance summary ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1127229Z - seed-accounts.ts: exit=0 status=PASS adminLogin=200, adminRoles=[1], supportLogin=200, supportOldPasswordRejected=401, oldAdminRejected=[2], customerLogin=200, customerUserId=test-customer-user, customerTenant=platform, customerEndpoints=[4], merchantLogin=200, merchantUserId=test-merchant-admin-user, merchantTenant=tenant-test-merchant, merchantTenantSlug=test-merchant, merchantEndpoints=[4], qualificationStatus=verified, qualificationLicenseMatches=true, shopProfileDisplayNameMatches=true, merchantTenantNameMatches=true, seedRerunExitCode=0, seedRerunLog=[02:11:31.492] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0), tenantsAfterReseed=2
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1131686Z - config-behavior.ts: exit=1 status=FAIL missing result
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1132629Z allPassed=false
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1134071Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1135266Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1136941Z error: script "acceptance" exited with code 1
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T02:11:43.1156315Z ##[error]Process completed with exit code 1.
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	﻿2026-12-25T02:09:40.6051322Z ##[group]Run bun run acceptance --group inventory-isolation-payment
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:40.6051937Z ^[[36;1mbun run acceptance --group inventory-isolation-payment^[[0m
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:40.6089380Z shell: /usr/bin/bash -e {0}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:40.6089684Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:40.6183522Z $ bun run scripts/acceptance/run-all.ts --group inventory-isolation-payment
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:40.6286068Z === running inventory-concurrency (scripts/acceptance/inventory-concurrency.ts) ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:53.2930157Z [inventory] provisioning merchant race-my2crqexrp3f
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:53.2931436Z [inventory] stock before race: {"onHand":1,"reserved":0,"available":1}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:53.2932290Z [inventory] registering 100 customers and preparing carts
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:53.2933058Z [inventory] prepared 100 carts; firing concurrent checkouts
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:53.2933747Z [inventory] checkout status counts: {"200":1,"422":99}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:53.2936276Z ACCEPTANCE_RESULT inventory-concurrency {"scenario":"100 concurrent checkouts for last unit via HTTP","concurrency":100,"successes":1,"rejected":99,"statusCounts":{"200":1,"422":99},"stockBefore":{"onHand":1,"reserved":0,"available":1},"stockAfter":{"onHand":1,"reserved":1,"available":0},"negativeStock":false,"ordersCreated":1,"movementsCount":2,"invariantOk":true}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:53.2939522Z === finished inventory-concurrency exitCode=0 ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:53.2940780Z === running cross-tenant-isolation (scripts/acceptance/cross-tenant-isolation.ts) ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3228413Z [isolation] provisioning merchant iso-a-my2crv5ybhqj
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3229640Z [isolation] merchant a ready: tenant=b15aa388-499b-4be1-bd2f-f266d1683558 order=fc443f0c-9c7f-4be1-8805-1c9b7b37bf5a status=fulfilling
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3231154Z [isolation] provisioning merchant iso-b-my2crv5ybhqj
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3232382Z [isolation] merchant b ready: tenant=343389e8-6399-42a8-ba20-a1f282c62254 order=378f35f3-d1f1-4516-b6a5-d1b513b9717b status=fulfilling
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3245011Z [isolation] running reconciliation for 2026-12-25
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3245976Z [isolation] executed 22 cross-tenant cases
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3246831Z [isolation] verifying no partial writes to tenant B
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3247759Z [isolation] running non-leak aggregate checks for tenant A
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3248633Z [isolation] 30 non-leak checks passed
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3270019Z ACCEPTANCE_RESULT cross-tenant-isolation {"scenario":"cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP","casesTotal":22,"rejectedCount":22,"allRejected":true,"cases":[{"case":"read_cross_tenant_order_by_id","method":"GET","path":"/merchant/orders/378f35f3-d1f1-4516-b6a5-d1b513b9717b","status":404,"rejected":true},{"case":"list_cross_tenant_orders_via_header","method":"GET","path":"/merchant/orders","status":403,"rejected":true},{"case":"read_cross_tenant_product_by_id","method":"GET","path":"/merchant/products/31374752-e37e-46d1-844c-fc5b1ee94c7a","status":404,"rejected":true},{"case":"list_cross_tenant_products_via_header","method":"GET","path":"/merchant/products","status":403,"rejected":true},{"case":"submit_cross_tenant_product","method":"POST","path":"/merchant/products/31374752-e37e-46d1-844c-fc5b1ee94c7a/submit","status":404,"rejected":true},{"case":"create_product_in_tenant_b_via_header","method":"POST","path":"/merchant/products","status":403,"rejected":true},{"case":"add_sku_to_cross_tenant_product","method":"POST","path":"/merchant/products/31374752-e37e-46d1-844c-fc5b1ee94c7a/skus","status":404,"rejected":true},{"case":"receive_stock_into_cross_tenant_inventory","method":"POST","path":"/merchant/inventory/receive","status":404,"rejected":true},{"case":"list_cross_tenant_inventory_via_header","method":"GET","path":"/merchant/inventory","status":403,"rejected":true},{"case":"list_cross_tenant_reconciliation_runs_via_header","method":"GET","path":"/merchant/reconciliation/runs","status":403,"rejected":true},{"case":"read_cross_tenant_reconciliation_run_by_id","method":"GET","path":"/merchant/reconciliation/runs/6e1c6eae-a642-4a6f-9f3e-84bc3221f9a3","status":404,"rejected":true},{"case":"list_cross_tenant_outbox_via_header","method":"GET","path":"/merchant/outbox","status":403,"rejected":true},{"case":"read_cross_tenant_config_via_header","method":"GET","path":"/merchant/config","status":403,"rejected":true},{"case":"write_cross_tenant_config_via_header","method":"PUT","path":"/merchant/config/commission_bps","status":403,"rejected":true},{"case":"export_cross_tenant_bundle_via_header","method":"GET","path":"/merchant/export?from=0&to=1798164658025","status":403,"rejected":true},{"case":"refund_cross_tenant_order","method":"POST","path":"/merchant/orders/378f35f3-d1f1-4516-b6a5-d1b513b9717b/refund","status":404,"rejected":true},{"case":"deliver_cross_tenant_order","method":"POST","path":"/merchant/orders/378f35f3-d1f1-4516-b6a5-d1b513b9717b/deliver","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_merchant_route","method":"GET","path":"/merchant/orders/378f35f3-d1f1-4516-b6a5-d1b513b9717b","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_customer_route","method":"GET","path":"/orders/378f35f3-d1f1-4516-b6a5-d1b513b9717b","status":404,"rejected":true},{"case":"merchant_admin_read_platform_audit_logs","method":"GET","path":"/platform/audit-logs?limit=10","status":403,"rejected":true},{"case":"support_run_platform_reconciliation_rbac_denied","method":"POST","path":"/platform/reconciliation/run","status":403,"rejected":true},{"case":"support_provision_tenant_rbac_denied","method":"POST","path":"/platform/tenants","status":403,"rejected":true}],"crossTenantAllowed":false,"leakChecks":30,"leaks":[],"setup":{"aTenantId":"b15aa388-499b-4be1-bd2f-f266d1683558","bTenantId":"343389e8-6399-42a8-ba20-a1f282c62254","orderAId":"fc443f0c-9c7f-4be1-8805-1c9b7b37bf5a","orderBId":"378f35f3-d1f1-4516-b6a5-d1b513b9717b","runAId":"fddacd33-ac00-45f1-b1c6-f4edf4f1341b","runBId":"6e1c6eae-a642-4a6f-9f3e-84bc3221f9a3","businessDate":"2026-12-25"}}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3292963Z === finished cross-tenant-isolation exitCode=0 ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:09:58.3293771Z === running payment-callback (scripts/acceptance/payment-callback.ts) ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1763589Z [payment-callback] provisioning merchant paycb-my2crz1bq2z0
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1764795Z [payment-callback] order=87331b49-6ee4-41a8-9b60-c2e773bf47e3 payment=48b440d6-6184-4c11-aa3d-5ae9b89f39cf amount=10000
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1766016Z [payment-callback] sending bad-signature and missing-signature callbacks
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1767060Z [payment-callback] building 100 shuffled duplicate/out-of-order callback deliveries
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1768300Z [payment-callback] delivery status counts: {"200":100}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1768975Z [payment-callback] outcomes: {"applied":3,"duplicate":97}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1769742Z 347 |   return { status: response.status, body: body as T, text }
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1770361Z 348 | }
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1770682Z 349 | 
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1771571Z 350 | export const assertCondition = (condition: unknown, message: string): asserts condition => {
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1772442Z 351 |   if (!condition) {
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1772932Z 352 |     throw new Error(`assertion failed: ${message}`)
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1773465Z                     ^
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1774059Z error: assertion failed: platform_commission must credit 500, got credit 5000
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1775179Z       at assertCondition (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/support/harness.ts:352:15)
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1776288Z       at <anonymous> (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/payment-callback.ts:507:5)
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1776710Z 
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1776850Z === finished payment-callback exitCode=1 ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1778553Z === acceptance summary ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1780092Z - inventory-concurrency.ts: exit=0 status=PASS scenario=100 concurrent checkouts for last unit via HTTP, concurrency=100, successes=1, rejected=99, negativeStock=false, ordersCreated=1, movementsCount=2, invariantOk=true
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1783560Z - cross-tenant-isolation.ts: exit=0 status=PASS scenario=cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP, casesTotal=22, rejectedCount=22, allRejected=true, cases=[22], crossTenantAllowed=false, leakChecks=30, leaks=[0]
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1785529Z - payment-callback.ts: exit=1 status=FAIL missing result
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1786108Z allPassed=false
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1786779Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1787644Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1811255Z error: script "acceptance" exited with code 1
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T02:10:03.1835894Z ##[error]Process completed with exit code 1.
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	﻿2026-12-25T02:09:33.8013861Z ##[group]Run bun run acceptance --group refund-closed-loop
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:33.8014402Z ^[[36;1mbun run acceptance --group refund-closed-loop^[[0m
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:33.8051188Z shell: /usr/bin/bash -e {0}
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:33.8051480Z ##[endgroup]
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:33.8142850Z $ bun run scripts/acceptance/run-all.ts --group refund-closed-loop
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:33.8239428Z === running refund-consistency (scripts/acceptance/refund-consistency.ts) ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:44.9961238Z === refund-consistency: initial stock after 3 captured orders ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:44.9962110Z Error: assertion failed: refund A commission reversal 2500 expected 250
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:44.9963246Z     at assertCondition (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/support/harness.ts:352:15)
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:44.9964183Z     at <anonymous> (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/refund-consistency.ts:486:5)
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:44.9965096Z === refund-consistency: C timeout refund blocked before deadline ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:44.9965972Z === refund-consistency: A full refund restocks and reverses ledger ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:44.9966471Z === finished refund-consistency exitCode=1 ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:44.9967305Z === running closed-loop (scripts/acceptance/closed-loop.ts) ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3651571Z Error: assertion failed: order A commission 3750 expected 375
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3652296Z     at assertCondition (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/support/harness.ts:352:15)
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3653800Z     at <anonymous> (/home/runner/work/fox-mall/fox-mall/scripts/acceptance/closed-loop.ts:1387:5)
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3654462Z === closed-loop: step 1 onboarding two merchants and catalog setup ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3654951Z === closed-loop: step 2 public storefront reads and visibility ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3655426Z === closed-loop: step 3 customer auth, profile, addresses, favorites ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3655897Z === closed-loop: step 4 cross-merchant cart and coupon preview ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3656418Z === closed-loop: step 5 checkout split, idempotency, reservation, coupon errors ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3656983Z === closed-loop: step 6 pay, mock confirm, outbox shipment and commission ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3657410Z === finished closed-loop exitCode=1 ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3660555Z === acceptance summary ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3661104Z - refund-consistency.ts: exit=1 status=FAIL missing result
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3661558Z - closed-loop.ts: exit=1 status=FAIL missing result
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3662310Z allPassed=false
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3663199Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3664136Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3687714Z error: script "acceptance" exited with code 1
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T02:09:50.3717547Z ##[error]Process completed with exit code 1.

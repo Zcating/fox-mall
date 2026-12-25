@@ -1,0 +1,86 @@
+verify	Run bun run build:web	﻿2026-12-25T02:09:10.8333650Z ##[group]Run bun run build:web
+verify	Run bun run build:web	2026-12-25T02:09:10.8333990Z ^[[36;1mbun run build:web^[[0m
+verify	Run bun run build:web	2026-12-25T02:09:10.8371958Z shell: /usr/bin/bash -e {0}
+verify	Run bun run build:web	2026-12-25T02:09:10.8372221Z ##[endgroup]
+verify	Run bun run build:web	2026-12-25T02:09:10.8487131Z $ bun run --filter './packages/web-*' build
+verify	Run bun run build:web	2026-12-25T02:09:10.8545656Z @fox-mall/web-core build: web-core is bundled by its consumers
+verify	Run bun run build:web	2026-12-25T02:09:10.8549385Z @fox-mall/web-core build: Exited with code 0
+verify	Run bun run build:web	2026-12-25T02:09:11.3070583Z @fox-mall/web-operator build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+verify	Run bun run build:web	2026-12-25T02:09:11.3328139Z @fox-mall/web-operator build: transforming...
+verify	Run bun run build:web	2026-12-25T02:09:11.3752315Z @fox-mall/web-tenant build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+verify	Run bun run build:web	2026-12-25T02:09:11.4102364Z @fox-mall/web-tenant build: transforming...
+verify	Run bun run build:web	2026-12-25T02:09:11.5110632Z @fox-mall/web-storefront build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+verify	Run bun run build:web	2026-12-25T02:09:11.5750993Z @fox-mall/web-storefront build: transforming...
+verify	Run bun run build:web	2026-12-25T02:09:12.2994460Z @fox-mall/web-operator build: ✓ 2983 modules transformed.
+verify	Run bun run build:web	2026-12-25T02:09:12.3829578Z @fox-mall/web-tenant build: ✓ 2981 modules transformed.
+verify	Run bun run build:web	2026-12-25T02:09:12.4224838Z @fox-mall/web-storefront build: ✓ 2996 modules transformed.
+verify	Run bun run build:web	2026-12-25T02:09:12.4248377Z @fox-mall/web-storefront build: ^[[31m✗^[[39m Build failed in 914ms
+verify	Run bun run build:web	2026-12-25T02:09:12.4290921Z @fox-mall/web-storefront build: ^[[31merror during build:
+verify	Run bun run build:web	2026-12-25T02:09:12.4310036Z @fox-mall/web-storefront build:   ^[[31mBuild failed with 1 error:
+verify	Run bun run build:web	2026-12-25T02:09:12.4339687Z @fox-mall/web-storefront build:   
+verify	Run bun run build:web	2026-12-25T02:09:12.4370578Z @fox-mall/web-storefront build:   [plugin @tailwindcss/vite:generate:build] /home/runner/work/fox-mall/fox-mall/packages/web-storefront/src/styles.css
+verify	Run bun run build:web	2026-12-25T02:09:12.4372381Z @fox-mall/web-storefront build:   CssSyntaxError: Missing closing } at body
+verify	Run bun run build:web	2026-12-25T02:09:12.4374456Z @fox-mall/web-storefront build:       at $e (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/tailwindcss@4.3.5/node_modules/tailwindcss/dist/lib.mjs:3:6284)
+verify	Run bun run build:web	2026-12-25T02:09:12.4376628Z @fox-mall/web-storefront build:       at nc (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/tailwindcss@4.3.5/node_modules/tailwindcss/dist/lib.mjs:38:1365)
+verify	Run bun run build:web	2026-12-25T02:09:12.4379041Z @fox-mall/web-storefront build:       at wu (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/@tailwindcss+node@4.3.5/node_modules/@tailwindcss/node/dist/index.mjs:10:3598)
+verify	Run bun run build:web	2026-12-25T02:09:12.4381351Z @fox-mall/web-storefront build:       at E.generate (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/@tailwindcss+vite@4.3.5+7972e2672f4874bb/node_modules/@tailwindcss/vite/dist/index.mjs:1:4912)
+verify	Run bun run build:web	2026-12-25T02:09:12.4384102Z @fox-mall/web-storefront build:       at TransformPluginContextImpl.handler (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/@tailwindcss+vite@4.3.5+7972e2672f4874bb/node_modules/@tailwindcss/vite/dist/index.mjs:1:3618)
+verify	Run bun run build:web	2026-12-25T02:09:12.4387250Z @fox-mall/web-storefront build:       at TransformPluginContextImpl.handler (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/vite@8.4.6+7eac56f071041684/node_modules/vite/dist/node/chunks/node.js:36430:13)
+verify	Run bun run build:web	2026-12-25T02:09:12.4390212Z @fox-mall/web-storefront build:       at plugin (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/rolldown@1.6.0/node_modules/rolldown/dist/shared/create-bundler-option-8Hl3JQTn.mjs:2275:24)
+verify	Run bun run build:web	2026-12-25T02:09:12.4394662Z @fox-mall/web-storefront build:       at file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/rolldown@1.6.0/node_modules/rolldown/dist/shared/create-bundler-option-8Hl3JQTn.mjs:2739:21^[[31m
+verify	Run bun run build:web	2026-12-25T02:09:12.4397499Z @fox-mall/web-storefront build:       at aggregateBindingErrorsIntoJsError (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/rolldown@1.6.0/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:142:18)
+verify	Run bun run build:web	2026-12-25T02:09:12.4400434Z @fox-mall/web-storefront build:       at unwrapBindingResult (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/rolldown@1.6.0/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:110:128)
+verify	Run bun run build:web	2026-12-25T02:09:12.4403875Z @fox-mall/web-storefront build:       at #build (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/rolldown@1.6.0/node_modules/rolldown/dist/shared/rolldown-bwPoLpsE.mjs:120:26)
+verify	Run bun run build:web	2026-12-25T02:09:12.4406433Z @fox-mall/web-storefront build:       at async buildEnvironment (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/vite@8.4.6+7eac56f071041684/node_modules/vite/dist/node/chunks/node.js:36185:66)
+verify	Run bun run build:web	2026-12-25T02:09:12.4409183Z @fox-mall/web-storefront build:       at async Object.build (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/vite@8.4.6+7eac56f071041684/node_modules/vite/dist/node/chunks/node.js:36647:19)
+verify	Run bun run build:web	2026-12-25T02:09:12.4411804Z @fox-mall/web-storefront build:       at async Object.buildApp (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/vite@8.4.6+7eac56f071041684/node_modules/vite/dist/node/chunks/node.js:36644:153)
+verify	Run bun run build:web	2026-12-25T02:09:12.4414532Z @fox-mall/web-storefront build:       at async CAC.<anonymous> (file:///home/runner/work/fox-mall/fox-mall/node_modules/.bun/vite@8.4.6+7eac56f071041684/node_modules/vite/dist/node/cli.js:1045:3) {
+verify	Run bun run build:web	2026-12-25T02:09:12.4416353Z @fox-mall/web-storefront build:     errors: [Getter/Setter]
+verify	Run bun run build:web	2026-12-25T02:09:12.4417423Z @fox-mall/web-storefront build:   }^[[39m
+verify	Run bun run build:web	2026-12-25T02:09:12.4543992Z @fox-mall/web-storefront build: Exited with code 1
+verify	Run bun run build:web	2026-12-25T02:09:12.4558494Z @fox-mall/web-operator build: rendering chunks...
+verify	Run bun run build:web	2026-12-25T02:09:12.4810151Z @fox-mall/web-tenant build: rendering chunks...
+verify	Run bun run build:web	2026-12-25T02:09:12.6055977Z @fox-mall/web-operator build: computing gzip size...
+verify	Run bun run build:web	2026-12-25T02:09:12.6225135Z @fox-mall/web-operator build: dist/index.html                                              0.61 kB │ gzip:   0.41 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6226865Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6228214Z @fox-mall/web-operator build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6229466Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6230346Z @fox-mall/web-operator build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6231301Z @fox-mall/web-operator build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6232893Z @fox-mall/web-operator build: dist/assets/index-CPM4f61C.css                              43.19 kB │ gzip:   8.58 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6234495Z @fox-mall/web-operator build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6235916Z @fox-mall/web-operator build: dist/assets/measure-CUGdXhk4.js                              2.83 kB │ gzip:   1.27 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6237022Z @fox-mall/web-operator build: dist/assets/drag-measure-DQU9lk_x.js                        14.60 kB │ gzip:   5.12 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6238060Z @fox-mall/web-operator build: dist/assets/layout-fetched-DeHt_EYQ.js                      36.45 kB │ gzip:  11.62 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6239242Z @fox-mall/web-operator build: dist/assets/index-BcqRrB-1.js                              840.98 kB │ gzip: 230.93 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6239875Z @fox-mall/web-operator build: 
+verify	Run bun run build:web	2026-12-25T02:09:12.6240362Z @fox-mall/web-operator build: ^[[33m[plugin builtin:vite-reporter] 
+verify	Run bun run build:web	2026-12-25T02:09:12.6240947Z @fox-mall/web-operator build: (!) Some chunks are larger than 500 kB after minification. Consider:
+verify	Run bun run build:web	2026-12-25T02:09:12.6241583Z @fox-mall/web-operator build: - Using dynamic import() to code-split the application
+verify	Run bun run build:web	2026-12-25T02:09:12.6242475Z @fox-mall/web-operator build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+verify	Run bun run build:web	2026-12-25T02:09:12.6243512Z @fox-mall/web-operator build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+verify	Run bun run build:web	2026-12-25T02:09:12.6292856Z @fox-mall/web-tenant build: computing gzip size...
+verify	Run bun run build:web	2026-12-25T02:09:12.6398011Z @fox-mall/web-operator build: ^[[32m✓ built in 1.34s^[[39m
+verify	Run bun run build:web	2026-12-25T02:09:12.6449661Z @fox-mall/web-tenant build: dist/index.html                                              0.59 kB │ gzip:   0.38 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6478869Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6480341Z @fox-mall/web-tenant build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6481739Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6482783Z @fox-mall/web-tenant build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6483965Z @fox-mall/web-tenant build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6485385Z @fox-mall/web-tenant build: dist/assets/index-CuOQb0nU.css                              42.14 kB │ gzip:   8.48 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6486789Z @fox-mall/web-tenant build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6488138Z @fox-mall/web-tenant build: dist/assets/measure-tlNyo_1f.js                              2.83 kB │ gzip:   1.27 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6489639Z @fox-mall/web-tenant build: dist/assets/drag-measure-nL_rVc76.js                        14.60 kB │ gzip:   5.11 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6490960Z @fox-mall/web-tenant build: dist/assets/layout-fetched-Dd2a6gfr.js                      36.45 kB │ gzip:  11.62 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6492193Z @fox-mall/web-tenant build: dist/assets/index-BI34v43M.js                              827.96 kB │ gzip: 229.15 kB
+verify	Run bun run build:web	2026-12-25T02:09:12.6493382Z @fox-mall/web-tenant build: 
+verify	Run bun run build:web	2026-12-25T02:09:12.6493980Z @fox-mall/web-tenant build: ^[[33m[plugin builtin:vite-reporter] 
+verify	Run bun run build:web	2026-12-25T02:09:12.6496278Z @fox-mall/web-tenant build: (!) Some chunks are larger than 500 kB after minification. Consider:
+verify	Run bun run build:web	2026-12-25T02:09:12.6497416Z @fox-mall/web-tenant build: - Using dynamic import() to code-split the application
+verify	Run bun run build:web	2026-12-25T02:09:12.6499037Z @fox-mall/web-tenant build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+verify	Run bun run build:web	2026-12-25T02:09:12.6500851Z @fox-mall/web-tenant build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+verify	Run bun run build:web	2026-12-25T02:09:12.6641348Z @fox-mall/web-tenant build: ^[[32m✓ built in 1.28s^[[39m
+verify	Run bun run build:web	2026-12-25T02:09:12.7105934Z @fox-mall/web-operator build: Exited with code 0
+verify	Run bun run build:web	2026-12-25T02:09:12.7288256Z @fox-mall/web-tenant build: Exited with code 0
+verify	Run bun run build:web	2026-12-25T02:09:12.7300842Z error: script "build:web" exited with code 1
+verify	Run bun run build:web	2026-12-25T02:09:12.7321739Z ##[error]Process completed with exit code 1.

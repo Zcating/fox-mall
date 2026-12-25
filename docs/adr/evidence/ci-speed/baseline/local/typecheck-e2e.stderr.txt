@@ -1,0 +1,1 @@
+$ tsc -p e2e/tsconfig.json --noEmit

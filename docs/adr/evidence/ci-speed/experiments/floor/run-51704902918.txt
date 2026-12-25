@@ -1,0 +1,166 @@
+floor	Set up job	﻿2026-12-25T01:52:19.2423564Z Current runner version: '2.338.2'
+floor	Set up job	2026-12-25T01:52:19.2450181Z ##[group]Runner Image Provisioner
+floor	Set up job	2026-12-25T01:52:19.2451167Z Hosted Compute Agent
+floor	Set up job	2026-12-25T01:52:19.2451759Z Version: 20261207.648
+floor	Set up job	2026-12-25T01:52:19.2452410Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+floor	Set up job	2026-12-25T01:52:19.2453198Z Build Date: 2026-12-07T12:11:09Z
+floor	Set up job	2026-12-25T01:52:19.2453867Z Worker ID: {ec5bc7ae-e93b-4f40-be04-f2b9209caf8a}
+floor	Set up job	2026-12-25T01:52:19.2454609Z Region: chilecentral
+floor	Set up job	2026-12-25T01:52:19.2455198Z Cloud: Azure
+floor	Set up job	2026-12-25T01:52:19.2455781Z ##[endgroup]
+floor	Set up job	2026-12-25T01:52:19.2457474Z ##[group]Operating System
+floor	Set up job	2026-12-25T01:52:19.2458120Z Ubuntu
+floor	Set up job	2026-12-25T01:52:19.2458792Z 26.04.1
+floor	Set up job	2026-12-25T01:52:19.2459320Z LTS
+floor	Set up job	2026-12-25T01:52:19.2459863Z ##[endgroup]
+floor	Set up job	2026-12-25T01:52:19.2460449Z ##[group]Runner Image
+floor	Set up job	2026-12-25T01:52:19.2461042Z Image: ubuntu-26.04
+floor	Set up job	2026-12-25T01:52:19.2461586Z Version: 20261214.36.1
+floor	Set up job	2026-12-25T01:52:19.2462679Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+floor	Set up job	2026-12-25T01:52:19.2464448Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+floor	Set up job	2026-12-25T01:52:19.2465406Z ##[endgroup]
+floor	Set up job	2026-12-25T01:52:19.2466873Z ##[group]GITHUB_TOKEN Permissions
+floor	Set up job	2026-12-25T01:52:19.2469009Z Contents: read
+floor	Set up job	2026-12-25T01:52:19.2469721Z Metadata: read
+floor	Set up job	2026-12-25T01:52:19.2470307Z Packages: read
+floor	Set up job	2026-12-25T01:52:19.2470859Z ##[endgroup]
+floor	Set up job	2026-12-25T01:52:19.2473318Z Secret source: Actions
+floor	Set up job	2026-12-25T01:52:19.2474282Z Cache mode: write
+floor	Set up job	2026-12-25T01:52:19.2475057Z Prepare workflow directory
+floor	Set up job	2026-12-25T01:52:19.2802209Z Prepare all required actions
+floor	Set up job	2026-12-25T01:52:19.2872676Z Getting action download info
+floor	Set up job	2026-12-25T01:52:19.8533207Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+floor	Set up job	2026-12-25T01:52:19.9554024Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+floor	Set up job	2026-12-25T01:52:21.2196756Z Complete job name: floor
+floor	Run actions/checkout@v4	﻿2026-12-25T01:52:21.3086918Z ##[group]Run actions/checkout@v4
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3087940Z with:
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3088459Z   repository: Zcating/fox-mall
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3092313Z   token: ***
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3092801Z   ssh-strict: true
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3093292Z   ssh-user: git
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3093778Z   persist-credentials: true
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3094307Z   clean: true
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3094796Z   sparse-checkout-cone-mode: true
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3095372Z   fetch-depth: 1
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3096005Z   fetch-tags: false
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3096501Z   show-progress: true
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3097003Z   lfs: false
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3097458Z   submodules: false
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3097974Z   set-safe-directory: true
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3098528Z   allow-unsafe-pr-checkout: false
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.3099358Z ##[endgroup]
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4182097Z Syncing repository: Zcating/fox-mall
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4185113Z ##[group]Getting Git version info
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4186705Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4188680Z [command]/usr/bin/git version
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4189598Z git version 2.56.1
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4198381Z ##[endgroup]
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4213675Z Temporarily overriding HOME='/home/runner/work/_temp/0f3c7200-f75a-4527-989d-52568d0132d6' before making global git config changes
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4216844Z Adding repository directory to the temporary git global config as a safe directory
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4219330Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4286404Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4290575Z ##[group]Initializing the repository
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4294885Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4447765Z hint: Using 'master' as the name for the initial branch. This default branch name
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4450051Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4452328Z hint: to use in all of your new repositories, which will suppress this warning,
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4453537Z hint: call:
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4454690Z hint:
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4455690Z hint: 	git config --global init.defaultBranch <name>
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4457146Z hint:
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4458297Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4460052Z hint: 'development'. The just-created branch can be renamed via this command:
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4461396Z hint:
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4462237Z hint: 	git branch -m <name>
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4463163Z hint:
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4464414Z hint: Disable this message with "git config set advice.defaultBranchName false"
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4466439Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4474010Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4531114Z ##[endgroup]
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4532710Z ##[group]Disabling automatic garbage collection
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4539380Z [command]/usr/bin/git config --local gc.auto 0
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4577933Z ##[endgroup]
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4578837Z ##[group]Setting up auth
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4585545Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.4651519Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.5156461Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.5199199Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.5474654Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.5510218Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.5782566Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.5829924Z ##[endgroup]
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.5832115Z ##[group]Fetching the repository
+floor	Run actions/checkout@v4	2026-12-25T01:52:21.5837422Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +942277702c3b847633c59b8c070594d354fb35d2:refs/remotes/origin/exp/ci-floor
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7542000Z From https://github.com/Zcating/fox-mall
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7562419Z  * [new ref]         942277702c3b847633c59b8c070594d354fb35d2 -> origin/exp/ci-floor
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7565782Z ##[endgroup]
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7566533Z ##[group]Determining the checkout info
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7567087Z ##[endgroup]
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7567696Z [command]/usr/bin/git sparse-checkout disable
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7626237Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7653004Z ##[group]Checking out the ref
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.7658274Z [command]/usr/bin/git checkout --progress --force -B exp/ci-floor refs/remotes/origin/exp/ci-floor
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.9289401Z Switched to a new branch 'exp/ci-floor'
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.9294191Z branch 'exp/ci-floor' set up to track 'origin/exp/ci-floor'.
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.9327712Z ##[endgroup]
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.9365781Z [command]/usr/bin/git log -1 --format=%H
+floor	Run actions/checkout@v4	2026-12-25T01:52:23.9395493Z 942277702c3b847633c59b8c070594d354fb35d2
+floor	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:52:23.9666440Z ##[group]Run oven-sh/setup-bun@v2
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:23.9666813Z with:
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:23.9667017Z   bun-version: 1.4.5
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:23.9667243Z   no-cache: false
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:23.9669745Z   token: ***
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:23.9669963Z ##[endgroup]
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:24.5544048Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:26.1073894Z Received 0 of 49962222 (0.0%), 0.0 MBs/sec
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:27.1081403Z Received 37748736 of 49962222 (75.6%), 18.0 MBs/sec
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:27.2745610Z Received 49962222 of 49962222 (100.0%), 22.0 MBs/sec
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:27.2748320Z Cache Size: ~48 MB (49962222 B)
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:27.2815669Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6810798f-70f8-48b3-8f75-c3e179f17402/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:27.4659148Z Cache restored successfully
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:27.4690157Z [command]/home/runner/.bun/bin/bun --revision
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:27.4764644Z 1.4.5+a7733435c
+floor	Run oven-sh/setup-bun@v2	2026-12-25T01:52:27.4768120Z Using a cached version of Bun: 1.4.5+a7733435c
+floor	Run bun install --frozen-lockfile	﻿2026-12-25T01:52:27.4931258Z ##[group]Run bun install --frozen-lockfile
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:27.4931706Z ^[[36;1mbun install --frozen-lockfile^[[0m
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:27.4974607Z shell: /usr/bin/bash -e {0}
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:27.4974896Z ##[endgroup]
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:27.5156758Z bun install v1.4.5 (a7733435c)
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2374273Z 
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2375336Z + @playwright/test@1.66.1
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2376056Z + @types/node@26.6.12
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2376459Z + oxlint@1.99.0
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2376828Z + typescript@7.1.2
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2377003Z 
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2377121Z 317 packages installed [4.72s]
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2377327Z 
+floor	Run bun install --frozen-lockfile	2026-12-25T01:52:32.2377565Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+floor	Run bun run verify:openapi	﻿2026-12-25T01:52:32.2492030Z ##[group]Run bun run verify:openapi
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.2492382Z ^[[36;1mbun run verify:openapi^[[0m
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.2528890Z shell: /usr/bin/bash -e {0}
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.2529156Z ##[endgroup]
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.2621099Z $ bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.2647059Z $ bun run --cwd packages/effect-ts openapi
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.2687479Z $ bun run scripts/openapi.ts
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.6777682Z wrote docs/openapi.json (103 paths, openapi 3.1.0)
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.6924533Z $ bun run --cwd packages/web-core gen:client
+floor	Run bun run verify:openapi	2026-12-25T01:52:32.6946223Z $ openapi-typescript ../../docs/openapi.json -o src/api/schema.d.ts
+floor	Run bun run verify:openapi	2026-12-25T01:52:33.3307004Z ✨ openapi-typescript 7.13.0
+floor	Run bun run verify:openapi	2026-12-25T01:52:33.9338090Z 🚀 ../../docs/openapi.json → src/api/schema.d.ts [606.2ms]
+floor	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:52:34.1371423Z Post job cleanup.
+floor	Post Run actions/checkout@v4	﻿2026-12-25T01:52:34.3384336Z Post job cleanup.
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.4532622Z [command]/usr/bin/git version
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.4616664Z git version 2.56.1
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.4694696Z Temporarily overriding HOME='/home/runner/work/_temp/043eb457-b81c-492c-8fb5-a3a935a4e6b9' before making global git config changes
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.4713217Z Adding repository directory to the temporary git global config as a safe directory
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.4714875Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.4782613Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.4867991Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.5227345Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.5257010Z http.https://github.com/.extraheader
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.5258921Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.5293779Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.5793651Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+floor	Post Run actions/checkout@v4	2026-12-25T01:52:34.5835174Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+floor	Complete job	﻿2026-12-25T01:52:34.6312481Z Cleaning up orphan processes
+floor	Complete job	2026-12-25T01:52:34.6684132Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

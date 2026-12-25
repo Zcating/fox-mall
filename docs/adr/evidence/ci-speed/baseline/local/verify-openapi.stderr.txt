@@ -1,0 +1,5 @@
+$ bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json
+$ bun run --cwd packages/effect-ts openapi
+$ bun run scripts/openapi.ts
+$ bun run --cwd packages/web-core gen:client
+$ openapi-typescript ../../docs/openapi.json -o src/api/schema.d.ts

@@ -1,0 +1,5 @@
+verify Run bun run build:web 2026-12-25T02:09:12.4248377Z @fox-mall/web-storefront build: ✗ Build failed in 914ms
+verify Run bun run build:web 2026-12-25T02:09:12.4310036Z @fox-mall/web-storefront build: Build failed with 1 error:
+verify Run bun run build:web 2026-12-25T02:09:12.4372381Z @fox-mall/web-storefront build: CssSyntaxError: Missing closing } at body
+verify Run bun run build:web 2026-12-25T02:09:12.7300842Z error: script "build:web" exited with code 1
+verify Run bun run build:web 2026-12-25T02:09:12.7321739Z ##[error]Process completed with exit code 1.

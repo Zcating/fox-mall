@@ -1,0 +1,196 @@
+[
+  {
+    "name": "install",
+    "cmd": [
+      "bun",
+      "install",
+      "--frozen-lockfile"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:23:40.833Z",
+    "finishedAt": "2026-12-25T01:23:41.340Z",
+    "durationMs": 506.74,
+    "exitCode": 0
+  },
+  {
+    "name": "verify-openapi",
+    "cmd": [
+      "bun",
+      "run",
+      "verify:openapi"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:23:41.344Z",
+    "finishedAt": "2026-12-25T01:24:02.134Z",
+    "durationMs": 20789.24,
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck",
+    "cmd": [
+      "bun",
+      "run",
+      "typecheck"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:02.137Z",
+    "finishedAt": "2026-12-25T01:24:29.983Z",
+    "durationMs": 27844.32,
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-effect-ts",
+    "cmd": [
+      "bun",
+      "run",
+      "--cwd",
+      "packages/effect-ts",
+      "typecheck"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:29.986Z",
+    "finishedAt": "2026-12-25T01:24:31.403Z",
+    "durationMs": 1417.22,
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-web-core",
+    "cmd": [
+      "bun",
+      "run",
+      "--cwd",
+      "packages/web-core",
+      "typecheck"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:31.406Z",
+    "finishedAt": "2026-12-25T01:24:36.985Z",
+    "durationMs": 5579.33,
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-web-operator",
+    "cmd": [
+      "bun",
+      "run",
+      "--cwd",
+      "packages/web-operator",
+      "typecheck"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:36.988Z",
+    "finishedAt": "2026-12-25T01:24:38.564Z",
+    "durationMs": 1576.69,
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-web-tenant",
+    "cmd": [
+      "bun",
+      "run",
+      "--cwd",
+      "packages/web-tenant",
+      "typecheck"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:38.568Z",
+    "finishedAt": "2026-12-25T01:24:40.632Z",
+    "durationMs": 2063.97,
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-web-storefront",
+    "cmd": [
+      "bun",
+      "run",
+      "--cwd",
+      "packages/web-storefront",
+      "typecheck"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:40.636Z",
+    "finishedAt": "2026-12-25T01:24:42.522Z",
+    "durationMs": 1886.03,
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-e2e",
+    "cmd": [
+      "bun",
+      "run",
+      "typecheck:e2e"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:42.525Z",
+    "finishedAt": "2026-12-25T01:24:42.940Z",
+    "durationMs": 415.66,
+    "exitCode": 0
+  },
+  {
+    "name": "lint",
+    "cmd": [
+      "bun",
+      "run",
+      "lint"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:42.945Z",
+    "finishedAt": "2026-12-25T01:24:44.349Z",
+    "durationMs": 1403.71,
+    "exitCode": 0
+  },
+  {
+    "name": "build-web",
+    "cmd": [
+      "bun",
+      "run",
+      "build:web"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:24:44.351Z",
+    "finishedAt": "2026-12-25T01:25:05.457Z",
+    "durationMs": 21104.8,
+    "exitCode": 0
+  },
+  {
+    "name": "test",
+    "cmd": [
+      "bun",
+      "run",
+      "test"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:25:05.460Z",
+    "finishedAt": "2026-12-25T01:26:32.573Z",
+    "durationMs": 87109.21,
+    "exitCode": 0
+  },
+  {
+    "name": "test-effect-ts-vitest-json",
+    "cmd": [
+      "bunx",
+      "vitest",
+      "run",
+      "--reporter=json",
+      "--outputFile=C:/Users/zcati/AppData/Local/Temp/opencode/ci-speed/vitest-effect-ts.json"
+    ],
+    "cwd": "C:\\Users\\zcati\\orca\\workspaces\\fox-mall\\ci-speed\\packages\\effect-ts",
+    "startedAt": "2026-12-25T01:26:32.576Z",
+    "finishedAt": "2026-12-25T01:27:11.077Z",
+    "durationMs": 38499.09,
+    "exitCode": 0
+  },
+  {
+    "name": "acceptance",
+    "cmd": [
+      "bun",
+      "run",
+      "acceptance"
+    ],
+    "cwd": "C:/Users/zcati/orca/workspaces/fox-mall/ci-speed",
+    "startedAt": "2026-12-25T01:30:50.020Z",
+    "finishedAt": "2026-12-25T01:36:19.124Z",
+    "durationMs": 329086.73,
+    "exitCode": 0
+  }
+]

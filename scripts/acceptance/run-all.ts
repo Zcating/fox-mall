@@ -24,6 +24,45 @@ const scripts: ReadonlyArray<ScriptSpec> = [
   { name: "closed-loop", file: "closed-loop.ts" }
 ]
 
+interface ScriptGroup {
+  readonly name: string
+  readonly scripts: ReadonlyArray<string>
+}
+
+const scriptGroups: ReadonlyArray<ScriptGroup> = [
+  { name: "accounts-config", scripts: ["seed-accounts", "config-behavior"] },
+  { name: "refund-closed-loop", scripts: ["refund-consistency", "closed-loop"] },
+  {
+    name: "inventory-isolation-payment",
+    scripts: ["inventory-concurrency", "cross-tenant-isolation", "payment-callback"]
+  },
+  { name: "ledger", scripts: ["ledger-property"] }
+]
+
+const assertGroupsPartitionScripts = (): void => {
+  const known = new Set(scripts.map((spec) => spec.name))
+  const assigned = new Map<string, string>()
+  for (const group of scriptGroups) {
+    if (group.scripts.length === 0) {
+      throw new Error(`acceptance group "${group.name}" has no scripts`)
+    }
+    for (const name of group.scripts) {
+      if (!known.has(name)) {
+        throw new Error(`acceptance group "${group.name}" references unknown script "${name}"`)
+      }
+      const existing = assigned.get(name)
+      if (existing !== undefined) {
+        throw new Error(`acceptance script "${name}" is assigned to both "${existing}" and "${group.name}"`)
+      }
+      assigned.set(name, group.name)
+    }
+  }
+  const missing = [...known].filter((name) => !assigned.has(name))
+  if (missing.length > 0) {
+    throw new Error(`acceptance scripts missing from CI groups: ${missing.join(", ")}`)
+  }
+}
+
 const repoRoot = resolve(import.meta.dir, "../..")
 const evidenceDir = resolve(repoRoot, "docs/adr/evidence/phase1")
 
@@ -35,7 +74,25 @@ const normalizeArg = (arg: string): string => {
 }
 
 const selectScripts = (args: ReadonlyArray<string>): ReadonlyArray<ScriptSpec> => {
+  assertGroupsPartitionScripts()
   if (args.length === 0) return scripts
+  if (args[0] === "--group") {
+    const groupName = args[1]
+    if (groupName === undefined || args.length > 2) {
+      throw new Error("usage: bun run acceptance --group <name>")
+    }
+    const group = scriptGroups.find((candidate) => candidate.name === groupName)
+    if (group === undefined) {
+      throw new Error(
+        `unknown acceptance group "${groupName}"; known groups: ${scriptGroups.map((candidate) => candidate.name).join(", ")}`
+      )
+    }
+    const selected = new Set(group.scripts)
+    return scripts.filter((spec) => selected.has(spec.name))
+  }
+  if (args[0]?.startsWith("--") === true) {
+    throw new Error(`unknown acceptance option "${args[0]}"; usage: bun run acceptance [--group <name> | <script>...]`)
+  }
   const requested = new Set(args.map(normalizeArg))
   const known = new Set(scripts.map((spec) => spec.name))
   for (const name of requested) {

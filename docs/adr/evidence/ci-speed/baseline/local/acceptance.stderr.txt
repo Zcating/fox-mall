@@ -1,0 +1,66 @@
+$ bun run scripts/acceptance/run-all.ts
+[harness-timing] phase=docker_run ms=7364.8 imageCached=true container=fox-mall-acc-25172-8ushiy
+[harness-timing] phase=health_wait ms=24281.1 container=fox-mall-acc-25172-8ushiy
+[harness-timing] phase=port_lookup ms=568.4 container=fox-mall-acc-25172-8ushiy
+[harness-timing] phase=free_port ms=12.8 port=61478
+[harness-timing] phase=seed ms=25822.7 external=false
+[harness-timing] phase=server_ready ms=3573.9
+[harness-timing] phase=stop ms=4524.8
+[acceptance-timing] name=seed-accounts ms=80022.1 exitCode=0
+[harness-timing] phase=docker_run ms=2675.5 imageCached=true container=fox-mall-acc-28804-mvy6xk
+[harness-timing] phase=health_wait ms=14733.9 container=fox-mall-acc-28804-mvy6xk
+[harness-timing] phase=port_lookup ms=337.5 container=fox-mall-acc-28804-mvy6xk
+[harness-timing] phase=free_port ms=7.1 port=51102
+[harness-timing] phase=seed ms=10373.5 external=false
+[harness-timing] phase=server_ready ms=3299.6
+[harness-timing] phase=stop ms=1852.1
+[acceptance-timing] name=inventory-concurrency ms=87958.2 exitCode=0
+[harness-timing] phase=docker_run ms=2388.0 imageCached=true container=fox-mall-acc-45336-cmzhb9
+[harness-timing] phase=health_wait ms=6136.9 container=fox-mall-acc-45336-cmzhb9
+[harness-timing] phase=port_lookup ms=277.6 container=fox-mall-acc-45336-cmzhb9
+[harness-timing] phase=free_port ms=5.5 port=65359
+[harness-timing] phase=seed ms=5746.1 external=false
+[harness-timing] phase=server_ready ms=2048.6
+[harness-timing] phase=stop ms=2084.4
+[acceptance-timing] name=cross-tenant-isolation ms=26668.9 exitCode=0
+[harness-timing] phase=docker_run ms=2120.7 imageCached=true container=fox-mall-acc-41300-ds2h1i
+[harness-timing] phase=health_wait ms=11991.5 container=fox-mall-acc-41300-ds2h1i
+[harness-timing] phase=port_lookup ms=186.4 container=fox-mall-acc-41300-ds2h1i
+[harness-timing] phase=free_port ms=4.9 port=59660
+[harness-timing] phase=seed ms=10724.1 external=false
+[harness-timing] phase=server_ready ms=2293.4
+[harness-timing] phase=stop ms=1966.4
+[acceptance-timing] name=payment-callback ms=37490.2 exitCode=0
+[harness-timing] phase=docker_run ms=695.7 imageCached=true container=fox-mall-acc-15424-86bj9p
+[harness-timing] phase=health_wait ms=2522.9 container=fox-mall-acc-15424-86bj9p
+[harness-timing] phase=port_lookup ms=124.0 container=fox-mall-acc-15424-86bj9p
+[harness-timing] phase=free_port ms=3.3 port=65164
+[harness-timing] phase=seed ms=2055.9 external=false
+[harness-timing] phase=server_ready ms=767.6
+[harness-timing] phase=stop ms=836.8
+[acceptance-timing] name=ledger-property ms=58242.9 exitCode=0
+[harness-timing] phase=docker_run ms=427.1 imageCached=true container=fox-mall-acc-51996-gk0ho5
+[harness-timing] phase=health_wait ms=2500.9 container=fox-mall-acc-51996-gk0ho5
+[harness-timing] phase=port_lookup ms=93.5 container=fox-mall-acc-51996-gk0ho5
+[harness-timing] phase=free_port ms=3.6 port=55771
+[harness-timing] phase=seed ms=1558.7 external=false
+[harness-timing] phase=server_ready ms=669.8
+[harness-timing] phase=stop ms=730.4
+[acceptance-timing] name=refund-consistency ms=13224.1 exitCode=0
+[harness-timing] phase=docker_run ms=372.2 imageCached=true container=fox-mall-acc-32128-sbq7xc
+[harness-timing] phase=health_wait ms=2390.2 container=fox-mall-acc-32128-sbq7xc
+[harness-timing] phase=port_lookup ms=78.8 container=fox-mall-acc-32128-sbq7xc
+[harness-timing] phase=free_port ms=2.7 port=56205
+[harness-timing] phase=seed ms=1323.1 external=false
+[harness-timing] phase=server_ready ms=614.3
+[harness-timing] phase=stop ms=831.1
+[acceptance-timing] name=config-behavior ms=11526.3 exitCode=0
+[harness-timing] phase=docker_run ms=409.6 imageCached=true container=fox-mall-acc-48912-jfpxvn
+[harness-timing] phase=health_wait ms=2447.1 container=fox-mall-acc-48912-jfpxvn
+[harness-timing] phase=port_lookup ms=72.0 container=fox-mall-acc-48912-jfpxvn
+[harness-timing] phase=free_port ms=2.4 port=56861
+[harness-timing] phase=seed ms=1475.1 external=false
+[harness-timing] phase=server_ready ms=613.6
+[harness-timing] phase=stop ms=779.6
+[acceptance-timing] name=closed-loop ms=13448.9 exitCode=0
+[acceptance-timing] name=ALL ms=328652.8

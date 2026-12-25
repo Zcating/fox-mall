@@ -1,0 +1,122 @@
+=== running seed-accounts (scripts/acceptance/seed-accounts.ts) ===
+=== seed-accounts: platform admin/support, test customer, test merchant admin ===
+{
+  "adminLogin": 200,
+  "adminRoles": [
+    "platform_admin"
+  ],
+  "supportLogin": 200,
+  "supportOldPasswordRejected": 401,
+  "oldAdminRejected": [
+    401,
+    401
+  ],
+  "customerLogin": 200,
+  "customerUserId": "test-customer-user",
+  "customerTenant": "platform",
+  "customerEndpoints": [
+    "/storefront/addresses",
+    "/storefront/cart",
+    "/storefront/orders",
+    "/storefront/favorites"
+  ],
+  "merchantLogin": 200,
+  "merchantUserId": "test-merchant-admin-user",
+  "merchantTenant": "tenant-test-merchant",
+  "merchantTenantSlug": "test-merchant",
+  "merchantEndpoints": [
+    "/merchant/products",
+    "/merchant/orders",
+    "/merchant/shop-profile",
+    "/merchant/finance/balance"
+  ],
+  "qualificationStatus": "verified",
+  "qualificationLicenseMatches": true,
+  "shopProfileDisplayNameMatches": true,
+  "merchantTenantNameMatches": true,
+  "seedRerunExitCode": 0,
+  "seedRerunLog": "[09:32:04.738] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)",
+  "tenantsAfterReseed": 2
+}
+ACCEPTANCE_RESULT seed-accounts {"adminLogin":200,"adminRoles":["platform_admin"],"supportLogin":200,"supportOldPasswordRejected":401,"oldAdminRejected":[401,401],"customerLogin":200,"customerUserId":"test-customer-user","customerTenant":"platform","customerEndpoints":["/storefront/addresses","/storefront/cart","/storefront/orders","/storefront/favorites"],"merchantLogin":200,"merchantUserId":"test-merchant-admin-user","merchantTenant":"tenant-test-merchant","merchantTenantSlug":"test-merchant","merchantEndpoints":["/merchant/products","/merchant/orders","/merchant/shop-profile","/merchant/finance/balance"],"qualificationStatus":"verified","qualificationLicenseMatches":true,"shopProfileDisplayNameMatches":true,"merchantTenantNameMatches":true,"seedRerunExitCode":0,"seedRerunLog":"[09:32:04.738] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)","tenantsAfterReseed":2}
+=== finished seed-accounts exitCode=0 ===
+=== running inventory-concurrency (scripts/acceptance/inventory-concurrency.ts) ===
+[inventory] provisioning merchant race-my2bg0dtqkll
+[inventory] stock before race: {"onHand":1,"reserved":0,"available":1}
+[inventory] registering 100 customers and preparing carts
+[inventory] prepared 100 carts; firing concurrent checkouts
+[inventory] checkout status counts: {"200":1,"422":99}
+ACCEPTANCE_RESULT inventory-concurrency {"scenario":"100 concurrent checkouts for last unit via HTTP","concurrency":100,"successes":1,"rejected":99,"statusCounts":{"200":1,"422":99},"stockBefore":{"onHand":1,"reserved":0,"available":1},"stockAfter":{"onHand":1,"reserved":1,"available":0},"negativeStock":false,"ordersCreated":1,"movementsCount":2,"invariantOk":true}
+=== finished inventory-concurrency exitCode=0 ===
+=== running cross-tenant-isolation (scripts/acceptance/cross-tenant-isolation.ts) ===
+[isolation] provisioning merchant iso-a-my2bhj5tkt0w
+[isolation] merchant a ready: tenant=9eaaa2d3-a31c-466b-aa92-83929822eac9 order=e5ebc4da-fb14-4132-980b-1cd4ece8ea99 status=fulfilling
+[isolation] provisioning merchant iso-b-my2bhj5tkt0w
+[isolation] merchant b ready: tenant=1a3ef291-d3f7-43d2-8857-45a5856ac36e order=fa3ea655-8056-4f66-9008-d9d70cd693f4 status=fulfilling
+[isolation] running reconciliation for 2026-12-25
+[isolation] executed 22 cross-tenant cases
+[isolation] verifying no partial writes to tenant B
+[isolation] running non-leak aggregate checks for tenant A
+[isolation] 30 non-leak checks passed
+ACCEPTANCE_RESULT cross-tenant-isolation {"scenario":"cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP","casesTotal":22,"rejectedCount":22,"allRejected":true,"cases":[{"case":"read_cross_tenant_order_by_id","method":"GET","path":"/merchant/orders/fa3ea655-8056-4f66-9008-d9d70cd693f4","status":404,"rejected":true},{"case":"list_cross_tenant_orders_via_header","method":"GET","path":"/merchant/orders","status":403,"rejected":true},{"case":"read_cross_tenant_product_by_id","method":"GET","path":"/merchant/products/5eb625a3-ae5c-435e-9355-174ca84c08ba","status":404,"rejected":true},{"case":"list_cross_tenant_products_via_header","method":"GET","path":"/merchant/products","status":403,"rejected":true},{"case":"submit_cross_tenant_product","method":"POST","path":"/merchant/products/5eb625a3-ae5c-435e-9355-174ca84c08ba/submit","status":404,"rejected":true},{"case":"create_product_in_tenant_b_via_header","method":"POST","path":"/merchant/products","status":403,"rejected":true},{"case":"add_sku_to_cross_tenant_product","method":"POST","path":"/merchant/products/5eb625a3-ae5c-435e-9355-174ca84c08ba/skus","status":404,"rejected":true},{"case":"receive_stock_into_cross_tenant_inventory","method":"POST","path":"/merchant/inventory/receive","status":404,"rejected":true},{"case":"list_cross_tenant_inventory_via_header","method":"GET","path":"/merchant/inventory","status":403,"rejected":true},{"case":"list_cross_tenant_reconciliation_runs_via_header","method":"GET","path":"/merchant/reconciliation/runs","status":403,"rejected":true},{"case":"read_cross_tenant_reconciliation_run_by_id","method":"GET","path":"/merchant/reconciliation/runs/8b97eb4f-49b7-4217-b141-0c4ea2a91189","status":404,"rejected":true},{"case":"list_cross_tenant_outbox_via_header","method":"GET","path":"/merchant/outbox","status":403,"rejected":true},{"case":"read_cross_tenant_config_via_header","method":"GET","path":"/merchant/config","status":403,"rejected":true},{"case":"write_cross_tenant_config_via_header","method":"PUT","path":"/merchant/config/commission_bps","status":403,"rejected":true},{"case":"export_cross_tenant_bundle_via_header","method":"GET","path":"/merchant/export?from=0&to=1798162500880","status":403,"rejected":true},{"case":"refund_cross_tenant_order","method":"POST","path":"/merchant/orders/fa3ea655-8056-4f66-9008-d9d70cd693f4/refund","status":404,"rejected":true},{"case":"deliver_cross_tenant_order","method":"POST","path":"/merchant/orders/fa3ea655-8056-4f66-9008-d9d70cd693f4/deliver","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_merchant_route","method":"GET","path":"/merchant/orders/fa3ea655-8056-4f66-9008-d9d70cd693f4","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_customer_route","method":"GET","path":"/orders/fa3ea655-8056-4f66-9008-d9d70cd693f4","status":404,"rejected":true},{"case":"merchant_admin_read_platform_audit_logs","method":"GET","path":"/platform/audit-logs?limit=10","status":403,"rejected":true},{"case":"support_run_platform_reconciliation_rbac_denied","method":"POST","path":"/platform/reconciliation/run","status":403,"rejected":true},{"case":"support_provision_tenant_rbac_denied","method":"POST","path":"/platform/tenants","status":403,"rejected":true}],"crossTenantAllowed":false,"leakChecks":30,"leaks":[],"setup":{"aTenantId":"9eaaa2d3-a31c-466b-aa92-83929822eac9","bTenantId":"1a3ef291-d3f7-43d2-8857-45a5856ac36e","orderAId":"e5ebc4da-fb14-4132-980b-1cd4ece8ea99","orderBId":"fa3ea655-8056-4f66-9008-d9d70cd693f4","runAId":"a5fded56-26f3-4a93-a929-96d311b55417","runBId":"8b97eb4f-49b7-4217-b141-0c4ea2a91189","businessDate":"2026-12-25"}}
+=== finished cross-tenant-isolation exitCode=0 ===
+=== running payment-callback (scripts/acceptance/payment-callback.ts) ===
+[payment-callback] provisioning merchant paycb-my2bicl9y922
+[payment-callback] order=288ee655-7a8d-440c-bc74-8f462452ede8 payment=4ab3c2a3-1fbc-4261-befe-75de8fe4d884 amount=10000
+[payment-callback] sending bad-signature and missing-signature callbacks
+[payment-callback] building 100 shuffled duplicate/out-of-order callback deliveries
+[payment-callback] delivery status counts: {"200":100}
+[payment-callback] outcomes: {"applied":3,"duplicate":97}
+ACCEPTANCE_RESULT payment-callback {"scenario":"100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP","callbackDeliveries":100,"badSignatureRejected":true,"missingSignatureRejected":true,"badSignatureStatus":422,"missingSignatureStatus":422,"allAccepted":true,"deliveryStatusCounts":{"200":100},"outcomes":{"applied":3,"duplicate":97},"appliedEvents":3,"ledgerPostings":1,"ledgerBalanced":true,"amountCents":10000,"commissionCents":500,"receivableCents":9500,"shipmentCount":1,"channelPaymentTxns":1,"orderStatus":"fulfilling","paymentStatus":"captured"}
+=== finished payment-callback exitCode=0 ===
+=== running ledger-property (scripts/acceptance/ledger-property.ts) ===
+=== ledger-property: pure conversation property over randomized operations ===
+pure property complete: ops=120000 orders=17689 payments=17689 refunds=102311 checks=4972027
+=== ledger-property: real-stack payment/refund reconciliation parity ===
+real-stack reconciliation parity complete
+ACCEPTANCE_RESULT ledger-property {"randomOps":120000,"simulatedOrders":17689,"simulatedPayments":17689,"simulatedRefunds":102311,"conservationChecks":4972027,"violations":0,"reconciliation":{"status":"matched","exceptions":0,"channelNetCents":9000,"ledgerNetCents":9000,"ordersNetCents":9000,"settlement":{"settlementCycle":"T+1","businessDate":"2026-12-25","nextSettlementDate":"2026-12-26","merchantNetCents":8550,"commissionCents":450,"refundCents":6000}}}
+=== finished ledger-property exitCode=0 ===
+=== running refund-consistency (scripts/acceptance/refund-consistency.ts) ===
+=== refund-consistency: initial stock after 3 captured orders ===
+=== refund-consistency: C timeout refund blocked before deadline ===
+=== refund-consistency: A full refund restocks and reverses ledger ===
+=== refund-consistency: B partial refunds then full refund ===
+=== refund-consistency: C timeout refund succeeds after deadline ===
+=== refund-consistency: final aggregate ledger and channel checks ===
+ACCEPTANCE_RESULT refund-consistency {"ordersTested":3,"fullRefund":{"orderId":"cea4341c-8cb5-4cdb-9cad-c487157b0412","refundId":"2940724e-1d73-4aff-9a61-97321f311be6","amountCents":5000,"commissionReversalCents":250,"receivableReversalCents":4750,"orderStatus":"refunded","restocked":true,"channelNetCents":0,"ledgerNetCents":0},"partialRefunds":{"orderId":"aa452dd1-2bf9-41af-85bb-006bfe4fedc2","count":2,"amountsCents":[1000,1000],"commissionReversalsCents":[50,50],"receivableReversalsCents":[950,950],"cumulativeRefundedCents":2000,"cumulativeCommissionCents":100,"cumulativeReceivableCents":1900,"noRestockOnPartial":true,"finalFullRefundAmountCents":3000,"finalOrderStatus":"refunded"},"timeoutRefund":{"orderId":"39d3fdb7-a402-41c2-80d3-1a2ddd1592a2","blockedBeforeDeadline":true,"blockedStatus":422,"succeededAfterDeadline":true,"refundAmountCents":5000,"orderStatus":"refunded"},"stockTimeline":[{"step":"after 3 captured orders","onHand":7,"reserved":0,"available":7},{"step":"after C timeout rejected","onHand":7,"reserved":0,"available":7},{"step":"after A full refund","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 1","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 2","onHand":8,"reserved":0,"available":8},{"step":"after B full refund","onHand":9,"reserved":0,"available":9},{"step":"after C timeout refund","onHand":10,"reserved":0,"available":10}],"ledgerBalanced":true,"channelNetZeroForRefundedOrders":true,"inventoryRestored":true,"accountTotals":{"platformCommissionNet":0,"merchantReceivableNet":0,"userPaymentNet":15000,"refundBalanceSigned":-15000,"refundCredits":15000,"totalDebit":30000,"totalCredit":30000},"totalRefundedCents":15000,"violations":0}
+=== finished refund-consistency exitCode=0 ===
+=== running config-behavior (scripts/acceptance/config-behavior.ts) ===
+=== config-behavior: commission precedence and validation ===
+=== config-behavior: refund policy toggles partial refunds and restocking ===
+=== config-behavior: settlement cycle changes preview dates ===
+=== config-behavior: coupon rules enable and disable discounts ===
+=== config-behavior: restoring platform defaults ===
+ACCEPTANCE_RESULT config-behavior {"commission":{"defaultBps":500,"platformChangedBps":800,"merchantOverrideBps":1200,"clearedBps":800,"orderCommissions":[800,1200,800],"ledgerCommissionCredits":[800,1200,800],"ledgerReceivableCredits":[9200,8800,9200],"invalidValueStatus":400,"invalidValueRejected":true},"refundPolicy":{"partialAllowedBefore":true,"effectivePartialAllowedAfter":false,"effectiveRestockOnFullAfter":false,"partialRejectedAfter":true,"partialRejectedStatus":422,"fullRefundSucceeded":true,"fullRefundAmountCents":10000,"restockSkippedAfterDisable":true,"inventoryBefore":{"onHand":17,"reserved":0,"available":17},"inventoryAfter":{"onHand":17,"reserved":0,"available":17}},"settlement":{"default":{"cycle":"T+1","businessDate":"2026-12-25","nextSettlementDate":"2026-12-26","merchantNetCents":18000,"commissionCents":2000,"refundCents":10000},"afterT0":{"cycle":"T+0","nextSettlementDate":"2026-12-25"},"afterWeekly":{"cycle":"weekly","nextSettlementDate":"2026-12-28"},"afterClear":{"cycle":"T+1","nextSettlementDate":"2026-12-26"}},"coupon":{"appliedDiscountCents":1000,"payableCents":9000,"subtotalCents":10000,"couponCode":"SAVE1000","disabledCheckoutStatus":400,"disabledOrderCreated":false},"violations":0}
+=== finished config-behavior exitCode=0 ===
+=== running closed-loop (scripts/acceptance/closed-loop.ts) ===
+=== closed-loop: step 1 onboarding two merchants and catalog setup ===
+=== closed-loop: step 2 public storefront reads and visibility ===
+=== closed-loop: step 3 customer auth, profile, addresses, favorites ===
+=== closed-loop: step 4 cross-merchant cart and coupon preview ===
+=== closed-loop: step 5 checkout split, idempotency, reservation, coupon errors ===
+=== closed-loop: step 6 pay, mock confirm, outbox shipment and commission ===
+=== closed-loop: step 7 shipped state machine and confirm receipt ===
+=== closed-loop: step 8 review on completed order ===
+=== closed-loop: step 9 refund request approve, reject, restock ===
+=== closed-loop: step 10 reconciliation, settlement, ledger and withdrawals ===
+=== closed-loop: step 11 platform content and shop profile ===
+=== closed-loop summary: merchants=2 orders=3 shippedOrders=1 completedOrders=1 refundRequestsApproved=1 refundRequestsRejected=1 settlementsConfirmed=1 withdrawalsPaid=1 withdrawalsRejected=1 merchantABalanceCents=3563 ledgerChecked=true allPassed=true ===
+ACCEPTANCE_RESULT closed-loop {"merchants":2,"orders":3,"paidOrders":3,"shippedOrders":1,"completedOrders":1,"reviewCount":1,"refundRequests":2,"refundRequestsApproved":1,"refundRequestsRejected":1,"refundRequestsPending":0,"settlementsConfirmed":1,"withdrawalsPaid":1,"withdrawalsRejected":1,"ledgerChecked":true,"allPassed":true,"violations":0,"amounts":{"orderA":{"id":"221c850a-e34b-4267-bba5-4358aa0b157c","subtotalCents":8000,"discountCents":500,"payableCents":7500,"commissionCents":375,"receivableCents":7125},"orderB":{"id":"c7980414-4577-4894-87c7-92bfe5776ab7","subtotalCents":3000,"discountCents":0,"payableCents":3000,"commissionCents":150,"refundedCents":3000,"refundId":"c126afea-606f-47d5-864f-61316b92a2e7"},"orderB2":{"id":"400d1661-7913-4c1a-855d-5645095f8fc5","subtotalCents":3000,"payableCents":3000,"commissionCents":150,"receivableCents":2850},"settlementA":7125,"settlementB":2850,"withdrawalPaid":3562,"withdrawalRejected":1000},"reconciliation":{"businessDate":"2026-12-25","runA":{"id":"9e02f8e6-f478-4c6a-ab10-46cb136e264e","status":"matched","exceptionCount":0,"netCents":7500},"runB":{"id":"d109dfc7-5291-4564-8371-6bf5f2c83c4d","status":"matched","exceptionCount":0,"netCents":3000}},"balances":{"merchantABeforeSettlement":{"receivableCents":7125,"balanceCents":0,"pendingSettlementCents":7125,"pendingWithdrawalCents":0,"availableCents":0},"merchantAAfterSettlement":{"receivableCents":0,"balanceCents":7125,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":7125},"merchantAAfterWithdrawalPaid":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantAAfterWithdrawalRejected":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantB":{"receivableCents":2850,"balanceCents":0,"pendingSettlementCents":2850,"pendingWithdrawalCents":0,"availableCents":0}},"ledger":{"paymentTransactionId":"425d0f11-38e0-4f0b-b6d7-7cf2fbf10cbe","settlementTransactionId":"fa36c415-b98d-462a-9e20-7613d21a06ad","withdrawalTransactionId":"9f44617a-2381-4740-add6-89481e84e9ea","invariantsHold":true},"rbac":{"supportSettlementConfirmStatus":403,"supportWithdrawalApproveStatus":403,"supportBannerCreateStatus":403},"content":{"bannerId":"da4a61bd-d5d4-4bfb-b8d5-153b36b79621","recommendationSlotKey":"home-my2bkflmx84x","activityId":"c5fd67e9-5458-4209-b88f-4a9a5a969258"}}
+=== finished closed-loop exitCode=0 ===
+=== acceptance summary ===
+- seed-accounts.ts: exit=0 status=PASS adminLogin=200, adminRoles=[1], supportLogin=200, supportOldPasswordRejected=401, oldAdminRejected=[2], customerLogin=200, customerUserId=test-customer-user, customerTenant=platform, customerEndpoints=[4], merchantLogin=200, merchantUserId=test-merchant-admin-user, merchantTenant=tenant-test-merchant, merchantTenantSlug=test-merchant, merchantEndpoints=[4], qualificationStatus=verified, qualificationLicenseMatches=true, shopProfileDisplayNameMatches=true, merchantTenantNameMatches=true, seedRerunExitCode=0, seedRerunLog=[09:32:04.738] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0), tenantsAfterReseed=2
+- inventory-concurrency.ts: exit=0 status=PASS scenario=100 concurrent checkouts for last unit via HTTP, concurrency=100, successes=1, rejected=99, negativeStock=false, ordersCreated=1, movementsCount=2, invariantOk=true
+- cross-tenant-isolation.ts: exit=0 status=PASS scenario=cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP, casesTotal=22, rejectedCount=22, allRejected=true, cases=[22], crossTenantAllowed=false, leakChecks=30, leaks=[0]
+- payment-callback.ts: exit=0 status=PASS scenario=100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP, callbackDeliveries=100, badSignatureRejected=true, missingSignatureRejected=true, badSignatureStatus=422, missingSignatureStatus=422, allAccepted=true, appliedEvents=3, ledgerPostings=1, ledgerBalanced=true, amountCents=10000, commissionCents=500, receivableCents=9500, shipmentCount=1, channelPaymentTxns=1, orderStatus=fulfilling, paymentStatus=captured
+- ledger-property.ts: exit=0 status=PASS randomOps=120000, simulatedOrders=17689, simulatedPayments=17689, simulatedRefunds=102311, conservationChecks=4972027, violations=0
+- refund-consistency.ts: exit=0 status=PASS ordersTested=3, stockTimeline=[7], ledgerBalanced=true, channelNetZeroForRefundedOrders=true, inventoryRestored=true, totalRefundedCents=15000, violations=0
+- config-behavior.ts: exit=0 status=PASS violations=0
+- closed-loop.ts: exit=0 status=PASS merchants=2, orders=3, paidOrders=3, shippedOrders=1, completedOrders=1, reviewCount=1, refundRequests=2, refundRequestsApproved=1, refundRequestsRejected=1, refundRequestsPending=0, settlementsConfirmed=1, withdrawalsPaid=1, withdrawalsRejected=1, ledgerChecked=true, allPassed=true, violations=0
+allPassed=true
+summary written to C:\Users\zcati\orca\workspaces\fox-mall\ci-speed\docs\adr\evidence\phase1\summary.json
+summary written to C:\Users\zcati\orca\workspaces\fox-mall\ci-speed\docs\adr\evidence\phase1\summary.md

@@ -1,0 +1,1313 @@
+test	Set up job	﻿2026-12-25T01:53:40.0337124Z Current runner version: '2.338.2'
+test	Set up job	2026-12-25T01:53:40.0356604Z ##[group]Runner Image Provisioner
+test	Set up job	2026-12-25T01:53:40.0357161Z Hosted Compute Agent
+test	Set up job	2026-12-25T01:53:40.0357599Z Version: 20261207.648
+test	Set up job	2026-12-25T01:53:40.0357984Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+test	Set up job	2026-12-25T01:53:40.0358479Z Build Date: 2026-12-07T12:11:09Z
+test	Set up job	2026-12-25T01:53:40.0358899Z Worker ID: {56004c86-e936-47a5-8aec-20c020c72b10}
+test	Set up job	2026-12-25T01:53:40.0359318Z Region: westus3
+test	Set up job	2026-12-25T01:53:40.0359692Z Cloud: Azure
+test	Set up job	2026-12-25T01:53:40.0360058Z ##[endgroup]
+test	Set up job	2026-12-25T01:53:40.0360901Z ##[group]Operating System
+test	Set up job	2026-12-25T01:53:40.0361574Z Ubuntu
+test	Set up job	2026-12-25T01:53:40.0361900Z 26.04.1
+test	Set up job	2026-12-25T01:53:40.0362261Z LTS
+test	Set up job	2026-12-25T01:53:40.0362603Z ##[endgroup]
+test	Set up job	2026-12-25T01:53:40.0362963Z ##[group]Runner Image
+test	Set up job	2026-12-25T01:53:40.0363386Z Image: ubuntu-26.04
+test	Set up job	2026-12-25T01:53:40.0363739Z Version: 20261214.36.1
+test	Set up job	2026-12-25T01:53:40.0364385Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+test	Set up job	2026-12-25T01:53:40.0365434Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+test	Set up job	2026-12-25T01:53:40.0366051Z ##[endgroup]
+test	Set up job	2026-12-25T01:53:40.0366770Z ##[group]GITHUB_TOKEN Permissions
+test	Set up job	2026-12-25T01:53:40.0368263Z Contents: read
+test	Set up job	2026-12-25T01:53:40.0368686Z Metadata: read
+test	Set up job	2026-12-25T01:53:40.0369084Z Packages: read
+test	Set up job	2026-12-25T01:53:40.0369430Z ##[endgroup]
+test	Set up job	2026-12-25T01:53:40.0371329Z Secret source: Actions
+test	Set up job	2026-12-25T01:53:40.0371936Z Cache mode: write
+test	Set up job	2026-12-25T01:53:40.0372444Z Prepare workflow directory
+test	Set up job	2026-12-25T01:53:40.0587297Z Prepare all required actions
+test	Set up job	2026-12-25T01:53:40.0634138Z Getting action download info
+test	Set up job	2026-12-25T01:53:40.4358301Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test	Set up job	2026-12-25T01:53:40.5482287Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+test	Set up job	2026-12-25T01:53:41.1168762Z Complete job name: test
+test	Run actions/checkout@v4	﻿2026-12-25T01:53:41.1771585Z ##[group]Run actions/checkout@v4
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1772134Z with:
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1772437Z   repository: Zcating/fox-mall
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1774800Z   token: ***
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1775068Z   ssh-strict: true
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1775346Z   ssh-user: git
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1775630Z   persist-credentials: true
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1775940Z   clean: true
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1776226Z   sparse-checkout-cone-mode: true
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1776559Z   fetch-depth: 1
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1776838Z   fetch-tags: false
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1777124Z   show-progress: true
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1777418Z   lfs: false
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1777683Z   submodules: false
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1777992Z   set-safe-directory: true
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1778313Z   allow-unsafe-pr-checkout: false
+test	Run actions/checkout@v4	2026-12-25T01:53:41.1778716Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2519552Z Syncing repository: Zcating/fox-mall
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2522017Z ##[group]Getting Git version info
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2522736Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2523853Z [command]/usr/bin/git version
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2552536Z git version 2.56.1
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2566316Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2577738Z Temporarily overriding HOME='/home/runner/work/_temp/4d28172c-c2a3-48c9-bfb3-133a0d319190' before making global git config changes
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2579152Z Adding repository directory to the temporary git global config as a safe directory
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2581860Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2644227Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2647140Z ##[group]Initializing the repository
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2651250Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2843576Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2844369Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2845229Z hint: to use in all of your new repositories, which will suppress this warning,
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2846036Z hint: call:
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2846294Z hint:
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2846659Z hint: 	git config --global init.defaultBranch <name>
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2847053Z hint:
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2847472Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2848142Z hint: 'development'. The just-created branch can be renamed via this command:
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2848594Z hint:
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2848855Z hint: 	git branch -m <name>
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2849150Z hint:
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2849538Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2858738Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2868698Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2938571Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2939458Z ##[group]Disabling automatic garbage collection
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2942561Z [command]/usr/bin/git config --local gc.auto 0
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2975557Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2976365Z ##[group]Setting up auth
+test	Run actions/checkout@v4	2026-12-25T01:53:41.2980570Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3012659Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3411230Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3440439Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3666719Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3696056Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3918607Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3954353Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3954951Z ##[group]Fetching the repository
+test	Run actions/checkout@v4	2026-12-25T01:53:41.3960623Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ce806a8fa9895e389ddf76f73b33d166c6d5c0b0:refs/remotes/origin/feat/ci-speed
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8102135Z From https://github.com/Zcating/fox-mall
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8110831Z  * [new ref]         ce806a8fa9895e389ddf76f73b33d166c6d5c0b0 -> origin/feat/ci-speed
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8112621Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8112969Z ##[group]Determining the checkout info
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8113282Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8113508Z [command]/usr/bin/git sparse-checkout disable
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8159372Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8185718Z ##[group]Checking out the ref
+test	Run actions/checkout@v4	2026-12-25T01:53:42.8188918Z [command]/usr/bin/git checkout --progress --force -B feat/ci-speed refs/remotes/origin/feat/ci-speed
+test	Run actions/checkout@v4	2026-12-25T01:53:42.9414973Z Switched to a new branch 'feat/ci-speed'
+test	Run actions/checkout@v4	2026-12-25T01:53:42.9421820Z branch 'feat/ci-speed' set up to track 'origin/feat/ci-speed'.
+test	Run actions/checkout@v4	2026-12-25T01:53:42.9429357Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-25T01:53:42.9473252Z [command]/usr/bin/git log -1 --format=%H
+test	Run actions/checkout@v4	2026-12-25T01:53:42.9495350Z ce806a8fa9895e389ddf76f73b33d166c6d5c0b0
+test	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:53:42.9699578Z ##[group]Run oven-sh/setup-bun@v2
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:42.9699841Z with:
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:42.9700002Z   bun-version: 1.4.5
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:42.9700174Z   no-cache: false
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:42.9702138Z   token: ***
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:42.9702304Z ##[endgroup]
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.2808588Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.4670980Z Received 49962222 of 49962222 (100.0%), 51.5 MBs/sec
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.4671949Z Cache Size: ~48 MB (49962222 B)
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.4702795Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e2263b22-a525-4251-aa0b-113f78bf1e1a/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.5887759Z Cache restored successfully
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.5916119Z [command]/home/runner/.bun/bin/bun --revision
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.5986093Z 1.4.5+a7733435c
+test	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.5991792Z Using a cached version of Bun: 1.4.5+a7733435c
+test	Run bun install --frozen-lockfile	﻿2026-12-25T01:53:44.6187222Z ##[group]Run bun install --frozen-lockfile
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:44.6187538Z ^[[36;1mbun install --frozen-lockfile^[[0m
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:44.6224598Z shell: /usr/bin/bash -e {0}
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:44.6224789Z ##[endgroup]
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:44.6418918Z bun install v1.4.5 (a7733435c)
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9428529Z 
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9429104Z + @playwright/test@1.66.1
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9431245Z + @types/node@26.6.12
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9431493Z + oxlint@1.99.0
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9431698Z + typescript@7.1.2
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9431814Z 
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9431948Z 317 packages installed [2.30s]
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9432158Z 
+test	Run bun install --frozen-lockfile	2026-12-25T01:53:46.9442569Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+test	Run bun run test	﻿2026-12-25T01:53:46.9512402Z ##[group]Run bun run test
+test	Run bun run test	2026-12-25T01:53:46.9512585Z ^[[36;1mbun run test^[[0m
+test	Run bun run test	2026-12-25T01:53:46.9548180Z shell: /usr/bin/bash -e {0}
+test	Run bun run test	2026-12-25T01:53:46.9548330Z ##[endgroup]
+test	Run bun run test	2026-12-25T01:53:47.0045500Z $ bun run --filter './packages/*' test
+test	Run bun run test	2026-12-25T01:53:47.0094758Z @fox-mall/web-core test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T01:53:47.0118476Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T01:53:47.0123956Z @fox-mall/web-core test: ::group::src/auth/session.test.ts:
+test	Run bun run test	2026-12-25T01:53:47.0176910Z @fox-mall/web-core test: (pass) sessionFromLogin accepts a complete login response [0.19ms]
+test	Run bun run test	2026-12-25T01:53:47.0177621Z @fox-mall/web-core test: (pass) sessionFromLogin rejects non-finite expiry values [0.01ms]
+test	Run bun run test	2026-12-25T01:53:47.0183383Z @fox-mall/web-core test: (pass) parseSession rejects malformed payloads [0.09ms]
+test	Run bun run test	2026-12-25T01:53:47.0184190Z @fox-mall/web-core test: (pass) session store round-trips, enforces expiry and clears invalid data [0.31ms]
+test	Run bun run test	2026-12-25T01:53:47.0184872Z @fox-mall/web-core test: (pass) store clear removes the stored session [0.03ms]
+test	Run bun run test	2026-12-25T01:53:47.0191659Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T01:53:47.0192078Z @fox-mall/web-core test: ::endgroup::
+test	Run bun run test	2026-12-25T01:53:47.0192951Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T01:53:47.0193230Z @fox-mall/web-core test: ::group::src/lib/format.test.ts:
+test	Run bun run test	2026-12-25T01:53:47.0193641Z @fox-mall/web-core test: (pass) formatCents renders integer minor units [0.26ms]
+test	Run bun run test	2026-12-25T01:53:47.0194113Z @fox-mall/web-core test: (pass) bytesToCents parses yuan input strictly [0.10ms]
+test	Run bun run test	2026-12-25T01:53:47.0194584Z @fox-mall/web-core test: (pass) formatBps renders basis points as percent [0.03ms]
+test	Run bun run test	2026-12-25T01:53:47.0195009Z @fox-mall/web-core test: (pass) date formatters use UTC [0.07ms]
+test	Run bun run test	2026-12-25T01:53:47.0195335Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T01:53:47.0195571Z @fox-mall/web-core test: ::endgroup::
+test	Run bun run test	2026-12-25T01:53:47.0195815Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T01:53:47.0196038Z @fox-mall/web-core test:  9 pass
+test	Run bun run test	2026-12-25T01:53:47.0196197Z @fox-mall/web-core test:  0 fail
+test	Run bun run test	2026-12-25T01:53:47.0196364Z @fox-mall/web-core test:  32 expect() calls
+test	Run bun run test	2026-12-25T01:53:47.0196567Z @fox-mall/web-core test: Ran 9 tests across 2 files. [9.00ms]
+test	Run bun run test	2026-12-25T01:53:47.0212704Z @fox-mall/web-core test: Exited with code 0
+test	Run bun run test	2026-12-25T01:53:47.0272553Z @fox-mall/web-operator test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T01:53:47.0279080Z @fox-mall/web-storefront test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T01:53:47.0279635Z @fox-mall/web-tenant test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T01:53:47.0280098Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T01:53:47.0280572Z @fox-mall/web-operator test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T01:53:47.0281147Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T01:53:47.0285165Z @fox-mall/web-storefront test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T01:53:47.0285672Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T01:53:47.0286111Z @fox-mall/web-tenant test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T01:53:47.0286727Z @fox-mall/web-operator test: (pass) operator status labels cover every backend state [0.11ms]
+test	Run bun run test	2026-12-25T01:53:47.0292032Z @fox-mall/web-operator test: (pass) operator content labels cover link types and active states [0.05ms]
+test	Run bun run test	2026-12-25T01:53:47.0292694Z @fox-mall/web-operator test: (pass) operator finance labels cover settlement and withdrawal states [0.04ms]
+test	Run bun run test	2026-12-25T01:53:47.0293161Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T01:53:47.0293433Z @fox-mall/web-operator test: ::endgroup::
+test	Run bun run test	2026-12-25T01:53:47.0293704Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T01:53:47.0293958Z @fox-mall/web-operator test:  3 pass
+test	Run bun run test	2026-12-25T01:53:47.0294220Z @fox-mall/web-operator test:  0 fail
+test	Run bun run test	2026-12-25T01:53:47.0294499Z @fox-mall/web-operator test:  32 expect() calls
+test	Run bun run test	2026-12-25T01:53:47.0294814Z @fox-mall/web-operator test: Ran 3 tests across 1 file. [4.00ms]
+test	Run bun run test	2026-12-25T01:53:47.0301645Z @fox-mall/web-tenant test: (pass) tenant status labels cover every backend state [0.07ms]
+test	Run bun run test	2026-12-25T01:53:47.0302641Z @fox-mall/web-tenant test: (pass) refund request status labels and tones [0.04ms]
+test	Run bun run test	2026-12-25T01:53:47.0303507Z @fox-mall/web-tenant test: (pass) settlement status labels and tones [0.02ms]
+test	Run bun run test	2026-12-25T01:53:47.0303959Z @fox-mall/web-tenant test: (pass) withdrawal status labels and tones [0.02ms]
+test	Run bun run test	2026-12-25T01:53:47.0304312Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T01:53:47.0304562Z @fox-mall/web-tenant test: ::endgroup::
+test	Run bun run test	2026-12-25T01:53:47.0304827Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T01:53:47.0305058Z @fox-mall/web-tenant test:  4 pass
+test	Run bun run test	2026-12-25T01:53:47.0305305Z @fox-mall/web-tenant test:  0 fail
+test	Run bun run test	2026-12-25T01:53:47.0305479Z @fox-mall/web-tenant test:  29 expect() calls
+test	Run bun run test	2026-12-25T01:53:47.0306976Z @fox-mall/web-tenant test: Ran 4 tests across 1 file. [5.00ms]
+test	Run bun run test	2026-12-25T01:53:47.0307565Z @fox-mall/web-storefront test: (pass) storefront order labels cover every backend state [0.05ms]
+test	Run bun run test	2026-12-25T01:53:47.0308078Z @fox-mall/web-storefront test: (pass) storefront order capabilities follow the closed-loop state machine [0.07ms]
+test	Run bun run test	2026-12-25T01:53:47.0308482Z @fox-mall/web-storefront test: (pass) coupon ineligibility reasons map to friendly Chinese copy [0.16ms]
+test	Run bun run test	2026-12-25T01:53:47.0308836Z @fox-mall/web-storefront test: (pass) banner links resolve to storefront routes [0.09ms]
+test	Run bun run test	2026-12-25T01:53:47.0309323Z @fox-mall/web-storefront test: (pass) address formatting joins region and recipient [0.02ms]
+test	Run bun run test	2026-12-25T01:53:47.0309933Z @fox-mall/web-storefront test: (pass) product list search parsing drops empty and invalid values [0.16ms]
+test	Run bun run test	2026-12-25T01:53:47.0310370Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T01:53:47.0310620Z @fox-mall/web-storefront test: ::endgroup::
+test	Run bun run test	2026-12-25T01:53:47.0310888Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T01:53:47.0311918Z @fox-mall/web-storefront test:  6 pass
+test	Run bun run test	2026-12-25T01:53:47.0312083Z @fox-mall/web-storefront test:  0 fail
+test	Run bun run test	2026-12-25T01:53:47.0312256Z @fox-mall/web-storefront test:  37 expect() calls
+test	Run bun run test	2026-12-25T01:53:47.0312476Z @fox-mall/web-storefront test: Ran 6 tests across 1 file. [6.00ms]
+test	Run bun run test	2026-12-25T01:53:47.0317307Z @fox-mall/web-operator test: Exited with code 0
+test	Run bun run test	2026-12-25T01:53:47.0324286Z @fox-mall/web-tenant test: Exited with code 0
+test	Run bun run test	2026-12-25T01:53:47.0331202Z @fox-mall/web-storefront test: Exited with code 0
+test	Run bun run test	2026-12-25T01:53:47.4310451Z effect-ts test: 
+test	Run bun run test	2026-12-25T01:53:47.4325356Z effect-ts test: ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/fox-mall/fox-mall/packages/effect-ts^[[39m
+test	Run bun run test	2026-12-25T01:53:47.4326140Z effect-ts test: 
+test	Run bun run test	2026-12-25T01:53:52.3362772Z effect-ts test:  ^[[32m✓^[[39m test/orders.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 3977^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:53:52.8291286Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopStorefront.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 4307^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:53:57.2439370Z effect-ts test:  ^[[32m✓^[[39m test/storefrontRead.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 3611^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:53:58.0572637Z effect-ts test:  ^[[32m✓^[[39m test/onboarding.test.ts ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[33m 4838^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:01.4263535Z effect-ts test:  ^[[32m✓^[[39m test/identity.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 3213^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:04.1692894Z effect-ts test:  ^[[32m✓^[[39m test/catalog.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 5197^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:07.9666691Z effect-ts test:  ^[[32m✓^[[39m test/schema-rls.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 2849^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:07.9675645Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m schema guard: tenant tables have tenant_id, tenant index, forced RLS and policy^[[33m 2848^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2218810Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopFinance.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 19610^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2250673Z effect-ts test:    ^[[32m✓^[[39m closed-loop finance ^[[2m(9)^[[22m
+test	Run bun run test	2026-12-25T01:54:08.2271463Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m issues pending settlement statements for matched runs and skips non-positive net^[[33m 3376^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2273317Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m confirms settlements for platform admins only and posts the settlement ledger once^[[33m 1819^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2274405Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m reports merchant balance fields with role-scoped visibility^[[33m 2397^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2275278Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m validates and deduplicates merchant withdrawal requests^[[33m 1787^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2312276Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m approves and rejects withdrawals with ledger postings and audit records^[[33m 1989^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2314858Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps refunds outside merchant balance and defers settlements while receivable is negative^[[33m 2126^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2316303Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps ledger invariants across settlement, withdrawal and refund flows^[[33m 2135^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2322402Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces content admin RBAC, validation and audit logging^[[33m 2050^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:08.2323444Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m manages merchant shop profiles lazily with tenant isolation and role checks^[[33m 1920^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:11.5903951Z effect-ts test:  ^[[32m✓^[[39m test/health.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 2577^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:11.5914153Z effect-ts test:    ^[[32m✓^[[39m http routes via web handler ^[[2m(1)^[[22m
+test	Run bun run test	2026-12-25T01:54:11.5916627Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m serves /health/live and /openapi.json^[[33m 2455^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:12.4396102Z effect-ts test:  ^[[32m✓^[[39m test/reconciliation.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 10226^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:12.4403200Z effect-ts test:    ^[[32m✓^[[39m reconciliation service ^[[2m(4)^[[22m
+test	Run bun run test	2026-12-25T01:54:12.4406721Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m matches channel, ledger, and orders for a clean day and is idempotent^[[33m 2813^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:12.4432150Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m records exceptions with kinds for mismatched days^[[33m 2322^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:12.4483054Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces tenant isolation and role permissions on run reads^[[33m 1636^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:12.4484528Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m exports tenant bundles scoped to the tenant with validated ranges^[[33m 1921^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:12.4532754Z effect-ts test:    ^[[32m✓^[[39m outbox administration ^[[2m(1)^[[22m
+test	Run bun run test	2026-12-25T01:54:12.4539612Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m dead letters failing events, redrives from platform admin, and scopes tenant lists^[[33m 1530^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:14.1340962Z effect-ts test:  ^[[32m✓^[[39m test/migrations.pglite.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 1838^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:14.1341716Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m pglite: migrations apply on an empty database and are idempotent^[[33m 1836^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:19.5213413Z effect-ts test:  ^[[32m✓^[[39m test/migrations.postgres.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 10302^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:19.5214390Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m postgres: migrations apply on an empty database and are idempotent^[[33m 10300^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T01:54:19.5254895Z effect-ts test: 
+test	Run bun run test	2026-12-25T01:54:19.5257342Z effect-ts test: ^[[2m Test Files ^[[22m ^[[1m^[[32m12 passed^[[39m^[[22m^[[90m (12)^[[39m
+test	Run bun run test	2026-12-25T01:54:19.5258077Z effect-ts test: ^[[2m      Tests ^[[22m ^[[1m^[[32m72 passed^[[39m^[[22m^[[90m (72)^[[39m
+test	Run bun run test	2026-12-25T01:54:19.5258526Z effect-ts test: ^[[2m   Start at ^[[22m 01:53:47
+test	Run bun run test	2026-12-25T01:54:19.5260802Z effect-ts test: ^[[2m   Duration ^[[22m 32.09s^[[2m (tests 88%, import 10%, transform 2%)^[[22m
+test	Run bun run test	2026-12-25T01:54:19.5270349Z effect-ts test: 
+test	Run bun run test	2026-12-25T01:54:19.5507807Z effect-ts test: Exited with code 0
+test	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:54:19.5600341Z Post job cleanup.
+test	Post Run actions/checkout@v4	﻿2026-12-25T01:54:19.6707790Z Post job cleanup.
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7331813Z [command]/usr/bin/git version
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7363386Z git version 2.56.1
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7387681Z Temporarily overriding HOME='/home/runner/work/_temp/c732e04c-562e-4fb5-8ada-af9fd5f462de' before making global git config changes
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7388443Z Adding repository directory to the temporary git global config as a safe directory
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7390705Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7425798Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7454888Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7710896Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7734684Z http.https://github.com/.extraheader
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7743907Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.7793052Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.8048285Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Run actions/checkout@v4	2026-12-25T01:54:19.8077177Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Complete job	﻿2026-12-25T01:54:19.8411734Z Cleaning up orphan processes
+test	Complete job	2026-12-25T01:54:19.8757681Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+acceptance (refund-closed-loop)	Set up job	﻿2026-12-25T01:53:41.3883981Z Current runner version: '2.338.2'
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3911795Z ##[group]Runner Image Provisioner
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3912674Z Hosted Compute Agent
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3913373Z Version: 20261207.648
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3914027Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3914761Z Build Date: 2026-12-07T12:11:09Z
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3915508Z Worker ID: {d1ff9da9-30cf-4432-9c1f-3d07bc9d6d61}
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3916259Z Region: northcentralus
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3916870Z Cloud: Azure
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3917422Z ##[endgroup]
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3918882Z ##[group]Operating System
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3919623Z Ubuntu
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3920157Z 26.04.1
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3920794Z LTS
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3921597Z ##[endgroup]
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3922204Z ##[group]Runner Image
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3922861Z Image: ubuntu-26.04
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3923471Z Version: 20261214.36.1
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3924511Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3926301Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3927311Z ##[endgroup]
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3928511Z ##[group]GITHUB_TOKEN Permissions
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3931036Z Contents: read
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3931923Z Metadata: read
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3932482Z Packages: read
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3933118Z ##[endgroup]
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3935195Z Secret source: Actions
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3936274Z Cache mode: write
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.3937204Z Prepare workflow directory
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.4411627Z Prepare all required actions
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.4515824Z Getting action download info
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.7428808Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:41.8605051Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+acceptance (refund-closed-loop)	Set up job	2026-12-25T01:53:42.2080632Z Complete job name: acceptance (refund-closed-loop)
+acceptance (refund-closed-loop)	Run actions/checkout@v4	﻿2026-12-25T01:53:42.2875572Z ##[group]Run actions/checkout@v4
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2876501Z with:
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2876953Z   repository: Zcating/fox-mall
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2880931Z   token: ***
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2881522Z   ssh-strict: true
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2881971Z   ssh-user: git
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2882431Z   persist-credentials: true
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2882917Z   clean: true
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2883362Z   sparse-checkout-cone-mode: true
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2883885Z   fetch-depth: 1
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2884313Z   fetch-tags: false
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2884754Z   show-progress: true
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2885197Z   lfs: false
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2885607Z   submodules: false
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2886062Z   set-safe-directory: true
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2886569Z   allow-unsafe-pr-checkout: false
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.2887338Z ##[endgroup]
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.3959910Z Syncing repository: Zcating/fox-mall
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.3962780Z ##[group]Getting Git version info
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.3964032Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.3965896Z [command]/usr/bin/git version
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.3992548Z git version 2.56.1
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4009149Z ##[endgroup]
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4066133Z Temporarily overriding HOME='/home/runner/work/_temp/bd3b95da-a355-4866-b570-0db9aac5fea5' before making global git config changes
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4069071Z Adding repository directory to the temporary git global config as a safe directory
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4073371Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4180722Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4185992Z ##[group]Initializing the repository
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4192649Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4320974Z hint: Using 'master' as the name for the initial branch. This default branch name
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4323356Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4340702Z hint: to use in all of your new repositories, which will suppress this warning,
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4342219Z hint: call:
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4343055Z hint:
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4343915Z hint: 	git config --global init.defaultBranch <name>
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4344932Z hint:
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4346084Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4347258Z hint: 'development'. The just-created branch can be renamed via this command:
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4348374Z hint:
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4348960Z hint: 	git branch -m <name>
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4349780Z hint:
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4350575Z hint: Disable this message with "git config set advice.defaultBranchName false"
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4352222Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4354771Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4410585Z ##[endgroup]
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4412372Z ##[group]Disabling automatic garbage collection
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4416089Z [command]/usr/bin/git config --local gc.auto 0
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4484519Z ##[endgroup]
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4485779Z ##[group]Setting up auth
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4487077Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.4555421Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.5104934Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.5140985Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.5415227Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.5468504Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.5741784Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.5786105Z ##[endgroup]
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.5787258Z ##[group]Fetching the repository
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:42.5800260Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ce806a8fa9895e389ddf76f73b33d166c6d5c0b0:refs/remotes/origin/feat/ci-speed
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2670674Z From https://github.com/Zcating/fox-mall
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2673043Z  * [new ref]         ce806a8fa9895e389ddf76f73b33d166c6d5c0b0 -> origin/feat/ci-speed
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2694489Z ##[endgroup]
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2695950Z ##[group]Determining the checkout info
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2697597Z ##[endgroup]
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2712636Z [command]/usr/bin/git sparse-checkout disable
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2765411Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2807543Z ##[group]Checking out the ref
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.2822112Z [command]/usr/bin/git checkout --progress --force -B feat/ci-speed refs/remotes/origin/feat/ci-speed
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.4472328Z Switched to a new branch 'feat/ci-speed'
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.4477445Z branch 'feat/ci-speed' set up to track 'origin/feat/ci-speed'.
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.4535049Z ##[endgroup]
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.4539068Z [command]/usr/bin/git log -1 --format=%H
+acceptance (refund-closed-loop)	Run actions/checkout@v4	2026-12-25T01:53:43.4566759Z ce806a8fa9895e389ddf76f73b33d166c6d5c0b0
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:53:43.4932690Z ##[group]Run oven-sh/setup-bun@v2
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.4934002Z with:
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.4934963Z   bun-version: 1.4.5
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.4936039Z   no-cache: false
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.4946364Z   token: ***
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.4947370Z ##[endgroup]
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.7829943Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.3181118Z Received 49962222 of 49962222 (100.0%), 110.6 MBs/sec
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.3182265Z Cache Size: ~48 MB (49962222 B)
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.3213313Z [command]/usr/bin/tar -xf /home/runner/work/_temp/03bd9c7a-c9b9-4210-8169-88963e71692b/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.5145183Z Cache restored successfully
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.5173205Z [command]/home/runner/.bun/bin/bun --revision
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.5260017Z 1.4.5+a7733435c
+acceptance (refund-closed-loop)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.5264944Z Using a cached version of Bun: 1.4.5+a7733435c
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	﻿2026-12-25T01:53:44.5464943Z ##[group]Run bun install --frozen-lockfile
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:44.5465421Z ^[[36;1mbun install --frozen-lockfile^[[0m
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:44.5509036Z shell: /usr/bin/bash -e {0}
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:44.5509347Z ##[endgroup]
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:44.5699813Z bun install v1.4.5 (a7733435c)
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4589429Z 
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4590029Z + @playwright/test@1.66.1
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4590568Z + @types/node@26.6.12
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4590994Z + oxlint@1.99.0
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4591546Z + typescript@7.1.2
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4591808Z 
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4591987Z 317 packages installed [2.89s]
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4592282Z 
+acceptance (refund-closed-loop)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.4592653Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	﻿2026-12-25T01:53:47.4698921Z ##[group]Run bun run acceptance --group refund-closed-loop
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:53:47.4699423Z ^[[36;1mbun run acceptance --group refund-closed-loop^[[0m
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:53:47.4738584Z shell: /usr/bin/bash -e {0}
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:53:47.4738873Z ##[endgroup]
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:53:47.4845730Z $ bun run scripts/acceptance/run-all.ts --group refund-closed-loop
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:53:47.4952212Z === running refund-consistency (scripts/acceptance/refund-consistency.ts) ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5899900Z === refund-consistency: initial stock after 3 captured orders ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5900878Z === refund-consistency: C timeout refund blocked before deadline ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5901985Z === refund-consistency: A full refund restocks and reverses ledger ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5902842Z === refund-consistency: B partial refunds then full refund ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5903651Z === refund-consistency: C timeout refund succeeds after deadline ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5904514Z === refund-consistency: final aggregate ledger and channel checks ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5947404Z ACCEPTANCE_RESULT refund-consistency {"ordersTested":3,"fullRefund":{"orderId":"9a7cafee-5b28-45d9-8b2f-f9f26d20b3a6","refundId":"171ab82e-c868-4817-b892-c8f1d8fb6e06","amountCents":5000,"commissionReversalCents":250,"receivableReversalCents":4750,"orderStatus":"refunded","restocked":true,"channelNetCents":0,"ledgerNetCents":0},"partialRefunds":{"orderId":"1cfb37fc-c51a-44d0-9bdc-8b1a108bdc7f","count":2,"amountsCents":[1000,1000],"commissionReversalsCents":[50,50],"receivableReversalsCents":[950,950],"cumulativeRefundedCents":2000,"cumulativeCommissionCents":100,"cumulativeReceivableCents":1900,"noRestockOnPartial":true,"finalFullRefundAmountCents":3000,"finalOrderStatus":"refunded"},"timeoutRefund":{"orderId":"f56ff005-d821-498a-b5c6-b1a6ec73fd96","blockedBeforeDeadline":true,"blockedStatus":422,"succeededAfterDeadline":true,"refundAmountCents":5000,"orderStatus":"refunded"},"stockTimeline":[{"step":"after 3 captured orders","onHand":7,"reserved":0,"available":7},{"step":"after C timeout rejected","onHand":7,"reserved":0,"available":7},{"step":"after A full refund","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 1","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 2","onHand":8,"reserved":0,"available":8},{"step":"after B full refund","onHand":9,"reserved":0,"available":9},{"step":"after C timeout refund","onHand":10,"reserved":0,"available":10}],"ledgerBalanced":true,"channelNetZeroForRefundedOrders":true,"inventoryRestored":true,"accountTotals":{"platformCommissionNet":0,"merchantReceivableNet":0,"userPaymentNet":15000,"refundBalanceSigned":-15000,"refundCredits":15000,"totalDebit":30000,"totalCredit":30000},"totalRefundedCents":15000,"violations":0}
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5956609Z === finished refund-consistency exitCode=0 ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:04.5957894Z === running closed-loop (scripts/acceptance/closed-loop.ts) ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8021710Z === closed-loop: step 1 onboarding two merchants and catalog setup ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8022598Z === closed-loop: step 2 public storefront reads and visibility ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8023396Z === closed-loop: step 3 customer auth, profile, addresses, favorites ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8024055Z === closed-loop: step 4 cross-merchant cart and coupon preview ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8024749Z === closed-loop: step 5 checkout split, idempotency, reservation, coupon errors ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8025528Z === closed-loop: step 6 pay, mock confirm, outbox shipment and commission ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8026221Z === closed-loop: step 7 shipped state machine and confirm receipt ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8026803Z === closed-loop: step 8 review on completed order ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8027574Z === closed-loop: step 9 refund request approve, reject, restock ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8028304Z === closed-loop: step 10 reconciliation, settlement, ledger and withdrawals ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8028986Z === closed-loop: step 11 platform content and shop profile ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8030663Z === closed-loop summary: merchants=2 orders=3 shippedOrders=1 completedOrders=1 refundRequestsApproved=1 refundRequestsRejected=1 settlementsConfirmed=1 withdrawalsPaid=1 withdrawalsRejected=1 merchantABalanceCents=3563 ledgerChecked=true allPassed=true ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8044899Z ACCEPTANCE_RESULT closed-loop {"merchants":2,"orders":3,"paidOrders":3,"shippedOrders":1,"completedOrders":1,"reviewCount":1,"refundRequests":2,"refundRequestsApproved":1,"refundRequestsRejected":1,"refundRequestsPending":0,"settlementsConfirmed":1,"withdrawalsPaid":1,"withdrawalsRejected":1,"ledgerChecked":true,"allPassed":true,"violations":0,"amounts":{"orderA":{"id":"b0999a5e-50fd-4de3-8225-3e85520756f2","subtotalCents":8000,"discountCents":500,"payableCents":7500,"commissionCents":375,"receivableCents":7125},"orderB":{"id":"9dad7f53-f546-45c2-a914-71c138e9fbef","subtotalCents":3000,"discountCents":0,"payableCents":3000,"commissionCents":150,"refundedCents":3000,"refundId":"8f187668-30c3-4cce-9710-e98245684393"},"orderB2":{"id":"0835c9b3-130a-486b-822f-b335ed405335","subtotalCents":3000,"payableCents":3000,"commissionCents":150,"receivableCents":2850},"settlementA":7125,"settlementB":2850,"withdrawalPaid":3562,"withdrawalRejected":1000},"reconciliation":{"businessDate":"2026-12-25","runA":{"id":"f2e1d794-3216-418f-9a0b-5613d5d91c7c","status":"matched","exceptionCount":0,"netCents":7500},"runB":{"id":"eab52e40-8510-4540-903d-0d4b9beb7918","status":"matched","exceptionCount":0,"netCents":3000}},"balances":{"merchantABeforeSettlement":{"receivableCents":7125,"balanceCents":0,"pendingSettlementCents":7125,"pendingWithdrawalCents":0,"availableCents":0},"merchantAAfterSettlement":{"receivableCents":0,"balanceCents":7125,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":7125},"merchantAAfterWithdrawalPaid":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantAAfterWithdrawalRejected":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantB":{"receivableCents":2850,"balanceCents":0,"pendingSettlementCents":2850,"pendingWithdrawalCents":0,"availableCents":0}},"ledger":{"paymentTransactionId":"431b8d28-79cb-43d2-81b0-a41d69dddac5","settlementTransactionId":"77c1306b-ab75-4452-8a4f-e1ee7c19845a","withdrawalTransactionId":"48891ae2-e956-4b4c-95ff-93f2e50aa30f","invariantsHold":true},"rbac":{"supportSettlementConfirmStatus":403,"supportWithdrawalApproveStatus":403,"supportBannerCreateStatus":403},"content":{"bannerId":"116f44cb-94d3-46fd-809f-f7ef736e1b19","recommendationSlotKey":"home-my2c7i2kjz5o","activityId":"87372dcf-bdbf-4acd-a3cd-3b309638528b"}}
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8056087Z === finished closed-loop exitCode=0 ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8056616Z === acceptance summary ===
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8058053Z - refund-consistency.ts: exit=0 status=PASS ordersTested=3, stockTimeline=[7], ledgerBalanced=true, channelNetZeroForRefundedOrders=true, inventoryRestored=true, totalRefundedCents=15000, violations=0
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8061584Z - closed-loop.ts: exit=0 status=PASS merchants=2, orders=3, paidOrders=3, shippedOrders=1, completedOrders=1, reviewCount=1, refundRequests=2, refundRequestsApproved=1, refundRequestsRejected=1, refundRequestsPending=0, settlementsConfirmed=1, withdrawalsPaid=1, withdrawalsRejected=1, ledgerChecked=true, allPassed=true, violations=0
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8063888Z allPassed=true
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8064530Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+acceptance (refund-closed-loop)	Run bun run acceptance --group refund-closed-loop	2026-12-25T01:54:13.8065598Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+acceptance (refund-closed-loop)	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:54:13.8196485Z Post job cleanup.
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	﻿2026-12-25T01:54:14.0106654Z Post job cleanup.
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1084711Z [command]/usr/bin/git version
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1147012Z git version 2.56.1
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1191882Z Temporarily overriding HOME='/home/runner/work/_temp/030383fb-5dc9-4c24-80a4-a117f63821f9' before making global git config changes
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1193275Z Adding repository directory to the temporary git global config as a safe directory
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1198208Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1244570Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1284929Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1621353Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1646534Z http.https://github.com/.extraheader
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1663576Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.1704738Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.2056709Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+acceptance (refund-closed-loop)	Post Run actions/checkout@v4	2026-12-25T01:54:14.2102182Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+acceptance (refund-closed-loop)	Complete job	﻿2026-12-25T01:54:14.2536453Z Cleaning up orphan processes
+acceptance (refund-closed-loop)	Complete job	2026-12-25T01:54:14.2928468Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+acceptance (ledger)	Set up job	﻿2026-12-25T01:53:40.7637726Z Current runner version: '2.338.2'
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7656627Z ##[group]Runner Image Provisioner
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7657385Z Hosted Compute Agent
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7657887Z Version: 20261207.648
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7658419Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7659006Z Build Date: 2026-12-07T12:11:09Z
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7659537Z Worker ID: {a4105faf-4249-42fb-91b1-d20e2ab6ce07}
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7660130Z Region: westus3
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7660591Z Cloud: Azure
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7661024Z ##[endgroup]
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7662475Z ##[group]Operating System
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7662989Z Ubuntu
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7663449Z 26.04.1
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7663882Z LTS
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7664303Z ##[endgroup]
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7664754Z ##[group]Runner Image
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7665228Z Image: ubuntu-26.04
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7665690Z Version: 20261214.36.1
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7666547Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7667975Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7668759Z ##[endgroup]
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7669765Z ##[group]GITHUB_TOKEN Permissions
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7671582Z Contents: read
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7672292Z Metadata: read
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7672935Z Packages: read
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7673394Z ##[endgroup]
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7675073Z Secret source: Actions
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7675767Z Cache mode: write
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7676341Z Prepare workflow directory
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7925862Z Prepare all required actions
+acceptance (ledger)	Set up job	2026-12-25T01:53:40.7980943Z Getting action download info
+acceptance (ledger)	Set up job	2026-12-25T01:53:41.1753759Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+acceptance (ledger)	Set up job	2026-12-25T01:53:41.2704764Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+acceptance (ledger)	Set up job	2026-12-25T01:53:41.8525777Z Complete job name: acceptance (ledger)
+acceptance (ledger)	Run actions/checkout@v4	﻿2026-12-25T01:53:41.9227470Z ##[group]Run actions/checkout@v4
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9228907Z with:
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9229735Z   repository: Zcating/fox-mall
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9237572Z   token: ***
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9238422Z   ssh-strict: true
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9239284Z   ssh-user: git
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9240108Z   persist-credentials: true
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9241002Z   clean: true
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9241846Z   sparse-checkout-cone-mode: true
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9243001Z   fetch-depth: 1
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9243835Z   fetch-tags: false
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9244659Z   show-progress: true
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9245490Z   lfs: false
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9246292Z   submodules: false
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9247145Z   set-safe-directory: true
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9248127Z   allow-unsafe-pr-checkout: false
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:41.9249279Z ##[endgroup]
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0115304Z Syncing repository: Zcating/fox-mall
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0118346Z ##[group]Getting Git version info
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0120027Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0122694Z [command]/usr/bin/git version
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0124194Z git version 2.56.1
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0128297Z ##[endgroup]
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0142727Z Temporarily overriding HOME='/home/runner/work/_temp/1b5f9a25-a909-4fec-94e8-fae8f4465df9' before making global git config changes
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0146410Z Adding repository directory to the temporary git global config as a safe directory
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0149378Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0203190Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0206949Z ##[group]Initializing the repository
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0210291Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0296594Z hint: Using 'master' as the name for the initial branch. This default branch name
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0298833Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0300775Z hint: to use in all of your new repositories, which will suppress this warning,
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0302238Z hint: call:
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0303425Z hint:
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0304357Z hint: 	git config --global init.defaultBranch <name>
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0305955Z hint:
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0307698Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0310293Z hint: 'development'. The just-created branch can be renamed via this command:
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0312551Z hint:
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0313865Z hint: 	git branch -m <name>
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0315448Z hint:
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0317157Z hint: Disable this message with "git config set advice.defaultBranchName false"
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0320204Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0325365Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0373526Z ##[endgroup]
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0376202Z ##[group]Disabling automatic garbage collection
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0378935Z [command]/usr/bin/git config --local gc.auto 0
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0404886Z ##[endgroup]
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0407149Z ##[group]Setting up auth
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0409499Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0441624Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0825520Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.0860263Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.1051766Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.1076242Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.1259119Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.1287464Z ##[endgroup]
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.1290243Z ##[group]Fetching the repository
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:42.1297288Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ce806a8fa9895e389ddf76f73b33d166c6d5c0b0:refs/remotes/origin/feat/ci-speed
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4647095Z From https://github.com/Zcating/fox-mall
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4648803Z  * [new ref]         ce806a8fa9895e389ddf76f73b33d166c6d5c0b0 -> origin/feat/ci-speed
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4653260Z ##[endgroup]
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4654868Z ##[group]Determining the checkout info
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4657144Z ##[endgroup]
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4662226Z [command]/usr/bin/git sparse-checkout disable
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4708707Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4734842Z ##[group]Checking out the ref
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.4775572Z [command]/usr/bin/git checkout --progress --force -B feat/ci-speed refs/remotes/origin/feat/ci-speed
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.6360405Z Switched to a new branch 'feat/ci-speed'
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.6365315Z branch 'feat/ci-speed' set up to track 'origin/feat/ci-speed'.
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.6373197Z ##[endgroup]
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.6406181Z [command]/usr/bin/git log -1 --format=%H
+acceptance (ledger)	Run actions/checkout@v4	2026-12-25T01:53:43.6423043Z ce806a8fa9895e389ddf76f73b33d166c6d5c0b0
+acceptance (ledger)	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:53:43.6710652Z ##[group]Run oven-sh/setup-bun@v2
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.6711547Z with:
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.6712286Z   bun-version: 1.4.5
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.6713186Z   no-cache: false
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.6720524Z   token: ***
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.6721287Z ##[endgroup]
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.0320087Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:45.2565319Z Received 49962222 of 49962222 (100.0%), 49.1 MBs/sec
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:45.2566303Z Cache Size: ~48 MB (49962222 B)
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:45.2599096Z [command]/usr/bin/tar -xf /home/runner/work/_temp/87b2890b-04f3-4708-8014-e8c3cba67046/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:45.4124854Z Cache restored successfully
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:45.4144332Z [command]/home/runner/.bun/bin/bun --revision
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:45.4177107Z 1.4.5+a7733435c
+acceptance (ledger)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:45.4190984Z Using a cached version of Bun: 1.4.5+a7733435c
+acceptance (ledger)	Run bun install --frozen-lockfile	﻿2026-12-25T01:53:45.5336341Z ##[group]Run bun install --frozen-lockfile
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:45.5336886Z ^[[36;1mbun install --frozen-lockfile^[[0m
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:45.5365556Z shell: /usr/bin/bash -e {0}
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:45.5365903Z ##[endgroup]
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:45.6570911Z bun install v1.4.5 (a7733435c)
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8373080Z 
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8374467Z + @playwright/test@1.66.1
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8375104Z + @types/node@26.6.12
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8375517Z + oxlint@1.99.0
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8375806Z + typescript@7.1.2
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8375968Z 
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8376128Z 317 packages installed [2.18s]
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8376331Z 
+acceptance (ledger)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.8376536Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+acceptance (ledger)	Run bun run acceptance --group ledger	﻿2026-12-25T01:53:47.8443870Z ##[group]Run bun run acceptance --group ledger
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:53:47.8444334Z ^[[36;1mbun run acceptance --group ledger^[[0m
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:53:47.8466235Z shell: /usr/bin/bash -e {0}
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:53:47.8466565Z ##[endgroup]
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:53:47.8521572Z $ bun run scripts/acceptance/run-all.ts --group ledger
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:53:47.8610071Z === running ledger-property (scripts/acceptance/ledger-property.ts) ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1840958Z === ledger-property: pure conversation property over randomized operations ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1841889Z pure property complete: ops=120000 orders=17689 payments=17689 refunds=102311 checks=4972027
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1843287Z === ledger-property: real-stack payment/refund reconciliation parity ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1843923Z real-stack reconciliation parity complete
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1845706Z ACCEPTANCE_RESULT ledger-property {"randomOps":120000,"simulatedOrders":17689,"simulatedPayments":17689,"simulatedRefunds":102311,"conservationChecks":4972027,"violations":0,"reconciliation":{"status":"matched","exceptions":0,"channelNetCents":9000,"ledgerNetCents":9000,"ordersNetCents":9000,"settlement":{"settlementCycle":"T+1","businessDate":"2026-12-25","nextSettlementDate":"2026-12-26","merchantNetCents":8550,"commissionCents":450,"refundCents":6000}}}
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1848137Z === finished ledger-property exitCode=0 ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1852256Z === acceptance summary ===
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1853401Z - ledger-property.ts: exit=0 status=PASS randomOps=120000, simulatedOrders=17689, simulatedPayments=17689, simulatedRefunds=102311, conservationChecks=4972027, violations=0
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1854427Z allPassed=true
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1854904Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+acceptance (ledger)	Run bun run acceptance --group ledger	2026-12-25T01:54:30.1855520Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+acceptance (ledger)	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:54:30.2017766Z Post job cleanup.
+acceptance (ledger)	Post Run actions/checkout@v4	﻿2026-12-25T01:54:30.3389738Z Post job cleanup.
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4151404Z [command]/usr/bin/git version
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4181029Z git version 2.56.1
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4214445Z Temporarily overriding HOME='/home/runner/work/_temp/f138ff7e-0ae5-449d-9ed6-cdcc004b6abc' before making global git config changes
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4215864Z Adding repository directory to the temporary git global config as a safe directory
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4218058Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4248580Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4276064Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4502753Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4519320Z http.https://github.com/.extraheader
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4528254Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4561508Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4810194Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+acceptance (ledger)	Post Run actions/checkout@v4	2026-12-25T01:54:30.4845585Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+acceptance (ledger)	Complete job	﻿2026-12-25T01:54:30.5176439Z Cleaning up orphan processes
+acceptance (ledger)	Complete job	2026-12-25T01:54:30.5443949Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+acceptance (accounts-config)	Set up job	﻿2026-12-25T01:53:43.6938026Z Current runner version: '2.338.2'
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6963778Z ##[group]Runner Image Provisioner
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6964929Z Hosted Compute Agent
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6965524Z Version: 20261207.648
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6966218Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6967040Z Build Date: 2026-12-07T12:11:09Z
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6967702Z Worker ID: {c869ba75-f7e2-4010-aefd-c8aa6a994bfb}
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6968477Z Region: westus
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6969026Z Cloud: Azure
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6969578Z ##[endgroup]
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6971110Z ##[group]Operating System
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6971761Z Ubuntu
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6972359Z 26.04.1
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6972853Z LTS
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6973339Z ##[endgroup]
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6974026Z ##[group]Runner Image
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6974618Z Image: ubuntu-26.04
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6975450Z Version: 20261214.36.1
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6976511Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6978312Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6979286Z ##[endgroup]
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6980478Z ##[group]GITHUB_TOKEN Permissions
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6982345Z Contents: read
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6983481Z Metadata: read
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6984052Z Packages: read
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6984589Z ##[endgroup]
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6987253Z Secret source: Actions
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6988224Z Cache mode: write
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.6989015Z Prepare workflow directory
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.7330274Z Prepare all required actions
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:43.7404461Z Getting action download info
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:44.1808334Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:44.3397553Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+acceptance (accounts-config)	Set up job	2026-12-25T01:53:44.7886595Z Complete job name: acceptance (accounts-config)
+acceptance (accounts-config)	Run actions/checkout@v4	﻿2026-12-25T01:53:44.8718113Z ##[group]Run actions/checkout@v4
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8719060Z with:
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8719517Z   repository: Zcating/fox-mall
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8723524Z   token: ***
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8723966Z   ssh-strict: true
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8724417Z   ssh-user: git
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8725108Z   persist-credentials: true
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8725600Z   clean: true
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8726037Z   sparse-checkout-cone-mode: true
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8726573Z   fetch-depth: 1
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8727012Z   fetch-tags: false
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8727462Z   show-progress: true
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8727926Z   lfs: false
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8728330Z   submodules: false
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8728777Z   set-safe-directory: true
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8729287Z   allow-unsafe-pr-checkout: false
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.8730089Z ##[endgroup]
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9815853Z Syncing repository: Zcating/fox-mall
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9817801Z ##[group]Getting Git version info
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9818561Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9819741Z [command]/usr/bin/git version
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9820474Z git version 2.56.1
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9833145Z ##[endgroup]
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9850382Z Temporarily overriding HOME='/home/runner/work/_temp/018e0d10-f4cd-4537-873c-522b27c5634c' before making global git config changes
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9852769Z Adding repository directory to the temporary git global config as a safe directory
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9855427Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9925245Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9928784Z ##[group]Initializing the repository
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:44.9936895Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0070896Z hint: Using 'master' as the name for the initial branch. This default branch name
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0073048Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0075412Z hint: to use in all of your new repositories, which will suppress this warning,
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0076914Z hint: call:
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0077779Z hint:
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0078770Z hint: 	git config --global init.defaultBranch <name>
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0079876Z hint:
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0081143Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0083521Z hint: 'development'. The just-created branch can be renamed via this command:
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0085664Z hint:
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0101399Z hint: 	git branch -m <name>
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0102780Z hint:
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0104261Z hint: Disable this message with "git config set advice.defaultBranchName false"
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0106765Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0111296Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0164415Z ##[endgroup]
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0166027Z ##[group]Disabling automatic garbage collection
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0169379Z [command]/usr/bin/git config --local gc.auto 0
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0217093Z ##[endgroup]
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0218321Z ##[group]Setting up auth
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0225291Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0279262Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0768262Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.0804200Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.1077295Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.1114269Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.1383744Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.1423314Z ##[endgroup]
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.1424872Z ##[group]Fetching the repository
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:45.1433551Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ce806a8fa9895e389ddf76f73b33d166c6d5c0b0:refs/remotes/origin/feat/ci-speed
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1176261Z From https://github.com/Zcating/fox-mall
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1178145Z  * [new ref]         ce806a8fa9895e389ddf76f73b33d166c6d5c0b0 -> origin/feat/ci-speed
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1182852Z ##[endgroup]
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1184811Z ##[group]Determining the checkout info
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1186488Z ##[endgroup]
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1190965Z [command]/usr/bin/git sparse-checkout disable
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1243785Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1274178Z ##[group]Checking out the ref
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.1278646Z [command]/usr/bin/git checkout --progress --force -B feat/ci-speed refs/remotes/origin/feat/ci-speed
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.2931926Z Switched to a new branch 'feat/ci-speed'
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.2938186Z branch 'feat/ci-speed' set up to track 'origin/feat/ci-speed'.
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.2952869Z ##[endgroup]
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.3001803Z [command]/usr/bin/git log -1 --format=%H
+acceptance (accounts-config)	Run actions/checkout@v4	2026-12-25T01:53:46.3027015Z ce806a8fa9895e389ddf76f73b33d166c6d5c0b0
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:53:46.3406069Z ##[group]Run oven-sh/setup-bun@v2
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:46.3407355Z with:
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:46.3408254Z   bun-version: 1.4.5
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:46.3409242Z   no-cache: false
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:46.3420516Z   token: ***
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:46.3421456Z ##[endgroup]
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:46.7749307Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:48.0699412Z Received 4194304 of 49962222 (8.4%), 4.0 MBs/sec
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:48.5211418Z Received 49962222 of 49962222 (100.0%), 32.8 MBs/sec
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:48.5213293Z Cache Size: ~48 MB (49962222 B)
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:48.5255935Z [command]/usr/bin/tar -xf /home/runner/work/_temp/629fbc9b-e194-45ee-bc9a-35dcbbaddb32/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:48.7139208Z Cache restored successfully
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:48.7171198Z [command]/home/runner/.bun/bin/bun --revision
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:48.7255430Z 1.4.5+a7733435c
+acceptance (accounts-config)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:48.7265915Z Using a cached version of Bun: 1.4.5+a7733435c
+acceptance (accounts-config)	Run bun install --frozen-lockfile	﻿2026-12-25T01:53:48.7440823Z ##[group]Run bun install --frozen-lockfile
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:48.7441268Z ^[[36;1mbun install --frozen-lockfile^[[0m
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:48.7485217Z shell: /usr/bin/bash -e {0}
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:48.7485531Z ##[endgroup]
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:48.7688617Z bun install v1.4.5 (a7733435c)
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8025721Z 
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8026426Z + @playwright/test@1.66.1
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8026874Z + @types/node@26.6.12
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8027554Z + oxlint@1.99.0
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8028241Z + typescript@7.1.2
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8028711Z 
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8029594Z 317 packages installed [2.04s]
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8030127Z 
+acceptance (accounts-config)	Run bun install --frozen-lockfile	2026-12-25T01:53:50.8030444Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	﻿2026-12-25T01:53:50.8212448Z ##[group]Run bun run acceptance --group accounts-config
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:53:50.8212953Z ^[[36;1mbun run acceptance --group accounts-config^[[0m
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:53:50.8250311Z shell: /usr/bin/bash -e {0}
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:53:50.8250601Z ##[endgroup]
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:53:50.8455962Z $ bun run scripts/acceptance/run-all.ts --group accounts-config
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:53:50.8577365Z === running seed-accounts (scripts/acceptance/seed-accounts.ts) ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5356506Z === seed-accounts: platform admin/support, test customer, test merchant admin ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5357468Z {
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5357760Z   "adminLogin": 200,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5358063Z   "adminRoles": [
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5358384Z     "platform_admin"
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5358665Z   ],
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5359041Z   "supportLogin": 200,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5359388Z   "supportOldPasswordRejected": 401,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5359767Z   "oldAdminRejected": [
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5360081Z     401,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5360332Z     401
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5360633Z   ],
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5361013Z   "customerLogin": 200,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5361485Z   "customerUserId": "test-customer-user",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5362075Z   "customerTenant": "platform",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5362471Z   "customerEndpoints": [
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5362829Z     "/storefront/addresses",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5363183Z     "/storefront/cart",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5363573Z     "/storefront/orders",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5364043Z     "/storefront/favorites"
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5364514Z   ],
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5365058Z   "merchantLogin": 200,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5365786Z   "merchantUserId": "test-merchant-admin-user",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5366548Z   "merchantTenant": "tenant-test-merchant",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5367140Z   "merchantTenantSlug": "test-merchant",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5367699Z   "merchantEndpoints": [
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5368139Z     "/merchant/products",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5368576Z     "/merchant/orders",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5369044Z     "/merchant/shop-profile",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5369563Z     "/merchant/finance/balance"
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5369971Z   ],
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5370333Z   "qualificationStatus": "verified",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5370873Z   "qualificationLicenseMatches": true,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5372251Z   "shopProfileDisplayNameMatches": true,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5372892Z   "merchantTenantNameMatches": true,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5373367Z   "seedRerunExitCode": 0,
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5374846Z   "seedRerunLog": "[01:54:02.492] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)",
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5376502Z   "tenantsAfterReseed": 2
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5376909Z }
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5383071Z ACCEPTANCE_RESULT seed-accounts {"adminLogin":200,"adminRoles":["platform_admin"],"supportLogin":200,"supportOldPasswordRejected":401,"oldAdminRejected":[401,401],"customerLogin":200,"customerUserId":"test-customer-user","customerTenant":"platform","customerEndpoints":["/storefront/addresses","/storefront/cart","/storefront/orders","/storefront/favorites"],"merchantLogin":200,"merchantUserId":"test-merchant-admin-user","merchantTenant":"tenant-test-merchant","merchantTenantSlug":"test-merchant","merchantEndpoints":["/merchant/products","/merchant/orders","/merchant/shop-profile","/merchant/finance/balance"],"qualificationStatus":"verified","qualificationLicenseMatches":true,"shopProfileDisplayNameMatches":true,"merchantTenantNameMatches":true,"seedRerunExitCode":0,"seedRerunLog":"[01:54:02.492] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)","tenantsAfterReseed":2}
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5389768Z === finished seed-accounts exitCode=0 ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:07.5390483Z === running config-behavior (scripts/acceptance/config-behavior.ts) ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1621754Z === config-behavior: commission precedence and validation ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1622719Z === config-behavior: refund policy toggles partial refunds and restocking ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1624104Z === config-behavior: settlement cycle changes preview dates ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1625104Z === config-behavior: coupon rules enable and disable discounts ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1625619Z === config-behavior: restoring platform defaults ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1630284Z ACCEPTANCE_RESULT config-behavior {"commission":{"defaultBps":500,"platformChangedBps":800,"merchantOverrideBps":1200,"clearedBps":800,"orderCommissions":[800,1200,800],"ledgerCommissionCredits":[800,1200,800],"ledgerReceivableCredits":[9200,8800,9200],"invalidValueStatus":400,"invalidValueRejected":true},"refundPolicy":{"partialAllowedBefore":true,"effectivePartialAllowedAfter":false,"effectiveRestockOnFullAfter":false,"partialRejectedAfter":true,"partialRejectedStatus":422,"fullRefundSucceeded":true,"fullRefundAmountCents":10000,"restockSkippedAfterDisable":true,"inventoryBefore":{"onHand":17,"reserved":0,"available":17},"inventoryAfter":{"onHand":17,"reserved":0,"available":17}},"settlement":{"default":{"cycle":"T+1","businessDate":"2026-12-25","nextSettlementDate":"2026-12-26","merchantNetCents":18000,"commissionCents":2000,"refundCents":10000},"afterT0":{"cycle":"T+0","nextSettlementDate":"2026-12-25"},"afterWeekly":{"cycle":"weekly","nextSettlementDate":"2026-12-28"},"afterClear":{"cycle":"T+1","nextSettlementDate":"2026-12-26"}},"coupon":{"appliedDiscountCents":1000,"payableCents":9000,"subtotalCents":10000,"couponCode":"SAVE1000","disabledCheckoutStatus":400,"disabledOrderCreated":false},"violations":0}
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1635466Z === finished config-behavior exitCode=0 ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1648086Z === acceptance summary ===
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1652029Z - seed-accounts.ts: exit=0 status=PASS adminLogin=200, adminRoles=[1], supportLogin=200, supportOldPasswordRejected=401, oldAdminRejected=[2], customerLogin=200, customerUserId=test-customer-user, customerTenant=platform, customerEndpoints=[4], merchantLogin=200, merchantUserId=test-merchant-admin-user, merchantTenant=tenant-test-merchant, merchantTenantSlug=test-merchant, merchantEndpoints=[4], qualificationStatus=verified, qualificationLicenseMatches=true, shopProfileDisplayNameMatches=true, merchantTenantNameMatches=true, seedRerunExitCode=0, seedRerunLog=[01:54:02.492] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0), tenantsAfterReseed=2
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1655140Z - config-behavior.ts: exit=0 status=PASS violations=0
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1655489Z allPassed=true
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1655890Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+acceptance (accounts-config)	Run bun run acceptance --group accounts-config	2026-12-25T01:54:16.1656742Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+acceptance (accounts-config)	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:54:16.1784378Z Post job cleanup.
+acceptance (accounts-config)	Post Run actions/checkout@v4	﻿2026-12-25T01:54:16.3693244Z Post job cleanup.
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.4666056Z [command]/usr/bin/git version
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.4713256Z git version 2.56.1
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.4770015Z Temporarily overriding HOME='/home/runner/work/_temp/561d3ebd-6652-40c1-8b38-7ad1893ac6e9' before making global git config changes
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.4771554Z Adding repository directory to the temporary git global config as a safe directory
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.4779577Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.4832758Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.4896250Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.5347640Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.5386833Z http.https://github.com/.extraheader
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.5403770Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.5449461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.5777431Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+acceptance (accounts-config)	Post Run actions/checkout@v4	2026-12-25T01:54:16.5821498Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+acceptance (accounts-config)	Complete job	﻿2026-12-25T01:54:16.6270028Z Cleaning up orphan processes
+acceptance (accounts-config)	Complete job	2026-12-25T01:54:16.6716440Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+verify	Set up job	﻿2026-12-25T01:53:41.2030284Z Current runner version: '2.338.2'
+verify	Set up job	2026-12-25T01:53:41.2059720Z ##[group]Runner Image Provisioner
+verify	Set up job	2026-12-25T01:53:41.2060687Z Hosted Compute Agent
+verify	Set up job	2026-12-25T01:53:41.2061275Z Version: 20261207.648
+verify	Set up job	2026-12-25T01:53:41.2061978Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+verify	Set up job	2026-12-25T01:53:41.2062733Z Build Date: 2026-12-07T12:11:09Z
+verify	Set up job	2026-12-25T01:53:41.2063469Z Worker ID: {f3b57daa-ad1c-41b0-bb5d-a1c25d79b9b0}
+verify	Set up job	2026-12-25T01:53:41.2064300Z Region: eastus
+verify	Set up job	2026-12-25T01:53:41.2065262Z Cloud: Azure
+verify	Set up job	2026-12-25T01:53:41.2065882Z ##[endgroup]
+verify	Set up job	2026-12-25T01:53:41.2067723Z ##[group]Operating System
+verify	Set up job	2026-12-25T01:53:41.2068478Z Ubuntu
+verify	Set up job	2026-12-25T01:53:41.2069059Z 26.04.1
+verify	Set up job	2026-12-25T01:53:41.2069584Z LTS
+verify	Set up job	2026-12-25T01:53:41.2070276Z ##[endgroup]
+verify	Set up job	2026-12-25T01:53:41.2070842Z ##[group]Runner Image
+verify	Set up job	2026-12-25T01:53:41.2071430Z Image: ubuntu-26.04
+verify	Set up job	2026-12-25T01:53:41.2072109Z Version: 20261214.36.1
+verify	Set up job	2026-12-25T01:53:41.2073142Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+verify	Set up job	2026-12-25T01:53:41.2075195Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+verify	Set up job	2026-12-25T01:53:41.2076136Z ##[endgroup]
+verify	Set up job	2026-12-25T01:53:41.2077416Z ##[group]GITHUB_TOKEN Permissions
+verify	Set up job	2026-12-25T01:53:41.2080030Z Contents: read
+verify	Set up job	2026-12-25T01:53:41.2080661Z Metadata: read
+verify	Set up job	2026-12-25T01:53:41.2081226Z Packages: read
+verify	Set up job	2026-12-25T01:53:41.2082018Z ##[endgroup]
+verify	Set up job	2026-12-25T01:53:41.2084397Z Secret source: Actions
+verify	Set up job	2026-12-25T01:53:41.2085719Z Cache mode: write
+verify	Set up job	2026-12-25T01:53:41.2086624Z Prepare workflow directory
+verify	Set up job	2026-12-25T01:53:41.2411604Z Prepare all required actions
+verify	Set up job	2026-12-25T01:53:41.2478674Z Getting action download info
+verify	Set up job	2026-12-25T01:53:41.4713408Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	Set up job	2026-12-25T01:53:41.5801254Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+verify	Set up job	2026-12-25T01:53:41.8214151Z Complete job name: verify
+verify	Run actions/checkout@v4	﻿2026-12-25T01:53:41.9077721Z ##[group]Run actions/checkout@v4
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9078556Z with:
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9079000Z   repository: Zcating/fox-mall
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9082710Z   token: ***
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9083158Z   ssh-strict: true
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9083600Z   ssh-user: git
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9084050Z   persist-credentials: true
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9084735Z   clean: true
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9085195Z   sparse-checkout-cone-mode: true
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9085719Z   fetch-depth: 1
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9086150Z   fetch-tags: false
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9086601Z   show-progress: true
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9087043Z   lfs: false
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9087452Z   submodules: false
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9087904Z   set-safe-directory: true
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9088420Z   allow-unsafe-pr-checkout: false
+verify	Run actions/checkout@v4	2026-12-25T01:53:41.9089120Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0111771Z Syncing repository: Zcating/fox-mall
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0114474Z ##[group]Getting Git version info
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0115759Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0117502Z [command]/usr/bin/git version
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0118259Z git version 2.56.1
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0133871Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0149367Z Temporarily overriding HOME='/home/runner/work/_temp/6c8705cc-74f2-4155-b30e-95a419b57715' before making global git config changes
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0154796Z Adding repository directory to the temporary git global config as a safe directory
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0156561Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0229030Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0234013Z ##[group]Initializing the repository
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0239367Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0344173Z hint: Using 'master' as the name for the initial branch. This default branch name
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0346103Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0347972Z hint: to use in all of your new repositories, which will suppress this warning,
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0349144Z hint: call:
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0349751Z hint:
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0350516Z hint: 	git config --global init.defaultBranch <name>
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0351458Z hint:
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0352324Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0353750Z hint: 'development'. The just-created branch can be renamed via this command:
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0355063Z hint:
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0355690Z hint: 	git branch -m <name>
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0356408Z hint:
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0357348Z hint: Disable this message with "git config set advice.defaultBranchName false"
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0358897Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0371304Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0443887Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0445235Z ##[group]Disabling automatic garbage collection
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0447871Z [command]/usr/bin/git config --local gc.auto 0
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0493154Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0494085Z ##[group]Setting up auth
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0506483Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.0545288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.1103758Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.1145891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.1441246Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.1478725Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.1784956Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.1862366Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.1863924Z ##[group]Fetching the repository
+verify	Run actions/checkout@v4	2026-12-25T01:53:42.1876974Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ce806a8fa9895e389ddf76f73b33d166c6d5c0b0:refs/remotes/origin/feat/ci-speed
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0624482Z From https://github.com/Zcating/fox-mall
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0626500Z  * [new ref]         ce806a8fa9895e389ddf76f73b33d166c6d5c0b0 -> origin/feat/ci-speed
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0631413Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0632630Z ##[group]Determining the checkout info
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0634702Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0643015Z [command]/usr/bin/git sparse-checkout disable
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0706061Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0741916Z ##[group]Checking out the ref
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.0748321Z [command]/usr/bin/git checkout --progress --force -B feat/ci-speed refs/remotes/origin/feat/ci-speed
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.2440758Z Switched to a new branch 'feat/ci-speed'
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.2444306Z branch 'feat/ci-speed' set up to track 'origin/feat/ci-speed'.
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.2459253Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.2514237Z [command]/usr/bin/git log -1 --format=%H
+verify	Run actions/checkout@v4	2026-12-25T01:53:43.2542193Z ce806a8fa9895e389ddf76f73b33d166c6d5c0b0
+verify	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:53:43.2904165Z ##[group]Run oven-sh/setup-bun@v2
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.2905579Z with:
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.2906514Z   bun-version: 1.4.5
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.2907528Z   no-cache: false
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.2915872Z   token: ***
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.2916827Z ##[endgroup]
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.5321280Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.8536769Z Received 49962222 of 49962222 (100.0%), 172.0 MBs/sec
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.8537651Z Cache Size: ~48 MB (49962222 B)
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.8563622Z [command]/usr/bin/tar -xf /home/runner/work/_temp/43b9d583-408d-4aca-8cb3-c8c8ba01991c/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.0329364Z Cache restored successfully
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.0361124Z [command]/home/runner/.bun/bin/bun --revision
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.0463262Z 1.4.5+a7733435c
+verify	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.0468603Z Using a cached version of Bun: 1.4.5+a7733435c
+verify	Run bun install --frozen-lockfile	﻿2026-12-25T01:53:44.0776141Z ##[group]Run bun install --frozen-lockfile
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:44.0776720Z ^[[36;1mbun install --frozen-lockfile^[[0m
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:44.0823110Z shell: /usr/bin/bash -e {0}
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:44.0823468Z ##[endgroup]
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:44.0938480Z bun install v1.4.5 (a7733435c)
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3758296Z 
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3759250Z + @playwright/test@1.66.1
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3775270Z + @types/node@26.6.12
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3775881Z + oxlint@1.99.0
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3776227Z + typescript@7.1.2
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3776409Z 
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3776556Z 317 packages installed [3.28s]
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3776798Z 
+verify	Run bun install --frozen-lockfile	2026-12-25T01:53:47.3777092Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+verify	Run bun run verify:openapi	﻿2026-12-25T01:53:47.3923127Z ##[group]Run bun run verify:openapi
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.3923640Z ^[[36;1mbun run verify:openapi^[[0m
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.3969930Z shell: /usr/bin/bash -e {0}
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.3970949Z ##[endgroup]
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.4576443Z $ bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.4611854Z $ bun run --cwd packages/effect-ts openapi
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.4647638Z $ bun run scripts/openapi.ts
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.7886479Z wrote docs/openapi.json (103 paths, openapi 3.1.0)
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.8008758Z $ bun run --cwd packages/web-core gen:client
+verify	Run bun run verify:openapi	2026-12-25T01:53:47.8053240Z $ openapi-typescript ../../docs/openapi.json -o src/api/schema.d.ts
+verify	Run bun run verify:openapi	2026-12-25T01:53:48.4380152Z ✨ openapi-typescript 7.13.0
+verify	Run bun run verify:openapi	2026-12-25T01:53:48.9255882Z 🚀 ../../docs/openapi.json → src/api/schema.d.ts [490.5ms]
+verify	Run bun run typecheck	﻿2026-12-25T01:53:49.1130689Z ##[group]Run bun run typecheck
+verify	Run bun run typecheck	2026-12-25T01:53:49.1131025Z ^[[36;1mbun run typecheck^[[0m
+verify	Run bun run typecheck	2026-12-25T01:53:49.1171080Z shell: /usr/bin/bash -e {0}
+verify	Run bun run typecheck	2026-12-25T01:53:49.1171379Z ##[endgroup]
+verify	Run bun run typecheck	2026-12-25T01:53:49.1262618Z $ bun run --filter './packages/*' typecheck && bun run typecheck:e2e
+verify	Run bun run typecheck	2026-12-25T01:53:51.1963546Z effect-ts typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T01:53:52.7833023Z @fox-mall/web-core typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T01:53:54.2654108Z @fox-mall/web-tenant typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T01:53:54.3050660Z @fox-mall/web-storefront typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T01:53:54.3135651Z @fox-mall/web-operator typecheck: Exited with code 0
+verify	Run bun run typecheck	2026-12-25T01:53:54.3175809Z $ tsc -p e2e/tsconfig.json --noEmit
+verify	Run bun run lint	﻿2026-12-25T01:53:54.4964940Z ##[group]Run bun run lint
+verify	Run bun run lint	2026-12-25T01:53:54.4965307Z ^[[36;1mbun run lint^[[0m
+verify	Run bun run lint	2026-12-25T01:53:54.5006470Z shell: /usr/bin/bash -e {0}
+verify	Run bun run lint	2026-12-25T01:53:54.5006768Z ##[endgroup]
+verify	Run bun run lint	2026-12-25T01:53:54.5094405Z $ oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-storefront/src packages/web-tenant/src packages/web-operator/src e2e
+verify	Run bun run lint	2026-12-25T01:53:54.5737642Z ##[warning]packages/effect-ts/src/infra/repos/onboarding.ts:106:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5746687Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:42:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5748416Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:95:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5749991Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:298:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5751632Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:481:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5753803Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:594:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5755747Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:492:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5757445Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:656:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5759027Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:108:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5760626Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:439:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5762237Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:747:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5763811Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:967:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5774115Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:1078:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5776784Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:77:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5778549Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:186:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5780144Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:243:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5781739Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:121:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5783322Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:377:14: This generator function does not have `yield`
+verify	Run bun run lint	2026-12-25T01:53:54.5784170Z 
+verify	Run bun run lint	2026-12-25T01:53:54.5784282Z Found 18 warnings and 0 errors.
+verify	Run bun run lint	2026-12-25T01:53:54.5784938Z Finished in 23ms on 195 files with 98 rules using 4 threads.
+verify	Run bun run build:web	﻿2026-12-25T01:53:54.5882631Z ##[group]Run bun run build:web
+verify	Run bun run build:web	2026-12-25T01:53:54.5883106Z ^[[36;1mbun run build:web^[[0m
+verify	Run bun run build:web	2026-12-25T01:53:54.5936444Z shell: /usr/bin/bash -e {0}
+verify	Run bun run build:web	2026-12-25T01:53:54.5936956Z ##[endgroup]
+verify	Run bun run build:web	2026-12-25T01:53:54.6035617Z $ bun run --filter './packages/web-*' build
+verify	Run bun run build:web	2026-12-25T01:53:54.6087245Z @fox-mall/web-core build: web-core is bundled by its consumers
+verify	Run bun run build:web	2026-12-25T01:53:54.6092722Z @fox-mall/web-core build: Exited with code 0
+verify	Run bun run build:web	2026-12-25T01:53:55.0447399Z @fox-mall/web-tenant build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:55.0625523Z @fox-mall/web-operator build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:55.0635787Z @fox-mall/web-tenant build: transforming...
+verify	Run bun run build:web	2026-12-25T01:53:55.0763528Z @fox-mall/web-storefront build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:55.0891526Z @fox-mall/web-operator build: transforming...
+verify	Run bun run build:web	2026-12-25T01:53:55.0959835Z @fox-mall/web-storefront build: transforming...
+verify	Run bun run build:web	2026-12-25T01:53:56.0232908Z @fox-mall/web-storefront build: ✓ 2997 modules transformed.
+verify	Run bun run build:web	2026-12-25T01:53:56.0775641Z @fox-mall/web-tenant build: ✓ 2981 modules transformed.
+verify	Run bun run build:web	2026-12-25T01:53:56.1441167Z @fox-mall/web-operator build: ✓ 2983 modules transformed.
+verify	Run bun run build:web	2026-12-25T01:53:56.1891633Z @fox-mall/web-tenant build: rendering chunks...
+verify	Run bun run build:web	2026-12-25T01:53:56.1982273Z @fox-mall/web-storefront build: rendering chunks...
+verify	Run bun run build:web	2026-12-25T01:53:56.2485807Z @fox-mall/web-operator build: rendering chunks...
+verify	Run bun run build:web	2026-12-25T01:53:56.3207626Z @fox-mall/web-storefront build: computing gzip size...
+verify	Run bun run build:web	2026-12-25T01:53:56.3356683Z @fox-mall/web-storefront build: dist/index.html                                              0.51 kB │ gzip:   0.36 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3358168Z @fox-mall/web-storefront build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3359440Z @fox-mall/web-storefront build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3361287Z @fox-mall/web-storefront build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3362482Z @fox-mall/web-storefront build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3364086Z @fox-mall/web-storefront build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3365968Z @fox-mall/web-storefront build: dist/assets/index-CcmXCCTm.css                              79.81 kB │ gzip:  13.72 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3367446Z @fox-mall/web-storefront build: dist/assets/index-Cp3WLZjR.js                              804.54 kB │ gzip: 208.58 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3368398Z @fox-mall/web-storefront build: 
+verify	Run bun run build:web	2026-12-25T01:53:56.3369269Z @fox-mall/web-storefront build: ^[[33m[plugin builtin:vite-reporter] 
+verify	Run bun run build:web	2026-12-25T01:53:56.3370282Z @fox-mall/web-storefront build: (!) Some chunks are larger than 500 kB after minification. Consider:
+verify	Run bun run build:web	2026-12-25T01:53:56.3371452Z @fox-mall/web-storefront build: - Using dynamic import() to code-split the application
+verify	Run bun run build:web	2026-12-25T01:53:56.3373020Z @fox-mall/web-storefront build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+verify	Run bun run build:web	2026-12-25T01:53:56.3375146Z @fox-mall/web-storefront build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:56.3526764Z @fox-mall/web-storefront build: ^[[32m✓ built in 1.27s^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:56.3630643Z @fox-mall/web-tenant build: computing gzip size...
+verify	Run bun run build:web	2026-12-25T01:53:56.3815203Z @fox-mall/web-tenant build: dist/index.html                                              0.59 kB │ gzip:   0.38 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3816563Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3817625Z @fox-mall/web-tenant build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3818630Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3836371Z @fox-mall/web-tenant build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3837452Z @fox-mall/web-tenant build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3838741Z @fox-mall/web-tenant build: dist/assets/index-CuOQb0nU.css                              42.14 kB │ gzip:   8.48 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3840088Z @fox-mall/web-tenant build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3841383Z @fox-mall/web-tenant build: dist/assets/measure-tlNyo_1f.js                              2.83 kB │ gzip:   1.27 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3842687Z @fox-mall/web-tenant build: dist/assets/drag-measure-nL_rVc76.js                        14.60 kB │ gzip:   5.11 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3843962Z @fox-mall/web-tenant build: dist/assets/layout-fetched-Dd2a6gfr.js                      36.45 kB │ gzip:  11.62 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3845418Z @fox-mall/web-tenant build: dist/assets/index-BI34v43M.js                              827.96 kB │ gzip: 229.15 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.3846209Z @fox-mall/web-tenant build: 
+verify	Run bun run build:web	2026-12-25T01:53:56.3846838Z @fox-mall/web-tenant build: ^[[33m[plugin builtin:vite-reporter] 
+verify	Run bun run build:web	2026-12-25T01:53:56.3847642Z @fox-mall/web-tenant build: (!) Some chunks are larger than 500 kB after minification. Consider:
+verify	Run bun run build:web	2026-12-25T01:53:56.3848615Z @fox-mall/web-tenant build: - Using dynamic import() to code-split the application
+verify	Run bun run build:web	2026-12-25T01:53:56.3849995Z @fox-mall/web-tenant build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+verify	Run bun run build:web	2026-12-25T01:53:56.3851604Z @fox-mall/web-tenant build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:56.3957069Z @fox-mall/web-tenant build: ^[[32m✓ built in 1.35s^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:56.4020933Z @fox-mall/web-storefront build: Exited with code 0
+verify	Run bun run build:web	2026-12-25T01:53:56.4377843Z @fox-mall/web-operator build: computing gzip size...
+verify	Run bun run build:web	2026-12-25T01:53:56.4439939Z @fox-mall/web-tenant build: Exited with code 0
+verify	Run bun run build:web	2026-12-25T01:53:56.4515583Z @fox-mall/web-operator build: dist/index.html                                              0.61 kB │ gzip:   0.41 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4516642Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4517671Z @fox-mall/web-operator build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4518705Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4519692Z @fox-mall/web-operator build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4520709Z @fox-mall/web-operator build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4521973Z @fox-mall/web-operator build: dist/assets/index-CPM4f61C.css                              43.19 kB │ gzip:   8.58 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4523327Z @fox-mall/web-operator build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4524473Z @fox-mall/web-operator build: dist/assets/measure-CUGdXhk4.js                              2.83 kB │ gzip:   1.27 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4525769Z @fox-mall/web-operator build: dist/assets/drag-measure-DQU9lk_x.js                        14.60 kB │ gzip:   5.12 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4526982Z @fox-mall/web-operator build: dist/assets/layout-fetched-DeHt_EYQ.js                      36.45 kB │ gzip:  11.62 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4528090Z @fox-mall/web-operator build: dist/assets/index-BcqRrB-1.js                              840.98 kB │ gzip: 230.93 kB
+verify	Run bun run build:web	2026-12-25T01:53:56.4528834Z @fox-mall/web-operator build: 
+verify	Run bun run build:web	2026-12-25T01:53:56.4529469Z @fox-mall/web-operator build: ^[[33m[plugin builtin:vite-reporter] 
+verify	Run bun run build:web	2026-12-25T01:53:56.4530307Z @fox-mall/web-operator build: (!) Some chunks are larger than 500 kB after minification. Consider:
+verify	Run bun run build:web	2026-12-25T01:53:56.4531754Z @fox-mall/web-operator build: - Using dynamic import() to code-split the application
+verify	Run bun run build:web	2026-12-25T01:53:56.4533110Z @fox-mall/web-operator build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+verify	Run bun run build:web	2026-12-25T01:53:56.4534891Z @fox-mall/web-operator build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:56.4639566Z @fox-mall/web-operator build: ^[[32m✓ built in 1.41s^[[39m
+verify	Run bun run build:web	2026-12-25T01:53:56.5302418Z @fox-mall/web-operator build: Exited with code 0
+verify	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:53:56.5428130Z Post job cleanup.
+verify	Post Run actions/checkout@v4	﻿2026-12-25T01:53:56.7144198Z Post job cleanup.
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8068906Z [command]/usr/bin/git version
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8117443Z git version 2.56.1
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8156736Z Temporarily overriding HOME='/home/runner/work/_temp/07e14a08-13eb-45f6-be29-d23567124438' before making global git config changes
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8158041Z Adding repository directory to the temporary git global config as a safe directory
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8160462Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8201885Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8238742Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8577559Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8615181Z http.https://github.com/.extraheader
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8655984Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.8675957Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.9019310Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Post Run actions/checkout@v4	2026-12-25T01:53:56.9059908Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Complete job	﻿2026-12-25T01:53:56.9513411Z Cleaning up orphan processes
+verify	Complete job	2026-12-25T01:53:56.9922901Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+acceptance (inventory-isolation-payment)	Set up job	﻿2026-12-25T01:53:41.1270258Z Current runner version: '2.338.2'
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1295101Z ##[group]Runner Image Provisioner
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1296544Z Hosted Compute Agent
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1297338Z Version: 20261207.648
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1298204Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1299169Z Build Date: 2026-12-07T12:11:09Z
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1300135Z Worker ID: {ad0ffba8-28af-4add-8cd8-f2e60006c024}
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1301248Z Region: eastus2
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1301989Z Cloud: Azure
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1302987Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1305242Z ##[group]Operating System
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1306140Z Ubuntu
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1306904Z 26.04.1
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1307583Z LTS
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1308276Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1309057Z ##[group]Runner Image
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1309651Z Image: ubuntu-26.04
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1310213Z Version: 20261214.36.1
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1311195Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1313241Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1314310Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1315512Z ##[group]GITHUB_TOKEN Permissions
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1317951Z Contents: read
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1318886Z Metadata: read
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1319436Z Packages: read
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1319995Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1322570Z Secret source: Actions
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1323736Z Cache mode: write
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1324515Z Prepare workflow directory
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1657882Z Prepare all required actions
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.1731490Z Getting action download info
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.4176838Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.5473350Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+acceptance (inventory-isolation-payment)	Set up job	2026-12-25T01:53:41.8090989Z Complete job name: acceptance (inventory-isolation-payment)
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	﻿2026-12-25T01:53:41.8844221Z ##[group]Run actions/checkout@v4
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8845093Z with:
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8845683Z   repository: Zcating/fox-mall
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8849491Z   token: ***
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8850023Z   ssh-strict: true
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8850546Z   ssh-user: git
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8851056Z   persist-credentials: true
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8851616Z   clean: true
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8852109Z   sparse-checkout-cone-mode: true
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8852678Z   fetch-depth: 1
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8853328Z   fetch-tags: false
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8853827Z   show-progress: true
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8854372Z   lfs: false
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8854837Z   submodules: false
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8855343Z   set-safe-directory: true
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8855924Z   allow-unsafe-pr-checkout: false
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.8856674Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9874823Z Syncing repository: Zcating/fox-mall
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9877680Z ##[group]Getting Git version info
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9878990Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9880826Z [command]/usr/bin/git version
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9881640Z git version 2.56.1
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9884552Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9892418Z Temporarily overriding HOME='/home/runner/work/_temp/d25a9a61-b0c6-4472-91c6-da28e3ffa554' before making global git config changes
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9895448Z Adding repository directory to the temporary git global config as a safe directory
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9898537Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9962564Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9965189Z ##[group]Initializing the repository
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:41.9969762Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0073820Z hint: Using 'master' as the name for the initial branch. This default branch name
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0075563Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0077703Z hint: to use in all of your new repositories, which will suppress this warning,
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0078931Z hint: call:
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0080017Z hint:
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0081104Z hint: 	git config --global init.defaultBranch <name>
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0082564Z hint:
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0084043Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0085608Z hint: 'development'. The just-created branch can be renamed via this command:
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0086962Z hint:
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0087836Z hint: 	git branch -m <name>
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0088924Z hint:
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0090056Z hint: Disable this message with "git config set advice.defaultBranchName false"
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0091976Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0096673Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0165141Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0166618Z ##[group]Disabling automatic garbage collection
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0167658Z [command]/usr/bin/git config --local gc.auto 0
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0192369Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0194387Z ##[group]Setting up auth
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0201956Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0235729Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0661972Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0695455Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0937259Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.0967969Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.1195452Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.1238724Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.1240031Z ##[group]Fetching the repository
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:42.1249363Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ce806a8fa9895e389ddf76f73b33d166c6d5c0b0:refs/remotes/origin/feat/ci-speed
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1337729Z From https://github.com/Zcating/fox-mall
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1340719Z  * [new ref]         ce806a8fa9895e389ddf76f73b33d166c6d5c0b0 -> origin/feat/ci-speed
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1347840Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1350620Z ##[group]Determining the checkout info
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1353615Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1355245Z [command]/usr/bin/git sparse-checkout disable
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1407650Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1439152Z ##[group]Checking out the ref
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.1442177Z [command]/usr/bin/git checkout --progress --force -B feat/ci-speed refs/remotes/origin/feat/ci-speed
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.3295767Z Switched to a new branch 'feat/ci-speed'
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.3299934Z branch 'feat/ci-speed' set up to track 'origin/feat/ci-speed'.
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.3311562Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.3356438Z [command]/usr/bin/git log -1 --format=%H
+acceptance (inventory-isolation-payment)	Run actions/checkout@v4	2026-12-25T01:53:43.3379152Z ce806a8fa9895e389ddf76f73b33d166c6d5c0b0
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:53:43.3732193Z ##[group]Run oven-sh/setup-bun@v2
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.3733578Z with:
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.3734478Z   bun-version: 1.4.5
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.3735487Z   no-cache: false
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.3743892Z   token: ***
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.3744894Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:43.6459614Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.0000342Z Received 49962222 of 49962222 (100.0%), 170.2 MBs/sec
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.0001973Z Cache Size: ~48 MB (49962222 B)
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.0159508Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6a4526eb-d95b-4510-a0b9-d424b5f3a6bd/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.1841144Z Cache restored successfully
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.1865288Z [command]/home/runner/.bun/bin/bun --revision
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.1905697Z 1.4.5+a7733435c
+acceptance (inventory-isolation-payment)	Run oven-sh/setup-bun@v2	2026-12-25T01:53:44.1910701Z Using a cached version of Bun: 1.4.5+a7733435c
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	﻿2026-12-25T01:53:44.2039420Z ##[group]Run bun install --frozen-lockfile
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:44.2040127Z ^[[36;1mbun install --frozen-lockfile^[[0m
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:44.2072437Z shell: /usr/bin/bash -e {0}
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:44.2073114Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:44.2176597Z bun install v1.4.5 (a7733435c)
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5866037Z 
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5867107Z + @playwright/test@1.66.1
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5895774Z + @types/node@26.6.12
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5896718Z + oxlint@1.99.0
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5897048Z + typescript@7.1.2
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5897280Z 
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5897513Z 317 packages installed [3.37s]
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5897723Z 
+acceptance (inventory-isolation-payment)	Run bun install --frozen-lockfile	2026-12-25T01:53:47.5898043Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	﻿2026-12-25T01:53:47.5951505Z ##[group]Run bun run acceptance --group inventory-isolation-payment
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:53:47.5952169Z ^[[36;1mbun run acceptance --group inventory-isolation-payment^[[0m
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:53:47.5979313Z shell: /usr/bin/bash -e {0}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:53:47.5979793Z ##[endgroup]
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:53:47.6051919Z $ bun run scripts/acceptance/run-all.ts --group inventory-isolation-payment
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:53:47.6159889Z === running inventory-concurrency (scripts/acceptance/inventory-concurrency.ts) ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:04.1661048Z [inventory] provisioning merchant race-my2c7e0v11mu
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:04.1661722Z [inventory] stock before race: {"onHand":1,"reserved":0,"available":1}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:04.1662300Z [inventory] registering 100 customers and preparing carts
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:04.1663024Z [inventory] prepared 100 carts; firing concurrent checkouts
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:04.1663735Z [inventory] checkout status counts: {"200":1,"422":99}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:04.1665448Z ACCEPTANCE_RESULT inventory-concurrency {"scenario":"100 concurrent checkouts for last unit via HTTP","concurrency":100,"successes":1,"rejected":99,"statusCounts":{"200":1,"422":99},"stockBefore":{"onHand":1,"reserved":0,"available":1},"stockAfter":{"onHand":1,"reserved":1,"available":0},"negativeStock":false,"ordersCreated":1,"movementsCount":2,"invariantOk":true}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:04.1667439Z === finished inventory-concurrency exitCode=0 ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:04.1668254Z === running cross-tenant-isolation (scripts/acceptance/cross-tenant-isolation.ts) ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1958684Z [isolation] provisioning merchant iso-a-my2c7i0rz36f
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1960032Z [isolation] merchant a ready: tenant=6ce84181-5b33-49e2-bb6f-40938121b9f3 order=0d1150d7-7b5c-4d4e-877e-b4342584e442 status=fulfilling
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1961199Z [isolation] provisioning merchant iso-b-my2c7i0rz36f
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1974026Z [isolation] merchant b ready: tenant=b082927b-d537-4dad-98dd-d1cf05f1406f order=a166508e-2627-4b06-877b-fb704de8cb7f status=fulfilling
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1975289Z [isolation] running reconciliation for 2026-12-25
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1976822Z [isolation] executed 22 cross-tenant cases
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1977854Z [isolation] verifying no partial writes to tenant B
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1978821Z [isolation] running non-leak aggregate checks for tenant A
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1979799Z [isolation] 30 non-leak checks passed
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.1996241Z ACCEPTANCE_RESULT cross-tenant-isolation {"scenario":"cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP","casesTotal":22,"rejectedCount":22,"allRejected":true,"cases":[{"case":"read_cross_tenant_order_by_id","method":"GET","path":"/merchant/orders/a166508e-2627-4b06-877b-fb704de8cb7f","status":404,"rejected":true},{"case":"list_cross_tenant_orders_via_header","method":"GET","path":"/merchant/orders","status":403,"rejected":true},{"case":"read_cross_tenant_product_by_id","method":"GET","path":"/merchant/products/e476cff4-7963-4804-bbc5-4d823ea32418","status":404,"rejected":true},{"case":"list_cross_tenant_products_via_header","method":"GET","path":"/merchant/products","status":403,"rejected":true},{"case":"submit_cross_tenant_product","method":"POST","path":"/merchant/products/e476cff4-7963-4804-bbc5-4d823ea32418/submit","status":404,"rejected":true},{"case":"create_product_in_tenant_b_via_header","method":"POST","path":"/merchant/products","status":403,"rejected":true},{"case":"add_sku_to_cross_tenant_product","method":"POST","path":"/merchant/products/e476cff4-7963-4804-bbc5-4d823ea32418/skus","status":404,"rejected":true},{"case":"receive_stock_into_cross_tenant_inventory","method":"POST","path":"/merchant/inventory/receive","status":404,"rejected":true},{"case":"list_cross_tenant_inventory_via_header","method":"GET","path":"/merchant/inventory","status":403,"rejected":true},{"case":"list_cross_tenant_reconciliation_runs_via_header","method":"GET","path":"/merchant/reconciliation/runs","status":403,"rejected":true},{"case":"read_cross_tenant_reconciliation_run_by_id","method":"GET","path":"/merchant/reconciliation/runs/9f515795-284d-48d5-b154-0d345bf79db8","status":404,"rejected":true},{"case":"list_cross_tenant_outbox_via_header","method":"GET","path":"/merchant/outbox","status":403,"rejected":true},{"case":"read_cross_tenant_config_via_header","method":"GET","path":"/merchant/config","status":403,"rejected":true},{"case":"write_cross_tenant_config_via_header","method":"PUT","path":"/merchant/config/commission_bps","status":403,"rejected":true},{"case":"export_cross_tenant_bundle_via_header","method":"GET","path":"/merchant/export?from=0&to=1798163707905","status":403,"rejected":true},{"case":"refund_cross_tenant_order","method":"POST","path":"/merchant/orders/a166508e-2627-4b06-877b-fb704de8cb7f/refund","status":404,"rejected":true},{"case":"deliver_cross_tenant_order","method":"POST","path":"/merchant/orders/a166508e-2627-4b06-877b-fb704de8cb7f/deliver","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_merchant_route","method":"GET","path":"/merchant/orders/a166508e-2627-4b06-877b-fb704de8cb7f","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_customer_route","method":"GET","path":"/orders/a166508e-2627-4b06-877b-fb704de8cb7f","status":404,"rejected":true},{"case":"merchant_admin_read_platform_audit_logs","method":"GET","path":"/platform/audit-logs?limit=10","status":403,"rejected":true},{"case":"support_run_platform_reconciliation_rbac_denied","method":"POST","path":"/platform/reconciliation/run","status":403,"rejected":true},{"case":"support_provision_tenant_rbac_denied","method":"POST","path":"/platform/tenants","status":403,"rejected":true}],"crossTenantAllowed":false,"leakChecks":30,"leaks":[],"setup":{"aTenantId":"6ce84181-5b33-49e2-bb6f-40938121b9f3","bTenantId":"b082927b-d537-4dad-98dd-d1cf05f1406f","orderAId":"0d1150d7-7b5c-4d4e-877e-b4342584e442","orderBId":"a166508e-2627-4b06-877b-fb704de8cb7f","runAId":"e1891759-5264-48ea-9c69-df5364049dc3","runBId":"9f515795-284d-48d5-b154-0d345bf79db8","businessDate":"2026-12-25"}}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.2016764Z === finished cross-tenant-isolation exitCode=0 ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:08.2018259Z === running payment-callback (scripts/acceptance/payment-callback.ts) ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4208541Z [payment-callback] provisioning merchant paycb-my2c7kpr7fh7
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4209548Z [payment-callback] order=0f63f840-861a-497e-90e7-f58f188e3fd0 payment=eb36ea7a-08c9-49a1-b125-79a8a87c9ddb amount=10000
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4210661Z [payment-callback] sending bad-signature and missing-signature callbacks
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4211390Z [payment-callback] building 100 shuffled duplicate/out-of-order callback deliveries
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4212044Z [payment-callback] delivery status counts: {"200":100}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4213612Z [payment-callback] outcomes: {"duplicate":97,"applied":3}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4215771Z ACCEPTANCE_RESULT payment-callback {"scenario":"100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP","callbackDeliveries":100,"badSignatureRejected":true,"missingSignatureRejected":true,"badSignatureStatus":422,"missingSignatureStatus":422,"allAccepted":true,"deliveryStatusCounts":{"200":100},"outcomes":{"duplicate":97,"applied":3},"appliedEvents":3,"ledgerPostings":1,"ledgerBalanced":true,"amountCents":10000,"commissionCents":500,"receivableCents":9500,"shipmentCount":1,"channelPaymentTxns":1,"orderStatus":"fulfilling","paymentStatus":"captured"}
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4218123Z === finished payment-callback exitCode=0 ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4261364Z === acceptance summary ===
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4263379Z - inventory-concurrency.ts: exit=0 status=PASS scenario=100 concurrent checkouts for last unit via HTTP, concurrency=100, successes=1, rejected=99, negativeStock=false, ordersCreated=1, movementsCount=2, invariantOk=true
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4265267Z - cross-tenant-isolation.ts: exit=0 status=PASS scenario=cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP, casesTotal=22, rejectedCount=22, allRejected=true, cases=[22], crossTenantAllowed=false, leakChecks=30, leaks=[0]
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4267918Z - payment-callback.ts: exit=0 status=PASS scenario=100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP, callbackDeliveries=100, badSignatureRejected=true, missingSignatureRejected=true, badSignatureStatus=422, missingSignatureStatus=422, allAccepted=true, appliedEvents=3, ledgerPostings=1, ledgerBalanced=true, amountCents=10000, commissionCents=500, receivableCents=9500, shipmentCount=1, channelPaymentTxns=1, orderStatus=fulfilling, paymentStatus=captured
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4270060Z allPassed=true
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4270522Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+acceptance (inventory-isolation-payment)	Run bun run acceptance --group inventory-isolation-payment	2026-12-25T01:54:11.4271244Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+acceptance (inventory-isolation-payment)	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:54:11.4390677Z Post job cleanup.
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	﻿2026-12-25T01:54:11.6122481Z Post job cleanup.
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7016917Z [command]/usr/bin/git version
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7057155Z git version 2.56.1
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7091365Z Temporarily overriding HOME='/home/runner/work/_temp/7fbe983b-acb8-400f-b8e2-928aa1ced5ee' before making global git config changes
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7093003Z Adding repository directory to the temporary git global config as a safe directory
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7096707Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7139425Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7174412Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7435878Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7479169Z http.https://github.com/.extraheader
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7489312Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7516673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7800608Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+acceptance (inventory-isolation-payment)	Post Run actions/checkout@v4	2026-12-25T01:54:11.7836232Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+acceptance (inventory-isolation-payment)	Complete job	﻿2026-12-25T01:54:11.8245883Z Cleaning up orphan processes
+acceptance (inventory-isolation-payment)	Complete job	2026-12-25T01:54:11.8687442Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

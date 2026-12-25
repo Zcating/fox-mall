@@ -8,7 +8,7 @@ on:
   pull_request:
 
 jobs:
-  ci:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -18,4 +18,36 @@ jobs:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
       - run: bun run verify:openapi
-      - run: bun run ci
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun run build:web
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        group:
+          - accounts-config
+          - refund-closed-loop
+          - inventory-isolation-payment
+          - ledger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run acceptance --group ${{ matrix.group }}

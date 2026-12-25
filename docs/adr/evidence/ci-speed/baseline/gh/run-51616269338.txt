@@ -1,0 +1,472 @@
+ci	UNKNOWN STEP	﻿2026-12-24T15:36:40.8011217Z Current runner version: '2.338.2'
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8032633Z ##[group]Runner Image Provisioner
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8033398Z Hosted Compute Agent
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8033927Z Version: 20261207.648
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8034467Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8035087Z Build Date: 2026-12-07T12:11:09Z
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8035641Z Worker ID: {b050dcd8-6570-47d3-99f0-600801054f7f}
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8036201Z Region: westus2
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8036731Z Cloud: Azure
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8037179Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8038445Z ##[group]Operating System
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8038977Z Ubuntu
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8039410Z 26.04.1
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8039942Z LTS
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8040363Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8040844Z ##[group]Runner Image
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8041352Z Image: ubuntu-26.04
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8041817Z Version: 20261214.36.1
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8042912Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8044117Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8044909Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8045974Z ##[group]GITHUB_TOKEN Permissions
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8047705Z Contents: read
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8048368Z Metadata: read
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8048890Z Packages: read
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8049348Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8051368Z Secret source: Actions
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8052130Z Cache mode: write
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8052752Z Prepare workflow directory
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8309152Z Prepare all required actions
+ci	UNKNOWN STEP	2026-12-24T15:36:40.8368359Z Getting action download info
+ci	UNKNOWN STEP	2026-12-24T15:36:41.2612374Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+ci	UNKNOWN STEP	2026-12-24T15:36:41.5404821Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+ci	UNKNOWN STEP	2026-12-24T15:36:41.9475597Z Complete job name: ci
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0156081Z ##[group]Run actions/checkout@v4
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0156747Z with:
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0157114Z   repository: Zcating/fox-mall
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0160550Z   token: ***
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0160906Z   ssh-strict: true
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0161269Z   ssh-user: git
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0161641Z   persist-credentials: true
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0162031Z   clean: true
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0162393Z   sparse-checkout-cone-mode: true
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0162807Z   fetch-depth: 1
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0163157Z   fetch-tags: false
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0163516Z   show-progress: true
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0163878Z   lfs: false
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0164207Z   submodules: false
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0164569Z   set-safe-directory: true
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0164971Z   allow-unsafe-pr-checkout: false
+ci	UNKNOWN STEP	2026-12-24T15:36:42.0165537Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1010731Z Syncing repository: Zcating/fox-mall
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1012745Z ##[group]Getting Git version info
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1013484Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1014460Z [command]/usr/bin/git version
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1574473Z git version 2.56.1
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1605415Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1618338Z Temporarily overriding HOME='/home/runner/work/_temp/49dabd08-7109-4667-992c-57ca6679e1a7' before making global git config changes
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1619977Z Adding repository directory to the temporary git global config as a safe directory
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1621375Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1687633Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1694950Z ##[group]Initializing the repository
+ci	UNKNOWN STEP	2026-12-24T15:36:42.1695708Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2297635Z hint: Using 'master' as the name for the initial branch. This default branch name
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2299015Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2299999Z hint: to use in all of your new repositories, which will suppress this warning,
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2300604Z hint: call:
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2300935Z hint:
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2301370Z hint: 	git config --global init.defaultBranch <name>
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2301865Z hint:
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2302325Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2303043Z hint: 'development'. The just-created branch can be renamed via this command:
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2303623Z hint:
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2303967Z hint: 	git branch -m <name>
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2304355Z hint:
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2304851Z hint: Disable this message with "git config set advice.defaultBranchName false"
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2313269Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+ci	UNKNOWN STEP	2026-12-24T15:36:42.2324104Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3058002Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3058975Z ##[group]Disabling automatic garbage collection
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3061150Z [command]/usr/bin/git config --local gc.auto 0
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3093663Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3094531Z ##[group]Setting up auth
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3098662Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3125645Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3463739Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3495267Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3733712Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ci	UNKNOWN STEP	2026-12-24T15:36:42.3764554Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ci	UNKNOWN STEP	2026-12-24T15:36:42.4003079Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+ci	UNKNOWN STEP	2026-12-24T15:36:42.4037899Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:42.4044827Z ##[group]Fetching the repository
+ci	UNKNOWN STEP	2026-12-24T15:36:42.4046053Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +95852161770a4762c15a84b2f9486e80571442e2:refs/remotes/origin/main
+ci	UNKNOWN STEP	2026-12-24T15:36:44.7532918Z From https://github.com/Zcating/fox-mall
+ci	UNKNOWN STEP	2026-12-24T15:36:44.7533545Z  * [new ref]         95852161770a4762c15a84b2f9486e80571442e2 -> origin/main
+ci	UNKNOWN STEP	2026-12-24T15:36:44.7541352Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:44.7542334Z ##[group]Determining the checkout info
+ci	UNKNOWN STEP	2026-12-24T15:36:44.7543394Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:44.7548318Z [command]/usr/bin/git sparse-checkout disable
+ci	UNKNOWN STEP	2026-12-24T15:36:44.8152309Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+ci	UNKNOWN STEP	2026-12-24T15:36:44.8193338Z ##[group]Checking out the ref
+ci	UNKNOWN STEP	2026-12-24T15:36:44.8193825Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+ci	UNKNOWN STEP	2026-12-24T15:36:44.9637766Z Switched to a new branch 'main'
+ci	UNKNOWN STEP	2026-12-24T15:36:44.9650233Z branch 'main' set up to track 'origin/main'.
+ci	UNKNOWN STEP	2026-12-24T15:36:44.9654638Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:44.9704871Z [command]/usr/bin/git log -1 --format=%H
+ci	UNKNOWN STEP	2026-12-24T15:36:44.9729781Z 95852161770a4762c15a84b2f9486e80571442e2
+ci	UNKNOWN STEP	2026-12-24T15:36:45.0053600Z ##[group]Run oven-sh/setup-bun@v2
+ci	UNKNOWN STEP	2026-12-24T15:36:45.0054005Z with:
+ci	UNKNOWN STEP	2026-12-24T15:36:45.0054307Z   bun-version: 1.4.5
+ci	UNKNOWN STEP	2026-12-24T15:36:45.0054636Z   no-cache: false
+ci	UNKNOWN STEP	2026-12-24T15:36:45.0057621Z   token: ***
+ci	UNKNOWN STEP	2026-12-24T15:36:45.0057880Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:45.3784144Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+ci	UNKNOWN STEP	2026-12-24T15:36:46.6620077Z Received 37748736 of 49962222 (75.6%), 36.0 MBs/sec
+ci	UNKNOWN STEP	2026-12-24T15:36:46.7758024Z Received 49962222 of 49962222 (100.0%), 42.7 MBs/sec
+ci	UNKNOWN STEP	2026-12-24T15:36:46.7760192Z Cache Size: ~48 MB (49962222 B)
+ci	UNKNOWN STEP	2026-12-24T15:36:46.7863280Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0cbdd41c-35f0-414a-9cd2-27643f5c6b82/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9266505Z Cache restored successfully
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9293932Z [command]/home/runner/.bun/bin/bun --revision
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9334040Z 1.4.5+a7733435c
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9335151Z Using a cached version of Bun: 1.4.5+a7733435c
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9541600Z ##[group]Run bun install --frozen-lockfile
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9542102Z ^[[36;1mbun install --frozen-lockfile^[[0m
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9581309Z shell: /usr/bin/bash -e {0}
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9581563Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:46.9675495Z bun install v1.4.5 (a7733435c)
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0754757Z 
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0755586Z + @playwright/test@1.66.1
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0756032Z + @types/node@26.6.12
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0756361Z + oxlint@1.99.0
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0756852Z + typescript@7.1.2
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0768728Z 
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0768968Z 317 packages installed [5.11s]
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0769215Z 
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0769513Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0833060Z ##[group]Run bun run verify:openapi
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0833335Z ^[[36;1mbun run verify:openapi^[[0m
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0867939Z shell: /usr/bin/bash -e {0}
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0868312Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0954504Z $ bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0969868Z $ bun run --cwd packages/effect-ts openapi
+ci	UNKNOWN STEP	2026-12-24T15:36:52.0996797Z $ bun run scripts/openapi.ts
+ci	UNKNOWN STEP	2026-12-24T15:36:52.3467292Z wrote docs/openapi.json (103 paths, openapi 3.1.0)
+ci	UNKNOWN STEP	2026-12-24T15:36:52.3566737Z $ bun run --cwd packages/web-core gen:client
+ci	UNKNOWN STEP	2026-12-24T15:36:52.3597686Z $ openapi-typescript ../../docs/openapi.json -o src/api/schema.d.ts
+ci	UNKNOWN STEP	2026-12-24T15:36:54.1420560Z ✨ openapi-typescript 7.13.0
+ci	UNKNOWN STEP	2026-12-24T15:36:54.7031481Z 🚀 ../../docs/openapi.json → src/api/schema.d.ts [563.3ms]
+ci	UNKNOWN STEP	2026-12-24T15:36:54.8566513Z ##[group]Run bun run ci
+ci	UNKNOWN STEP	2026-12-24T15:36:54.8566758Z ^[[36;1mbun run ci^[[0m
+ci	UNKNOWN STEP	2026-12-24T15:36:54.8600198Z shell: /usr/bin/bash -e {0}
+ci	UNKNOWN STEP	2026-12-24T15:36:54.8600432Z ##[endgroup]
+ci	UNKNOWN STEP	2026-12-24T15:36:54.8687436Z $ bun run typecheck && bun run lint && bun run build:web && bun run test && bun run acceptance
+ci	UNKNOWN STEP	2026-12-24T15:36:54.8705257Z $ bun run --filter './packages/*' typecheck && bun run typecheck:e2e
+ci	UNKNOWN STEP	2026-12-24T15:36:56.5095031Z effect-ts typecheck: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:36:57.6822372Z @fox-mall/web-core typecheck: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:36:58.8253556Z @fox-mall/web-tenant typecheck: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:36:58.8940086Z @fox-mall/web-operator typecheck: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:36:59.0030783Z @fox-mall/web-storefront typecheck: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:36:59.0065806Z $ tsc -p e2e/tsconfig.json --noEmit
+ci	UNKNOWN STEP	2026-12-24T15:36:59.1559877Z $ oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-storefront/src packages/web-tenant/src packages/web-operator/src e2e
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2154233Z ##[warning]packages/effect-ts/src/infra/repos/onboarding.ts:106:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2162726Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:42:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2164802Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:95:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2166452Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:298:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2167793Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:481:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2169283Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:594:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2171112Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:492:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2172580Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:656:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2174158Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:108:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2175508Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:439:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2176972Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:747:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2178823Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:967:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2181163Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:1078:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2183348Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:77:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2185580Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:186:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2187731Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:243:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2190027Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:121:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2192186Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:377:14: This generator function does not have `yield`
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2193246Z 
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2193371Z Found 18 warnings and 0 errors.
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2193764Z Finished in 25ms on 195 files with 98 rules using 4 threads.
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2243758Z $ bun run --filter './packages/web-*' build
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2294240Z @fox-mall/web-core build: web-core is bundled by its consumers
+ci	UNKNOWN STEP	2026-12-24T15:36:59.2297423Z @fox-mall/web-core build: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:36:59.5779277Z @fox-mall/web-storefront build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:36:59.5946355Z @fox-mall/web-storefront build: transforming...
+ci	UNKNOWN STEP	2026-12-24T15:36:59.5959489Z @fox-mall/web-tenant build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:36:59.6122029Z @fox-mall/web-tenant build: transforming...
+ci	UNKNOWN STEP	2026-12-24T15:36:59.6300652Z @fox-mall/web-operator build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:36:59.6665953Z @fox-mall/web-operator build: transforming...
+ci	UNKNOWN STEP	2026-12-24T15:37:00.3710886Z @fox-mall/web-storefront build: ✓ 2997 modules transformed.
+ci	UNKNOWN STEP	2026-12-24T15:37:00.4217859Z @fox-mall/web-tenant build: ✓ 2981 modules transformed.
+ci	UNKNOWN STEP	2026-12-24T15:37:00.4360014Z @fox-mall/web-operator build: ✓ 2983 modules transformed.
+ci	UNKNOWN STEP	2026-12-24T15:37:00.4777425Z @fox-mall/web-storefront build: rendering chunks...
+ci	UNKNOWN STEP	2026-12-24T15:37:00.5140067Z @fox-mall/web-tenant build: rendering chunks...
+ci	UNKNOWN STEP	2026-12-24T15:37:00.5259645Z @fox-mall/web-operator build: rendering chunks...
+ci	UNKNOWN STEP	2026-12-24T15:37:00.5931912Z @fox-mall/web-storefront build: computing gzip size...
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6056951Z @fox-mall/web-storefront build: dist/index.html                                              0.51 kB │ gzip:   0.36 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6079730Z @fox-mall/web-storefront build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6080904Z @fox-mall/web-storefront build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6082059Z @fox-mall/web-storefront build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6083129Z @fox-mall/web-storefront build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6084175Z @fox-mall/web-storefront build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6085897Z @fox-mall/web-storefront build: dist/assets/index-CcmXCCTm.css                              79.81 kB │ gzip:  13.72 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6087082Z @fox-mall/web-storefront build: dist/assets/index-dMFdQ3dL.js                              804.51 kB │ gzip: 208.54 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6087869Z @fox-mall/web-storefront build: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6088835Z @fox-mall/web-storefront build: ^[[33m[plugin builtin:vite-reporter] 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6089548Z @fox-mall/web-storefront build: (!) Some chunks are larger than 500 kB after minification. Consider:
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6090337Z @fox-mall/web-storefront build: - Using dynamic import() to code-split the application
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6091461Z @fox-mall/web-storefront build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6092758Z @fox-mall/web-storefront build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6198993Z @fox-mall/web-storefront build: ^[[32m✓ built in 1.04s^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6640502Z @fox-mall/web-operator build: computing gzip size...
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6696930Z @fox-mall/web-storefront build: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6710010Z @fox-mall/web-tenant build: computing gzip size...
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6756806Z @fox-mall/web-operator build: dist/index.html                                              0.61 kB │ gzip:   0.41 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6757727Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6758754Z @fox-mall/web-operator build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6759648Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6760516Z @fox-mall/web-operator build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6761695Z @fox-mall/web-operator build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6762725Z @fox-mall/web-operator build: dist/assets/index-CPM4f61C.css                              43.19 kB │ gzip:   8.58 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6763787Z @fox-mall/web-operator build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6764973Z @fox-mall/web-operator build: dist/assets/measure-C5QXQ319.js                              2.83 kB │ gzip:   1.27 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6765999Z @fox-mall/web-operator build: dist/assets/drag-measure-R115OHZA.js                        14.60 kB │ gzip:   5.12 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6767114Z @fox-mall/web-operator build: dist/assets/layout-fetched-DNfQucTV.js                      36.45 kB │ gzip:  11.62 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6768288Z @fox-mall/web-operator build: dist/assets/index-DMOsBvgT.js                              841.01 kB │ gzip: 230.91 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6768937Z @fox-mall/web-operator build: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6769474Z @fox-mall/web-operator build: ^[[33m[plugin builtin:vite-reporter] 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6779289Z @fox-mall/web-operator build: (!) Some chunks are larger than 500 kB after minification. Consider:
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6780133Z @fox-mall/web-operator build: - Using dynamic import() to code-split the application
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6781351Z @fox-mall/web-operator build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6782752Z @fox-mall/web-operator build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6844572Z @fox-mall/web-tenant build: dist/index.html                                              0.59 kB │ gzip:   0.38 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6845496Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6846704Z @fox-mall/web-tenant build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6847754Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6848895Z @fox-mall/web-tenant build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6849846Z @fox-mall/web-tenant build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6850811Z @fox-mall/web-tenant build: dist/assets/index-CuOQb0nU.css                              42.14 kB │ gzip:   8.48 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6851857Z @fox-mall/web-tenant build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6852803Z @fox-mall/web-tenant build: dist/assets/measure-zK7cXb-3.js                              2.83 kB │ gzip:   1.27 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6853720Z @fox-mall/web-tenant build: dist/assets/drag-measure-oO0q760z.js                        14.60 kB │ gzip:   5.11 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6854692Z @fox-mall/web-tenant build: dist/assets/layout-fetched-vfbKRNbp.js                      36.45 kB │ gzip:  11.62 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6855675Z @fox-mall/web-tenant build: dist/assets/index-tZtdirKA.js                              827.85 kB │ gzip: 229.08 kB
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6856296Z @fox-mall/web-tenant build: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6856766Z @fox-mall/web-tenant build: ^[[33m[plugin builtin:vite-reporter] 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6857406Z @fox-mall/web-tenant build: (!) Some chunks are larger than 500 kB after minification. Consider:
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6858333Z @fox-mall/web-tenant build: - Using dynamic import() to code-split the application
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6859457Z @fox-mall/web-tenant build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6860806Z @fox-mall/web-tenant build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6885604Z @fox-mall/web-operator build: ^[[32m✓ built in 1.06s^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:00.6986342Z @fox-mall/web-tenant build: ^[[32m✓ built in 1.10s^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7371407Z @fox-mall/web-operator build: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7712381Z @fox-mall/web-tenant build: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7759327Z $ bun run --filter './packages/*' test
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7809745Z @fox-mall/web-core test: bun test v1.4.5 (a7733435c)
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7836658Z @fox-mall/web-core test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7842741Z @fox-mall/web-core test: ::group::src/auth/session.test.ts:
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7904342Z @fox-mall/web-core test: (pass) sessionFromLogin accepts a complete login response [0.18ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7905459Z @fox-mall/web-core test: (pass) sessionFromLogin rejects non-finite expiry values [0.02ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7906816Z @fox-mall/web-core test: (pass) parseSession rejects malformed payloads [0.11ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7908582Z @fox-mall/web-core test: (pass) session store round-trips, enforces expiry and clears invalid data [0.37ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7909631Z @fox-mall/web-core test: (pass) store clear removes the stored session [0.06ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7910150Z @fox-mall/web-core test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7912704Z @fox-mall/web-core test: ::endgroup::
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7913204Z @fox-mall/web-core test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7913623Z @fox-mall/web-core test: ::group::src/lib/format.test.ts:
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7945575Z @fox-mall/web-core test: (pass) formatCents renders integer minor units [0.25ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7948567Z @fox-mall/web-core test: (pass) bytesToCents parses yuan input strictly [0.14ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7949504Z @fox-mall/web-core test: (pass) formatBps renders basis points as percent [0.03ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7950340Z @fox-mall/web-core test: (pass) date formatters use UTC [0.07ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7950971Z @fox-mall/web-core test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7951457Z @fox-mall/web-core test: ::endgroup::
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7952286Z @fox-mall/web-core test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7952737Z @fox-mall/web-core test:  9 pass
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7953226Z @fox-mall/web-core test:  0 fail
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7953915Z @fox-mall/web-core test:  32 expect() calls
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7954552Z @fox-mall/web-core test: Ran 9 tests across 2 files. [14.00ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.7971585Z @fox-mall/web-core test: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8018418Z @fox-mall/web-tenant test: bun test v1.4.5 (a7733435c)
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8033706Z @fox-mall/web-operator test: bun test v1.4.5 (a7733435c)
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8044508Z @fox-mall/web-tenant test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8045162Z @fox-mall/web-tenant test: ::group::src/lib/labels.test.ts:
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8045862Z @fox-mall/web-storefront test: bun test v1.4.5 (a7733435c)
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8061638Z @fox-mall/web-storefront test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8077304Z @fox-mall/web-storefront test: ::group::src/lib/labels.test.ts:
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8077971Z @fox-mall/web-operator test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8079093Z @fox-mall/web-operator test: ::group::src/lib/labels.test.ts:
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8090415Z @fox-mall/web-tenant test: (pass) tenant status labels cover every backend state [0.13ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8091601Z @fox-mall/web-tenant test: (pass) refund request status labels and tones [0.04ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8092345Z @fox-mall/web-tenant test: (pass) settlement status labels and tones [0.04ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8093029Z @fox-mall/web-tenant test: (pass) withdrawal status labels and tones [0.03ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8093733Z @fox-mall/web-tenant test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8094356Z @fox-mall/web-tenant test: ::endgroup::
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8094901Z @fox-mall/web-tenant test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8095420Z @fox-mall/web-tenant test:  4 pass
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8095948Z @fox-mall/web-tenant test:  0 fail
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8096488Z @fox-mall/web-tenant test:  29 expect() calls
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8097131Z @fox-mall/web-tenant test: Ran 4 tests across 1 file. [8.00ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8098038Z @fox-mall/web-operator test: (pass) operator status labels cover every backend state [0.08ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8099560Z @fox-mall/web-operator test: (pass) operator content labels cover link types and active states [0.04ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8100418Z @fox-mall/web-operator test: (pass) operator finance labels cover settlement and withdrawal states [0.04ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8100944Z @fox-mall/web-operator test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8101318Z @fox-mall/web-operator test: ::endgroup::
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8101685Z @fox-mall/web-operator test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8102025Z @fox-mall/web-operator test:  3 pass
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8102393Z @fox-mall/web-operator test:  0 fail
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8102759Z @fox-mall/web-operator test:  32 expect() calls
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8103190Z @fox-mall/web-operator test: Ran 3 tests across 1 file. [7.00ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8103758Z @fox-mall/web-storefront test: (pass) storefront order labels cover every backend state [0.07ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8127102Z @fox-mall/web-storefront test: (pass) storefront order capabilities follow the closed-loop state machine [0.11ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8128752Z @fox-mall/web-storefront test: (pass) coupon ineligibility reasons map to friendly Chinese copy [0.19ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8129711Z @fox-mall/web-storefront test: (pass) banner links resolve to storefront routes [0.11ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8130591Z @fox-mall/web-storefront test: (pass) address formatting joins region and recipient [0.03ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8131528Z @fox-mall/web-storefront test: (pass) product list search parsing drops empty and invalid values [0.18ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8132254Z @fox-mall/web-storefront test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8132714Z @fox-mall/web-storefront test: ::endgroup::
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8133178Z @fox-mall/web-storefront test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8133603Z @fox-mall/web-storefront test:  6 pass
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8134107Z @fox-mall/web-storefront test:  0 fail
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8134965Z @fox-mall/web-storefront test:  37 expect() calls
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8135642Z @fox-mall/web-storefront test: Ran 6 tests across 1 file. [9.00ms]
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8136347Z @fox-mall/web-tenant test: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8136866Z @fox-mall/web-operator test: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:37:00.8141360Z @fox-mall/web-storefront test: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:37:01.0326816Z effect-ts test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:01.0328751Z effect-ts test: ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/fox-mall/fox-mall/packages/effect-ts^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:01.0336785Z effect-ts test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:07.2880405Z effect-ts test:  ^[[32m✓^[[39m test/orders.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 5131^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:07.6230038Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopStorefront.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 5198^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:07.6239443Z effect-ts test:    ^[[32m✓^[[39m closed loop storefront ^[[2m(8)^[[22m
+ci	UNKNOWN STEP	2026-12-24T15:37:07.6240873Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m merchant refund decisions approve through the refund service and reject with notes^[[33m 326^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:12.7060383Z effect-ts test:  ^[[32m✓^[[39m test/storefrontRead.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 4037^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:12.7062150Z effect-ts test:    ^[[32m✓^[[39m storefront read and customer profile ^[[2m(2)^[[22m
+ci	UNKNOWN STEP	2026-12-24T15:37:12.7063963Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m public storefront reads enforce visibility, filtering, sorting and pagination^[[33m 423^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:14.7837326Z effect-ts test:  ^[[32m✓^[[39m test/onboarding.test.ts ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[33m 6526^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:17.2791284Z effect-ts test:  ^[[32m✓^[[39m test/identity.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 3593^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:22.0783627Z effect-ts test:  ^[[32m✓^[[39m test/catalog.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 6038^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.1788310Z effect-ts test:  ^[[32m✓^[[39m test/schema-rls.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 2937^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.1790034Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m schema guard: tenant tables have tenant_id, tenant index, forced RLS and policy^[[33m 2935^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8450429Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopFinance.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 24360^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8455322Z effect-ts test:    ^[[32m✓^[[39m closed-loop finance ^[[2m(9)^[[22m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8456814Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m issues pending settlement statements for matched runs and skips non-positive net^[[33m 3796^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8458639Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m confirms settlements for platform admins only and posts the settlement ledger once^[[33m 2169^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8460055Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m reports merchant balance fields with role-scoped visibility^[[33m 2943^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8461386Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m validates and deduplicates merchant withdrawal requests^[[33m 2477^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8462549Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m approves and rejects withdrawals with ledger postings and audit records^[[33m 2636^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8463862Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps refunds outside merchant balance and defers settlements while receivable is negative^[[33m 2836^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8465189Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps ledger invariants across settlement, withdrawal and refund flows^[[33m 2443^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8466349Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces content admin RBAC, validation and audit logging^[[33m 2484^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:26.8467628Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m manages merchant shop profiles lazily with tenant isolation and role checks^[[33m 2568^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.6011345Z effect-ts test:  ^[[32m✓^[[39m test/health.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 2918^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.6017744Z effect-ts test:    ^[[32m✓^[[39m http routes via web handler ^[[2m(1)^[[22m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.6029044Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m serves /health/live and /openapi.json^[[33m 2806^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.8434481Z effect-ts test:  ^[[32m✓^[[39m test/reconciliation.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 12221^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.8436219Z effect-ts test:    ^[[32m✓^[[39m reconciliation service ^[[2m(4)^[[22m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.8437756Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m matches channel, ledger, and orders for a clean day and is idempotent^[[33m 3300^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.8439350Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m records exceptions with kinds for mismatched days^[[33m 2374^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.8440673Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces tenant isolation and role permissions on run reads^[[33m 2381^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.8441954Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m exports tenant bundles scoped to the tenant with validated ranges^[[33m 2025^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.8443066Z effect-ts test:    ^[[32m✓^[[39m outbox administration ^[[2m(1)^[[22m
+ci	UNKNOWN STEP	2026-12-24T15:37:30.8444297Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m dead letters failing events, redrives from platform admin, and scopes tenant lists^[[33m 2131^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:33.5553837Z effect-ts test:  ^[[32m✓^[[39m test/migrations.pglite.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 2221^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:33.5554648Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m pglite: migrations apply on an empty database and are idempotent^[[33m 2220^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:40.9921130Z effect-ts test:  ^[[32m✓^[[39m test/migrations.postgres.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 12953^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:40.9921967Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m postgres: migrations apply on an empty database and are idempotent^[[33m 12951^[[2mms^[[22m^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:40.9957372Z effect-ts test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:40.9969427Z effect-ts test: ^[[2m Test Files ^[[22m ^[[1m^[[32m12 passed^[[39m^[[22m^[[90m (12)^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:40.9970230Z effect-ts test: ^[[2m      Tests ^[[22m ^[[1m^[[32m72 passed^[[39m^[[22m^[[90m (72)^[[39m
+ci	UNKNOWN STEP	2026-12-24T15:37:40.9970786Z effect-ts test: ^[[2m   Start at ^[[22m 15:37:01
+ci	UNKNOWN STEP	2026-12-24T15:37:40.9971422Z effect-ts test: ^[[2m   Duration ^[[22m 39.96s^[[2m (tests 88%, import 11%, transform 2%)^[[22m
+ci	UNKNOWN STEP	2026-12-24T15:37:40.9975707Z effect-ts test: 
+ci	UNKNOWN STEP	2026-12-24T15:37:41.0197051Z effect-ts test: Exited with code 0
+ci	UNKNOWN STEP	2026-12-24T15:37:41.0241528Z $ bun run scripts/acceptance/run-all.ts
+ci	UNKNOWN STEP	2026-12-24T15:37:41.0342743Z === running inventory-concurrency (scripts/acceptance/inventory-concurrency.ts) ===
+ci	UNKNOWN STEP	2026-12-24T15:37:48.1933013Z [inventory] provisioning merchant race-my1q6uz8hlvk
+ci	UNKNOWN STEP	2026-12-24T15:37:48.1933650Z [inventory] stock before race: {"onHand":1,"reserved":0,"available":1}
+ci	UNKNOWN STEP	2026-12-24T15:37:48.1934030Z [inventory] registering 100 customers and preparing carts
+ci	UNKNOWN STEP	2026-12-24T15:37:48.1934371Z [inventory] prepared 100 carts; firing concurrent checkouts
+ci	UNKNOWN STEP	2026-12-24T15:37:48.1934690Z [inventory] checkout status counts: {"200":1,"422":99}
+ci	UNKNOWN STEP	2026-12-24T15:37:48.1936082Z ACCEPTANCE_RESULT inventory-concurrency {"scenario":"100 concurrent checkouts for last unit via HTTP","concurrency":100,"successes":1,"rejected":99,"statusCounts":{"200":1,"422":99},"stockBefore":{"onHand":1,"reserved":0,"available":1},"stockAfter":{"onHand":1,"reserved":1,"available":0},"negativeStock":false,"ordersCreated":1,"movementsCount":2,"invariantOk":true}
+ci	UNKNOWN STEP	2026-12-24T15:37:48.1937475Z === finished inventory-concurrency exitCode=0 ===
+ci	UNKNOWN STEP	2026-12-24T15:37:48.1938024Z === running cross-tenant-isolation (scripts/acceptance/cross-tenant-isolation.ts) ===
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7356630Z [isolation] provisioning merchant iso-a-my1q6zk9w8jx
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7357705Z [isolation] merchant a ready: tenant=fe89a833-07b1-4cda-8aa5-5401ebef786b order=f94a397a-61e5-4906-b671-9dbe2265dbfe status=fulfilling
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7358429Z [isolation] provisioning merchant iso-b-my1q6zk9w8jx
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7358927Z [isolation] merchant b ready: tenant=30c35dc6-9d8f-46d8-913b-9f2d3cefdd63 order=975aeb09-47ec-4273-857b-3f88dd02b147 status=fulfilling
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7359406Z [isolation] running reconciliation for 2026-12-24
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7359683Z [isolation] executed 22 cross-tenant cases
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7359962Z [isolation] verifying no partial writes to tenant B
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7360273Z [isolation] running non-leak aggregate checks for tenant A
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7360558Z [isolation] 30 non-leak checks passed
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7370789Z ACCEPTANCE_RESULT cross-tenant-isolation {"scenario":"cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP","casesTotal":22,"rejectedCount":22,"allRejected":true,"cases":[{"case":"read_cross_tenant_order_by_id","method":"GET","path":"/merchant/orders/975aeb09-47ec-4273-857b-3f88dd02b147","status":404,"rejected":true},{"case":"list_cross_tenant_orders_via_header","method":"GET","path":"/merchant/orders","status":403,"rejected":true},{"case":"read_cross_tenant_product_by_id","method":"GET","path":"/merchant/products/ea43fb83-b6e9-4299-8378-6166fedcca58","status":404,"rejected":true},{"case":"list_cross_tenant_products_via_header","method":"GET","path":"/merchant/products","status":403,"rejected":true},{"case":"submit_cross_tenant_product","method":"POST","path":"/merchant/products/ea43fb83-b6e9-4299-8378-6166fedcca58/submit","status":404,"rejected":true},{"case":"create_product_in_tenant_b_via_header","method":"POST","path":"/merchant/products","status":403,"rejected":true},{"case":"add_sku_to_cross_tenant_product","method":"POST","path":"/merchant/products/ea43fb83-b6e9-4299-8378-6166fedcca58/skus","status":404,"rejected":true},{"case":"receive_stock_into_cross_tenant_inventory","method":"POST","path":"/merchant/inventory/receive","status":404,"rejected":true},{"case":"list_cross_tenant_inventory_via_header","method":"GET","path":"/merchant/inventory","status":403,"rejected":true},{"case":"list_cross_tenant_reconciliation_runs_via_header","method":"GET","path":"/merchant/reconciliation/runs","status":403,"rejected":true},{"case":"read_cross_tenant_reconciliation_run_by_id","method":"GET","path":"/merchant/reconciliation/runs/bd1d49e1-f78e-46d0-a9cb-59c948373ec2","status":404,"rejected":true},{"case":"list_cross_tenant_outbox_via_header","method":"GET","path":"/merchant/outbox","status":403,"rejected":true},{"case":"read_cross_tenant_config_via_header","method":"GET","path":"/merchant/config","status":403,"rejected":true},{"case":"write_cross_tenant_config_via_header","method":"PUT","path":"/merchant/config/commission_bps","status":403,"rejected":true},{"case":"export_cross_tenant_bundle_via_header","method":"GET","path":"/merchant/export?from=0&to=1798126732475","status":403,"rejected":true},{"case":"refund_cross_tenant_order","method":"POST","path":"/merchant/orders/975aeb09-47ec-4273-857b-3f88dd02b147/refund","status":404,"rejected":true},{"case":"deliver_cross_tenant_order","method":"POST","path":"/merchant/orders/975aeb09-47ec-4273-857b-3f88dd02b147/deliver","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_merchant_route","method":"GET","path":"/merchant/orders/975aeb09-47ec-4273-857b-3f88dd02b147","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_customer_route","method":"GET","path":"/orders/975aeb09-47ec-4273-857b-3f88dd02b147","status":404,"rejected":true},{"case":"merchant_admin_read_platform_audit_logs","method":"GET","path":"/platform/audit-logs?limit=10","status":403,"rejected":true},{"case":"support_run_platform_reconciliation_rbac_denied","method":"POST","path":"/platform/reconciliation/run","status":403,"rejected":true},{"case":"support_provision_tenant_rbac_denied","method":"POST","path":"/platform/tenants","status":403,"rejected":true}],"crossTenantAllowed":false,"leakChecks":30,"leaks":[],"setup":{"aTenantId":"fe89a833-07b1-4cda-8aa5-5401ebef786b","bTenantId":"30c35dc6-9d8f-46d8-913b-9f2d3cefdd63","orderAId":"f94a397a-61e5-4906-b671-9dbe2265dbfe","orderBId":"975aeb09-47ec-4273-857b-3f88dd02b147","runAId":"eb3d3d77-bbd0-4a79-b7a5-10c054008b8c","runBId":"bd1d49e1-f78e-46d0-a9cb-59c948373ec2","businessDate":"2026-12-24"}}
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7386859Z === finished cross-tenant-isolation exitCode=0 ===
+ci	UNKNOWN STEP	2026-12-24T15:37:52.7387423Z === running payment-callback (scripts/acceptance/payment-callback.ts) ===
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6597039Z [payment-callback] provisioning merchant paycb-my1q73gvd35m
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6597672Z [payment-callback] order=a436a269-4e67-42cf-963c-50e882603757 payment=9db71f4f-fae7-4383-8777-8dc596e1bd66 amount=10000
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6598472Z [payment-callback] sending bad-signature and missing-signature callbacks
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6599148Z [payment-callback] building 100 shuffled duplicate/out-of-order callback deliveries
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6599689Z [payment-callback] delivery status counts: {"200":100}
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6600008Z [payment-callback] outcomes: {"applied":3,"duplicate":97}
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6601730Z ACCEPTANCE_RESULT payment-callback {"scenario":"100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP","callbackDeliveries":100,"badSignatureRejected":true,"missingSignatureRejected":true,"badSignatureStatus":422,"missingSignatureStatus":422,"allAccepted":true,"deliveryStatusCounts":{"200":100},"outcomes":{"applied":3,"duplicate":97},"appliedEvents":3,"ledgerPostings":1,"ledgerBalanced":true,"amountCents":10000,"commissionCents":500,"receivableCents":9500,"shipmentCount":1,"channelPaymentTxns":1,"orderStatus":"fulfilling","paymentStatus":"captured"}
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6603417Z === finished payment-callback exitCode=0 ===
+ci	UNKNOWN STEP	2026-12-24T15:37:57.6603757Z === running ledger-property (scripts/acceptance/ledger-property.ts) ===
+ci	UNKNOWN STEP	2026-12-24T15:38:34.9860565Z === ledger-property: pure conversation property over randomized operations ===
+ci	UNKNOWN STEP	2026-12-24T15:38:34.9862155Z pure property complete: ops=120000 orders=17689 payments=17689 refunds=102311 checks=4972027
+ci	UNKNOWN STEP	2026-12-24T15:38:34.9863251Z === ledger-property: real-stack payment/refund reconciliation parity ===
+ci	UNKNOWN STEP	2026-12-24T15:38:34.9863891Z real-stack reconciliation parity complete
+ci	UNKNOWN STEP	2026-12-24T15:38:34.9865856Z ACCEPTANCE_RESULT ledger-property {"randomOps":120000,"simulatedOrders":17689,"simulatedPayments":17689,"simulatedRefunds":102311,"conservationChecks":4972027,"violations":0,"reconciliation":{"status":"matched","exceptions":0,"channelNetCents":9000,"ledgerNetCents":9000,"ordersNetCents":9000,"settlement":{"settlementCycle":"T+1","businessDate":"2026-12-24","nextSettlementDate":"2026-12-25","merchantNetCents":8550,"commissionCents":450,"refundCents":6000}}}
+ci	UNKNOWN STEP	2026-12-24T15:38:34.9867426Z === finished ledger-property exitCode=0 ===
+ci	UNKNOWN STEP	2026-12-24T15:38:34.9867924Z === running refund-consistency (scripts/acceptance/refund-consistency.ts) ===
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8435099Z === refund-consistency: initial stock after 3 captured orders ===
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8435794Z === refund-consistency: C timeout refund blocked before deadline ===
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8436394Z === refund-consistency: A full refund restocks and reverses ledger ===
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8436945Z === refund-consistency: B partial refunds then full refund ===
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8437484Z === refund-consistency: C timeout refund succeeds after deadline ===
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8438052Z === refund-consistency: final aggregate ledger and channel checks ===
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8442757Z ACCEPTANCE_RESULT refund-consistency {"ordersTested":3,"fullRefund":{"orderId":"32280c32-5cb7-4804-bc18-0638bbe96785","refundId":"f3890cf7-fede-4b83-ba1d-faf0164794d3","amountCents":5000,"commissionReversalCents":250,"receivableReversalCents":4750,"orderStatus":"refunded","restocked":true,"channelNetCents":0,"ledgerNetCents":0},"partialRefunds":{"orderId":"fdeae301-b126-401c-9b30-1bc685cd5231","count":2,"amountsCents":[1000,1000],"commissionReversalsCents":[50,50],"receivableReversalsCents":[950,950],"cumulativeRefundedCents":2000,"cumulativeCommissionCents":100,"cumulativeReceivableCents":1900,"noRestockOnPartial":true,"finalFullRefundAmountCents":3000,"finalOrderStatus":"refunded"},"timeoutRefund":{"orderId":"166e4d22-de8c-4dbe-bc0b-33c874fed7a0","blockedBeforeDeadline":true,"blockedStatus":422,"succeededAfterDeadline":true,"refundAmountCents":5000,"orderStatus":"refunded"},"stockTimeline":[{"step":"after 3 captured orders","onHand":7,"reserved":0,"available":7},{"step":"after C timeout rejected","onHand":7,"reserved":0,"available":7},{"step":"after A full refund","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 1","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 2","onHand":8,"reserved":0,"available":8},{"step":"after B full refund","onHand":9,"reserved":0,"available":9},{"step":"after C timeout refund","onHand":10,"reserved":0,"available":10}],"ledgerBalanced":true,"channelNetZeroForRefundedOrders":true,"inventoryRestored":true,"accountTotals":{"platformCommissionNet":0,"merchantReceivableNet":0,"userPaymentNet":15000,"refundBalanceSigned":-15000,"refundCredits":15000,"totalDebit":30000,"totalCredit":30000},"totalRefundedCents":15000,"violations":0}
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8448339Z === finished refund-consistency exitCode=0 ===
+ci	UNKNOWN STEP	2026-12-24T15:38:45.8448799Z === running config-behavior (scripts/acceptance/config-behavior.ts) ===
+ci	UNKNOWN STEP	2026-12-24T15:38:55.6210058Z === config-behavior: commission precedence and validation ===
+ci	UNKNOWN STEP	2026-12-24T15:38:55.6210664Z === config-behavior: refund policy toggles partial refunds and restocking ===
+ci	UNKNOWN STEP	2026-12-24T15:38:55.6211261Z === config-behavior: settlement cycle changes preview dates ===
+ci	UNKNOWN STEP	2026-12-24T15:38:55.6211754Z === config-behavior: coupon rules enable and disable discounts ===
+ci	UNKNOWN STEP	2026-12-24T15:38:55.6212222Z === config-behavior: restoring platform defaults ===
+ci	UNKNOWN STEP	2026-12-24T15:38:55.6216403Z ACCEPTANCE_RESULT config-behavior {"commission":{"defaultBps":500,"platformChangedBps":800,"merchantOverrideBps":1200,"clearedBps":800,"orderCommissions":[800,1200,800],"ledgerCommissionCredits":[800,1200,800],"ledgerReceivableCredits":[9200,8800,9200],"invalidValueStatus":400,"invalidValueRejected":true},"refundPolicy":{"partialAllowedBefore":true,"effectivePartialAllowedAfter":false,"effectiveRestockOnFullAfter":false,"partialRejectedAfter":true,"partialRejectedStatus":422,"fullRefundSucceeded":true,"fullRefundAmountCents":10000,"restockSkippedAfterDisable":true,"inventoryBefore":{"onHand":17,"reserved":0,"available":17},"inventoryAfter":{"onHand":17,"reserved":0,"available":17}},"settlement":{"default":{"cycle":"T+1","businessDate":"2026-12-24","nextSettlementDate":"2026-12-25","merchantNetCents":18000,"commissionCents":2000,"refundCents":10000},"afterT0":{"cycle":"T+0","nextSettlementDate":"2026-12-24"},"afterWeekly":{"cycle":"weekly","nextSettlementDate":"2026-12-28"},"afterClear":{"cycle":"T+1","nextSettlementDate":"2026-12-25"}},"coupon":{"appliedDiscountCents":1000,"payableCents":9000,"subtotalCents":10000,"couponCode":"SAVE1000","disabledCheckoutStatus":400,"disabledOrderCreated":false},"violations":0}
+ci	UNKNOWN STEP	2026-12-24T15:38:55.6221761Z === finished config-behavior exitCode=0 ===
+ci	UNKNOWN STEP	2026-12-24T15:38:55.6222239Z === running closed-loop (scripts/acceptance/closed-loop.ts) ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2592841Z === closed-loop: step 1 onboarding two merchants and catalog setup ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2593557Z === closed-loop: step 2 public storefront reads and visibility ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2594165Z === closed-loop: step 3 customer auth, profile, addresses, favorites ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2594751Z === closed-loop: step 4 cross-merchant cart and coupon preview ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2595369Z === closed-loop: step 5 checkout split, idempotency, reservation, coupon errors ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2596060Z === closed-loop: step 6 pay, mock confirm, outbox shipment and commission ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2596667Z === closed-loop: step 7 shipped state machine and confirm receipt ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2597514Z === closed-loop: step 8 review on completed order ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2598004Z === closed-loop: step 9 refund request approve, reject, restock ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2600901Z === closed-loop: step 10 reconciliation, settlement, ledger and withdrawals ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2601494Z === closed-loop: step 11 platform content and shop profile ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2602950Z === closed-loop summary: merchants=2 orders=3 shippedOrders=1 completedOrders=1 refundRequestsApproved=1 refundRequestsRejected=1 settlementsConfirmed=1 withdrawalsPaid=1 withdrawalsRejected=1 merchantABalanceCents=3563 ledgerChecked=true allPassed=true ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2613734Z ACCEPTANCE_RESULT closed-loop {"merchants":2,"orders":3,"paidOrders":3,"shippedOrders":1,"completedOrders":1,"reviewCount":1,"refundRequests":2,"refundRequestsApproved":1,"refundRequestsRejected":1,"refundRequestsPending":0,"settlementsConfirmed":1,"withdrawalsPaid":1,"withdrawalsRejected":1,"ledgerChecked":true,"allPassed":true,"violations":0,"amounts":{"orderA":{"id":"2d65309a-1095-46c7-b051-6d5a9cab8a67","subtotalCents":8000,"discountCents":500,"payableCents":7500,"commissionCents":375,"receivableCents":7125},"orderB":{"id":"fb238043-791c-487f-92f2-506203b19736","subtotalCents":3000,"discountCents":0,"payableCents":3000,"commissionCents":150,"refundedCents":3000,"refundId":"54be67bb-c8bc-4a61-88a5-187423720cc7"},"orderB2":{"id":"991980e2-5d5d-47ce-92e4-cf9b7fee2433","subtotalCents":3000,"payableCents":3000,"commissionCents":150,"receivableCents":2850},"settlementA":7125,"settlementB":2850,"withdrawalPaid":3562,"withdrawalRejected":1000},"reconciliation":{"businessDate":"2026-12-24","runA":{"id":"40fe1db9-e2b0-46d1-b262-5ecac79130dd","status":"matched","exceptionCount":0,"netCents":7500},"runB":{"id":"8df0f1f1-1390-4759-9122-5ffd4ab75588","status":"matched","exceptionCount":0,"netCents":3000}},"balances":{"merchantABeforeSettlement":{"receivableCents":7125,"balanceCents":0,"pendingSettlementCents":7125,"pendingWithdrawalCents":0,"availableCents":0},"merchantAAfterSettlement":{"receivableCents":0,"balanceCents":7125,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":7125},"merchantAAfterWithdrawalPaid":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantAAfterWithdrawalRejected":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantB":{"receivableCents":2850,"balanceCents":0,"pendingSettlementCents":2850,"pendingWithdrawalCents":0,"availableCents":0}},"ledger":{"paymentTransactionId":"403912e9-4435-466e-9a15-d57228e29b0d","settlementTransactionId":"1856f7e8-d003-4891-b14e-dd4fc26e5bc2","withdrawalTransactionId":"c8b826ba-8c5e-40ef-a861-840404fd1957","invariantsHold":true},"rbac":{"supportSettlementConfirmStatus":403,"supportWithdrawalApproveStatus":403,"supportBannerCreateStatus":403},"content":{"bannerId":"1cae2d90-feeb-46c3-8ac7-33d0cd886414","recommendationSlotKey":"home-my1q8ffo23uy","activityId":"70b296ce-30ce-485b-9df7-fc9650a6e2a9"}}
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2622267Z === finished closed-loop exitCode=0 ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2622640Z === acceptance summary ===
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2623747Z - inventory-concurrency.ts: exit=0 status=PASS scenario=100 concurrent checkouts for last unit via HTTP, concurrency=100, successes=1, rejected=99, negativeStock=false, ordersCreated=1, movementsCount=2, invariantOk=true
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2625884Z - cross-tenant-isolation.ts: exit=0 status=PASS scenario=cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP, casesTotal=22, rejectedCount=22, allRejected=true, cases=[22], crossTenantAllowed=false, leakChecks=30, leaks=[0]
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2629055Z - payment-callback.ts: exit=0 status=PASS scenario=100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP, callbackDeliveries=100, badSignatureRejected=true, missingSignatureRejected=true, badSignatureStatus=422, missingSignatureStatus=422, allAccepted=true, appliedEvents=3, ledgerPostings=1, ledgerBalanced=true, amountCents=10000, commissionCents=500, receivableCents=9500, shipmentCount=1, channelPaymentTxns=1, orderStatus=fulfilling, paymentStatus=captured
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2630962Z - ledger-property.ts: exit=0 status=PASS randomOps=120000, simulatedOrders=17689, simulatedPayments=17689, simulatedRefunds=102311, conservationChecks=4972027, violations=0
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2632523Z - refund-consistency.ts: exit=0 status=PASS ordersTested=3, stockTimeline=[7], ledgerBalanced=true, channelNetZeroForRefundedOrders=true, inventoryRestored=true, totalRefundedCents=15000, violations=0
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2633611Z - config-behavior.ts: exit=0 status=PASS violations=0
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2634766Z - closed-loop.ts: exit=0 status=PASS merchants=2, orders=3, paidOrders=3, shippedOrders=1, completedOrders=1, reviewCount=1, refundRequests=2, refundRequestsApproved=1, refundRequestsRejected=1, refundRequestsPending=0, settlementsConfirmed=1, withdrawalsPaid=1, withdrawalsRejected=1, ledgerChecked=true, allPassed=true, violations=0
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2635739Z allPassed=true
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2636054Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2636537Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+ci	UNKNOWN STEP	2026-12-24T15:39:05.2733812Z Post job cleanup.
+ci	UNKNOWN STEP	2026-12-24T15:39:05.4157579Z Post job cleanup.
+ci	UNKNOWN STEP	2026-12-24T15:39:05.4910690Z [command]/usr/bin/git version
+ci	UNKNOWN STEP	2026-12-24T15:39:05.4952180Z git version 2.56.1
+ci	UNKNOWN STEP	2026-12-24T15:39:05.4985747Z Temporarily overriding HOME='/home/runner/work/_temp/e3301184-32ef-4e0d-925b-c254ef6c17c6' before making global git config changes
+ci	UNKNOWN STEP	2026-12-24T15:39:05.4986926Z Adding repository directory to the temporary git global config as a safe directory
+ci	UNKNOWN STEP	2026-12-24T15:39:05.4988868Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+ci	UNKNOWN STEP	2026-12-24T15:39:05.5025192Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ci	UNKNOWN STEP	2026-12-24T15:39:05.5055917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ci	UNKNOWN STEP	2026-12-24T15:39:05.5319739Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ci	UNKNOWN STEP	2026-12-24T15:39:05.5355679Z http.https://github.com/.extraheader
+ci	UNKNOWN STEP	2026-12-24T15:39:05.5362074Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+ci	UNKNOWN STEP	2026-12-24T15:39:05.5394358Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ci	UNKNOWN STEP	2026-12-24T15:39:05.5684983Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ci	UNKNOWN STEP	2026-12-24T15:39:05.5739013Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ci	UNKNOWN STEP	2026-12-24T15:39:05.6183520Z Cleaning up orphan processes
+ci	UNKNOWN STEP	2026-12-24T15:39:05.6504339Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

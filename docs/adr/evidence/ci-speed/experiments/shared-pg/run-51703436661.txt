@@ -1,0 +1,585 @@
+ci	Set up job	﻿2026-12-25T01:40:42.6355582Z Current runner version: '2.338.2'
+ci	Set up job	2026-12-25T01:40:42.6373129Z ##[group]Runner Image Provisioner
+ci	Set up job	2026-12-25T01:40:42.6373656Z Hosted Compute Agent
+ci	Set up job	2026-12-25T01:40:42.6374061Z Version: 20261207.648
+ci	Set up job	2026-12-25T01:40:42.6374431Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+ci	Set up job	2026-12-25T01:40:42.6375060Z Build Date: 2026-12-07T12:11:09Z
+ci	Set up job	2026-12-25T01:40:42.6375488Z Worker ID: {f7ed8a0b-8bfd-4215-a046-633d4bd9bac1}
+ci	Set up job	2026-12-25T01:40:42.6375889Z Region: westus2
+ci	Set up job	2026-12-25T01:40:42.6376287Z Cloud: Azure
+ci	Set up job	2026-12-25T01:40:42.6376607Z ##[endgroup]
+ci	Set up job	2026-12-25T01:40:42.6377367Z ##[group]Operating System
+ci	Set up job	2026-12-25T01:40:42.6377753Z Ubuntu
+ci	Set up job	2026-12-25T01:40:42.6378103Z 26.04.1
+ci	Set up job	2026-12-25T01:40:42.6378420Z LTS
+ci	Set up job	2026-12-25T01:40:42.6378756Z ##[endgroup]
+ci	Set up job	2026-12-25T01:40:42.6379072Z ##[group]Runner Image
+ci	Set up job	2026-12-25T01:40:42.6379436Z Image: ubuntu-26.04
+ci	Set up job	2026-12-25T01:40:42.6379776Z Version: 20261214.36.1
+ci	Set up job	2026-12-25T01:40:42.6380389Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+ci	Set up job	2026-12-25T01:40:42.6381348Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+ci	Set up job	2026-12-25T01:40:42.6381885Z ##[endgroup]
+ci	Set up job	2026-12-25T01:40:42.6382578Z ##[group]GITHUB_TOKEN Permissions
+ci	Set up job	2026-12-25T01:40:42.6384157Z Contents: read
+ci	Set up job	2026-12-25T01:40:42.6384495Z Metadata: read
+ci	Set up job	2026-12-25T01:40:42.6385004Z Packages: read
+ci	Set up job	2026-12-25T01:40:42.6385372Z ##[endgroup]
+ci	Set up job	2026-12-25T01:40:42.6386701Z Secret source: Actions
+ci	Set up job	2026-12-25T01:40:42.6387276Z Cache mode: write
+ci	Set up job	2026-12-25T01:40:42.6387677Z Prepare workflow directory
+ci	Set up job	2026-12-25T01:40:42.6581499Z Prepare all required actions
+ci	Set up job	2026-12-25T01:40:42.6623404Z Getting action download info
+ci	Set up job	2026-12-25T01:40:43.0532718Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+ci	Set up job	2026-12-25T01:40:43.1497954Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+ci	Set up job	2026-12-25T01:40:43.3833172Z Complete job name: ci
+ci	Run actions/checkout@v4	﻿2026-12-25T01:40:43.4356939Z ##[group]Run actions/checkout@v4
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4357410Z with:
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4357670Z   repository: Zcating/fox-mall
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4359864Z   token: ***
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4360114Z   ssh-strict: true
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4360380Z   ssh-user: git
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4360643Z   persist-credentials: true
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4360930Z   clean: true
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4361191Z   sparse-checkout-cone-mode: true
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4361495Z   fetch-depth: 1
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4361756Z   fetch-tags: false
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4362019Z   show-progress: true
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4362291Z   lfs: false
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4362537Z   submodules: false
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4362803Z   set-safe-directory: true
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4363109Z   allow-unsafe-pr-checkout: false
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.4363492Z ##[endgroup]
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5000722Z Syncing repository: Zcating/fox-mall
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5002008Z ##[group]Getting Git version info
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5003063Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5004545Z [command]/usr/bin/git version
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5024092Z git version 2.56.1
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5037362Z ##[endgroup]
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5047730Z Temporarily overriding HOME='/home/runner/work/_temp/ae412464-8e8f-417f-bdee-e5d5964aaa90' before making global git config changes
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5048849Z Adding repository directory to the temporary git global config as a safe directory
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5050840Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5111253Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5114979Z ##[group]Initializing the repository
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5118252Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5209651Z hint: Using 'master' as the name for the initial branch. This default branch name
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5211354Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5212836Z hint: to use in all of your new repositories, which will suppress this warning,
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5213395Z hint: call:
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5214116Z hint:
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5214860Z hint: 	git config --global init.defaultBranch <name>
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5215383Z hint:
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5215831Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5216513Z hint: 'development'. The just-created branch can be renamed via this command:
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5217105Z hint:
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5217468Z hint: 	git branch -m <name>
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5217917Z hint:
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5218640Z hint: Disable this message with "git config set advice.defaultBranchName false"
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5219798Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5260058Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5324236Z ##[endgroup]
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5325234Z ##[group]Disabling automatic garbage collection
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5325875Z [command]/usr/bin/git config --local gc.auto 0
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5348609Z ##[endgroup]
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5349319Z ##[group]Setting up auth
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5353254Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5385656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5769263Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5796009Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.5998345Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.6025688Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.6239288Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.6274035Z ##[endgroup]
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.6279863Z ##[group]Fetching the repository
+ci	Run actions/checkout@v4	2026-12-25T01:40:43.6280775Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ed89cd5e8042b1657ac3ce45cf39712f6f6b9953:refs/remotes/origin/exp/ci-shared-pg
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6425461Z From https://github.com/Zcating/fox-mall
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6426989Z  * [new ref]         ed89cd5e8042b1657ac3ce45cf39712f6f6b9953 -> origin/exp/ci-shared-pg
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6429831Z ##[endgroup]
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6430858Z ##[group]Determining the checkout info
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6431941Z ##[endgroup]
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6435221Z [command]/usr/bin/git sparse-checkout disable
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6479543Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6504443Z ##[group]Checking out the ref
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.6506968Z [command]/usr/bin/git checkout --progress --force -B exp/ci-shared-pg refs/remotes/origin/exp/ci-shared-pg
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.7688255Z Switched to a new branch 'exp/ci-shared-pg'
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.7691097Z branch 'exp/ci-shared-pg' set up to track 'origin/exp/ci-shared-pg'.
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.7703209Z ##[endgroup]
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.7745726Z [command]/usr/bin/git log -1 --format=%H
+ci	Run actions/checkout@v4	2026-12-25T01:40:44.7766521Z ed89cd5e8042b1657ac3ce45cf39712f6f6b9953
+ci	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:40:44.8021197Z ##[group]Run oven-sh/setup-bun@v2
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:44.8021897Z with:
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:44.8022409Z   bun-version: 1.4.5
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:44.8022982Z   no-cache: false
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:44.8028921Z   token: ***
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:44.8029452Z ##[endgroup]
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:45.1422932Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:46.4292240Z Received 33554432 of 49962222 (67.2%), 32.0 MBs/sec
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:46.5368929Z Received 49962222 of 49962222 (100.0%), 43.0 MBs/sec
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:46.5369474Z Cache Size: ~48 MB (49962222 B)
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:46.5443596Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4ff20e0f-425e-4892-b970-6b08f82f0d60/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:46.6565351Z Cache restored successfully
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:46.6591640Z [command]/home/runner/.bun/bin/bun --revision
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:46.6636328Z 1.4.5+a7733435c
+ci	Run oven-sh/setup-bun@v2	2026-12-25T01:40:46.6640284Z Using a cached version of Bun: 1.4.5+a7733435c
+ci	Run bun install --frozen-lockfile	﻿2026-12-25T01:40:46.6840635Z ##[group]Run bun install --frozen-lockfile
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:46.6840927Z ^[[36;1mbun install --frozen-lockfile^[[0m
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:46.6875809Z shell: /usr/bin/bash -e {0}
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:46.6875998Z ##[endgroup]
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:46.6957806Z bun install v1.4.5 (a7733435c)
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5370321Z 
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5370815Z + @playwright/test@1.66.1
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5371087Z + @types/node@26.6.12
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5371244Z + oxlint@1.99.0
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5371376Z + typescript@7.1.2
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5371454Z 
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5371537Z 317 packages installed [4.84s]
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5371641Z 
+ci	Run bun install --frozen-lockfile	2026-12-25T01:40:51.5371786Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+ci	Start shared Postgres for acceptance	﻿2026-12-25T01:40:51.5447970Z ##[group]Run docker run -d --rm --name acceptance-pg \
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5448273Z ^[[36;1mdocker run -d --rm --name acceptance-pg \^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5448463Z ^[[36;1m  -p 127.0.0.1::5432 \^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5448637Z ^[[36;1m  -e POSTGRES_PASSWORD=postgres \^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5448808Z ^[[36;1m  -e POSTGRES_DB=fox_mall \^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5448987Z ^[[36;1m  --health-cmd "pg_isready -U postgres" \^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5449164Z ^[[36;1m  --health-interval 1s \^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5449345Z ^[[36;1m  --health-timeout 3s \^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5449505Z ^[[36;1m  --health-retries 30 \^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5449680Z ^[[36;1m  postgres:16.13-alpine^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5449829Z ^[[36;1mfor i in $(seq 1 90); do^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5450070Z ^[[36;1m  status=$(docker inspect --format '{{.State.Health.Status}}' acceptance-pg)^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5450321Z ^[[36;1m  if [ "$status" = "healthy" ]; then break; fi^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5450501Z ^[[36;1m  sleep 1^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5450647Z ^[[36;1mdone^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5450833Z ^[[36;1mport=$(docker port acceptance-pg 5432/tcp | head -1 | sed 's/.*://')^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5451472Z ^[[36;1mecho "DATABASE_URL=***127.0.0.1:${port}/fox_mall" >> "$GITHUB_ENV"^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5451811Z ^[[36;1mecho "APP_DATABASE_URL=***127.0.0.1:${port}/fox_mall" >> "$GITHUB_ENV"^[[0m
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5480977Z shell: /usr/bin/bash -e {0}
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.5481129Z ##[endgroup]
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:51.6377920Z Unable to find image 'postgres:16.13-alpine' locally
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.6011044Z 16.13-alpine: Pulling from library/postgres
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8709526Z 6a0ac1617861: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8710150Z 3b7e6bf074f6: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8710388Z 20f9cf2e9893: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8710621Z 72393ada9150: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8711807Z 420ca0de84ca: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8715020Z c740b6b7dd0b: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8715406Z d9681cd68a94: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8715693Z 5ef55a6c860c: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8715913Z 0d3e610f9e0f: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8716165Z abdc7c6150b5: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:52.8716383Z 282a6867e326: Pulling fs layer
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.0400619Z 6a0ac1617861: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.0401005Z 20f9cf2e9893: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.0407462Z 3b7e6bf074f6: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.1401012Z 72393ada9150: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.1402072Z 420ca0de84ca: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.1405761Z c740b6b7dd0b: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.1407692Z d9681cd68a94: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.1412547Z 5ef55a6c860c: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.1413899Z abdc7c6150b5: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.1417695Z 282a6867e326: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.3410330Z 6a0ac1617861: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:53.7406401Z 9827fda4490e: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:54.0402542Z 0d3e610f9e0f: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:54.0403900Z fb2a3b9ecbd5: Download complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:54.0439928Z 3b7e6bf074f6: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:54.0448170Z 72393ada9150: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:54.0461183Z 420ca0de84ca: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:54.0461995Z c740b6b7dd0b: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:55.1430164Z 282a6867e326: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:55.1433912Z 0d3e610f9e0f: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:55.2411215Z d9681cd68a94: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:55.3409954Z 5ef55a6c860c: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:55.5573940Z 20f9cf2e9893: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:55.5585005Z abdc7c6150b5: Pull complete
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:55.5585379Z Digest: sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50
+ci	Start shared Postgres for acceptance	2026-12-25T01:40:55.5585779Z Status: Downloaded newer image for postgres:16.13-alpine
+ci	Start shared Postgres for acceptance	2026-12-25T01:41:02.4667582Z a3a885f5433a73c69bfe978ab03e649091e500ecbe0042cc91ade92254fa3184
+ci	Run bun run verify:openapi	﻿2026-12-25T01:41:05.7028589Z ##[group]Run bun run verify:openapi
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7028796Z ^[[36;1mbun run verify:openapi^[[0m
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7058733Z shell: /usr/bin/bash -e {0}
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7058892Z env:
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7059271Z   DATABASE_URL: ***127.0.0.1:32768/fox_mall
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7059555Z   APP_DATABASE_URL: ***127.0.0.1:32768/fox_mall
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7059721Z ##[endgroup]
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7155534Z $ bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7158761Z $ bun run --cwd packages/effect-ts openapi
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.7183840Z $ bun run scripts/openapi.ts
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.8975950Z wrote docs/openapi.json (103 paths, openapi 3.1.0)
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.9095978Z $ bun run --cwd packages/web-core gen:client
+ci	Run bun run verify:openapi	2026-12-25T01:41:05.9116148Z $ openapi-typescript ../../docs/openapi.json -o src/api/schema.d.ts
+ci	Run bun run verify:openapi	2026-12-25T01:41:06.3307969Z ✨ openapi-typescript 7.13.0
+ci	Run bun run verify:openapi	2026-12-25T01:41:06.6410556Z 🚀 ../../docs/openapi.json → src/api/schema.d.ts [312.1ms]
+ci	Run bun run ci	﻿2026-12-25T01:41:06.7647066Z ##[group]Run bun run ci
+ci	Run bun run ci	2026-12-25T01:41:06.7647371Z ^[[36;1mbun run ci^[[0m
+ci	Run bun run ci	2026-12-25T01:41:06.7676154Z shell: /usr/bin/bash -e {0}
+ci	Run bun run ci	2026-12-25T01:41:06.7676308Z env:
+ci	Run bun run ci	2026-12-25T01:41:06.7676662Z   DATABASE_URL: ***127.0.0.1:32768/fox_mall
+ci	Run bun run ci	2026-12-25T01:41:06.7676902Z   APP_DATABASE_URL: ***127.0.0.1:32768/fox_mall
+ci	Run bun run ci	2026-12-25T01:41:06.7677070Z ##[endgroup]
+ci	Run bun run ci	2026-12-25T01:41:06.7750040Z $ bun run typecheck && bun run lint && bun run build:web && bun run test && bun run acceptance
+ci	Run bun run ci	2026-12-25T01:41:06.7764464Z $ bun run --filter './packages/*' typecheck && bun run typecheck:e2e
+ci	Run bun run ci	2026-12-25T01:41:07.9959329Z effect-ts typecheck: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:08.9376993Z @fox-mall/web-core typecheck: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:09.8345984Z @fox-mall/web-operator typecheck: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:09.8770547Z @fox-mall/web-tenant typecheck: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:09.8943558Z @fox-mall/web-storefront typecheck: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:09.8979019Z $ tsc -p e2e/tsconfig.json --noEmit
+ci	Run bun run ci	2026-12-25T01:41:10.0179110Z $ oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-storefront/src packages/web-tenant/src packages/web-operator/src e2e
+ci	Run bun run ci	2026-12-25T01:41:10.0655537Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:121:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0664287Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:377:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0666917Z ##[warning]packages/effect-ts/src/infra/repos/onboarding.ts:106:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0668892Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:42:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0670448Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:95:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0672022Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:298:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0673724Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:481:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0675420Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:594:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0677097Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:492:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0678907Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:656:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0680632Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:108:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0682246Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:439:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0683872Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:747:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0685529Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:967:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0687264Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:1078:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0688924Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:77:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0690580Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:186:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0692237Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:243:14: This generator function does not have `yield`
+ci	Run bun run ci	2026-12-25T01:41:10.0693049Z 
+ci	Run bun run ci	2026-12-25T01:41:10.0693161Z Found 18 warnings and 0 errors.
+ci	Run bun run ci	2026-12-25T01:41:10.0693478Z Finished in 15ms on 195 files with 98 rules using 4 threads.
+ci	Run bun run ci	2026-12-25T01:41:10.0747149Z $ bun run --filter './packages/web-*' build
+ci	Run bun run ci	2026-12-25T01:41:10.0795013Z @fox-mall/web-core build: web-core is bundled by its consumers
+ci	Run bun run ci	2026-12-25T01:41:10.0799021Z @fox-mall/web-core build: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:10.3553482Z @fox-mall/web-storefront build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:10.3633718Z @fox-mall/web-storefront build: transforming...
+ci	Run bun run ci	2026-12-25T01:41:10.3692286Z @fox-mall/web-operator build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:10.3805863Z @fox-mall/web-operator build: transforming...
+ci	Run bun run ci	2026-12-25T01:41:10.4207317Z @fox-mall/web-tenant build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:10.4664056Z @fox-mall/web-tenant build: transforming...
+ci	Run bun run ci	2026-12-25T01:41:10.9264455Z @fox-mall/web-operator build: ✓ 2983 modules transformed.
+ci	Run bun run ci	2026-12-25T01:41:10.9815983Z @fox-mall/web-tenant build: ✓ 2981 modules transformed.
+ci	Run bun run ci	2026-12-25T01:41:10.9866156Z @fox-mall/web-storefront build: ✓ 2997 modules transformed.
+ci	Run bun run ci	2026-12-25T01:41:11.0313891Z @fox-mall/web-operator build: rendering chunks...
+ci	Run bun run ci	2026-12-25T01:41:11.0693736Z @fox-mall/web-storefront build: rendering chunks...
+ci	Run bun run ci	2026-12-25T01:41:11.0715910Z @fox-mall/web-tenant build: rendering chunks...
+ci	Run bun run ci	2026-12-25T01:41:11.1254308Z @fox-mall/web-storefront build: computing gzip size...
+ci	Run bun run ci	2026-12-25T01:41:11.1336000Z @fox-mall/web-storefront build: dist/index.html                                              0.51 kB │ gzip:   0.36 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1336902Z @fox-mall/web-storefront build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1337627Z @fox-mall/web-storefront build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1338662Z @fox-mall/web-storefront build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1339414Z @fox-mall/web-storefront build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1340084Z @fox-mall/web-storefront build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1340941Z @fox-mall/web-storefront build: dist/assets/index-CcmXCCTm.css                              79.81 kB │ gzip:  13.72 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1341847Z @fox-mall/web-storefront build: dist/assets/index-Cp3WLZjR.js                              804.54 kB │ gzip: 208.58 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1342406Z @fox-mall/web-storefront build: 
+ci	Run bun run ci	2026-12-25T01:41:11.1342901Z @fox-mall/web-storefront build: ^[[33m[plugin builtin:vite-reporter] 
+ci	Run bun run ci	2026-12-25T01:41:11.1343522Z @fox-mall/web-storefront build: (!) Some chunks are larger than 500 kB after minification. Consider:
+ci	Run bun run ci	2026-12-25T01:41:11.1344194Z @fox-mall/web-storefront build: - Using dynamic import() to code-split the application
+ci	Run bun run ci	2026-12-25T01:41:11.1345139Z @fox-mall/web-storefront build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+ci	Run bun run ci	2026-12-25T01:41:11.1346177Z @fox-mall/web-storefront build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+ci	Run bun run ci	2026-12-25T01:41:11.1427189Z @fox-mall/web-storefront build: ^[[32m✓ built in 790ms^[[39m
+ci	Run bun run ci	2026-12-25T01:41:11.1766262Z @fox-mall/web-operator build: computing gzip size...
+ci	Run bun run ci	2026-12-25T01:41:11.1815108Z @fox-mall/web-storefront build: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:11.1865093Z @fox-mall/web-operator build: dist/index.html                                              0.61 kB │ gzip:   0.41 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1865609Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1866021Z @fox-mall/web-operator build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1866389Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1866756Z @fox-mall/web-operator build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1867107Z @fox-mall/web-operator build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1867768Z @fox-mall/web-operator build: dist/assets/index-CPM4f61C.css                              43.19 kB │ gzip:   8.58 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1868198Z @fox-mall/web-operator build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1868632Z @fox-mall/web-operator build: dist/assets/measure-CUGdXhk4.js                              2.83 kB │ gzip:   1.27 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1869052Z @fox-mall/web-operator build: dist/assets/drag-measure-DQU9lk_x.js                        14.60 kB │ gzip:   5.12 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1869485Z @fox-mall/web-operator build: dist/assets/layout-fetched-DeHt_EYQ.js                      36.45 kB │ gzip:  11.62 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1869904Z @fox-mall/web-operator build: dist/assets/index-BcqRrB-1.js                              840.98 kB │ gzip: 230.93 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1870181Z @fox-mall/web-operator build: 
+ci	Run bun run ci	2026-12-25T01:41:11.1875616Z @fox-mall/web-operator build: ^[[33m[plugin builtin:vite-reporter] 
+ci	Run bun run ci	2026-12-25T01:41:11.1876093Z @fox-mall/web-operator build: (!) Some chunks are larger than 500 kB after minification. Consider:
+ci	Run bun run ci	2026-12-25T01:41:11.1876598Z @fox-mall/web-operator build: - Using dynamic import() to code-split the application
+ci	Run bun run ci	2026-12-25T01:41:11.1877323Z @fox-mall/web-operator build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+ci	Run bun run ci	2026-12-25T01:41:11.1878164Z @fox-mall/web-operator build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+ci	Run bun run ci	2026-12-25T01:41:11.1885407Z @fox-mall/web-tenant build: computing gzip size...
+ci	Run bun run ci	2026-12-25T01:41:11.1951396Z @fox-mall/web-operator build: ^[[32m✓ built in 824ms^[[39m
+ci	Run bun run ci	2026-12-25T01:41:11.1975675Z @fox-mall/web-tenant build: dist/index.html                                              0.59 kB │ gzip:   0.38 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1976382Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1977187Z @fox-mall/web-tenant build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1977999Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1978638Z @fox-mall/web-tenant build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1979226Z @fox-mall/web-tenant build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1979942Z @fox-mall/web-tenant build: dist/assets/index-CuOQb0nU.css                              42.14 kB │ gzip:   8.48 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1980641Z @fox-mall/web-tenant build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1981074Z @fox-mall/web-tenant build: dist/assets/measure-tlNyo_1f.js                              2.83 kB │ gzip:   1.27 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1981493Z @fox-mall/web-tenant build: dist/assets/drag-measure-nL_rVc76.js                        14.60 kB │ gzip:   5.11 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1981953Z @fox-mall/web-tenant build: dist/assets/layout-fetched-Dd2a6gfr.js                      36.45 kB │ gzip:  11.62 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1982365Z @fox-mall/web-tenant build: dist/assets/index-BI34v43M.js                              827.96 kB │ gzip: 229.15 kB
+ci	Run bun run ci	2026-12-25T01:41:11.1982644Z @fox-mall/web-tenant build: 
+ci	Run bun run ci	2026-12-25T01:41:11.1982884Z @fox-mall/web-tenant build: ^[[33m[plugin builtin:vite-reporter] 
+ci	Run bun run ci	2026-12-25T01:41:11.1983169Z @fox-mall/web-tenant build: (!) Some chunks are larger than 500 kB after minification. Consider:
+ci	Run bun run ci	2026-12-25T01:41:11.1983488Z @fox-mall/web-tenant build: - Using dynamic import() to code-split the application
+ci	Run bun run ci	2026-12-25T01:41:11.1983945Z @fox-mall/web-tenant build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+ci	Run bun run ci	2026-12-25T01:41:11.1984902Z @fox-mall/web-tenant build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+ci	Run bun run ci	2026-12-25T01:41:11.2061724Z @fox-mall/web-tenant build: ^[[32m✓ built in 782ms^[[39m
+ci	Run bun run ci	2026-12-25T01:41:11.2354810Z @fox-mall/web-operator build: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:11.2619690Z @fox-mall/web-tenant build: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:11.2664198Z $ bun run --filter './packages/*' test
+ci	Run bun run ci	2026-12-25T01:41:11.2713804Z @fox-mall/web-core test: bun test v1.4.5 (a7733435c)
+ci	Run bun run ci	2026-12-25T01:41:11.2739211Z @fox-mall/web-core test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2745171Z @fox-mall/web-core test: ::group::src/auth/session.test.ts:
+ci	Run bun run ci	2026-12-25T01:41:11.2805616Z @fox-mall/web-core test: (pass) sessionFromLogin accepts a complete login response [0.22ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2815017Z @fox-mall/web-core test: (pass) sessionFromLogin rejects non-finite expiry values [0.02ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2815677Z @fox-mall/web-core test: (pass) parseSession rejects malformed payloads [0.09ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2816358Z @fox-mall/web-core test: (pass) session store round-trips, enforces expiry and clears invalid data [0.29ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2816982Z @fox-mall/web-core test: (pass) store clear removes the stored session [0.04ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2817392Z @fox-mall/web-core test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2817720Z @fox-mall/web-core test: ::endgroup::
+ci	Run bun run ci	2026-12-25T01:41:11.2818012Z @fox-mall/web-core test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2818314Z @fox-mall/web-core test: ::group::src/lib/format.test.ts:
+ci	Run bun run ci	2026-12-25T01:41:11.2826873Z @fox-mall/web-core test: (pass) formatCents renders integer minor units [0.29ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2835408Z @fox-mall/web-core test: (pass) bytesToCents parses yuan input strictly [0.12ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2836074Z @fox-mall/web-core test: (pass) formatBps renders basis points as percent [0.03ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2836688Z @fox-mall/web-core test: (pass) date formatters use UTC [0.06ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2837198Z @fox-mall/web-core test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2837590Z @fox-mall/web-core test: ::endgroup::
+ci	Run bun run ci	2026-12-25T01:41:11.2838005Z @fox-mall/web-core test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2838372Z @fox-mall/web-core test:  9 pass
+ci	Run bun run ci	2026-12-25T01:41:11.2838755Z @fox-mall/web-core test:  0 fail
+ci	Run bun run ci	2026-12-25T01:41:11.2839149Z @fox-mall/web-core test:  32 expect() calls
+ci	Run bun run ci	2026-12-25T01:41:11.2839615Z @fox-mall/web-core test: Ran 9 tests across 2 files. [11.00ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2842350Z @fox-mall/web-core test: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:11.2886515Z @fox-mall/web-operator test: bun test v1.4.5 (a7733435c)
+ci	Run bun run ci	2026-12-25T01:41:11.2907090Z @fox-mall/web-tenant test: bun test v1.4.5 (a7733435c)
+ci	Run bun run ci	2026-12-25T01:41:11.2935178Z @fox-mall/web-operator test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2947053Z @fox-mall/web-operator test: ::group::src/lib/labels.test.ts:
+ci	Run bun run ci	2026-12-25T01:41:11.2948297Z @fox-mall/web-tenant test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2948809Z @fox-mall/web-tenant test: ::group::src/lib/labels.test.ts:
+ci	Run bun run ci	2026-12-25T01:41:11.2949379Z @fox-mall/web-storefront test: bun test v1.4.5 (a7733435c)
+ci	Run bun run ci	2026-12-25T01:41:11.2949955Z @fox-mall/web-operator test: (pass) operator status labels cover every backend state [0.09ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2950693Z @fox-mall/web-operator test: (pass) operator content labels cover link types and active states [0.04ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2951418Z @fox-mall/web-operator test: (pass) operator finance labels cover settlement and withdrawal states [0.04ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2952020Z @fox-mall/web-operator test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2952411Z @fox-mall/web-operator test: ::endgroup::
+ci	Run bun run ci	2026-12-25T01:41:11.2952849Z @fox-mall/web-operator test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2953239Z @fox-mall/web-operator test:  3 pass
+ci	Run bun run ci	2026-12-25T01:41:11.2953671Z @fox-mall/web-operator test:  0 fail
+ci	Run bun run ci	2026-12-25T01:41:11.2954081Z @fox-mall/web-operator test:  32 expect() calls
+ci	Run bun run ci	2026-12-25T01:41:11.2954554Z @fox-mall/web-operator test: Ran 3 tests across 1 file. [4.00ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2955240Z @fox-mall/web-storefront test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2956066Z @fox-mall/web-storefront test: ::group::src/lib/labels.test.ts:
+ci	Run bun run ci	2026-12-25T01:41:11.2956675Z @fox-mall/web-tenant test: (pass) tenant status labels cover every backend state [0.09ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2957615Z @fox-mall/web-tenant test: (pass) refund request status labels and tones [0.03ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2958198Z @fox-mall/web-tenant test: (pass) settlement status labels and tones [0.02ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2958783Z @fox-mall/web-tenant test: (pass) withdrawal status labels and tones [0.02ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2959282Z @fox-mall/web-tenant test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2959662Z @fox-mall/web-tenant test: ::endgroup::
+ci	Run bun run ci	2026-12-25T01:41:11.2960061Z @fox-mall/web-tenant test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2960439Z @fox-mall/web-tenant test:  4 pass
+ci	Run bun run ci	2026-12-25T01:41:11.2960820Z @fox-mall/web-tenant test:  0 fail
+ci	Run bun run ci	2026-12-25T01:41:11.2961208Z @fox-mall/web-tenant test:  29 expect() calls
+ci	Run bun run ci	2026-12-25T01:41:11.2961666Z @fox-mall/web-tenant test: Ran 4 tests across 1 file. [6.00ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2962126Z @fox-mall/web-operator test: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:11.2962575Z @fox-mall/web-tenant test: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:11.2963126Z @fox-mall/web-storefront test: (pass) storefront order labels cover every backend state [0.06ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2976593Z @fox-mall/web-storefront test: (pass) storefront order capabilities follow the closed-loop state machine [0.07ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2977588Z @fox-mall/web-storefront test: (pass) coupon ineligibility reasons map to friendly Chinese copy [0.16ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2978287Z @fox-mall/web-storefront test: (pass) banner links resolve to storefront routes [0.09ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2978952Z @fox-mall/web-storefront test: (pass) address formatting joins region and recipient [0.02ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2980012Z @fox-mall/web-storefront test: (pass) product list search parsing drops empty and invalid values [0.16ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2980830Z @fox-mall/web-storefront test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2981279Z @fox-mall/web-storefront test: ::endgroup::
+ci	Run bun run ci	2026-12-25T01:41:11.2981710Z @fox-mall/web-storefront test: 
+ci	Run bun run ci	2026-12-25T01:41:11.2982105Z @fox-mall/web-storefront test:  6 pass
+ci	Run bun run ci	2026-12-25T01:41:11.2982523Z @fox-mall/web-storefront test:  0 fail
+ci	Run bun run ci	2026-12-25T01:41:11.2982951Z @fox-mall/web-storefront test:  37 expect() calls
+ci	Run bun run ci	2026-12-25T01:41:11.2983449Z @fox-mall/web-storefront test: Ran 6 tests across 1 file. [5.00ms]
+ci	Run bun run ci	2026-12-25T01:41:11.2983938Z @fox-mall/web-storefront test: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:11.4716314Z effect-ts test: 
+ci	Run bun run ci	2026-12-25T01:41:11.4755754Z effect-ts test: ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/fox-mall/fox-mall/packages/effect-ts^[[39m
+ci	Run bun run ci	2026-12-25T01:41:11.4756768Z effect-ts test: 
+ci	Run bun run ci	2026-12-25T01:41:16.1928166Z effect-ts test:  ^[[32m✓^[[39m test/orders.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 3831^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:16.7020104Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopStorefront.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 4220^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:20.7253539Z effect-ts test:  ^[[32m✓^[[39m test/storefrontRead.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 3224^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:21.6600948Z effect-ts test:  ^[[32m✓^[[39m test/onboarding.test.ts ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[33m 4709^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:24.9652396Z effect-ts test:  ^[[32m✓^[[39m test/identity.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 3358^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:28.0860083Z effect-ts test:  ^[[32m✓^[[39m test/catalog.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 5668^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1451879Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopFinance.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 18708^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1466453Z effect-ts test:    ^[[32m✓^[[39m closed-loop finance ^[[2m(9)^[[22m
+ci	Run bun run ci	2026-12-25T01:41:31.1495803Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m issues pending settlement statements for matched runs and skips non-positive net^[[33m 3024^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1505775Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m confirms settlements for platform admins only and posts the settlement ledger once^[[33m 1578^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1531864Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m reports merchant balance fields with role-scoped visibility^[[33m 2121^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1565705Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m validates and deduplicates merchant withdrawal requests^[[33m 1779^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1566572Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m approves and rejects withdrawals with ledger postings and audit records^[[33m 1740^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1567499Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps refunds outside merchant balance and defers settlements while receivable is negative^[[33m 1977^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1568447Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps ledger invariants across settlement, withdrawal and refund flows^[[33m 2184^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1569454Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces content admin RBAC, validation and audit logging^[[33m 2327^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.1570293Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m manages merchant shop profiles lazily with tenant isolation and role checks^[[33m 1969^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.2240201Z effect-ts test:  ^[[32m✓^[[39m test/schema-rls.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 2403^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:31.2295926Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m schema guard: tenant tables have tenant_id, tenant index, forced RLS and policy^[[33m 2402^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:34.4337416Z effect-ts test:  ^[[32m✓^[[39m test/health.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 2271^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:34.4356616Z effect-ts test:    ^[[32m✓^[[39m http routes via web handler ^[[2m(1)^[[22m
+ci	Run bun run ci	2026-12-25T01:41:34.4357791Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m serves /health/live and /openapi.json^[[33m 2161^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:35.4465794Z effect-ts test:  ^[[32m✓^[[39m test/reconciliation.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 9477^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:35.4466738Z effect-ts test:    ^[[32m✓^[[39m reconciliation service ^[[2m(4)^[[22m
+ci	Run bun run ci	2026-12-25T01:41:35.4467516Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m matches channel, ledger, and orders for a clean day and is idempotent^[[33m 2847^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:35.4468373Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m records exceptions with kinds for mismatched days^[[33m 2111^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:35.4469269Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces tenant isolation and role permissions on run reads^[[33m 1544^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:35.4470136Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m exports tenant bundles scoped to the tenant with validated ranges^[[33m 1629^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:35.4470848Z effect-ts test:    ^[[32m✓^[[39m outbox administration ^[[2m(1)^[[22m
+ci	Run bun run ci	2026-12-25T01:41:35.4471776Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m dead letters failing events, redrives from platform admin, and scopes tenant lists^[[33m 1342^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:36.6399591Z effect-ts test:  ^[[32m✓^[[39m test/migrations.postgres.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 4456^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:36.6400924Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m postgres: migrations apply on an empty database and are idempotent^[[33m 4453^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:36.9257613Z effect-ts test:  ^[[32m✓^[[39m test/migrations.pglite.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 1742^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:36.9258508Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m pglite: migrations apply on an empty database and are idempotent^[[33m 1741^[[2mms^[[22m^[[39m
+ci	Run bun run ci	2026-12-25T01:41:36.9292333Z effect-ts test: 
+ci	Run bun run ci	2026-12-25T01:41:36.9301886Z effect-ts test: ^[[2m Test Files ^[[22m ^[[1m^[[32m12 passed^[[39m^[[22m^[[90m (12)^[[39m
+ci	Run bun run ci	2026-12-25T01:41:36.9302355Z effect-ts test: ^[[2m      Tests ^[[22m ^[[1m^[[32m72 passed^[[39m^[[22m^[[90m (72)^[[39m
+ci	Run bun run ci	2026-12-25T01:41:36.9302725Z effect-ts test: ^[[2m   Start at ^[[22m 01:41:11
+ci	Run bun run ci	2026-12-25T01:41:36.9303151Z effect-ts test: ^[[2m   Duration ^[[22m 25.45s^[[2m (tests 88%, import 10%, transform 2%)^[[22m
+ci	Run bun run ci	2026-12-25T01:41:36.9307074Z effect-ts test: 
+ci	Run bun run ci	2026-12-25T01:41:36.9914353Z effect-ts test: Exited with code 0
+ci	Run bun run ci	2026-12-25T01:41:36.9951705Z $ bun run scripts/acceptance/run-all.ts
+ci	Run bun run ci	2026-12-25T01:41:37.0032083Z === running seed-accounts (scripts/acceptance/seed-accounts.ts) ===
+ci	Run bun run ci	2026-12-25T01:41:43.1617677Z === seed-accounts: platform admin/support, test customer, test merchant admin ===
+ci	Run bun run ci	2026-12-25T01:41:43.1618116Z {
+ci	Run bun run ci	2026-12-25T01:41:43.1618292Z   "adminLogin": 200,
+ci	Run bun run ci	2026-12-25T01:41:43.1618511Z   "adminRoles": [
+ci	Run bun run ci	2026-12-25T01:41:43.1618736Z     "platform_admin"
+ci	Run bun run ci	2026-12-25T01:41:43.1618953Z   ],
+ci	Run bun run ci	2026-12-25T01:41:43.1619151Z   "supportLogin": 200,
+ci	Run bun run ci	2026-12-25T01:41:43.1619365Z   "supportOldPasswordRejected": 401,
+ci	Run bun run ci	2026-12-25T01:41:43.1619599Z   "oldAdminRejected": [
+ci	Run bun run ci	2026-12-25T01:41:43.1619800Z     401,
+ci	Run bun run ci	2026-12-25T01:41:43.1619970Z     401
+ci	Run bun run ci	2026-12-25T01:41:43.1620133Z   ],
+ci	Run bun run ci	2026-12-25T01:41:43.1620308Z   "customerLogin": 200,
+ci	Run bun run ci	2026-12-25T01:41:43.1620576Z   "customerUserId": "test-customer-user",
+ci	Run bun run ci	2026-12-25T01:41:43.1620856Z   "customerTenant": "platform",
+ci	Run bun run ci	2026-12-25T01:41:43.1621089Z   "customerEndpoints": [
+ci	Run bun run ci	2026-12-25T01:41:43.1621311Z     "/storefront/addresses",
+ci	Run bun run ci	2026-12-25T01:41:43.1621526Z     "/storefront/cart",
+ci	Run bun run ci	2026-12-25T01:41:43.1621678Z     "/storefront/orders",
+ci	Run bun run ci	2026-12-25T01:41:43.1621819Z     "/storefront/favorites"
+ci	Run bun run ci	2026-12-25T01:41:43.1621961Z   ],
+ci	Run bun run ci	2026-12-25T01:41:43.1622076Z   "merchantLogin": 200,
+ci	Run bun run ci	2026-12-25T01:41:43.1622232Z   "merchantUserId": "test-merchant-admin-user",
+ci	Run bun run ci	2026-12-25T01:41:43.1622422Z   "merchantTenant": "tenant-test-merchant",
+ci	Run bun run ci	2026-12-25T01:41:43.1622840Z   "merchantTenantSlug": "test-merchant",
+ci	Run bun run ci	2026-12-25T01:41:43.1623005Z   "merchantEndpoints": [
+ci	Run bun run ci	2026-12-25T01:41:43.1623143Z     "/merchant/products",
+ci	Run bun run ci	2026-12-25T01:41:43.1623280Z     "/merchant/orders",
+ci	Run bun run ci	2026-12-25T01:41:43.1623415Z     "/merchant/shop-profile",
+ci	Run bun run ci	2026-12-25T01:41:43.1623565Z     "/merchant/finance/balance"
+ci	Run bun run ci	2026-12-25T01:41:43.1623698Z   ],
+ci	Run bun run ci	2026-12-25T01:41:43.1623819Z   "qualificationStatus": "verified",
+ci	Run bun run ci	2026-12-25T01:41:43.1624031Z   "qualificationLicenseMatches": true,
+ci	Run bun run ci	2026-12-25T01:41:43.1624290Z   "shopProfileDisplayNameMatches": true,
+ci	Run bun run ci	2026-12-25T01:41:43.1624545Z   "merchantTenantNameMatches": true,
+ci	Run bun run ci	2026-12-25T01:41:43.1624949Z   "seedRerunExitCode": 0,
+ci	Run bun run ci	2026-12-25T01:41:43.1625426Z   "seedRerunLog": "[01:41:38.132] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)",
+ci	Run bun run ci	2026-12-25T01:41:43.1625788Z   "tenantsAfterReseed": 2
+ci	Run bun run ci	2026-12-25T01:41:43.1625922Z }
+ci	Run bun run ci	2026-12-25T01:41:43.1627554Z ACCEPTANCE_RESULT seed-accounts {"adminLogin":200,"adminRoles":["platform_admin"],"supportLogin":200,"supportOldPasswordRejected":401,"oldAdminRejected":[401,401],"customerLogin":200,"customerUserId":"test-customer-user","customerTenant":"platform","customerEndpoints":["/storefront/addresses","/storefront/cart","/storefront/orders","/storefront/favorites"],"merchantLogin":200,"merchantUserId":"test-merchant-admin-user","merchantTenant":"tenant-test-merchant","merchantTenantSlug":"test-merchant","merchantEndpoints":["/merchant/products","/merchant/orders","/merchant/shop-profile","/merchant/finance/balance"],"qualificationStatus":"verified","qualificationLicenseMatches":true,"shopProfileDisplayNameMatches":true,"merchantTenantNameMatches":true,"seedRerunExitCode":0,"seedRerunLog":"[01:41:38.132] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0)","tenantsAfterReseed":2}
+ci	Run bun run ci	2026-12-25T01:41:43.1629253Z === finished seed-accounts exitCode=0 ===
+ci	Run bun run ci	2026-12-25T01:41:43.1629505Z === running inventory-concurrency (scripts/acceptance/inventory-concurrency.ts) ===
+ci	Run bun run ci	2026-12-25T01:41:44.7375700Z [inventory] provisioning merchant race-my2brkapoi6l
+ci	Run bun run ci	2026-12-25T01:41:44.7376175Z [inventory] stock before race: {"onHand":1,"reserved":0,"available":1}
+ci	Run bun run ci	2026-12-25T01:41:44.7376604Z [inventory] registering 100 customers and preparing carts
+ci	Run bun run ci	2026-12-25T01:41:44.7377399Z [inventory] prepared 100 carts; firing concurrent checkouts
+ci	Run bun run ci	2026-12-25T01:41:44.7377726Z [inventory] checkout status counts: {"200":1,"422":99}
+ci	Run bun run ci	2026-12-25T01:41:44.7378811Z ACCEPTANCE_RESULT inventory-concurrency {"scenario":"100 concurrent checkouts for last unit via HTTP","concurrency":100,"successes":1,"rejected":99,"statusCounts":{"200":1,"422":99},"stockBefore":{"onHand":1,"reserved":0,"available":1},"stockAfter":{"onHand":1,"reserved":1,"available":0},"negativeStock":false,"ordersCreated":1,"movementsCount":2,"invariantOk":true}
+ci	Run bun run ci	2026-12-25T01:41:44.7379950Z === finished inventory-concurrency exitCode=0 ===
+ci	Run bun run ci	2026-12-25T01:41:44.7380421Z === running cross-tenant-isolation (scripts/acceptance/cross-tenant-isolation.ts) ===
+ci	Run bun run ci	2026-12-25T01:41:45.8346916Z [isolation] provisioning merchant iso-a-my2brlic4nf0
+ci	Run bun run ci	2026-12-25T01:41:45.8347610Z [isolation] merchant a ready: tenant=b57fa444-a1ac-478b-9cd9-6fc25377b3f3 order=7fcd3d6c-724e-4652-bce7-f73fc655748d status=fulfilling
+ci	Run bun run ci	2026-12-25T01:41:45.8348159Z [isolation] provisioning merchant iso-b-my2brlic4nf0
+ci	Run bun run ci	2026-12-25T01:41:45.8348698Z [isolation] merchant b ready: tenant=d3e13a52-4367-45e7-ac02-fc5230970a73 order=3ab17afb-5904-4556-9942-67d74205db17 status=fulfilling
+ci	Run bun run ci	2026-12-25T01:41:45.8349174Z [isolation] running reconciliation for 2026-12-25
+ci	Run bun run ci	2026-12-25T01:41:45.8349364Z [isolation] executed 22 cross-tenant cases
+ci	Run bun run ci	2026-12-25T01:41:45.8349552Z [isolation] verifying no partial writes to tenant B
+ci	Run bun run ci	2026-12-25T01:41:45.8349762Z [isolation] running non-leak aggregate checks for tenant A
+ci	Run bun run ci	2026-12-25T01:41:45.8349959Z [isolation] 30 non-leak checks passed
+ci	Run bun run ci	2026-12-25T01:41:45.8356928Z ACCEPTANCE_RESULT cross-tenant-isolation {"scenario":"cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP","casesTotal":22,"rejectedCount":22,"allRejected":true,"cases":[{"case":"read_cross_tenant_order_by_id","method":"GET","path":"/merchant/orders/3ab17afb-5904-4556-9942-67d74205db17","status":404,"rejected":true},{"case":"list_cross_tenant_orders_via_header","method":"GET","path":"/merchant/orders","status":403,"rejected":true},{"case":"read_cross_tenant_product_by_id","method":"GET","path":"/merchant/products/dc34a51f-3214-448a-838a-1c3f520a225b","status":404,"rejected":true},{"case":"list_cross_tenant_products_via_header","method":"GET","path":"/merchant/products","status":403,"rejected":true},{"case":"submit_cross_tenant_product","method":"POST","path":"/merchant/products/dc34a51f-3214-448a-838a-1c3f520a225b/submit","status":404,"rejected":true},{"case":"create_product_in_tenant_b_via_header","method":"POST","path":"/merchant/products","status":403,"rejected":true},{"case":"add_sku_to_cross_tenant_product","method":"POST","path":"/merchant/products/dc34a51f-3214-448a-838a-1c3f520a225b/skus","status":404,"rejected":true},{"case":"receive_stock_into_cross_tenant_inventory","method":"POST","path":"/merchant/inventory/receive","status":404,"rejected":true},{"case":"list_cross_tenant_inventory_via_header","method":"GET","path":"/merchant/inventory","status":403,"rejected":true},{"case":"list_cross_tenant_reconciliation_runs_via_header","method":"GET","path":"/merchant/reconciliation/runs","status":403,"rejected":true},{"case":"read_cross_tenant_reconciliation_run_by_id","method":"GET","path":"/merchant/reconciliation/runs/a7531a04-012a-4e1b-a160-7aa5cd18c945","status":404,"rejected":true},{"case":"list_cross_tenant_outbox_via_header","method":"GET","path":"/merchant/outbox","status":403,"rejected":true},{"case":"read_cross_tenant_config_via_header","method":"GET","path":"/merchant/config","status":403,"rejected":true},{"case":"write_cross_tenant_config_via_header","method":"PUT","path":"/merchant/config/commission_bps","status":403,"rejected":true},{"case":"export_cross_tenant_bundle_via_header","method":"GET","path":"/merchant/export?from=0&to=1798162965731","status":403,"rejected":true},{"case":"refund_cross_tenant_order","method":"POST","path":"/merchant/orders/3ab17afb-5904-4556-9942-67d74205db17/refund","status":404,"rejected":true},{"case":"deliver_cross_tenant_order","method":"POST","path":"/merchant/orders/3ab17afb-5904-4556-9942-67d74205db17/deliver","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_merchant_route","method":"GET","path":"/merchant/orders/3ab17afb-5904-4556-9942-67d74205db17","status":404,"rejected":true},{"case":"customer_read_cross_tenant_order_customer_route","method":"GET","path":"/orders/3ab17afb-5904-4556-9942-67d74205db17","status":404,"rejected":true},{"case":"merchant_admin_read_platform_audit_logs","method":"GET","path":"/platform/audit-logs?limit=10","status":403,"rejected":true},{"case":"support_run_platform_reconciliation_rbac_denied","method":"POST","path":"/platform/reconciliation/run","status":403,"rejected":true},{"case":"support_provision_tenant_rbac_denied","method":"POST","path":"/platform/tenants","status":403,"rejected":true}],"crossTenantAllowed":false,"leakChecks":30,"leaks":[],"setup":{"aTenantId":"b57fa444-a1ac-478b-9cd9-6fc25377b3f3","bTenantId":"d3e13a52-4367-45e7-ac02-fc5230970a73","orderAId":"7fcd3d6c-724e-4652-bce7-f73fc655748d","orderBId":"3ab17afb-5904-4556-9942-67d74205db17","runAId":"556248e0-7a94-4ebc-9d11-ba9a0e872b1e","runBId":"a7531a04-012a-4e1b-a160-7aa5cd18c945","businessDate":"2026-12-25"}}
+ci	Run bun run ci	2026-12-25T01:41:45.8363917Z === finished cross-tenant-isolation exitCode=0 ===
+ci	Run bun run ci	2026-12-25T01:41:45.8364161Z === running payment-callback (scripts/acceptance/payment-callback.ts) ===
+ci	Run bun run ci	2026-12-25T01:41:46.6784443Z [payment-callback] provisioning merchant paycb-my2brmd40yif
+ci	Run bun run ci	2026-12-25T01:41:46.6785279Z [payment-callback] order=3998b577-3ddf-4258-b9a6-e77a6692b123 payment=72a5ec5f-02a4-4eee-8755-c4aaa2c7caca amount=10000
+ci	Run bun run ci	2026-12-25T01:41:46.6786219Z [payment-callback] sending bad-signature and missing-signature callbacks
+ci	Run bun run ci	2026-12-25T01:41:46.6786663Z [payment-callback] building 100 shuffled duplicate/out-of-order callback deliveries
+ci	Run bun run ci	2026-12-25T01:41:46.6787077Z [payment-callback] delivery status counts: {"200":100}
+ci	Run bun run ci	2026-12-25T01:41:46.6787459Z [payment-callback] outcomes: {"applied":2,"duplicate":97,"buffered":1}
+ci	Run bun run ci	2026-12-25T01:41:46.6789556Z ACCEPTANCE_RESULT payment-callback {"scenario":"100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP","callbackDeliveries":100,"badSignatureRejected":true,"missingSignatureRejected":true,"badSignatureStatus":422,"missingSignatureStatus":422,"allAccepted":true,"deliveryStatusCounts":{"200":100},"outcomes":{"applied":2,"duplicate":97,"buffered":1},"appliedEvents":3,"ledgerPostings":1,"ledgerBalanced":true,"amountCents":10000,"commissionCents":500,"receivableCents":9500,"shipmentCount":1,"channelPaymentTxns":1,"orderStatus":"fulfilling","paymentStatus":"captured"}
+ci	Run bun run ci	2026-12-25T01:41:46.6791417Z === finished payment-callback exitCode=0 ===
+ci	Run bun run ci	2026-12-25T01:41:46.6791795Z === running ledger-property (scripts/acceptance/ledger-property.ts) ===
+ci	Run bun run ci	2026-12-25T01:42:10.6403176Z === ledger-property: pure conversation property over randomized operations ===
+ci	Run bun run ci	2026-12-25T01:42:10.6403591Z pure property complete: ops=120000 orders=17689 payments=17689 refunds=102311 checks=4972027
+ci	Run bun run ci	2026-12-25T01:42:10.6403919Z === ledger-property: real-stack payment/refund reconciliation parity ===
+ci	Run bun run ci	2026-12-25T01:42:10.6404146Z real-stack reconciliation parity complete
+ci	Run bun run ci	2026-12-25T01:42:10.6405233Z ACCEPTANCE_RESULT ledger-property {"randomOps":120000,"simulatedOrders":17689,"simulatedPayments":17689,"simulatedRefunds":102311,"conservationChecks":4972027,"violations":0,"reconciliation":{"status":"matched","exceptions":0,"channelNetCents":9000,"ledgerNetCents":9000,"ordersNetCents":9000,"settlement":{"settlementCycle":"T+1","businessDate":"2026-12-25","nextSettlementDate":"2026-12-26","merchantNetCents":8550,"commissionCents":450,"refundCents":6000}}}
+ci	Run bun run ci	2026-12-25T01:42:10.6406134Z === finished ledger-property exitCode=0 ===
+ci	Run bun run ci	2026-12-25T01:42:10.6406497Z === running refund-consistency (scripts/acceptance/refund-consistency.ts) ===
+ci	Run bun run ci	2026-12-25T01:42:18.0985375Z === refund-consistency: initial stock after 3 captured orders ===
+ci	Run bun run ci	2026-12-25T01:42:18.0985737Z === refund-consistency: C timeout refund blocked before deadline ===
+ci	Run bun run ci	2026-12-25T01:42:18.0986394Z === refund-consistency: A full refund restocks and reverses ledger ===
+ci	Run bun run ci	2026-12-25T01:42:18.0986702Z === refund-consistency: B partial refunds then full refund ===
+ci	Run bun run ci	2026-12-25T01:42:18.0986943Z === refund-consistency: C timeout refund succeeds after deadline ===
+ci	Run bun run ci	2026-12-25T01:42:18.0987188Z === refund-consistency: final aggregate ledger and channel checks ===
+ci	Run bun run ci	2026-12-25T01:42:18.0990644Z ACCEPTANCE_RESULT refund-consistency {"ordersTested":3,"fullRefund":{"orderId":"10e94488-349d-4d00-87b2-77f7698cce3d","refundId":"039d5c76-2052-4a7d-a117-3c28cb4c9d56","amountCents":5000,"commissionReversalCents":250,"receivableReversalCents":4750,"orderStatus":"refunded","restocked":true,"channelNetCents":0,"ledgerNetCents":0},"partialRefunds":{"orderId":"96c0ce95-e982-463a-98fd-2d7975615d67","count":2,"amountsCents":[1000,1000],"commissionReversalsCents":[50,50],"receivableReversalsCents":[950,950],"cumulativeRefundedCents":2000,"cumulativeCommissionCents":100,"cumulativeReceivableCents":1900,"noRestockOnPartial":true,"finalFullRefundAmountCents":3000,"finalOrderStatus":"refunded"},"timeoutRefund":{"orderId":"38439c8c-db33-44c4-8843-a80ae271fad3","blockedBeforeDeadline":true,"blockedStatus":422,"succeededAfterDeadline":true,"refundAmountCents":5000,"orderStatus":"refunded"},"stockTimeline":[{"step":"after 3 captured orders","onHand":7,"reserved":0,"available":7},{"step":"after C timeout rejected","onHand":7,"reserved":0,"available":7},{"step":"after A full refund","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 1","onHand":8,"reserved":0,"available":8},{"step":"after B partial refund 2","onHand":8,"reserved":0,"available":8},{"step":"after B full refund","onHand":9,"reserved":0,"available":9},{"step":"after C timeout refund","onHand":10,"reserved":0,"available":10}],"ledgerBalanced":true,"channelNetZeroForRefundedOrders":true,"inventoryRestored":true,"accountTotals":{"platformCommissionNet":0,"merchantReceivableNet":0,"userPaymentNet":15000,"refundBalanceSigned":-15000,"refundCredits":15000,"totalDebit":30000,"totalCredit":30000},"totalRefundedCents":15000,"violations":0}
+ci	Run bun run ci	2026-12-25T01:42:18.0993743Z === finished refund-consistency exitCode=0 ===
+ci	Run bun run ci	2026-12-25T01:42:18.0993978Z === running config-behavior (scripts/acceptance/config-behavior.ts) ===
+ci	Run bun run ci	2026-12-25T01:42:24.3681722Z === config-behavior: commission precedence and validation ===
+ci	Run bun run ci	2026-12-25T01:42:24.3682091Z === config-behavior: refund policy toggles partial refunds and restocking ===
+ci	Run bun run ci	2026-12-25T01:42:24.3682361Z === config-behavior: settlement cycle changes preview dates ===
+ci	Run bun run ci	2026-12-25T01:42:24.3682765Z === config-behavior: coupon rules enable and disable discounts ===
+ci	Run bun run ci	2026-12-25T01:42:24.3683005Z === config-behavior: restoring platform defaults ===
+ci	Run bun run ci	2026-12-25T01:42:24.3685206Z ACCEPTANCE_RESULT config-behavior {"commission":{"defaultBps":500,"platformChangedBps":800,"merchantOverrideBps":1200,"clearedBps":800,"orderCommissions":[800,1200,800],"ledgerCommissionCredits":[800,1200,800],"ledgerReceivableCredits":[9200,8800,9200],"invalidValueStatus":400,"invalidValueRejected":true},"refundPolicy":{"partialAllowedBefore":true,"effectivePartialAllowedAfter":false,"effectiveRestockOnFullAfter":false,"partialRejectedAfter":true,"partialRejectedStatus":422,"fullRefundSucceeded":true,"fullRefundAmountCents":10000,"restockSkippedAfterDisable":true,"inventoryBefore":{"onHand":17,"reserved":0,"available":17},"inventoryAfter":{"onHand":17,"reserved":0,"available":17}},"settlement":{"default":{"cycle":"T+1","businessDate":"2026-12-25","nextSettlementDate":"2026-12-26","merchantNetCents":18000,"commissionCents":2000,"refundCents":10000},"afterT0":{"cycle":"T+0","nextSettlementDate":"2026-12-25"},"afterWeekly":{"cycle":"weekly","nextSettlementDate":"2026-12-28"},"afterClear":{"cycle":"T+1","nextSettlementDate":"2026-12-26"}},"coupon":{"appliedDiscountCents":1000,"payableCents":9000,"subtotalCents":10000,"couponCode":"SAVE1000","disabledCheckoutStatus":400,"disabledOrderCreated":false},"violations":0}
+ci	Run bun run ci	2026-12-25T01:42:24.3688058Z === finished config-behavior exitCode=0 ===
+ci	Run bun run ci	2026-12-25T01:42:24.3688299Z === running closed-loop (scripts/acceptance/closed-loop.ts) ===
+ci	Run bun run ci	2026-12-25T01:42:31.0932975Z === closed-loop: step 1 onboarding two merchants and catalog setup ===
+ci	Run bun run ci	2026-12-25T01:42:31.0933494Z === closed-loop: step 2 public storefront reads and visibility ===
+ci	Run bun run ci	2026-12-25T01:42:31.0933893Z === closed-loop: step 3 customer auth, profile, addresses, favorites ===
+ci	Run bun run ci	2026-12-25T01:42:31.0934286Z === closed-loop: step 4 cross-merchant cart and coupon preview ===
+ci	Run bun run ci	2026-12-25T01:42:31.0934841Z === closed-loop: step 5 checkout split, idempotency, reservation, coupon errors ===
+ci	Run bun run ci	2026-12-25T01:42:31.0935277Z === closed-loop: step 6 pay, mock confirm, outbox shipment and commission ===
+ci	Run bun run ci	2026-12-25T01:42:31.0935549Z === closed-loop: step 7 shipped state machine and confirm receipt ===
+ci	Run bun run ci	2026-12-25T01:42:31.0935783Z === closed-loop: step 8 review on completed order ===
+ci	Run bun run ci	2026-12-25T01:42:31.0936008Z === closed-loop: step 9 refund request approve, reject, restock ===
+ci	Run bun run ci	2026-12-25T01:42:31.0936283Z === closed-loop: step 10 reconciliation, settlement, ledger and withdrawals ===
+ci	Run bun run ci	2026-12-25T01:42:31.0936541Z === closed-loop: step 11 platform content and shop profile ===
+ci	Run bun run ci	2026-12-25T01:42:31.0937109Z === closed-loop summary: merchants=2 orders=3 shippedOrders=1 completedOrders=1 refundRequestsApproved=1 refundRequestsRejected=1 settlementsConfirmed=1 withdrawalsPaid=1 withdrawalsRejected=1 merchantABalanceCents=3563 ledgerChecked=true allPassed=true ===
+ci	Run bun run ci	2026-12-25T01:42:31.0941581Z ACCEPTANCE_RESULT closed-loop {"merchants":2,"orders":3,"paidOrders":3,"shippedOrders":1,"completedOrders":1,"reviewCount":1,"refundRequests":2,"refundRequestsApproved":1,"refundRequestsRejected":1,"refundRequestsPending":0,"settlementsConfirmed":1,"withdrawalsPaid":1,"withdrawalsRejected":1,"ledgerChecked":true,"allPassed":true,"violations":0,"amounts":{"orderA":{"id":"ee15a4d9-6ab6-49f4-bea3-ca7c8bc673e4","subtotalCents":8000,"discountCents":500,"payableCents":7500,"commissionCents":375,"receivableCents":7125},"orderB":{"id":"1c845f52-b913-4be6-875c-33093d037fd9","subtotalCents":3000,"discountCents":0,"payableCents":3000,"commissionCents":150,"refundedCents":3000,"refundId":"269d0fad-216d-46fe-ae34-6a06e0c34860"},"orderB2":{"id":"d1725b3b-9f57-4168-8c51-79f1a908229a","subtotalCents":3000,"payableCents":3000,"commissionCents":150,"receivableCents":2850},"settlementA":7125,"settlementB":2850,"withdrawalPaid":3562,"withdrawalRejected":1000},"reconciliation":{"businessDate":"2026-12-25","runA":{"id":"b44bbd73-f987-47a7-878c-e79e6a9917b4","status":"matched","exceptionCount":0,"netCents":7500},"runB":{"id":"c72032f4-2568-487c-b2dc-8252b9bca65f","status":"matched","exceptionCount":0,"netCents":3000}},"balances":{"merchantABeforeSettlement":{"receivableCents":7125,"balanceCents":0,"pendingSettlementCents":7125,"pendingWithdrawalCents":0,"availableCents":0},"merchantAAfterSettlement":{"receivableCents":0,"balanceCents":7125,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":7125},"merchantAAfterWithdrawalPaid":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantAAfterWithdrawalRejected":{"receivableCents":0,"balanceCents":3563,"pendingSettlementCents":0,"pendingWithdrawalCents":0,"availableCents":3563},"merchantB":{"receivableCents":2850,"balanceCents":0,"pendingSettlementCents":2850,"pendingWithdrawalCents":0,"availableCents":0}},"ledger":{"paymentTransactionId":"0ca4e3f2-ec2f-4a75-9df7-f569787f502c","settlementTransactionId":"4986d60b-7488-4025-96e3-175ed138b37f","withdrawalTransactionId":"4742d9f4-4e85-404c-8d4c-f06d869e5c7b","invariantsHold":true},"rbac":{"supportSettlementConfirmStatus":403,"supportWithdrawalApproveStatus":403,"supportBannerCreateStatus":403},"content":{"bannerId":"f3be0ff3-ae24-4282-b335-3b4cdbdfa479","recommendationSlotKey":"home-my2bsg5dn8k7","activityId":"90dbff4c-7004-42a1-b5ba-fab94a2fc0a1"}}
+ci	Run bun run ci	2026-12-25T01:42:31.0947883Z === finished closed-loop exitCode=0 ===
+ci	Run bun run ci	2026-12-25T01:42:31.0948185Z === acceptance summary ===
+ci	Run bun run ci	2026-12-25T01:42:31.0949529Z - seed-accounts.ts: exit=0 status=PASS adminLogin=200, adminRoles=[1], supportLogin=200, supportOldPasswordRejected=401, oldAdminRejected=[2], customerLogin=200, customerUserId=test-customer-user, customerTenant=platform, customerEndpoints=[4], merchantLogin=200, merchantUserId=test-merchant-admin-user, merchantTenant=tenant-test-merchant, merchantTenantSlug=test-merchant, merchantEndpoints=[4], qualificationStatus=verified, qualificationLicenseMatches=true, shopProfileDisplayNameMatches=true, merchantTenantNameMatches=true, seedRerunExitCode=0, seedRerunLog=[01:41:38.132] INFO (#2): seed: platform tenant + test merchant tenant + 4 accounts + qualification + shop profile + 4 settings ready (migrations applied: 0), tenantsAfterReseed=2
+ci	Run bun run ci	2026-12-25T01:42:31.0951176Z - inventory-concurrency.ts: exit=0 status=PASS scenario=100 concurrent checkouts for last unit via HTTP, concurrency=100, successes=1, rejected=99, negativeStock=false, ordersCreated=1, movementsCount=2, invariantOk=true
+ci	Run bun run ci	2026-12-25T01:42:31.0951986Z - cross-tenant-isolation.ts: exit=0 status=PASS scenario=cross-tenant access/write/list/aggregate isolation between two merchant tenants via HTTP, casesTotal=22, rejectedCount=22, allRejected=true, cases=[22], crossTenantAllowed=false, leakChecks=30, leaks=[0]
+ci	Run bun run ci	2026-12-25T01:42:31.0953270Z - payment-callback.ts: exit=0 status=PASS scenario=100 concurrent duplicate/out-of-order/signed callback deliveries for one payment via HTTP, callbackDeliveries=100, badSignatureRejected=true, missingSignatureRejected=true, badSignatureStatus=422, missingSignatureStatus=422, allAccepted=true, appliedEvents=3, ledgerPostings=1, ledgerBalanced=true, amountCents=10000, commissionCents=500, receivableCents=9500, shipmentCount=1, channelPaymentTxns=1, orderStatus=fulfilling, paymentStatus=captured
+ci	Run bun run ci	2026-12-25T01:42:31.0954489Z - ledger-property.ts: exit=0 status=PASS randomOps=120000, simulatedOrders=17689, simulatedPayments=17689, simulatedRefunds=102311, conservationChecks=4972027, violations=0
+ci	Run bun run ci	2026-12-25T01:42:31.0955793Z - refund-consistency.ts: exit=0 status=PASS ordersTested=3, stockTimeline=[7], ledgerBalanced=true, channelNetZeroForRefundedOrders=true, inventoryRestored=true, totalRefundedCents=15000, violations=0
+ci	Run bun run ci	2026-12-25T01:42:31.0956527Z - config-behavior.ts: exit=0 status=PASS violations=0
+ci	Run bun run ci	2026-12-25T01:42:31.0957622Z - closed-loop.ts: exit=0 status=PASS merchants=2, orders=3, paidOrders=3, shippedOrders=1, completedOrders=1, reviewCount=1, refundRequests=2, refundRequestsApproved=1, refundRequestsRejected=1, refundRequestsPending=0, settlementsConfirmed=1, withdrawalsPaid=1, withdrawalsRejected=1, ledgerChecked=true, allPassed=true, violations=0
+ci	Run bun run ci	2026-12-25T01:42:31.0958681Z allPassed=true
+ci	Run bun run ci	2026-12-25T01:42:31.0959013Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.json
+ci	Run bun run ci	2026-12-25T01:42:31.0959522Z summary written to /home/runner/work/fox-mall/fox-mall/docs/adr/evidence/phase1/summary.md
+ci	Stop shared Postgres	﻿2026-12-25T01:42:31.1034621Z ##[group]Run docker rm -f acceptance-pg || true
+ci	Stop shared Postgres	2026-12-25T01:42:31.1035132Z ^[[36;1mdocker rm -f acceptance-pg || true^[[0m
+ci	Stop shared Postgres	2026-12-25T01:42:31.1063975Z shell: /usr/bin/bash -e {0}
+ci	Stop shared Postgres	2026-12-25T01:42:31.1064120Z env:
+ci	Stop shared Postgres	2026-12-25T01:42:31.1064397Z   DATABASE_URL: ***127.0.0.1:32768/fox_mall
+ci	Stop shared Postgres	2026-12-25T01:42:31.1064624Z   APP_DATABASE_URL: ***127.0.0.1:32768/fox_mall
+ci	Stop shared Postgres	2026-12-25T01:42:31.1064932Z ##[endgroup]
+ci	Stop shared Postgres	2026-12-25T01:42:31.2237460Z acceptance-pg
+ci	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:42:31.2322269Z Post job cleanup.
+ci	Post Run actions/checkout@v4	﻿2026-12-25T01:42:31.3428631Z Post job cleanup.
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.3992146Z [command]/usr/bin/git version
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4025040Z git version 2.56.1
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4047644Z Temporarily overriding HOME='/home/runner/work/_temp/23b3abf5-1189-432e-a9a5-8e2c5e349a9e' before making global git config changes
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4048403Z Adding repository directory to the temporary git global config as a safe directory
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4050933Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4087085Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4115909Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4360334Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4384596Z http.https://github.com/.extraheader
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4435227Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4470060Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4730466Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ci	Post Run actions/checkout@v4	2026-12-25T01:42:31.4758851Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ci	Complete job	﻿2026-12-25T01:42:31.5091448Z Cleaning up orphan processes
+ci	Complete job	2026-12-25T01:42:31.5359091Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

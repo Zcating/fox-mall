@@ -1,0 +1,73 @@
+@fox-mall/web-core build: web-core is bundled by its consumers
+@fox-mall/web-core build: Exited with code 0
+@fox-mall/web-storefront build: vite v8.4.6 building client environment for production...
+@fox-mall/web-tenant build: vite v8.4.6 building client environment for production...
+@fox-mall/web-operator build: vite v8.4.6 building client environment for production...
+@fox-mall/web-operator build: transforming...
+@fox-mall/web-tenant build: transforming...
+@fox-mall/web-storefront build: transforming...
+@fox-mall/web-operator build: ✓ 2983 modules transformed.
+@fox-mall/web-tenant build: ✓ 2981 modules transformed.
+@fox-mall/web-storefront build: ✓ 2997 modules transformed.
+@fox-mall/web-operator build: rendering chunks...
+@fox-mall/web-tenant build: rendering chunks...
+@fox-mall/web-operator build: computing gzip size...
+@fox-mall/web-tenant build: computing gzip size...
+@fox-mall/web-tenant build: dist/index.html                                              0.59 kB │ gzip:   0.38 kB
+@fox-mall/web-tenant build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+@fox-mall/web-tenant build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+@fox-mall/web-tenant build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+@fox-mall/web-tenant build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+@fox-mall/web-tenant build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+@fox-mall/web-tenant build: dist/assets/index-CuOQb0nU.css                              42.14 kB │ gzip:   8.48 kB
+@fox-mall/web-tenant build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+@fox-mall/web-tenant build: dist/assets/measure-tlNyo_1f.js                              2.83 kB │ gzip:   1.27 kB
+@fox-mall/web-tenant build: dist/assets/drag-measure-nL_rVc76.js                        14.60 kB │ gzip:   5.11 kB
+@fox-mall/web-tenant build: dist/assets/layout-fetched-Dd2a6gfr.js                      36.45 kB │ gzip:  11.62 kB
+@fox-mall/web-tenant build: dist/assets/index-BI34v43M.js                              827.96 kB │ gzip: 229.15 kB
+@fox-mall/web-tenant build: 
+@fox-mall/web-tenant build: [plugin builtin:vite-reporter] 
+@fox-mall/web-tenant build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@fox-mall/web-tenant build: - Using dynamic import() to code-split the application
+@fox-mall/web-tenant build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@fox-mall/web-tenant build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@fox-mall/web-operator build: dist/index.html                                              0.61 kB │ gzip:   0.41 kB
+@fox-mall/web-operator build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+@fox-mall/web-operator build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+@fox-mall/web-operator build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+@fox-mall/web-operator build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+@fox-mall/web-operator build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+@fox-mall/web-operator build: dist/assets/index-CPM4f61C.css                              43.19 kB │ gzip:   8.58 kB
+@fox-mall/web-operator build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+@fox-mall/web-operator build: dist/assets/measure-CUGdXhk4.js                              2.83 kB │ gzip:   1.27 kB
+@fox-mall/web-operator build: dist/assets/drag-measure-DQU9lk_x.js                        14.60 kB │ gzip:   5.12 kB
+@fox-mall/web-operator build: dist/assets/layout-fetched-DeHt_EYQ.js                      36.45 kB │ gzip:  11.62 kB
+@fox-mall/web-operator build: dist/assets/index-BcqRrB-1.js                              840.98 kB │ gzip: 230.93 kB
+@fox-mall/web-operator build: 
+@fox-mall/web-operator build: [plugin builtin:vite-reporter] 
+@fox-mall/web-operator build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@fox-mall/web-operator build: - Using dynamic import() to code-split the application
+@fox-mall/web-operator build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@fox-mall/web-operator build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@fox-mall/web-storefront build: rendering chunks...
+@fox-mall/web-tenant build: ✓ built in 11.64s
+@fox-mall/web-storefront build: computing gzip size...
+@fox-mall/web-storefront build: dist/index.html                                              0.51 kB │ gzip:   0.36 kB
+@fox-mall/web-storefront build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+@fox-mall/web-storefront build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+@fox-mall/web-storefront build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+@fox-mall/web-storefront build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+@fox-mall/web-storefront build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+@fox-mall/web-storefront build: dist/assets/index-CcmXCCTm.css                              79.81 kB │ gzip:  13.72 kB
+@fox-mall/web-storefront build: dist/assets/index-Cp3WLZjR.js                              804.54 kB │ gzip: 208.58 kB
+@fox-mall/web-storefront build: 
+@fox-mall/web-storefront build: [plugin builtin:vite-reporter] 
+@fox-mall/web-storefront build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@fox-mall/web-storefront build: - Using dynamic import() to code-split the application
+@fox-mall/web-storefront build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@fox-mall/web-storefront build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@fox-mall/web-tenant build: Exited with code 0
+@fox-mall/web-storefront build: ✓ built in 12.20s
+@fox-mall/web-operator build: ✓ built in 12.19s
+@fox-mall/web-operator build: Exited with code 0
+@fox-mall/web-storefront build: Exited with code 0

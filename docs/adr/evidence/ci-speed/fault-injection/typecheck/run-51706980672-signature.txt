@@ -1,0 +1,5 @@
+verify Run bun run typecheck 2026-12-25T02:08:50.8389874Z effect-ts typecheck: src/domain/ledger.ts(90,9): error TS2322: Type 'number' is not assignable to type 'string'.
+verify Run bun run typecheck 2026-12-25T02:08:50.8429777Z effect-ts typecheck: src/domain/ledger.ts(94,7): error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.
+verify Run bun run typecheck 2026-12-25T02:08:50.8443826Z effect-ts typecheck: src/domain/ledger.ts(95,73): error TS2322: Type 'string' is not assignable to type 'number'.
+verify Run bun run typecheck 2026-12-25T02:08:50.8445148Z effect-ts typecheck: src/domain/ledger.ts(100,29): error TS2322: Type 'string' is not assignable to type 'number'.
+verify Run bun run typecheck 2026-12-25T02:08:53.2390462Z ##[error]Process completed with exit code 2.

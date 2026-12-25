@@ -1,0 +1,356 @@
+{
+  "generatedAt": "2026-12-25T02:15:53.905Z",
+  "faults": [
+    {
+      "name": "openapi-drift",
+      "runId": 51706971039,
+      "headSha": "764ad47ffae94f51584017f61c44aae6348d86a0",
+      "headBranch": "exp/fault-openapi-drift",
+      "event": "push",
+      "conclusion": "failure",
+      "wallSec": 66,
+      "timingRunDurationSec": 66,
+      "targetJob": "verify",
+      "targetStep": "Run bun run verify:openapi",
+      "targetHit": true,
+      "failedJobs": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "seconds": 10,
+          "failedSteps": [
+            "Run bun run verify:openapi"
+          ]
+        }
+      ],
+      "signatureLines": [
+        "verify Run bun run verify:openapi 2026-12-25T02:08:44.6905385Z error: script \"verify:openapi\" exited with code 1",
+        "verify Run bun run verify:openapi 2026-12-25T02:08:44.6926098Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "typecheck",
+      "runId": 51706980672,
+      "headSha": "2e269e4aa4642e84ed8467a2663319cd875eba64",
+      "headBranch": "exp/fault-typecheck",
+      "event": "push",
+      "conclusion": "failure",
+      "wallSec": 70,
+      "timingRunDurationSec": 70,
+      "targetJob": "verify",
+      "targetStep": "Run bun run typecheck",
+      "targetHit": true,
+      "failedJobs": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "seconds": 13,
+          "failedSteps": [
+            "Run bun run typecheck"
+          ]
+        }
+      ],
+      "signatureLines": [
+        "verify Run bun run typecheck 2026-12-25T02:08:50.8389874Z effect-ts typecheck: src/domain/ledger.ts(90,9): error TS2322: Type 'number' is not assignable to type 'string'.",
+        "verify Run bun run typecheck 2026-12-25T02:08:50.8429777Z effect-ts typecheck: src/domain/ledger.ts(94,7): error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.",
+        "verify Run bun run typecheck 2026-12-25T02:08:50.8443826Z effect-ts typecheck: src/domain/ledger.ts(95,73): error TS2322: Type 'string' is not assignable to type 'number'.",
+        "verify Run bun run typecheck 2026-12-25T02:08:50.8445148Z effect-ts typecheck: src/domain/ledger.ts(100,29): error TS2322: Type 'string' is not assignable to type 'number'.",
+        "verify Run bun run typecheck 2026-12-25T02:08:53.2390462Z ##[error]Process completed with exit code 2."
+      ]
+    },
+    {
+      "name": "lint-any",
+      "runId": 51706991209,
+      "headSha": "39c46b1bdbca7048c982df6bf792cc73633129d9",
+      "headBranch": "exp/fault-lint-any",
+      "event": "push",
+      "conclusion": "failure",
+      "wallSec": 63,
+      "timingRunDurationSec": 63,
+      "targetJob": "verify",
+      "targetStep": "Run bun run lint",
+      "targetHit": true,
+      "failedJobs": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "seconds": 19,
+          "failedSteps": [
+            "Run bun run lint"
+          ]
+        }
+      ],
+      "signatureLines": [
+        "verify Run bun run lint 2026-12-25T02:09:07.0587641Z $ oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-storefront/src packages/web-tenant/src packages/web-operator/src e2e",
+        "verify Run bun run lint 2026-12-25T02:09:07.1233241Z error: script \"lint\" exited with code 1",
+        "verify Run bun run lint 2026-12-25T02:09:07.1236323Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "build-web-css",
+      "runId": 51707001500,
+      "headSha": "9ebd1827fa275532eb548f52d5f1254209b8bb32",
+      "headBranch": "exp/fault-build-web-css",
+      "event": "push",
+      "conclusion": "failure",
+      "wallSec": 79,
+      "timingRunDurationSec": 79,
+      "targetJob": "verify",
+      "targetStep": "Run bun run build:web",
+      "targetHit": true,
+      "failedJobs": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "seconds": 22,
+          "failedSteps": [
+            "Run bun run build:web"
+          ]
+        }
+      ],
+      "signatureLines": [
+        "verify Run bun run build:web 2026-12-25T02:09:12.4248377Z @fox-mall/web-storefront build: ✗ Build failed in 914ms",
+        "verify Run bun run build:web 2026-12-25T02:09:12.4310036Z @fox-mall/web-storefront build: Build failed with 1 error:",
+        "verify Run bun run build:web 2026-12-25T02:09:12.4372381Z @fox-mall/web-storefront build: CssSyntaxError: Missing closing } at body",
+        "verify Run bun run build:web 2026-12-25T02:09:12.7300842Z error: script \"build:web\" exited with code 1",
+        "verify Run bun run build:web 2026-12-25T02:09:12.7321739Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "vitest-effect-ts",
+      "runId": 51707013678,
+      "headSha": "5088cbc0fddfde2bfaeeae7387c9c433687cce45",
+      "headBranch": "exp/fault-vitest-effect-ts",
+      "event": "push",
+      "conclusion": "failure",
+      "wallSec": 175,
+      "timingRunDurationSec": 175,
+      "targetJob": "test",
+      "targetStep": "Run bun run test",
+      "targetHit": true,
+      "failedJobs": [
+        {
+          "name": "test",
+          "conclusion": "failure",
+          "seconds": 43,
+          "failedSteps": [
+            "Run bun run test"
+          ]
+        },
+        {
+          "name": "acceptance (ledger)",
+          "conclusion": "failure",
+          "seconds": 17,
+          "failedSteps": [
+            "Run bun run acceptance --group ledger"
+          ]
+        },
+        {
+          "name": "acceptance (accounts-config)",
+          "conclusion": "failure",
+          "seconds": 132,
+          "failedSteps": [
+            "Run bun run acceptance --group accounts-config"
+          ]
+        },
+        {
+          "name": "acceptance (inventory-isolation-payment)",
+          "conclusion": "failure",
+          "seconds": 33,
+          "failedSteps": [
+            "Run bun run acceptance --group inventory-isolation-payment"
+          ]
+        },
+        {
+          "name": "acceptance (refund-closed-loop)",
+          "conclusion": "failure",
+          "seconds": 27,
+          "failedSteps": [
+            "Run bun run acceptance --group refund-closed-loop"
+          ]
+        }
+      ],
+      "signatureLines": [
+        "test Run bun run test 2026-12-25T02:09:12.8048505Z effect-ts test: ❯ test/orders.test.ts (8 tests | 5 failed) 3718ms",
+        "test Run bun run test 2026-12-25T02:09:13.0447676Z effect-ts test: ❯ test/closedLoopStorefront.test.ts (8 tests | 2 failed) 3741ms",
+        "test Run bun run test 2026-12-25T02:09:39.9321337Z effect-ts test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯",
+        "test Run bun run test 2026-12-25T02:09:39.9324118Z effect-ts test: FAIL test/closedLoopStorefront.test.ts > closed loop storefront > payment capture, outbox shipment, delivery and receipt confirmation follow the order state machine",
+        "test Run bun run test 2026-12-25T02:09:39.9330038Z effect-ts test: AssertionError: expected 5000 to equal 500",
+        "test Run bun run test 2026-12-25T02:09:39.9524580Z effect-ts test: FAIL test/closedLoopStorefront.test.ts > closed loop storefront > merchant refund decisions approve through the refund service and reject with notes",
+        "test Run bun run test 2026-12-25T02:09:39.9525666Z effect-ts test: AssertionError: expected 5000 to equal 500",
+        "test Run bun run test 2026-12-25T02:09:39.9542475Z effect-ts test: FAIL test/orders.test.ts > orders, payments, outbox, refunds > happy path: cart -> checkout -> pay -> capture -> outbox shipment -> deliver",
+        "test Run bun run test 2026-12-25T02:09:39.9543364Z effect-ts test: AssertionError: expected 10000 to equal 1000",
+        "test Run bun run test 2026-12-25T02:09:39.9597488Z effect-ts test: FAIL test/orders.test.ts > orders, payments, outbox, refunds > out-of-order callbacks buffer and cascade, stale and invalid callbacks are rejected",
+        "test Run bun run test 2026-12-25T02:09:39.9598389Z effect-ts test: AssertionError: expected 5000 to equal 500",
+        "test Run bun run test 2026-12-25T02:09:39.9614188Z effect-ts test: FAIL test/orders.test.ts > orders, payments, outbox, refunds > full refund after delivery reverses commission and receivable and restocks inventory",
+        "test Run bun run test 2026-12-25T02:09:39.9615067Z effect-ts test: AssertionError: expected 5000 to equal 500",
+        "test Run bun run test 2026-12-25T02:09:39.9631667Z effect-ts test: FAIL test/orders.test.ts > orders, payments, outbox, refunds > partial refunds reverse commission proportionally and restore previous status until fully refunded",
+        "test Run bun run test 2026-12-25T02:09:39.9632596Z effect-ts test: AssertionError: expected 166 to equal 16",
+        "test Run bun run test 2026-12-25T02:09:39.9648356Z effect-ts test: FAIL test/orders.test.ts > orders, payments, outbox, refunds > config overrides change commission and disable partial refunds",
+        "test Run bun run test 2026-12-25T02:09:39.9649211Z effect-ts test: AssertionError: expected 10000 to equal 1000",
+        "test Run bun run test 2026-12-25T02:09:39.9673512Z effect-ts test: Test Files 2 failed | 10 passed (12)",
+        "test Run bun run test 2026-12-25T02:09:39.9674194Z effect-ts test: Tests 7 failed | 65 passed (72)",
+        "test Run bun run test 2026-12-25T02:09:39.9680234Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/closedLoopStorefront.test.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > payment capture%2C outbox shipment%2C delivery and receipt confirmation follow the order state machine,line=1067,column=14::AssertionError: expected 5000 to equal 500%0A%0A- Expected%0A+ Received%0A%0A- 500%0A+ 5000%0A%0A ❯ test/closedLoopStorefront.test.ts:1067:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A",
+        "test Run bun run test 2026-12-25T02:09:39.9689125Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/closedLoopStorefront.test.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > merchant refund decisions approve through the refund service and reject with notes,line=1810,column=14::AssertionError: expected 5000 to equal 500%0A%0A- Expected%0A+ Received%0A%0A- 500%0A+ 5000%0A%0A ❯ test/closedLoopStorefront.test.ts:1810:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A",
+        "test Run bun run test 2026-12-25T02:09:39.9699250Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > happy path%3A cart -> checkout -> pay -> capture -> outbox shipment -> deliver,line=468,column=14::AssertionError: expected 10000 to equal 1000%0A%0A- Expected%0A+ Received%0A%0A- 1000%0A+ 10000%0A%0A ❯ test/orders.test.ts:468:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A",
+        "test Run bun run test 2026-12-25T02:09:39.9706983Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > out-of-order callbacks buffer and cascade%2C stale and invalid callbacks are rejected,line=690,column=14::AssertionError: expected 5000 to equal 500%0A%0A- Expected%0A+ Received%0A%0A- 500%0A+ 5000%0A%0A ❯ test/orders.test.ts:690:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A",
+        "test Run bun run test 2026-12-25T02:09:39.9714778Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > full refund after delivery reverses commission and receivable and restocks inventory,line=813,column=14::AssertionError: expected 5000 to equal 500%0A%0A- Expected%0A+ Received%0A%0A- 500%0A+ 5000%0A%0A ❯ test/orders.test.ts:813:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:670:29%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1311:17%0A%0A",
+        "test Run bun run test 2026-12-25T02:09:39.9721978Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > partial refunds reverse commission proportionally and restore previous status until fully refunded,line=895,column=14::AssertionError: expected 166 to equal 16%0A%0A- Expected%0A+ Received%0A%0A- 16%0A+ 166%0A%0A ❯ test/orders.test.ts:895:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ FiberImpl.succeedWith ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:826:30%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1618:38%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A%0A",
+        "test Run bun run test 2026-12-25T02:09:39.9726986Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/test/orders.test.ts,title=test/orders.test.ts > orders%2C payments%2C outbox%2C refunds > config overrides change commission and disable partial refunds,line=1044,column=14::AssertionError: expected 10000 to equal 1000%0A%0A- Expected%0A+ Received%0A%0A- 1000%0A+ 10000%0A%0A ❯ test/orders.test.ts:1044:14%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1617:28%0A ❯ FiberImpl.succeedWith ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:826:30%0A ❯ ~effect/Effect/successCont ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1618:38%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:609:30%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:672:23%0A%0A",
+        "test Run bun run test 2026-12-25T02:09:39.9833864Z error: script \"test\" exited with code 1",
+        "test Run bun run test 2026-12-25T02:09:39.9854024Z ##[error]Process completed with exit code 1.",
+        "acceptance (ledger) Run bun run acceptance --group ledger 2026-12-25T02:09:36.3405856Z Error: ledger property violation at op 1: split commission 3465092 != 346509",
+        "acceptance (ledger) Run bun run acceptance --group ledger 2026-12-25T02:09:36.3410862Z - ledger-property.ts: exit=1 status=FAIL missing result"
+      ]
+    },
+    {
+      "name": "bun-test-web",
+      "runId": 51707022941,
+      "headSha": "6517b189d5bc750c46d30c51b701f31d4caf9149",
+      "headBranch": "exp/fault-bun-test-web",
+      "event": "push",
+      "conclusion": "failure",
+      "wallSec": 107,
+      "timingRunDurationSec": 107,
+      "targetJob": "test",
+      "targetStep": "Run bun run test",
+      "targetHit": true,
+      "failedJobs": [
+        {
+          "name": "test",
+          "conclusion": "failure",
+          "seconds": 53,
+          "failedSteps": [
+            "Run bun run test"
+          ]
+        }
+      ],
+      "signatureLines": [
+        "test Run bun run test 2026-12-25T02:09:54.6879323Z @fox-mall/web-core test: error: expect(received).toBe(expected)",
+        "test Run bun run test 2026-12-25T02:09:54.6880605Z @fox-mall/web-core test: Expected: \"¥0.00\"",
+        "test Run bun run test 2026-12-25T02:09:54.6881135Z @fox-mall/web-core test: Received: \"$0.00\"",
+        "test Run bun run test 2026-12-25T02:09:54.6885934Z @fox-mall/web-core test: ::error file=packages/web-core/src/lib/format.test.ts,line=5,col=26,title=error: expect(received).toBe(expected)::Expected: \"¥0.00\"%0AReceived: \"$0.00\"%0A%0A at <anonymous> (/home/runner/work/fox-mall/fox-mall/packages/web-core/src/lib/format.test.ts:5:26)",
+        "test Run bun run test 2026-12-25T02:10:39.5813985Z effect-ts test: Test Files 12 passed (12)",
+        "test Run bun run test 2026-12-25T02:10:39.5815666Z effect-ts test: Tests 72 passed (72)",
+        "test Run bun run test 2026-12-25T02:10:39.6067368Z error: script \"test\" exited with code 1",
+        "test Run bun run test 2026-12-25T02:10:39.6092556Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "acceptance-seed",
+      "runId": 51707032724,
+      "headSha": "8ac7f6cc8abee8d389d783593eb39d97999321de",
+      "headBranch": "exp/fault-acceptance-seed",
+      "event": "push",
+      "conclusion": "failure",
+      "wallSec": 111,
+      "timingRunDurationSec": 111,
+      "targetJob": "acceptance (accounts-config)",
+      "targetStep": "Run bun run acceptance --group accounts-config",
+      "targetHit": true,
+      "failedJobs": [
+        {
+          "name": "acceptance (accounts-config)",
+          "conclusion": "failure",
+          "seconds": 34,
+          "failedSteps": [
+            "Run bun run acceptance --group accounts-config"
+          ]
+        }
+      ],
+      "signatureLines": [
+        "acceptance (accounts-config) Run bun run acceptance --group accounts-config 2026-12-25T02:10:20.8409109Z Error: assertion failed: test merchant name",
+        "acceptance (accounts-config) Run bun run acceptance --group accounts-config 2026-12-25T02:10:28.5866058Z - seed-accounts.ts: exit=1 status=FAIL missing result",
+        "acceptance (accounts-config) Run bun run acceptance --group accounts-config 2026-12-25T02:10:28.5880238Z error: script \"acceptance\" exited with code 1",
+        "acceptance (accounts-config) Run bun run acceptance --group accounts-config 2026-12-25T02:10:28.5896388Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "acceptance-inventory",
+      "runId": 51707043134,
+      "headSha": "dd4c328a5d2ed42f3e58153e3fe1795b462adde3",
+      "headBranch": "exp/fault-acceptance-inventory",
+      "event": "push",
+      "conclusion": "failure",
+      "wallSec": 109,
+      "timingRunDurationSec": 109,
+      "targetJob": "acceptance (inventory-isolation-payment)",
+      "targetStep": "Run bun run acceptance --group inventory-isolation-payment",
+      "targetHit": true,
+      "failedJobs": [
+        {
+          "name": "test",
+          "conclusion": "failure",
+          "seconds": 54,
+          "failedSteps": [
+            "Run bun run test"
+          ]
+        },
+        {
+          "name": "acceptance (refund-closed-loop)",
+          "conclusion": "failure",
+          "seconds": 29,
+          "failedSteps": [
+            "Run bun run acceptance --group refund-closed-loop"
+          ]
+        },
+        {
+          "name": "acceptance (ledger)",
+          "conclusion": "failure",
+          "seconds": 48,
+          "failedSteps": [
+            "Run bun run acceptance --group ledger"
+          ]
+        },
+        {
+          "name": "acceptance (inventory-isolation-payment)",
+          "conclusion": "failure",
+          "seconds": 32,
+          "failedSteps": [
+            "Run bun run acceptance --group inventory-isolation-payment"
+          ]
+        },
+        {
+          "name": "acceptance (accounts-config)",
+          "conclusion": "failure",
+          "seconds": 28,
+          "failedSteps": [
+            "Run bun run acceptance --group accounts-config"
+          ]
+        }
+      ],
+      "signatureLines": [
+        "test Run bun run test 2026-12-25T02:09:30.0171729Z effect-ts test: ❯ test/closedLoopStorefront.test.ts (8 tests | 6 failed) 5814ms",
+        "test Run bun run test 2026-12-25T02:09:50.7262768Z effect-ts test: ❯ test/catalog.test.ts (4 tests | 1 failed) 8000ms",
+        "test Run bun run test 2026-12-25T02:10:08.0094356Z effect-ts test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯",
+        "test Run bun run test 2026-12-25T02:10:08.0100473Z effect-ts test: FAIL test/catalog.test.ts > inventory service > receive, reserve, confirm, release, restock and movements keep levels consistent",
+        "test Run bun run test 2026-12-25T02:10:08.0103306Z effect-ts test: FAIL test/closedLoopStorefront.test.ts > closed loop storefront > checkout splits orders per merchant, applies coupons and replays idempotently",
+        "test Run bun run test 2026-12-25T02:10:08.0107053Z effect-ts test: FAIL test/closedLoopStorefront.test.ts > closed loop storefront > payment capture, outbox shipment, delivery and receipt confirmation follow the order state machine",
+        "test Run bun run test 2026-12-25T02:10:08.0109871Z effect-ts test: FAIL test/closedLoopStorefront.test.ts > closed loop storefront > customers can cancel unpaid orders and cancellation is rejected after payment or shipment",
+        "test Run bun run test 2026-12-25T02:10:08.0112903Z effect-ts test: FAIL test/closedLoopStorefront.test.ts > closed loop storefront > completed orders accept one review per item and expose it on order and product views",
+        "test Run bun run test 2026-12-25T02:10:08.0115678Z effect-ts test: FAIL test/closedLoopStorefront.test.ts > closed loop storefront > refund requests validate amounts, replay idempotently and cap cumulative pending requests",
+        "test Run bun run test 2026-12-25T02:10:08.0118469Z effect-ts test: FAIL test/closedLoopStorefront.test.ts > closed loop storefront > merchant refund decisions approve through the refund service and reject with notes",
+        "test Run bun run test 2026-12-25T02:10:08.0120257Z effect-ts test: PersistenceError: Failed to execute statement",
+        "test Run bun run test 2026-12-25T02:10:08.0233232Z effect-ts test: Test Files 2 failed | 10 passed (12)",
+        "test Run bun run test 2026-12-25T02:10:08.0234694Z effect-ts test: Tests 7 failed | 65 passed (72)",
+        "test Run bun run test 2026-12-25T02:10:08.0295335Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/src/infra/repos/catalog.ts,title=test/catalog.test.ts > inventory service > receive%2C reserve%2C confirm%2C release%2C restock and movements keep levels consistent,line=30,column=11::PersistenceError: Failed to execute statement%0A ❯ src/infra/repos/catalog.ts:30:11%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:301:25%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:298:35%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/Function.ts:244:18%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:3532:78%0A ❯ OnFailureImpl.andThenCont [as ~effect/Effect/failureCont] ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1730:10%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:657:20%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { _tag: 'PersistenceError' }%0A",
+        "test Run bun run test 2026-12-25T02:10:08.0312567Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/src/infra/repos/catalog.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > checkout splits orders per merchant%2C applies coupons and replays idempotently,line=30,column=11::PersistenceError: Failed to execute statement%0A ❯ src/infra/repos/catalog.ts:30:11%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:301:25%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:298:35%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/Function.ts:244:18%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:3532:78%0A ❯ OnFailureImpl.andThenCont [as ~effect/Effect/failureCont] ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1730:10%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:657:20%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { _tag: 'PersistenceError' }%0A",
+        "test Run bun run test 2026-12-25T02:10:08.0324448Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/src/infra/repos/catalog.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > payment capture%2C outbox shipment%2C delivery and receipt confirmation follow the order state machine,line=30,column=11::PersistenceError: Failed to execute statement%0A ❯ src/infra/repos/catalog.ts:30:11%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:301:25%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:298:35%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/Function.ts:244:18%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:3532:78%0A ❯ OnFailureImpl.andThenCont [as ~effect/Effect/failureCont] ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1730:10%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:657:20%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { _tag: 'PersistenceError' }%0A",
+        "test Run bun run test 2026-12-25T02:10:08.0336325Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/src/infra/repos/catalog.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > customers can cancel unpaid orders and cancellation is rejected after payment or shipment,line=30,column=11::PersistenceError: Failed to execute statement%0A ❯ src/infra/repos/catalog.ts:30:11%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:301:25%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:298:35%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/Function.ts:244:18%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:3532:78%0A ❯ OnFailureImpl.andThenCont [as ~effect/Effect/failureCont] ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1730:10%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:657:20%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { _tag: 'PersistenceError' }%0A",
+        "test Run bun run test 2026-12-25T02:10:08.0348784Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/src/infra/repos/catalog.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > completed orders accept one review per item and expose it on order and product views,line=30,column=11::PersistenceError: Failed to execute statement%0A ❯ src/infra/repos/catalog.ts:30:11%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:301:25%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:298:35%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/Function.ts:244:18%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:3532:78%0A ❯ OnFailureImpl.andThenCont [as ~effect/Effect/failureCont] ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1730:10%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:657:20%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { _tag: 'PersistenceError' }%0A",
+        "test Run bun run test 2026-12-25T02:10:08.0362887Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/src/infra/repos/catalog.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > refund requests validate amounts%2C replay idempotently and cap cumulative pending requests,line=30,column=11::PersistenceError: Failed to execute statement%0A ❯ src/infra/repos/catalog.ts:30:11%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:301:25%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:298:35%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/Function.ts:244:18%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:3532:78%0A ❯ OnFailureImpl.andThenCont [as ~effect/Effect/failureCont] ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1730:10%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:657:20%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { _tag: 'PersistenceError' }%0A",
+        "test Run bun run test 2026-12-25T02:10:08.0373086Z effect-ts test: ::error file=/home/runner/work/fox-mall/fox-mall/packages/effect-ts/src/infra/repos/catalog.ts,title=test/closedLoopStorefront.test.ts > closed loop storefront > merchant refund decisions approve through the refund service and reject with notes,line=30,column=11::PersistenceError: Failed to execute statement%0A ❯ src/infra/repos/catalog.ts:30:11%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:301:25%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:298:35%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/Function.ts:244:18%0A ❯ ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:3532:78%0A ❯ OnFailureImpl.andThenCont [as ~effect/Effect/failureCont] ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:1730:10%0A ❯ ~effect/Effect/evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/core.ts:657:20%0A ❯ FiberImpl.runLoop ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:765:43%0A ❯ FiberImpl.evaluate ../../node_modules/.bun/effect@4.2.2/node_modules/effect/src/internal/effect.ts:689:23%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { _tag: 'PersistenceError' }%0A",
+        "test Run bun run test 2026-12-25T02:10:08.0555191Z error: script \"test\" exited with code 1",
+        "test Run bun run test 2026-12-25T02:10:08.0579884Z ##[error]Process completed with exit code 1.",
+        "acceptance (refund-closed-loop) Run bun run acceptance --group refund-closed-loop 2026-12-25T02:09:51.9188783Z Error: checkout: expected HTTP 200 got 500: {\"_tag\":\"ApiInternal\",\"message\":\"persistence failure\"}",
+        "acceptance (refund-closed-loop) Run bun run acceptance --group refund-closed-loop 2026-12-25T02:09:56.5638715Z Error: main checkout: expected HTTP 200 got 500: {\"_tag\":\"ApiInternal\",\"message\":\"persistence failure\"}",
+        "acceptance (refund-closed-loop) Run bun run acceptance --group refund-closed-loop 2026-12-25T02:09:56.5646639Z - refund-consistency.ts: exit=1 status=FAIL missing result",
+        "acceptance (refund-closed-loop) Run bun run acceptance --group refund-closed-loop 2026-12-25T02:09:56.5647179Z - closed-loop.ts: exit=1 status=FAIL missing result",
+        "acceptance (refund-closed-loop) Run bun run acceptance --group refund-closed-loop 2026-12-25T02:09:56.5670462Z error: script \"acceptance\" exited with code 1",
+        "acceptance (refund-closed-loop) Run bun run acceptance --group refund-closed-loop 2026-12-25T02:09:56.5692540Z ##[error]Process completed with exit code 1.",
+        "acceptance (ledger) Run bun run acceptance --group ledger 2026-12-25T02:10:52.0407918Z Error: checkout: expected HTTP 200 got 500: {\"_tag\":\"ApiInternal\",\"message\":\"persistence failure\"}",
+        "acceptance (ledger) Run bun run acceptance --group ledger 2026-12-25T02:10:52.0425382Z - ledger-property.ts: exit=1 status=FAIL missing result"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+verify Run bun run lint 2026-12-25T02:09:07.0587641Z $ oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-storefront/src packages/web-tenant/src packages/web-operator/src e2e
+verify Run bun run lint 2026-12-25T02:09:07.1233241Z error: script "lint" exited with code 1
+verify Run bun run lint 2026-12-25T02:09:07.1236323Z ##[error]Process completed with exit code 1.

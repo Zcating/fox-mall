@@ -1,0 +1,140 @@
+test	Run bun run test	﻿2026-12-25T02:09:54.6538213Z ##[group]Run bun run test
+test	Run bun run test	2026-12-25T02:09:54.6538540Z ^[[36;1mbun run test^[[0m
+test	Run bun run test	2026-12-25T02:09:54.6575940Z shell: /usr/bin/bash -e {0}
+test	Run bun run test	2026-12-25T02:09:54.6576212Z ##[endgroup]
+test	Run bun run test	2026-12-25T02:09:54.6662439Z $ bun run --filter './packages/*' test
+test	Run bun run test	2026-12-25T02:09:54.6733463Z @fox-mall/web-core test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T02:09:54.6767249Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:54.6772921Z @fox-mall/web-core test: ::group::src/auth/session.test.ts:
+test	Run bun run test	2026-12-25T02:09:54.6835429Z @fox-mall/web-core test: (pass) sessionFromLogin accepts a complete login response [0.22ms]
+test	Run bun run test	2026-12-25T02:09:54.6837561Z @fox-mall/web-core test: (pass) sessionFromLogin rejects non-finite expiry values [0.03ms]
+test	Run bun run test	2026-12-25T02:09:54.6838972Z @fox-mall/web-core test: (pass) parseSession rejects malformed payloads [0.13ms]
+test	Run bun run test	2026-12-25T02:09:54.6841841Z @fox-mall/web-core test: (pass) session store round-trips, enforces expiry and clears invalid data [0.49ms]
+test	Run bun run test	2026-12-25T02:09:54.6842977Z @fox-mall/web-core test: (pass) store clear removes the stored session [0.08ms]
+test	Run bun run test	2026-12-25T02:09:54.6843882Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:54.6844571Z @fox-mall/web-core test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:54.6845142Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:54.6845899Z @fox-mall/web-core test: ::group::src/lib/format.test.ts:
+test	Run bun run test	2026-12-25T02:09:54.6853732Z @fox-mall/web-core test: 1 | import { expect, test } from "bun:test"
+test	Run bun run test	2026-12-25T02:09:54.6855729Z @fox-mall/web-core test: 2 | import { bytesToCents, formatBps, formatCents, formatDate, formatDateTime } from "./format"
+test	Run bun run test	2026-12-25T02:09:54.6857095Z @fox-mall/web-core test: 3 | 
+test	Run bun run test	2026-12-25T02:09:54.6876154Z @fox-mall/web-core test: 4 | test("formatCents renders integer minor units", () => {
+test	Run bun run test	2026-12-25T02:09:54.6877735Z @fox-mall/web-core test: 5 |   expect(formatCents(0)).toBe("¥0.00")
+test	Run bun run test	2026-12-25T02:09:54.6878591Z @fox-mall/web-core test:                              ^
+test	Run bun run test	2026-12-25T02:09:54.6879323Z @fox-mall/web-core test: error: expect(received).toBe(expected)
+test	Run bun run test	2026-12-25T02:09:54.6880052Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:54.6880605Z @fox-mall/web-core test: Expected: "¥0.00"
+test	Run bun run test	2026-12-25T02:09:54.6881135Z @fox-mall/web-core test: Received: "$0.00"
+test	Run bun run test	2026-12-25T02:09:54.6881618Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:54.6882574Z @fox-mall/web-core test:       at <anonymous> (/home/runner/work/fox-mall/fox-mall/packages/web-core/src/lib/format.test.ts:5:26)
+test	Run bun run test	2026-12-25T02:09:54.6883568Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:54.6885934Z @fox-mall/web-core test: ::error file=packages/web-core/src/lib/format.test.ts,line=5,col=26,title=error: expect(received).toBe(expected)::Expected: "¥0.00"%0AReceived: "$0.00"%0A%0A      at <anonymous> (/home/runner/work/fox-mall/fox-mall/packages/web-core/src/lib/format.test.ts:5:26)
+test	Run bun run test	2026-12-25T02:09:54.6888595Z @fox-mall/web-core test: (fail) formatCents renders integer minor units [0.38ms]
+test	Run bun run test	2026-12-25T02:09:54.6889525Z @fox-mall/web-core test: (pass) bytesToCents parses yuan input strictly [0.12ms]
+test	Run bun run test	2026-12-25T02:09:54.6890467Z @fox-mall/web-core test: (pass) formatBps renders basis points as percent [0.04ms]
+test	Run bun run test	2026-12-25T02:09:54.6891324Z @fox-mall/web-core test: (pass) date formatters use UTC [0.11ms]
+test	Run bun run test	2026-12-25T02:09:54.6891933Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:54.6892365Z @fox-mall/web-core test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:54.6892835Z @fox-mall/web-core test: 
+test	Run bun run test	2026-12-25T02:09:54.6893247Z @fox-mall/web-core test:  8 pass
+test	Run bun run test	2026-12-25T02:09:54.6893705Z @fox-mall/web-core test:  1 fail
+test	Run bun run test	2026-12-25T02:09:54.6894169Z @fox-mall/web-core test:  28 expect() calls
+test	Run bun run test	2026-12-25T02:09:54.6894778Z @fox-mall/web-core test: Ran 9 tests across 2 files. [12.00ms]
+test	Run bun run test	2026-12-25T02:09:54.6895440Z @fox-mall/web-core test: Exited with code 1
+test	Run bun run test	2026-12-25T02:09:54.6938535Z @fox-mall/web-operator test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T02:09:54.6983751Z @fox-mall/web-storefront test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T02:09:54.6984948Z @fox-mall/web-tenant test: bun test v1.4.5 (a7733435c)
+test	Run bun run test	2026-12-25T02:09:54.6985994Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T02:09:54.6987596Z @fox-mall/web-operator test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T02:09:54.6993436Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T02:09:54.6994320Z @fox-mall/web-storefront test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T02:09:54.6995136Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T02:09:54.6995828Z @fox-mall/web-tenant test: ::group::src/lib/labels.test.ts:
+test	Run bun run test	2026-12-25T02:09:54.6997161Z @fox-mall/web-operator test: (pass) operator status labels cover every backend state [0.14ms]
+test	Run bun run test	2026-12-25T02:09:54.6998495Z @fox-mall/web-operator test: (pass) operator content labels cover link types and active states [0.08ms]
+test	Run bun run test	2026-12-25T02:09:54.6999783Z @fox-mall/web-tenant test: (pass) tenant status labels cover every backend state [0.12ms]
+test	Run bun run test	2026-12-25T02:09:54.7001133Z @fox-mall/web-operator test: (pass) operator finance labels cover settlement and withdrawal states [0.08ms]
+test	Run bun run test	2026-12-25T02:09:54.7002224Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T02:09:54.7002860Z @fox-mall/web-operator test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:54.7003526Z @fox-mall/web-operator test: 
+test	Run bun run test	2026-12-25T02:09:54.7004158Z @fox-mall/web-operator test:  3 pass
+test	Run bun run test	2026-12-25T02:09:54.7004899Z @fox-mall/web-operator test:  0 fail
+test	Run bun run test	2026-12-25T02:09:54.7005564Z @fox-mall/web-operator test:  32 expect() calls
+test	Run bun run test	2026-12-25T02:09:54.7006373Z @fox-mall/web-operator test: Ran 3 tests across 1 file. [7.00ms]
+test	Run bun run test	2026-12-25T02:09:54.7007539Z @fox-mall/web-tenant test: (pass) refund request status labels and tones [0.06ms]
+test	Run bun run test	2026-12-25T02:09:54.7008614Z @fox-mall/web-tenant test: (pass) settlement status labels and tones [0.05ms]
+test	Run bun run test	2026-12-25T02:09:54.7009639Z @fox-mall/web-tenant test: (pass) withdrawal status labels and tones [0.05ms]
+test	Run bun run test	2026-12-25T02:09:54.7010499Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T02:09:54.7011113Z @fox-mall/web-tenant test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:54.7011757Z @fox-mall/web-tenant test: 
+test	Run bun run test	2026-12-25T02:09:54.7012338Z @fox-mall/web-tenant test:  4 pass
+test	Run bun run test	2026-12-25T02:09:54.7012955Z @fox-mall/web-tenant test:  0 fail
+test	Run bun run test	2026-12-25T02:09:54.7013607Z @fox-mall/web-tenant test:  29 expect() calls
+test	Run bun run test	2026-12-25T02:09:54.7014383Z @fox-mall/web-tenant test: Ran 4 tests across 1 file. [5.00ms]
+test	Run bun run test	2026-12-25T02:09:54.7015218Z @fox-mall/web-operator test: Exited with code 0
+test	Run bun run test	2026-12-25T02:09:54.7028899Z @fox-mall/web-tenant test: Exited with code 0
+test	Run bun run test	2026-12-25T02:09:54.7034929Z @fox-mall/web-storefront test: (pass) storefront order labels cover every backend state [0.08ms]
+test	Run bun run test	2026-12-25T02:09:54.7043472Z @fox-mall/web-storefront test: (pass) storefront order capabilities follow the closed-loop state machine [0.14ms]
+test	Run bun run test	2026-12-25T02:09:54.7044856Z @fox-mall/web-storefront test: (pass) coupon ineligibility reasons map to friendly Chinese copy [0.25ms]
+test	Run bun run test	2026-12-25T02:09:54.7057812Z @fox-mall/web-storefront test: (pass) banner links resolve to storefront routes [0.14ms]
+test	Run bun run test	2026-12-25T02:09:54.7064182Z @fox-mall/web-storefront test: (pass) address formatting joins region and recipient [0.05ms]
+test	Run bun run test	2026-12-25T02:09:54.7065409Z @fox-mall/web-storefront test: (pass) product list search parsing drops empty and invalid values [0.18ms]
+test	Run bun run test	2026-12-25T02:09:54.7066319Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T02:09:54.7067005Z @fox-mall/web-storefront test: ::endgroup::
+test	Run bun run test	2026-12-25T02:09:54.7067531Z @fox-mall/web-storefront test: 
+test	Run bun run test	2026-12-25T02:09:54.7068000Z @fox-mall/web-storefront test:  6 pass
+test	Run bun run test	2026-12-25T02:09:54.7068510Z @fox-mall/web-storefront test:  0 fail
+test	Run bun run test	2026-12-25T02:09:54.7069016Z @fox-mall/web-storefront test:  37 expect() calls
+test	Run bun run test	2026-12-25T02:09:54.7069759Z @fox-mall/web-storefront test: Ran 6 tests across 1 file. [10.00ms]
+test	Run bun run test	2026-12-25T02:09:54.7073368Z @fox-mall/web-storefront test: Exited with code 0
+test	Run bun run test	2026-12-25T02:09:55.1707820Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:09:55.1711044Z effect-ts test: ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/fox-mall/fox-mall/packages/effect-ts^[[39m
+test	Run bun run test	2026-12-25T02:09:55.1712651Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:10:03.0127613Z effect-ts test:  ^[[32m✓^[[39m test/orders.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 6208^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:04.3119364Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopStorefront.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 7222^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:04.3121555Z effect-ts test:    ^[[32m✓^[[39m closed loop storefront ^[[2m(8)^[[22m
+test	Run bun run test	2026-12-25T02:10:04.3123334Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m cart groups cross-merchant items with per-merchant coupon previews and rejects invalid items^[[33m 320^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:04.3125633Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m merchant refund decisions approve through the refund service and reject with notes^[[33m 478^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:11.8149947Z effect-ts test:  ^[[32m✓^[[39m test/storefrontRead.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 5922^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:11.8182199Z effect-ts test:    ^[[32m✓^[[39m storefront read and customer profile ^[[2m(2)^[[22m
+test	Run bun run test	2026-12-25T02:10:11.8188030Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m public storefront reads enforce visibility, filtering, sorting and pagination^[[33m 506^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:12.6005240Z effect-ts test:  ^[[32m✓^[[39m test/onboarding.test.ts ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[33m 8274^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:18.5937781Z effect-ts test:  ^[[32m✓^[[39m test/identity.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 5105^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:22.6400911Z effect-ts test:  ^[[32m✓^[[39m test/catalog.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 8262^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.2971314Z effect-ts test:  ^[[32m✓^[[39m test/schema-rls.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 4258^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.2994609Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m schema guard: tenant tables have tenant_id, tenant index, forced RLS and policy^[[33m 4255^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7233073Z effect-ts test:  ^[[32m✓^[[39m test/closedLoopFinance.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 31614^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7234532Z effect-ts test:    ^[[32m✓^[[39m closed-loop finance ^[[2m(9)^[[22m
+test	Run bun run test	2026-12-25T02:10:28.7236217Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m issues pending settlement statements for matched runs and skips non-positive net^[[33m 5205^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7238438Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m confirms settlements for platform admins only and posts the settlement ledger once^[[33m 3176^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7240348Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m reports merchant balance fields with role-scoped visibility^[[33m 3862^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7242265Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m validates and deduplicates merchant withdrawal requests^[[33m 3460^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7263900Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m approves and rejects withdrawals with ledger postings and audit records^[[33m 3389^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7289810Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps refunds outside merchant balance and defers settlements while receivable is negative^[[33m 2738^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7291762Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m keeps ledger invariants across settlement, withdrawal and refund flows^[[33m 3412^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7293460Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces content admin RBAC, validation and audit logging^[[33m 3058^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:28.7295178Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m manages merchant shop profiles lazily with tenant isolation and role checks^[[33m 3301^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:34.5798498Z effect-ts test:  ^[[32m✓^[[39m test/health.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 4536^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:34.5800180Z effect-ts test:    ^[[32m✓^[[39m http routes via web handler ^[[2m(1)^[[22m
+test	Run bun run test	2026-12-25T02:10:34.5827801Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m serves /health/live and /openapi.json^[[33m 4373^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:35.7782539Z effect-ts test:  ^[[32m✓^[[39m test/reconciliation.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 15668^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:35.7785013Z effect-ts test:    ^[[32m✓^[[39m reconciliation service ^[[2m(4)^[[22m
+test	Run bun run test	2026-12-25T02:10:35.7786953Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m matches channel, ledger, and orders for a clean day and is idempotent^[[33m 3879^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:35.7788969Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m records exceptions with kinds for mismatched days^[[33m 3258^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:35.7790867Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m enforces tenant isolation and role permissions on run reads^[[33m 2618^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:35.7792666Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m exports tenant bundles scoped to the tenant with validated ranges^[[33m 3182^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:35.7794031Z effect-ts test:    ^[[32m✓^[[39m outbox administration ^[[2m(1)^[[22m
+test	Run bun run test	2026-12-25T02:10:35.7795512Z effect-ts test:      ^[[33m^[[2m✓^[[22m^[[39m dead letters failing events, redrives from platform admin, and scopes tenant lists^[[33m 2720^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:38.6417587Z effect-ts test:  ^[[32m✓^[[39m test/migrations.pglite.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 2869^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:38.6428251Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m pglite: migrations apply on an empty database and are idempotent^[[33m 2866^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:39.5758576Z effect-ts test:  ^[[32m✓^[[39m test/migrations.postgres.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 9318^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:39.5760601Z effect-ts test:    ^[[33m^[[2m✓^[[22m^[[39m postgres: migrations apply on an empty database and are idempotent^[[33m 9316^[[2mms^[[22m^[[39m
+test	Run bun run test	2026-12-25T02:10:39.5809698Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:10:39.5813985Z effect-ts test: ^[[2m Test Files ^[[22m ^[[1m^[[32m12 passed^[[39m^[[22m^[[90m (12)^[[39m
+test	Run bun run test	2026-12-25T02:10:39.5815666Z effect-ts test: ^[[2m      Tests ^[[22m ^[[1m^[[32m72 passed^[[39m^[[22m^[[90m (72)^[[39m
+test	Run bun run test	2026-12-25T02:10:39.5816994Z effect-ts test: ^[[2m   Start at ^[[22m 02:09:55
+test	Run bun run test	2026-12-25T02:10:39.5822344Z effect-ts test: ^[[2m   Duration ^[[22m 44.40s^[[2m (tests 87%, import 12%, transform 2%)^[[22m
+test	Run bun run test	2026-12-25T02:10:39.5835963Z effect-ts test: 
+test	Run bun run test	2026-12-25T02:10:39.6057176Z effect-ts test: Exited with code 0
+test	Run bun run test	2026-12-25T02:10:39.6067368Z error: script "test" exited with code 1
+test	Run bun run test	2026-12-25T02:10:39.6092556Z ##[error]Process completed with exit code 1.

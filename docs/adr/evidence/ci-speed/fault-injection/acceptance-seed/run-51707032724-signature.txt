@@ -1,0 +1,4 @@
+acceptance (accounts-config) Run bun run acceptance --group accounts-config 2026-12-25T02:10:20.8409109Z Error: assertion failed: test merchant name
+acceptance (accounts-config) Run bun run acceptance --group accounts-config 2026-12-25T02:10:28.5866058Z - seed-accounts.ts: exit=1 status=FAIL missing result
+acceptance (accounts-config) Run bun run acceptance --group accounts-config 2026-12-25T02:10:28.5880238Z error: script "acceptance" exited with code 1
+acceptance (accounts-config) Run bun run acceptance --group accounts-config 2026-12-25T02:10:28.5896388Z ##[error]Process completed with exit code 1.

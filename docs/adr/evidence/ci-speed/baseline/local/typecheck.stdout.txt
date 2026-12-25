@@ -1,0 +1,5 @@
+effect-ts typecheck: Exited with code 0
+@fox-mall/web-core typecheck: Exited with code 0
+@fox-mall/web-tenant typecheck: Exited with code 0
+@fox-mall/web-operator typecheck: Exited with code 0
+@fox-mall/web-storefront typecheck: Exited with code 0

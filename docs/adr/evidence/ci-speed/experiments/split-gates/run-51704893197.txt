@@ -1,0 +1,353 @@
+quick	Set up job	﻿2026-12-25T01:52:11.5902296Z Current runner version: '2.338.2'
+quick	Set up job	2026-12-25T01:52:11.5918780Z ##[group]Runner Image Provisioner
+quick	Set up job	2026-12-25T01:52:11.5919344Z Hosted Compute Agent
+quick	Set up job	2026-12-25T01:52:11.5919746Z Version: 20261207.648
+quick	Set up job	2026-12-25T01:52:11.5920448Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+quick	Set up job	2026-12-25T01:52:11.5920886Z Build Date: 2026-12-07T12:11:09Z
+quick	Set up job	2026-12-25T01:52:11.5921293Z Worker ID: {28bec175-8db2-465d-902e-4f484fef770d}
+quick	Set up job	2026-12-25T01:52:11.5921766Z Region: canadaeast
+quick	Set up job	2026-12-25T01:52:11.5922142Z Cloud: Azure
+quick	Set up job	2026-12-25T01:52:11.5922500Z ##[endgroup]
+quick	Set up job	2026-12-25T01:52:11.5923346Z ##[group]Operating System
+quick	Set up job	2026-12-25T01:52:11.5923744Z Ubuntu
+quick	Set up job	2026-12-25T01:52:11.5924113Z 26.04.1
+quick	Set up job	2026-12-25T01:52:11.5924463Z LTS
+quick	Set up job	2026-12-25T01:52:11.5924809Z ##[endgroup]
+quick	Set up job	2026-12-25T01:52:11.5925160Z ##[group]Runner Image
+quick	Set up job	2026-12-25T01:52:11.5925524Z Image: ubuntu-26.04
+quick	Set up job	2026-12-25T01:52:11.5925909Z Version: 20261214.36.1
+quick	Set up job	2026-12-25T01:52:11.5926550Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+quick	Set up job	2026-12-25T01:52:11.5927585Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+quick	Set up job	2026-12-25T01:52:11.5928151Z ##[endgroup]
+quick	Set up job	2026-12-25T01:52:11.5928942Z ##[group]GITHUB_TOKEN Permissions
+quick	Set up job	2026-12-25T01:52:11.5930481Z Contents: read
+quick	Set up job	2026-12-25T01:52:11.5931104Z Metadata: read
+quick	Set up job	2026-12-25T01:52:11.5931474Z Packages: read
+quick	Set up job	2026-12-25T01:52:11.5931835Z ##[endgroup]
+quick	Set up job	2026-12-25T01:52:11.5933177Z Secret source: Actions
+quick	Set up job	2026-12-25T01:52:11.5933699Z Cache mode: write
+quick	Set up job	2026-12-25T01:52:11.5934175Z Prepare workflow directory
+quick	Set up job	2026-12-25T01:52:11.6142642Z Prepare all required actions
+quick	Set up job	2026-12-25T01:52:11.6188819Z Getting action download info
+quick	Set up job	2026-12-25T01:52:11.8982400Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+quick	Set up job	2026-12-25T01:52:11.9904239Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+quick	Set up job	2026-12-25T01:52:12.3347591Z Complete job name: quick
+quick	Run actions/checkout@v4	﻿2026-12-25T01:52:12.3867647Z ##[group]Run actions/checkout@v4
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3868088Z with:
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3868338Z   repository: Zcating/fox-mall
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3870642Z   token: ***
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3870886Z   ssh-strict: true
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3871140Z   ssh-user: git
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3871403Z   persist-credentials: true
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3871683Z   clean: true
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3871943Z   sparse-checkout-cone-mode: true
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3872238Z   fetch-depth: 1
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3872484Z   fetch-tags: false
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3872737Z   show-progress: true
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3872990Z   lfs: false
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3873227Z   submodules: false
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3873485Z   set-safe-directory: true
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3873775Z   allow-unsafe-pr-checkout: false
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.3874142Z ##[endgroup]
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4534022Z Syncing repository: Zcating/fox-mall
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4535672Z ##[group]Getting Git version info
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4536298Z Working directory is '/home/runner/work/fox-mall/fox-mall'
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4537275Z [command]/usr/bin/git version
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4591386Z git version 2.56.1
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4605645Z ##[endgroup]
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4615597Z Temporarily overriding HOME='/home/runner/work/_temp/26032b63-ede5-4e61-a1fb-d4b6f30a15f7' before making global git config changes
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4616770Z Adding repository directory to the temporary git global config as a safe directory
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4619070Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4671406Z Deleting the contents of '/home/runner/work/fox-mall/fox-mall'
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4673454Z ##[group]Initializing the repository
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4676775Z [command]/usr/bin/git init /home/runner/work/fox-mall/fox-mall
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4758167Z hint: Using 'master' as the name for the initial branch. This default branch name
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4759304Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4760911Z hint: to use in all of your new repositories, which will suppress this warning,
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4761989Z hint: call:
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4762662Z hint:
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4763217Z hint: 	git config --global init.defaultBranch <name>
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4763728Z hint:
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4764054Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4764566Z hint: 'development'. The just-created branch can be renamed via this command:
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4765042Z hint:
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4765398Z hint: 	git branch -m <name>
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4765799Z hint:
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4766330Z hint: Disable this message with "git config set advice.defaultBranchName false"
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4769439Z Initialized empty Git repository in /home/runner/work/fox-mall/fox-mall/.git/
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4776811Z [command]/usr/bin/git remote add origin https://github.com/Zcating/fox-mall
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4831565Z ##[endgroup]
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4832401Z ##[group]Disabling automatic garbage collection
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4833052Z [command]/usr/bin/git config --local gc.auto 0
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4852458Z ##[endgroup]
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4853146Z ##[group]Setting up auth
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4857792Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.4887107Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.5240367Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.5267831Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.5482895Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.5509240Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.5724545Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.5767323Z ##[endgroup]
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.5767981Z ##[group]Fetching the repository
+quick	Run actions/checkout@v4	2026-12-25T01:52:12.5774425Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fa009d148b3c051f012a52bdcdfb8ee4d546ddf5:refs/remotes/origin/exp/ci-split-gates
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6318286Z From https://github.com/Zcating/fox-mall
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6319318Z  * [new ref]         fa009d148b3c051f012a52bdcdfb8ee4d546ddf5 -> origin/exp/ci-split-gates
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6322643Z ##[endgroup]
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6323365Z ##[group]Determining the checkout info
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6325353Z ##[endgroup]
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6331225Z [command]/usr/bin/git sparse-checkout disable
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6379646Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6407839Z ##[group]Checking out the ref
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.6412157Z [command]/usr/bin/git checkout --progress --force -B exp/ci-split-gates refs/remotes/origin/exp/ci-split-gates
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.7715330Z Switched to a new branch 'exp/ci-split-gates'
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.7720970Z branch 'exp/ci-split-gates' set up to track 'origin/exp/ci-split-gates'.
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.7729805Z ##[endgroup]
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.7770892Z [command]/usr/bin/git log -1 --format=%H
+quick	Run actions/checkout@v4	2026-12-25T01:52:13.7791571Z fa009d148b3c051f012a52bdcdfb8ee4d546ddf5
+quick	Run oven-sh/setup-bun@v2	﻿2026-12-25T01:52:13.8069696Z ##[group]Run oven-sh/setup-bun@v2
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:13.8070580Z with:
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:13.8071171Z   bun-version: 1.4.5
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:13.8071818Z   no-cache: false
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:13.8077049Z   token: ***
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:13.8077662Z ##[endgroup]
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:14.0499069Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:14.6823430Z Received 49962222 of 49962222 (100.0%), 97.6 MBs/sec
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:14.6824018Z Cache Size: ~48 MB (49962222 B)
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:14.6849524Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0ac865ff-56ee-4930-ab3c-4d850a68cd0a/cache.tzst -P -C /home/runner/work/fox-mall/fox-mall --use-compress-program unzstd
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:14.8055875Z Cache restored successfully
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:14.8083604Z [command]/home/runner/.bun/bin/bun --revision
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:14.8151976Z 1.4.5+a7733435c
+quick	Run oven-sh/setup-bun@v2	2026-12-25T01:52:14.8152855Z Using a cached version of Bun: 1.4.5+a7733435c
+quick	Run bun install --frozen-lockfile	﻿2026-12-25T01:52:14.8378349Z ##[group]Run bun install --frozen-lockfile
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:14.8378703Z ^[[36;1mbun install --frozen-lockfile^[[0m
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:14.8415869Z shell: /usr/bin/bash -e {0}
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:14.8416097Z ##[endgroup]
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:14.8500602Z bun install v1.4.5 (a7733435c)
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8959378Z 
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8960308Z + @playwright/test@1.66.1
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8960662Z + @types/node@26.6.12
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8960868Z + oxlint@1.99.0
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8961011Z + typescript@7.1.2
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8961103Z 
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8961179Z 317 packages installed [5.05s]
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8961294Z 
+quick	Run bun install --frozen-lockfile	2026-12-25T01:52:19.8961506Z Blocked 3 postinstalls. Run `bun pm untrusted` for details.
+quick	Run bun run verify:openapi	﻿2026-12-25T01:52:19.9042250Z ##[group]Run bun run verify:openapi
+quick	Run bun run verify:openapi	2026-12-25T01:52:19.9042468Z ^[[36;1mbun run verify:openapi^[[0m
+quick	Run bun run verify:openapi	2026-12-25T01:52:19.9075126Z shell: /usr/bin/bash -e {0}
+quick	Run bun run verify:openapi	2026-12-25T01:52:19.9075287Z ##[endgroup]
+quick	Run bun run verify:openapi	2026-12-25T01:52:19.9145760Z $ bun run openapi && bun run gen:client && git diff --exit-code -- packages/web-core/src/api/schema.d.ts docs/openapi.json
+quick	Run bun run verify:openapi	2026-12-25T01:52:19.9167571Z $ bun run --cwd packages/effect-ts openapi
+quick	Run bun run verify:openapi	2026-12-25T01:52:19.9191338Z $ bun run scripts/openapi.ts
+quick	Run bun run verify:openapi	2026-12-25T01:52:20.1068187Z wrote docs/openapi.json (103 paths, openapi 3.1.0)
+quick	Run bun run verify:openapi	2026-12-25T01:52:20.1197168Z $ bun run --cwd packages/web-core gen:client
+quick	Run bun run verify:openapi	2026-12-25T01:52:20.1215310Z $ openapi-typescript ../../docs/openapi.json -o src/api/schema.d.ts
+quick	Run bun run verify:openapi	2026-12-25T01:52:20.5080833Z ✨ openapi-typescript 7.13.0
+quick	Run bun run verify:openapi	2026-12-25T01:52:20.8243896Z 🚀 ../../docs/openapi.json → src/api/schema.d.ts [318ms]
+quick	Run bun run typecheck	﻿2026-12-25T01:52:20.9491162Z ##[group]Run bun run typecheck
+quick	Run bun run typecheck	2026-12-25T01:52:20.9491389Z ^[[36;1mbun run typecheck^[[0m
+quick	Run bun run typecheck	2026-12-25T01:52:20.9522053Z shell: /usr/bin/bash -e {0}
+quick	Run bun run typecheck	2026-12-25T01:52:20.9522211Z ##[endgroup]
+quick	Run bun run typecheck	2026-12-25T01:52:20.9585902Z $ bun run --filter './packages/*' typecheck && bun run typecheck:e2e
+quick	Run bun run typecheck	2026-12-25T01:52:22.1240274Z effect-ts typecheck: Exited with code 0
+quick	Run bun run typecheck	2026-12-25T01:52:23.1967489Z @fox-mall/web-core typecheck: Exited with code 0
+quick	Run bun run typecheck	2026-12-25T01:52:24.1253771Z @fox-mall/web-storefront typecheck: Exited with code 0
+quick	Run bun run typecheck	2026-12-25T01:52:24.1521694Z @fox-mall/web-operator typecheck: Exited with code 0
+quick	Run bun run typecheck	2026-12-25T01:52:24.1603414Z @fox-mall/web-tenant typecheck: Exited with code 0
+quick	Run bun run typecheck	2026-12-25T01:52:24.1636681Z $ tsc -p e2e/tsconfig.json --noEmit
+quick	Run bun run lint	﻿2026-12-25T01:52:24.2832257Z ##[group]Run bun run lint
+quick	Run bun run lint	2026-12-25T01:52:24.2832496Z ^[[36;1mbun run lint^[[0m
+quick	Run bun run lint	2026-12-25T01:52:24.2864059Z shell: /usr/bin/bash -e {0}
+quick	Run bun run lint	2026-12-25T01:52:24.2864219Z ##[endgroup]
+quick	Run bun run lint	2026-12-25T01:52:24.2928455Z $ oxlint -c .oxlintrc.json packages/effect-ts/src packages/effect-ts/test packages/web-core/src packages/web-storefront/src packages/web-tenant/src packages/web-operator/src e2e
+quick	Run bun run lint	2026-12-25T01:52:24.3391986Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:492:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3399406Z ##[warning]packages/effect-ts/src/infra/repos/reconciliation.ts:656:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3400993Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:108:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3402302Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:439:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3403841Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:747:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3405490Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:967:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3406665Z ##[warning]packages/effect-ts/src/infra/repos/orders.ts:1078:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3407712Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:77:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3408857Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:186:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3410149Z ##[warning]packages/effect-ts/src/infra/repos/identity.ts:243:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3411229Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:121:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3412275Z ##[warning]packages/effect-ts/src/infra/repos/catalog.ts:377:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3413423Z ##[warning]packages/effect-ts/src/infra/repos/onboarding.ts:106:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3414462Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:42:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3415576Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:95:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3416622Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:298:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3417635Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:481:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3418682Z ##[warning]packages/effect-ts/src/infra/repos/core.ts:594:14: This generator function does not have `yield`
+quick	Run bun run lint	2026-12-25T01:52:24.3419249Z 
+quick	Run bun run lint	2026-12-25T01:52:24.3419314Z Found 18 warnings and 0 errors.
+quick	Run bun run lint	2026-12-25T01:52:24.3419571Z Finished in 14ms on 195 files with 98 rules using 4 threads.
+quick	Run bun run build:web	﻿2026-12-25T01:52:24.3495828Z ##[group]Run bun run build:web
+quick	Run bun run build:web	2026-12-25T01:52:24.3496017Z ^[[36;1mbun run build:web^[[0m
+quick	Run bun run build:web	2026-12-25T01:52:24.3532700Z shell: /usr/bin/bash -e {0}
+quick	Run bun run build:web	2026-12-25T01:52:24.3532870Z ##[endgroup]
+quick	Run bun run build:web	2026-12-25T01:52:24.3615581Z $ bun run --filter './packages/web-*' build
+quick	Run bun run build:web	2026-12-25T01:52:24.3663979Z @fox-mall/web-core build: web-core is bundled by its consumers
+quick	Run bun run build:web	2026-12-25T01:52:24.3666938Z @fox-mall/web-core build: Exited with code 0
+quick	Run bun run build:web	2026-12-25T01:52:24.6914825Z @fox-mall/web-operator build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:24.6983860Z @fox-mall/web-operator build: transforming...
+quick	Run bun run build:web	2026-12-25T01:52:24.7081311Z @fox-mall/web-storefront build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:24.7273643Z @fox-mall/web-storefront build: transforming...
+quick	Run bun run build:web	2026-12-25T01:52:24.7373272Z @fox-mall/web-tenant build: ^[[36mvite v8.4.6 ^[[32mbuilding client environment for production...^[[36m^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:24.7532115Z @fox-mall/web-tenant build: transforming...
+quick	Run bun run build:web	2026-12-25T01:52:25.2845168Z @fox-mall/web-operator build: ✓ 2983 modules transformed.
+quick	Run bun run build:web	2026-12-25T01:52:25.3092163Z @fox-mall/web-storefront build: ✓ 2997 modules transformed.
+quick	Run bun run build:web	2026-12-25T01:52:25.3814958Z @fox-mall/web-tenant build: ✓ 2981 modules transformed.
+quick	Run bun run build:web	2026-12-25T01:52:25.3955947Z @fox-mall/web-operator build: rendering chunks...
+quick	Run bun run build:web	2026-12-25T01:52:25.4071869Z @fox-mall/web-storefront build: rendering chunks...
+quick	Run bun run build:web	2026-12-25T01:52:25.4542052Z @fox-mall/web-tenant build: rendering chunks...
+quick	Run bun run build:web	2026-12-25T01:52:25.5335709Z @fox-mall/web-storefront build: computing gzip size...
+quick	Run bun run build:web	2026-12-25T01:52:25.5424048Z @fox-mall/web-storefront build: dist/index.html                                              0.51 kB │ gzip:   0.36 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5429440Z @fox-mall/web-storefront build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5429837Z @fox-mall/web-storefront build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5430900Z @fox-mall/web-storefront build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5431512Z @fox-mall/web-storefront build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5432107Z @fox-mall/web-storefront build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5432889Z @fox-mall/web-storefront build: dist/assets/index-CcmXCCTm.css                              79.81 kB │ gzip:  13.72 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5433661Z @fox-mall/web-storefront build: dist/assets/index-Cp3WLZjR.js                              804.54 kB │ gzip: 208.58 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5434140Z @fox-mall/web-storefront build: 
+quick	Run bun run build:web	2026-12-25T01:52:25.5434668Z @fox-mall/web-storefront build: ^[[33m[plugin builtin:vite-reporter] 
+quick	Run bun run build:web	2026-12-25T01:52:25.5435234Z @fox-mall/web-storefront build: (!) Some chunks are larger than 500 kB after minification. Consider:
+quick	Run bun run build:web	2026-12-25T01:52:25.5436146Z @fox-mall/web-storefront build: - Using dynamic import() to code-split the application
+quick	Run bun run build:web	2026-12-25T01:52:25.5437196Z @fox-mall/web-storefront build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+quick	Run bun run build:web	2026-12-25T01:52:25.5438357Z @fox-mall/web-storefront build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:25.5502385Z @fox-mall/web-storefront build: ^[[32m✓ built in 843ms^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:25.5665253Z @fox-mall/web-tenant build: computing gzip size...
+quick	Run bun run build:web	2026-12-25T01:52:25.5682715Z @fox-mall/web-operator build: computing gzip size...
+quick	Run bun run build:web	2026-12-25T01:52:25.5770760Z @fox-mall/web-tenant build: dist/index.html                                              0.59 kB │ gzip:   0.38 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5840772Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5847322Z @fox-mall/web-tenant build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5848562Z @fox-mall/web-tenant build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5849283Z @fox-mall/web-tenant build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5850033Z @fox-mall/web-tenant build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5850963Z @fox-mall/web-tenant build: dist/assets/index-CuOQb0nU.css                              42.14 kB │ gzip:   8.48 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5851828Z @fox-mall/web-tenant build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5852647Z @fox-mall/web-tenant build: dist/assets/measure-tlNyo_1f.js                              2.83 kB │ gzip:   1.27 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5853501Z @fox-mall/web-tenant build: dist/assets/drag-measure-nL_rVc76.js                        14.60 kB │ gzip:   5.11 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5854343Z @fox-mall/web-tenant build: dist/assets/layout-fetched-Dd2a6gfr.js                      36.45 kB │ gzip:  11.62 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5855138Z @fox-mall/web-tenant build: dist/assets/index-BI34v43M.js                              827.96 kB │ gzip: 229.15 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5855693Z @fox-mall/web-tenant build: 
+quick	Run bun run build:web	2026-12-25T01:52:25.5856211Z @fox-mall/web-tenant build: ^[[33m[plugin builtin:vite-reporter] 
+quick	Run bun run build:web	2026-12-25T01:52:25.5856764Z @fox-mall/web-tenant build: (!) Some chunks are larger than 500 kB after minification. Consider:
+quick	Run bun run build:web	2026-12-25T01:52:25.5857384Z @fox-mall/web-tenant build: - Using dynamic import() to code-split the application
+quick	Run bun run build:web	2026-12-25T01:52:25.5858064Z @fox-mall/web-tenant build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+quick	Run bun run build:web	2026-12-25T01:52:25.5858710Z @fox-mall/web-tenant build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:25.5859386Z @fox-mall/web-operator build: dist/index.html                                              0.61 kB │ gzip:   0.41 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5859855Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5862825Z @fox-mall/web-operator build: dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5863455Z @fox-mall/web-operator build: dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5863946Z @fox-mall/web-operator build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5864477Z @fox-mall/web-operator build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5865196Z @fox-mall/web-operator build: dist/assets/index-CPM4f61C.css                              43.19 kB │ gzip:   8.58 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5865923Z @fox-mall/web-operator build: dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5866680Z @fox-mall/web-operator build: dist/assets/measure-CUGdXhk4.js                              2.83 kB │ gzip:   1.27 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5867423Z @fox-mall/web-operator build: dist/assets/drag-measure-DQU9lk_x.js                        14.60 kB │ gzip:   5.12 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5868145Z @fox-mall/web-operator build: dist/assets/layout-fetched-DeHt_EYQ.js                      36.45 kB │ gzip:  11.62 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5868860Z @fox-mall/web-operator build: dist/assets/index-BcqRrB-1.js                              840.98 kB │ gzip: 230.93 kB
+quick	Run bun run build:web	2026-12-25T01:52:25.5869308Z @fox-mall/web-operator build: 
+quick	Run bun run build:web	2026-12-25T01:52:25.5869690Z @fox-mall/web-operator build: ^[[33m[plugin builtin:vite-reporter] 
+quick	Run bun run build:web	2026-12-25T01:52:25.5870601Z @fox-mall/web-operator build: (!) Some chunks are larger than 500 kB after minification. Consider:
+quick	Run bun run build:web	2026-12-25T01:52:25.5871148Z @fox-mall/web-operator build: - Using dynamic import() to code-split the application
+quick	Run bun run build:web	2026-12-25T01:52:25.5871995Z @fox-mall/web-operator build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+quick	Run bun run build:web	2026-12-25T01:52:25.5873487Z @fox-mall/web-operator build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:25.5874035Z @fox-mall/web-storefront build: Exited with code 0
+quick	Run bun run build:web	2026-12-25T01:52:25.5907074Z @fox-mall/web-operator build: ^[[32m✓ built in 905ms^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:25.5917409Z @fox-mall/web-tenant build: ^[[32m✓ built in 855ms^[[39m
+quick	Run bun run build:web	2026-12-25T01:52:25.7754290Z @fox-mall/web-operator build: Exited with code 0
+quick	Run bun run build:web	2026-12-25T01:52:25.9744553Z @fox-mall/web-tenant build: Exited with code 0
+quick	Run bun run --filter './packages/web-*' test	﻿2026-12-25T01:52:25.9792794Z ##[group]Run bun run --filter './packages/web-*' test
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:25.9793061Z ^[[36;1mbun run --filter './packages/web-*' test^[[0m
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:25.9825484Z shell: /usr/bin/bash -e {0}
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:25.9825643Z ##[endgroup]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:25.9952653Z @fox-mall/web-core test: bun test v1.4.5 (a7733435c)
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:25.9976179Z @fox-mall/web-core test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:25.9981042Z @fox-mall/web-core test: ::group::src/auth/session.test.ts:
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0038086Z @fox-mall/web-core test: (pass) sessionFromLogin accepts a complete login response [0.17ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0038786Z @fox-mall/web-core test: (pass) sessionFromLogin rejects non-finite expiry values [0.01ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0039388Z @fox-mall/web-core test: (pass) parseSession rejects malformed payloads [0.09ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0041781Z @fox-mall/web-core test: (pass) session store round-trips, enforces expiry and clears invalid data [0.31ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0042399Z @fox-mall/web-core test: (pass) store clear removes the stored session [0.03ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0042871Z @fox-mall/web-core test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0043193Z @fox-mall/web-core test: ::endgroup::
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0061368Z @fox-mall/web-core test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0061671Z @fox-mall/web-core test: ::group::src/lib/format.test.ts:
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0062305Z @fox-mall/web-core test: (pass) formatCents renders integer minor units [0.28ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0062783Z @fox-mall/web-core test: (pass) bytesToCents parses yuan input strictly [0.11ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0063242Z @fox-mall/web-core test: (pass) formatBps renders basis points as percent [0.02ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0063658Z @fox-mall/web-core test: (pass) date formatters use UTC [0.05ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0063990Z @fox-mall/web-core test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0064264Z @fox-mall/web-core test: ::endgroup::
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0064601Z @fox-mall/web-core test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0064864Z @fox-mall/web-core test:  9 pass
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0065162Z @fox-mall/web-core test:  0 fail
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0065475Z @fox-mall/web-core test:  32 expect() calls
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0065851Z @fox-mall/web-core test: Ran 9 tests across 2 files. [10.00ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0070408Z @fox-mall/web-core test: Exited with code 0
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0103651Z @fox-mall/web-operator test: bun test v1.4.5 (a7733435c)
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0121268Z @fox-mall/web-tenant test: bun test v1.4.5 (a7733435c)
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0136060Z @fox-mall/web-storefront test: bun test v1.4.5 (a7733435c)
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0136835Z @fox-mall/web-operator test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0137339Z @fox-mall/web-operator test: ::group::src/lib/labels.test.ts:
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0137816Z @fox-mall/web-tenant test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0138272Z @fox-mall/web-tenant test: ::group::src/lib/labels.test.ts:
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0138730Z @fox-mall/web-storefront test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0139209Z @fox-mall/web-storefront test: ::group::src/lib/labels.test.ts:
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0139847Z @fox-mall/web-operator test: (pass) operator status labels cover every backend state [0.10ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0141000Z @fox-mall/web-operator test: (pass) operator content labels cover link types and active states [0.06ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0142108Z @fox-mall/web-operator test: (pass) operator finance labels cover settlement and withdrawal states [0.04ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0142731Z @fox-mall/web-operator test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0143146Z @fox-mall/web-operator test: ::endgroup::
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0149561Z @fox-mall/web-operator test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0150386Z @fox-mall/web-operator test:  3 pass
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0151039Z @fox-mall/web-operator test:  0 fail
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0151395Z @fox-mall/web-operator test:  32 expect() calls
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0151860Z @fox-mall/web-operator test: Ran 3 tests across 1 file. [4.00ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0152465Z @fox-mall/web-tenant test: (pass) tenant status labels cover every backend state [0.07ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0153111Z @fox-mall/web-tenant test: (pass) refund request status labels and tones [0.03ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0156068Z @fox-mall/web-tenant test: (pass) settlement status labels and tones [0.02ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0156957Z @fox-mall/web-tenant test: (pass) withdrawal status labels and tones [0.02ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0157383Z @fox-mall/web-tenant test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0157757Z @fox-mall/web-tenant test: ::endgroup::
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0158082Z @fox-mall/web-tenant test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0158419Z @fox-mall/web-tenant test:  4 pass
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0158735Z @fox-mall/web-tenant test:  0 fail
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0159106Z @fox-mall/web-tenant test:  29 expect() calls
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0159621Z @fox-mall/web-tenant test: Ran 4 tests across 1 file. [5.00ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0160368Z @fox-mall/web-storefront test: (pass) storefront order labels cover every backend state [0.04ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0160989Z @fox-mall/web-storefront test: (pass) storefront order capabilities follow the closed-loop state machine [0.07ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0161626Z @fox-mall/web-storefront test: (pass) coupon ineligibility reasons map to friendly Chinese copy [0.21ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0162182Z @fox-mall/web-storefront test: (pass) banner links resolve to storefront routes [0.09ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0162701Z @fox-mall/web-storefront test: (pass) address formatting joins region and recipient [0.02ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0163350Z @fox-mall/web-operator test: Exited with code 0
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0163983Z @fox-mall/web-storefront test: (pass) product list search parsing drops empty and invalid values [0.15ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0164464Z @fox-mall/web-storefront test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0164736Z @fox-mall/web-storefront test: ::endgroup::
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0165010Z @fox-mall/web-storefront test: 
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0165256Z @fox-mall/web-storefront test:  6 pass
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0165522Z @fox-mall/web-storefront test:  0 fail
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0165799Z @fox-mall/web-storefront test:  37 expect() calls
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0166154Z @fox-mall/web-storefront test: Ran 6 tests across 1 file. [5.00ms]
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0166499Z @fox-mall/web-tenant test: Exited with code 0
+quick	Run bun run --filter './packages/web-*' test	2026-12-25T01:52:26.0167427Z @fox-mall/web-storefront test: Exited with code 0
+quick	Post Run oven-sh/setup-bun@v2	﻿2026-12-25T01:52:26.0297160Z Post job cleanup.
+quick	Post Run actions/checkout@v4	﻿2026-12-25T01:52:26.2406987Z Post job cleanup.
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.2994320Z [command]/usr/bin/git version
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3059752Z git version 2.56.1
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3076480Z Temporarily overriding HOME='/home/runner/work/_temp/be6da262-7bd6-473e-8c29-7f8683605c3e' before making global git config changes
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3077270Z Adding repository directory to the temporary git global config as a safe directory
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3079424Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fox-mall/fox-mall
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3601432Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3636115Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3862149Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3881748Z http.https://github.com/.extraheader
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3889339Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.3916734Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.4131038Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quick	Post Run actions/checkout@v4	2026-12-25T01:52:26.4158193Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quick	Complete job	﻿2026-12-25T01:52:26.4516430Z Cleaning up orphan processes
+quick	Complete job	2026-12-25T01:52:26.4778882Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
